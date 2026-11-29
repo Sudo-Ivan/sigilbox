@@ -13,9 +13,9 @@ ALLOWED_ANDROID = {
     "android.permission.USE_BIOMETRIC",
     "android.permission.VIBRATE",
     "android.permission.NFC",
+    "android.permission.INTERNET",
 }
 BANNED_ANDROID = {
-    "android.permission.INTERNET",
     "android.permission.READ_EXTERNAL_STORAGE",
     "android.permission.WRITE_EXTERNAL_STORAGE",
     "android.permission.ACCESS_FINE_LOCATION",

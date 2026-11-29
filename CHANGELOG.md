@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.6
+
+- Steam enrollment finishes the SMS step with Steam's two-factor request and the server clock
+- Confirmations use the device id, the server clock, and the current confirmation request
+
 ## 0.1.5
 
 - The wordmark sits closer to the name

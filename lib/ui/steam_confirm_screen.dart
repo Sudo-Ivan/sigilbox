@@ -114,6 +114,7 @@ class _SteamConfirmScreenState extends State<SteamConfirmScreen> {
     try {
       await _api.decide(
         steamId: account.steamId!,
+        deviceId: account.deviceId!,
         accessToken: account.accessToken!,
         sessionId: account.sessionId ?? newSteamSessionId(),
         identitySecret: _identity(account),

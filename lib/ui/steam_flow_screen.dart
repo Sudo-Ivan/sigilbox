@@ -122,6 +122,7 @@ class _SteamFlowScreenState extends State<SteamFlowScreen> {
         ? context.read<VaultController>().accountById(widget.accountId ?? '')
         : null;
     final access = material?.accessToken ?? pending?.accessToken;
+    final refresh = material?.refreshToken ?? pending?.refreshToken;
     final steamId = material?.steamId ?? pending?.steamId;
     final shared = material?.sharedSecret ?? pending?.secretBytes;
     if (access == null ||
@@ -135,19 +136,20 @@ class _SteamFlowScreenState extends State<SteamFlowScreen> {
     final sms = _sms.text;
     _sms.clear();
     await _run(() async {
-      await _api.finalize(
+      final token = await _api.finalize(
         accessToken: access,
+        refreshToken: refresh,
         steamId: steamId,
         sharedSecret: shared,
         sms: sms,
       );
-      await _markReady(pending);
+      await _markReady(pending, token);
       if (!mounted) return;
       setState(() => _step = _Step.done);
     });
   }
 
-  Future<void> _markReady(Account? pending) async {
+  Future<void> _markReady(Account? pending, String accessToken) async {
     final controller = context.read<VaultController>();
     final account =
         pending ??
@@ -160,7 +162,9 @@ class _SteamFlowScreenState extends State<SteamFlowScreen> {
             )
             .firstOrNull;
     if (account == null) return;
-    await controller.saveAccount(account.copyWith(activationPending: false));
+    await controller.saveAccount(
+      account.copyWith(activationPending: false, accessToken: accessToken),
+    );
   }
 
   Future<void> _storeSession(SteamTokens tokens) async {

@@ -27,6 +27,60 @@ void main() {
       'mlbzR8wpX6EL45ZsF5N0EKsYocQ=',
     );
     expect(steamConfirmKey(secret, 1, ''), 'Kooo0dGfRoS+LE15KqqJBPzxx0k=');
+    expect(
+      steamConfirmKey(
+        base64Decode('GQP46b73Ws7gr8GmZFR0sDuau5c='),
+        1617591917,
+        'conf',
+      ),
+      'NaL8EIMhfy/7vBounJ0CvpKbrPk=',
+    );
+  });
+
+  test('confirmation query uses the device id and the conf tag', () {
+    final query = steamConfirmationQuery(
+      steamId: '76561198000000000',
+      deviceId: 'android:01234567-89ab-4cde-8fab-0123456789ab',
+      key: 'abc',
+      unixSeconds: 1700000000,
+      tag: 'conf',
+    );
+    expect(query['p'], 'android:01234567-89ab-4cde-8fab-0123456789ab');
+    expect(query['m'], 'react');
+    expect(query['tag'], 'conf');
+    expect(query.containsKey('d'), isFalse);
+  });
+
+  test('authenticator protobuf responses keep the secrets and sms result', () {
+    final added = parseAddedAuthenticator(
+      Uint8List.fromList([
+        ..._bytesField(1, [1, 2, 3, 4]),
+        ..._bytesField(3, utf8.encode('R12345')),
+        ..._bytesField(8, [9, 9, 9, 9]),
+        ..._varintField(10, BigInt.one),
+      ]),
+    );
+    expect(added.revocationCode, 'R12345');
+    expect(added.sharedSecret, [1, 2, 3, 4]);
+    expect(added.identitySecret, [9, 9, 9, 9]);
+    expect(added.status, 1);
+    final finished = parseFinalizeAuthenticator(
+      Uint8List.fromList([
+        ..._varintField(1, BigInt.one),
+        ..._varintField(2, BigInt.zero),
+      ]),
+    );
+    expect(finished.success, isTrue);
+    expect(finished.wantMore, isFalse);
+    expect(
+      protoFinalizeAuthenticator(
+        steamId: BigInt.parse('76561198000000000'),
+        code: 'W64GG',
+        time: 1464600000,
+        activationCode: '12345',
+      ),
+      isNotEmpty,
+    );
   });
 
   test('login protobuf keeps the client id and guard kind', () {

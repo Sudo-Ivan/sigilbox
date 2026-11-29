@@ -3,8 +3,8 @@ services:
     build:
       context: .
       args:
-        VERSION: "0.1.5"
-    image: ghcr.io/sudo-ivan/sigilbox:0.1.5
+        VERSION: "0.1.6"
+    image: ghcr.io/sudo-ivan/sigilbox:0.1.6
     ports:
       - "127.0.0.1:8080:8080"
     read_only: true

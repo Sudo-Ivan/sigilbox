@@ -104,6 +104,138 @@ SteamBegin parseBegin(Uint8List body) {
   );
 }
 
+Uint8List protoAddAuthenticator({
+  required BigInt steamId,
+  required String deviceId,
+  int authenticatorTime = 0,
+}) {
+  final writer = _Writer()
+    ..fixed64(1, steamId)
+    ..varintField(4, 1)
+    ..string(5, deviceId)
+    ..string(6, '1')
+    ..varintField(8, 2);
+  if (authenticatorTime > 0) writer.varintField(2, authenticatorTime);
+  return writer.bytes;
+}
+
+Uint8List protoFinalizeAuthenticator({
+  required BigInt steamId,
+  required String code,
+  required int time,
+  required String activationCode,
+}) {
+  return (_Writer()
+        ..fixed64(1, steamId)
+        ..string(2, code)
+        ..varintField(3, time)
+        ..string(4, activationCode)
+        ..varintField(6, 1))
+      .bytes;
+}
+
+class SteamAdded {
+  SteamAdded({
+    required this.sharedSecret,
+    required this.identitySecret,
+    required this.revocationCode,
+    required this.serial,
+    required this.name,
+    required this.serverTime,
+    required this.status,
+  });
+
+  final Uint8List sharedSecret;
+  final Uint8List identitySecret;
+  final String revocationCode;
+  final String serial;
+  final String name;
+  final int serverTime;
+  final int status;
+}
+
+class SteamFinalizeResult {
+  SteamFinalizeResult({
+    required this.success,
+    required this.wantMore,
+    required this.serverTime,
+    required this.status,
+  });
+
+  final bool success;
+  final bool wantMore;
+  final int serverTime;
+  final int status;
+}
+
+SteamAdded parseAddedAuthenticator(Uint8List body) {
+  Uint8List? shared;
+  Uint8List? identity;
+  var revocation = '';
+  var serial = '';
+  var name = '';
+  var serverTime = 0;
+  var status = 0;
+  for (final field in _read(body)) {
+    switch (field.number) {
+      case 1:
+        shared = field.raw;
+      case 2:
+        serial = field.value.toString();
+      case 3:
+        revocation = utf8.decode(field.raw);
+      case 5:
+        serverTime = field.value.toInt();
+      case 6:
+        name = utf8.decode(field.raw).trim();
+      case 8:
+        identity = field.raw;
+      case 10:
+        status = field.value.toInt();
+    }
+  }
+  if (shared == null ||
+      shared.isEmpty ||
+      identity == null ||
+      identity.isEmpty) {
+    throw const SteamException('Steam authenticator response was rejected');
+  }
+  return SteamAdded(
+    sharedSecret: shared,
+    identitySecret: identity,
+    revocationCode: revocation.trim(),
+    serial: RegExp(r'^[0-9]{1,32}$').hasMatch(serial) ? serial : '',
+    name: name,
+    serverTime: serverTime,
+    status: status,
+  );
+}
+
+SteamFinalizeResult parseFinalizeAuthenticator(Uint8List body) {
+  var success = false;
+  var wantMore = false;
+  var serverTime = 0;
+  var status = 0;
+  for (final field in _read(body)) {
+    switch (field.number) {
+      case 1:
+        success = field.value != BigInt.zero;
+      case 2:
+        wantMore = field.value != BigInt.zero;
+      case 3:
+        serverTime = field.value.toInt();
+      case 4:
+        status = field.value.toInt();
+    }
+  }
+  return SteamFinalizeResult(
+    success: success,
+    wantMore: wantMore,
+    serverTime: serverTime,
+    status: status,
+  );
+}
+
 SteamTokens parsePoll(Uint8List body) {
   var access = '';
   var refresh = '';

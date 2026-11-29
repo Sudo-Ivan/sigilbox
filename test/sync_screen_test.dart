@@ -97,7 +97,7 @@ SyncService fakeService(SyncConfig config) {
 
 Future<VaultController> openController() async {
   final controller = VaultController(file: _MemoryVault(), keys: _QuietKeys());
-  await controller.create(passphrase: '2468', factor: 'pin');
+  await controller.create(passphrase: '246810', factor: 'pin');
   return controller;
 }
 

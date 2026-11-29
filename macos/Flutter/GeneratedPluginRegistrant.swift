@@ -6,7 +6,7 @@ import FlutterMacOS
 import Foundation
 
 import cryptography_flutter
-import file_picker
+import file_picker_darwin
 import flutter_secure_storage_darwin
 import local_auth_darwin
 import mobile_scanner

@@ -82,8 +82,8 @@ class _SetupScreenState extends State<SetupScreen> {
     if (!skip) {
       if (_factor == 'pin') {
         if (_firstPin == null) {
-          if (!RegExp(r'^\d{4,12}$').hasMatch(_pin)) {
-            setState(() => _error = 'PIN must be 4 to 12 digits');
+          if (!RegExp(r'^\d{6,12}$').hasMatch(_pin)) {
+            setState(() => _error = 'PIN must be 6 to 12 digits');
             return;
           }
           setState(() {
@@ -256,6 +256,12 @@ class _SetupScreenState extends State<SetupScreen> {
             _firstPin == null ? 'Choose a PIN' : 'Enter the PIN again',
             textAlign: TextAlign.center,
             style: const TextStyle(color: AppColors.mist),
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'A PIN can be guessed quickly by anyone who copies the vault file. A password or a hardware key is much stronger.',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: AppColors.mist, fontSize: 12),
           ),
           const SizedBox(height: 16),
           PinDots(length: _pin.length),

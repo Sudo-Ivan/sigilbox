@@ -13,6 +13,7 @@ Future<String?> promptText({
   bool obscure = true,
   String confirmLabel = 'Continue',
   int minLength = 1,
+  String? note,
 }) {
   return showDialog<String>(
     context: context,
@@ -22,6 +23,7 @@ Future<String?> promptText({
       obscure: obscure,
       confirmLabel: confirmLabel,
       minLength: minLength,
+      note: note,
     ),
   );
 }
@@ -33,6 +35,7 @@ class _PromptDialog extends StatefulWidget {
     required this.obscure,
     required this.confirmLabel,
     required this.minLength,
+    this.note,
   });
 
   final String title;
@@ -40,6 +43,7 @@ class _PromptDialog extends StatefulWidget {
   final bool obscure;
   final String confirmLabel;
   final int minLength;
+  final String? note;
 
   @override
   State<_PromptDialog> createState() => _PromptDialogState();
@@ -63,14 +67,24 @@ class _PromptDialogState extends State<_PromptDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: Text(widget.title),
-      content: TextField(
-        controller: _controller,
-        autofocus: true,
-        obscureText: widget.obscure,
-        enableSuggestions: false,
-        autocorrect: false,
-        decoration: InputDecoration(labelText: widget.label),
-        onSubmitted: (_) => _submit(),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          TextField(
+            controller: _controller,
+            autofocus: true,
+            obscureText: widget.obscure,
+            enableSuggestions: false,
+            autocorrect: false,
+            decoration: InputDecoration(labelText: widget.label),
+            onSubmitted: (_) => _submit(),
+          ),
+          if (widget.note != null) ...[
+            const SizedBox(height: 12),
+            Text(widget.note!, style: const TextStyle(fontSize: 12)),
+          ],
+        ],
       ),
       actions: [
         TextButton(

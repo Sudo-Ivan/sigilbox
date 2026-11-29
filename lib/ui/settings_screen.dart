@@ -332,14 +332,17 @@ class SettingsScreen extends StatelessWidget {
       context: context,
       title: factor == 'pin' ? 'New PIN' : 'New password',
       label: factor == 'pin' ? 'PIN' : 'Password',
-      minLength: factor == 'pin' ? 4 : 8,
+      minLength: factor == 'pin' ? 6 : 8,
+      note: factor == 'pin'
+          ? 'A PIN can be guessed quickly by anyone who copies the vault file. A password or a hardware key is much stronger.'
+          : null,
     );
     if (next == null || !context.mounted) return;
     final again = await promptText(
       context: context,
       title: 'Confirm',
       label: 'Repeat',
-      minLength: factor == 'pin' ? 4 : 8,
+      minLength: factor == 'pin' ? 6 : 8,
     );
     if (again == null || !context.mounted) return;
     if (next != again) {

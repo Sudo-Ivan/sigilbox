@@ -20,7 +20,10 @@ void main() {
       file: _MemoryVault(),
       keys: _QuietKeys(),
     );
-    expect(await controller.create(passphrase: '2468', factor: 'pin'), isNull);
+    expect(
+      await controller.create(passphrase: '246810', factor: 'pin'),
+      isNull,
+    );
     return controller;
   }
 
@@ -52,7 +55,10 @@ void main() {
     final file = _MemoryVault();
     final keys = _QuietKeys();
     final controller = VaultController(file: file, keys: keys);
-    expect(await controller.create(passphrase: '2468', factor: 'pin'), isNull);
+    expect(
+      await controller.create(passphrase: '246810', factor: 'pin'),
+      isNull,
+    );
     await controller.saveAccount(draft('one'));
     final id = controller.accounts.single.id;
     await controller.deleteAccount(id);
@@ -66,7 +72,7 @@ void main() {
 
     final again = VaultController(file: file, keys: keys);
     await again.boot();
-    expect(await again.unlock('2468'), UnlockResult.ok);
+    expect(await again.unlock('246810'), UnlockResult.ok);
     expect(again.snapshotForSync().tombstones[id], greaterThan(0));
     expect(again.syncConfig.enabled, isTrue);
     expect(again.syncConfig.deviceName, 'pixel');

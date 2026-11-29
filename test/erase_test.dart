@@ -11,7 +11,10 @@ void main() {
   test('erase requires the passphrase and then returns to setup', () async {
     final file = _MemoryVault();
     final controller = VaultController(file: file, keys: _QuietKeys());
-    expect(await controller.create(passphrase: '2468', factor: 'pin'), isNull);
+    expect(
+      await controller.create(passphrase: '246810', factor: 'pin'),
+      isNull,
+    );
     expect(controller.session, Session.unlocked);
     expect(await file.exists(), isTrue);
 
@@ -19,7 +22,7 @@ void main() {
     expect(controller.session, Session.unlocked);
     expect(await file.exists(), isTrue);
 
-    expect(await controller.eraseVault('2468'), isNull);
+    expect(await controller.eraseVault('246810'), isNull);
     expect(controller.session, Session.setup);
     expect(controller.settings.launcher, LauncherStyle.sigil);
     expect(await file.exists(), isFalse);

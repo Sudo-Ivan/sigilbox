@@ -13,7 +13,6 @@ import 'package:sigilbox/import/importers.dart';
 import 'package:sigilbox/models/account.dart';
 import 'package:sigilbox/models/settings.dart';
 import 'package:sigilbox/services/alerts.dart';
-import 'package:sigilbox/services/byte_writer.dart';
 import 'package:sigilbox/services/clipboard_guard.dart';
 import 'package:sigilbox/services/platform_guard.dart';
 import 'package:sigilbox/services/secure_keys.dart';
@@ -193,6 +192,9 @@ class VaultController extends ChangeNotifier implements SyncHost {
           } else {
             final payload = await openWithDek(bytes, dek);
             await _accept(dek, payload, parsed.header);
+            if (parsed.header.version < vaultFormatVersion) {
+              await _upgradeFile(parsed.header, dek, payload);
+            }
           }
         }
       } else {
@@ -288,6 +290,14 @@ class VaultController extends ChangeNotifier implements SyncHost {
       if (opened is OpenOk) {
         await _accept(opened.dek, opened.payload, opened.header);
         await _resetFails();
+        if (opened.header.version < vaultFormatVersion) {
+          await _upgradeFile(
+            opened.header,
+            opened.dek,
+            opened.payload,
+            kek: opened.kek,
+          );
+        }
         return UnlockResult.ok;
       }
       if (opened is OpenDuress) {
@@ -475,25 +485,18 @@ class VaultController extends ChangeNotifier implements SyncHost {
   }
 
   Future<Uint8List?> pickFile() async {
-    final result = await FilePicker.platform.pickFiles(
-      withData: true,
-      type: FileType.any,
-    );
-    if (result == null || result.files.isEmpty) return null;
-    final picked = result.files.single;
-    if (picked.bytes != null) return Uint8List.fromList(picked.bytes!);
-    return null;
+    final files = await FilePicker.pickFiles(type: FileType.any);
+    if (files.isEmpty) return null;
+    return files.single.readAsBytes();
   }
 
   Future<bool> saveFile(String fileName, Uint8List bytes) async {
-    final path = await FilePicker.platform.saveFile(
+    final uri = await FilePicker.saveFile(
       dialogTitle: fileName,
       fileName: fileName,
       bytes: bytes,
     );
-    if (path == null) return false;
-    await writeBytesAtPath(path, bytes);
-    return true;
+    return uri != null;
   }
 
   Future<Uint8List> buildBackup(String password) async {
@@ -863,6 +866,26 @@ class VaultController extends ChangeNotifier implements SyncHost {
     _clipboard.dispose();
     _clearMemory();
     super.dispose();
+  }
+
+  Future<void> _upgradeFile(
+    VaultHeader header,
+    Uint8List dek,
+    Uint8List payload, {
+    Uint8List? kek,
+  }) async {
+    try {
+      final upgraded = await rewrapV2(
+        header: header,
+        dek: dek,
+        payload: payload,
+        kek: kek,
+      );
+      await _file.write(upgraded);
+      _header = unpackVault(upgraded).header;
+    } catch (_) {
+      // best effort: a failed upgrade must not block use of the vault
+    }
   }
 
   Future<void> _accept(
@@ -1308,8 +1331,8 @@ class VaultController extends ChangeNotifier implements SyncHost {
 
 String? _checkPassphrase(String value, String factor) {
   if (factor == 'pin') {
-    if (!RegExp(r'^\d{4,12}$').hasMatch(value)) {
-      return 'PIN must be 4 to 12 digits';
+    if (!RegExp(r'^\d{6,12}$').hasMatch(value)) {
+      return 'PIN must be 6 to 12 digits';
     }
     return null;
   }

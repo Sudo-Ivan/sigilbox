@@ -9,9 +9,10 @@ const vaultMagic = [0x53, 0x47, 0x58, 0x31];
 const duressMarker = 'sigilbox-duress-v1';
 const maxVaultBytes = 2 * 1024 * 1024;
 
-const defaultKdfMemory = 19456;
-const defaultKdfIterations = 2;
+const defaultKdfMemory = 65536;
+const defaultKdfIterations = 3;
 const defaultKdfParallelism = 1;
+const vaultFormatVersion = 2;
 
 class KdfParams {
   const KdfParams({
@@ -185,10 +186,11 @@ class VaultHeader {
 sealed class OpenResult {}
 
 class OpenOk extends OpenResult {
-  OpenOk(this.dek, this.payload, this.header);
+  OpenOk(this.dek, this.payload, this.header, {this.kek});
   final Uint8List dek;
   final Uint8List payload;
   final VaultHeader header;
+  final Uint8List? kek;
 }
 
 class OpenDuress extends OpenResult {
@@ -211,6 +213,40 @@ class ParsedVault {
   final VaultHeader header;
   final Uint8List nonce;
   final Uint8List box;
+}
+
+String canonicalCore(VaultHeader header) {
+  final hardware = header.hardware;
+  return jsonEncode(<String, Object?>{
+    'version': header.version,
+    'purpose': header.purpose,
+    'kdf': header.kdf,
+    'factor': header.factor,
+    'memory': header.params.memory,
+    'iterations': header.params.iterations,
+    'parallelism': header.params.parallelism,
+    'salt': header.salt == null ? null : base64Encode(header.salt!),
+    'hardware': hardware == null
+        ? null
+        : <String, Object?>{
+            'slot': hardware.slot,
+            'challenge': base64Encode(hardware.challenge),
+          },
+  });
+}
+
+List<int> vaultAadV2(VaultHeader header) {
+  return utf8.encode('sigilbox-vault-v2|${canonicalCore(header)}');
+}
+
+List<int> duressAadV2(KdfParams params, Uint8List salt) {
+  return utf8.encode(
+    'sigilbox-duress-v2|${jsonEncode(<String, Object?>{'memory': params.memory, 'iterations': params.iterations, 'parallelism': params.parallelism, 'salt': base64Encode(salt)})}',
+  );
+}
+
+List<int>? _aadFor(VaultHeader header) {
+  return header.version >= 2 ? vaultAadV2(header) : null;
 }
 
 Uint8List randomBytes(int length) {
@@ -276,28 +312,89 @@ Future<Uint8List> sealVault({
   if (hardware != null && (hardwareMac == null || hardwareMac.length != 20)) {
     throw ArgumentError('hardware mac');
   }
-  final data = await _encrypt(dek, payload);
-  final header = <String, Object?>{
-    'version': 1,
-    'purpose': purpose,
-    'kdf': passphrase == null ? 'none' : 'argon2id',
-    'factor': passphrase == null ? 'none' : factor,
-    'padSalt': base64Encode(padSalt ?? randomBytes(16)),
-    if (duress != null) 'duress': duress.toJson(),
-    if (hardware != null) 'hardware': hardware.toJson(),
-  };
+  final kdf = passphrase == null ? 'none' : 'argon2id';
+  final salt = passphrase == null ? null : randomBytes(16);
+  final skeleton = VaultHeader(
+    version: vaultFormatVersion,
+    purpose: purpose,
+    kdf: kdf,
+    factor: passphrase == null ? 'none' : factor,
+    params: params,
+    padSalt: padSalt ?? randomBytes(16),
+    salt: salt,
+    duress: duress,
+    hardware: hardware,
+  );
+  final aad = vaultAadV2(skeleton);
+  final data = await _encrypt(dek, payload, aad: aad);
+  Uint8List? wrapNonce;
+  Uint8List? wrappedKey;
   if (passphrase != null) {
-    final salt = randomBytes(16);
-    final argon = await deriveKey(passphrase, salt, params);
+    final argon = await deriveKey(passphrase, salt!, params);
     final kek = await _mixHardware(argon, hardwareMac);
-    final wrap = await _encrypt(kek, dek);
+    final wrap = await _encrypt(kek, dek, aad: aad);
     wipeBytes(kek);
-    header.addAll(params.toJson());
-    header['salt'] = base64Encode(salt);
-    header['wrapNonce'] = base64Encode(wrap.nonce);
-    header['wrappedKey'] = base64Encode(wrap.box);
+    wrapNonce = wrap.nonce;
+    wrappedKey = wrap.box;
   }
-  return _pack(header, data.nonce, data.box);
+  final header = VaultHeader(
+    version: vaultFormatVersion,
+    purpose: purpose,
+    kdf: kdf,
+    factor: passphrase == null ? 'none' : factor,
+    params: params,
+    padSalt: skeleton.padSalt,
+    salt: salt,
+    wrapNonce: wrapNonce,
+    wrappedKey: wrappedKey,
+    duress: duress,
+    hardware: hardware,
+  );
+  return _pack(header.toJson(), data.nonce, data.box);
+}
+
+Future<Uint8List> rewrapV2({
+  required VaultHeader header,
+  required Uint8List dek,
+  required Uint8List payload,
+  Uint8List? kek,
+}) async {
+  if (header.version >= vaultFormatVersion) throw ArgumentError('version');
+  if (header.hasPassphrase && kek == null) throw ArgumentError('kek');
+  final skeleton = VaultHeader(
+    version: vaultFormatVersion,
+    purpose: header.purpose,
+    kdf: header.kdf,
+    factor: header.factor,
+    params: header.params,
+    padSalt: header.padSalt,
+    salt: header.salt,
+    duress: header.duress,
+    hardware: header.hardware,
+  );
+  final aad = vaultAadV2(skeleton);
+  final data = await _encrypt(dek, payload, aad: aad);
+  Uint8List? wrapNonce;
+  Uint8List? wrappedKey;
+  if (skeleton.hasPassphrase) {
+    final wrap = await _encrypt(kek!, dek, aad: aad);
+    wrapNonce = wrap.nonce;
+    wrappedKey = wrap.box;
+  }
+  final out = VaultHeader(
+    version: vaultFormatVersion,
+    purpose: header.purpose,
+    kdf: header.kdf,
+    factor: header.factor,
+    params: header.params,
+    padSalt: header.padSalt,
+    salt: header.salt,
+    wrapNonce: wrapNonce,
+    wrappedKey: wrappedKey,
+    duress: header.duress,
+    hardware: header.hardware,
+  );
+  return _pack(out.toJson(), data.nonce, data.box);
 }
 
 Future<OpenResult> openWithPassphrase(
@@ -324,17 +421,24 @@ Future<OpenResult> openWithPassphrase(
     header.hardware == null ? null : hardwareMac,
   );
   try {
-    final dek = await _decrypt(kek, header.wrapNonce!, header.wrappedKey!);
-    wipeBytes(kek);
+    final aad = _aadFor(header);
+    final dek = await _decrypt(
+      kek,
+      header.wrapNonce!,
+      header.wrappedKey!,
+      aad: aad,
+    );
     if (dek.length != 32) {
       wipeBytes(dek);
+      wipeBytes(kek);
       return OpenFailed(header);
     }
     try {
-      final payload = await _decrypt(dek, parsed.nonce, parsed.box);
-      return OpenOk(dek, payload, header);
+      final payload = await _decrypt(dek, parsed.nonce, parsed.box, aad: aad);
+      return OpenOk(dek, payload, header, kek: kek);
     } on SecretBoxAuthenticationError {
       wipeBytes(dek);
+      wipeBytes(kek);
       return OpenFailed(header);
     }
   } on SecretBoxAuthenticationError {
@@ -348,17 +452,26 @@ Future<bool> _matchDuress(VaultHeader header, String passphrase) async {
   final duress = header.duress;
   if (duress != null) {
     final duressKey = await deriveKey(passphrase, duress.salt, duress.params);
-    try {
-      final clear = await _decrypt(duressKey, duress.wrapNonce, duress.wrapped);
-      wipeBytes(duressKey);
-      final matched = utf8.decode(clear) == duressMarker;
-      wipeBytes(clear);
-      return matched;
-    } on SecretBoxAuthenticationError {
-      wipeBytes(duressKey);
-    } on FormatException {
-      wipeBytes(duressKey);
+    final aads = <List<int>?>[duressAadV2(duress.params, duress.salt), null];
+    for (final aad in aads) {
+      try {
+        final clear = await _decrypt(
+          duressKey,
+          duress.wrapNonce,
+          duress.wrapped,
+          aad: aad,
+        );
+        wipeBytes(duressKey);
+        final matched = utf8.decode(clear) == duressMarker;
+        wipeBytes(clear);
+        return matched;
+      } on SecretBoxAuthenticationError {
+        continue;
+      } on FormatException {
+        continue;
+      }
     }
+    wipeBytes(duressKey);
     return false;
   }
   final dummy = await deriveKey(passphrase, header.padSalt, header.params);
@@ -384,7 +497,7 @@ Future<Uint8List> _mixHardware(Uint8List argon, Uint8List? mac) async {
 
 Future<Uint8List> openWithDek(Uint8List file, Uint8List dek) async {
   final parsed = unpackVault(file);
-  return _decrypt(dek, parsed.nonce, parsed.box);
+  return _decrypt(dek, parsed.nonce, parsed.box, aad: _aadFor(parsed.header));
 }
 
 Future<Uint8List> resealPayload(
@@ -393,14 +506,18 @@ Future<Uint8List> resealPayload(
   Uint8List payload,
 ) async {
   final parsed = unpackVault(file);
-  final data = await _encrypt(dek, payload);
+  final data = await _encrypt(dek, payload, aad: _aadFor(parsed.header));
   return _pack(parsed.header.toJson(), data.nonce, data.box);
 }
 
 Future<DuressRecord> sealDuress(String passphrase, KdfParams params) async {
   final salt = randomBytes(16);
   final kek = await deriveKey(passphrase, salt, params);
-  final wrap = await _encrypt(kek, utf8.encode(duressMarker));
+  final wrap = await _encrypt(
+    kek,
+    utf8.encode(duressMarker),
+    aad: duressAadV2(params, salt),
+  );
   wipeBytes(kek);
   return DuressRecord(
     params: params,
@@ -472,10 +589,18 @@ class _Sealed {
   final Uint8List box;
 }
 
-Future<_Sealed> _encrypt(List<int> key, List<int> clear) async {
+Future<_Sealed> _encrypt(
+  List<int> key,
+  List<int> clear, {
+  List<int>? aad,
+}) async {
   final algorithm = AesGcm.with256bits();
   final secret = await algorithm.newSecretKeyFromBytes(key);
-  final box = await algorithm.encrypt(clear, secretKey: secret);
+  final box = await algorithm.encrypt(
+    clear,
+    secretKey: secret,
+    aad: aad ?? const [],
+  );
   final packed = Uint8List(box.cipherText.length + box.mac.bytes.length);
   packed.setAll(0, box.cipherText);
   packed.setAll(box.cipherText.length, box.mac.bytes);
@@ -485,8 +610,9 @@ Future<_Sealed> _encrypt(List<int> key, List<int> clear) async {
 Future<Uint8List> _decrypt(
   List<int> key,
   List<int> nonce,
-  List<int> box,
-) async {
+  List<int> box, {
+  List<int>? aad,
+}) async {
   if (box.length < 17) throw SecretBoxAuthenticationError();
   final split = box.length - 16;
   final algorithm = AesGcm.with256bits();
@@ -498,6 +624,7 @@ Future<Uint8List> _decrypt(
       mac: Mac(box.sublist(split)),
     ),
     secretKey: secret,
+    aad: aad ?? const [],
   );
   return Uint8List.fromList(clear);
 }

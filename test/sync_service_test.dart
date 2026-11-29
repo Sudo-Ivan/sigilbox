@@ -315,7 +315,11 @@ void main() {
       'untrusted network pauses with networkNotAllowed and opens no sockets',
       () async {
         final net = _Net();
-        final m = await _mkService(net, address: '192.168.1.50', deviceId: 'aa');
+        final m = await _mkService(
+          net,
+          address: '192.168.1.50',
+          deviceId: 'aa',
+        );
         await m.service.start();
         expect(m.service.status.kind, SyncStatusKind.paused);
         expect(m.service.status.reason, SyncError.networkNotAllowed);
@@ -442,8 +446,16 @@ void main() {
       'end to end success pins peer both sides with matching confirmation',
       () async {
         final net = _Net();
-        final a = await _mkService(net, address: '192.168.1.50', deviceId: 'aa');
-        final b = await _mkService(net, address: '192.168.1.51', deviceId: 'bb');
+        final a = await _mkService(
+          net,
+          address: '192.168.1.50',
+          deviceId: 'aa',
+        );
+        final b = await _mkService(
+          net,
+          address: '192.168.1.51',
+          deviceId: 'bb',
+        );
         await a.service.start();
         await b.service.start();
         final offer = await a.service.hostPairing();

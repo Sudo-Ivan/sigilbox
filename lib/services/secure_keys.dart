@@ -53,9 +53,19 @@ class SecureKeys {
 
   Future<Uint8List?> _read(String key) async {
     if (!canHoldKey) return null;
-    final raw = await _storage.read(key: key);
+    final String? raw;
+    try {
+      raw = await _storage.read(key: key);
+    } catch (_) {
+      return null;
+    }
     if (raw == null || raw.isEmpty) return null;
-    final bytes = Uint8List.fromList(base64Decode(raw));
+    final Uint8List bytes;
+    try {
+      bytes = Uint8List.fromList(base64Decode(raw));
+    } on FormatException {
+      return null;
+    }
     if (bytes.length != 32) {
       wipeBytes(bytes);
       return null;

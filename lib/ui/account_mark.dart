@@ -34,14 +34,16 @@ class AccountMark extends StatelessWidget {
     return CircleAvatar(
       radius: radius,
       backgroundColor: color,
-      child: Text(
-        mark,
-        style: TextStyle(
-          color: _ink(color),
-          fontWeight: FontWeight.w700,
-          fontSize: mark.length > 1 ? radius * 0.62 : radius * 0.78,
-        ),
-      ),
+      child: service?.glyph != null
+          ? Icon(service!.glyph, color: _ink(color), size: radius * 1.05)
+          : Text(
+              mark,
+              style: TextStyle(
+                color: _ink(color),
+                fontWeight: FontWeight.w700,
+                fontSize: mark.length > 1 ? radius * 0.62 : radius * 0.78,
+              ),
+            ),
     );
   }
 }
@@ -110,26 +112,38 @@ class _IconSheetState extends State<_IconSheet> {
                 ),
               ),
               Expanded(
-                child: GridView.count(
-                  crossAxisCount: 4,
-                  childAspectRatio: 0.78,
+                child: GridView.builder(
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 4,
+                    childAspectRatio: 0.78,
+                  ),
                   padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
-                  children: [
-                    _choice(context, null, 'Auto', widget.current == null),
-                    _choice(
-                      context,
-                      'generic',
-                      'Letter',
-                      widget.current == 'generic',
-                    ),
-                    for (final icon in unique)
-                      _choice(
+                  itemCount: unique.length + 2,
+                  itemBuilder: (context, i) {
+                    if (i == 0) {
+                      return _choice(
                         context,
-                        icon.id,
-                        icon.label,
-                        widget.current == icon.id,
-                      ),
-                  ],
+                        null,
+                        'Auto',
+                        widget.current == null,
+                      );
+                    }
+                    if (i == 1) {
+                      return _choice(
+                        context,
+                        'generic',
+                        'Letter',
+                        widget.current == 'generic',
+                      );
+                    }
+                    final icon = unique[i - 2];
+                    return _choice(
+                      context,
+                      icon.id,
+                      icon.label,
+                      widget.current == icon.id,
+                    );
+                  },
                 ),
               ),
             ],

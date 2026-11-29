@@ -1,14 +1,50 @@
+import 'package:flutter/widgets.dart';
+import 'package:simple_icons/simple_icons.dart';
+
 class ServiceIcon {
-  const ServiceIcon(this.id, this.label, this.color, this.mark, this.aliases);
+  const ServiceIcon(
+    this.id,
+    this.label,
+    this.color,
+    this.mark,
+    this.aliases, {
+    this.glyph,
+  });
 
   final String id;
   final String label;
   final int color;
   final String mark;
   final List<String> aliases;
+  final IconData? glyph;
 }
 
-const serviceIcons = <ServiceIcon>[
+const _slugs = <String, String>{
+  'microsoft': 'microsoft',
+  'meta': 'meta',
+  'epic': 'epicgames',
+  'riot': 'riotgames',
+  'blizzard': 'battledotnet',
+  'ea': 'ea',
+  'x': 'x',
+  'login': 'logindotgov',
+  'duo': 'duo',
+  'proton': 'proton',
+  'amex': 'americanexpress',
+  'ovh': 'ovh',
+  'tuta': 'tuta',
+  'stackoverflow': 'stackoverflow',
+  'playstation': 'playstation',
+  'gog': 'gogdotcom',
+  'atlassian': 'atlassian',
+  'okta': 'okta',
+  'rockstar': 'rockstargames',
+  'ubisoft': 'ubisoft',
+  'openai': 'openai',
+  '1password': 'n1password',
+};
+
+const _curated = <ServiceIcon>[
   ServiceIcon('steam', 'Steam', 0xFF1B2838, 'St', ['steam', 'steam guard']),
   ServiceIcon('google', 'Google', 0xFF4285F4, 'G', ['google', 'gmail']),
   ServiceIcon('github', 'GitHub', 0xFF24292F, 'Gh', ['github']),
@@ -119,6 +155,38 @@ const serviceIcons = <ServiceIcon>[
   ]),
 ];
 
+final List<ServiceIcon> serviceIcons = () {
+  final glyphs = SimpleIcons.values;
+  final colors = SimpleIconColors.values;
+  final list = <ServiceIcon>[
+    for (final icon in _curated)
+      ServiceIcon(
+        icon.id,
+        icon.label,
+        colors[_slugs[icon.id] ?? icon.id]?.toARGB32() ?? icon.color,
+        icon.mark,
+        icon.aliases,
+        glyph: glyphs[_slugs[icon.id] ?? icon.id],
+      ),
+  ];
+  final taken = {for (final icon in _curated) _slugs[icon.id] ?? icon.id};
+  for (final entry in glyphs.entries) {
+    if (taken.contains(entry.key)) continue;
+    final slug = entry.key;
+    list.add(
+      ServiceIcon(
+        slug,
+        slug,
+        (colors[slug] ?? const Color(0xFF111111)).toARGB32(),
+        slug.substring(0, 1).toUpperCase(),
+        const [],
+        glyph: entry.value,
+      ),
+    );
+  }
+  return list;
+}();
+
 final Map<String, ServiceIcon> _byId = {
   for (final icon in serviceIcons) icon.id: icon,
 };
@@ -183,6 +251,8 @@ final _iconCache = <String, ServiceIcon?>{};
 ServiceIcon? _match(String hay) {
   if (hay.isEmpty) return null;
   final compact = hay.replaceAll(' ', '');
+  final exact = compact.length > 2 ? _byId[compact] : null;
+  if (exact != null) return exact;
   final spaced = ' $hay ';
   for (final alias in _aliases) {
     if (spaced.contains(' ${alias.folded} ')) return alias.icon;

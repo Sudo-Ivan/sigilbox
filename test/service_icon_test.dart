@@ -3,6 +3,7 @@ import 'package:sigilbox/models/account.dart';
 import 'package:sigilbox/models/service_icons.dart';
 
 void main() {
+  _pack();
   test('icons follow the name and a manual choice', () {
     expect(detectService('GitHub')?.id, 'github');
     expect(detectService('work@gmail.com')?.id, 'google');
@@ -42,5 +43,16 @@ void main() {
     );
     expect(account.icon, 'discord');
     expect(Account.fromJson(account.toJson()).icon, 'discord');
+  });
+}
+
+void _pack() {
+  test('simple icons pack backs the picker', () {
+    expect(serviceIcons.length, greaterThan(3000));
+    expect(detectService('Figma')?.id, 'figma');
+    expect(serviceById('github')?.glyph, isNotNull);
+    for (final id in ['1password', 'epic', 'riot', 'blizzard', 'amex']) {
+      expect(serviceById(id)?.glyph, isNotNull, reason: id);
+    }
   });
 }

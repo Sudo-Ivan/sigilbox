@@ -104,6 +104,16 @@ class SettingsScreen extends StatelessWidget {
               ),
             ),
             SwitchListTile(
+              title: const Text('Steam confirmation alerts'),
+              subtitle: const Text(
+                'Notifies while the vault is unlocked. Checks stop when it locks.',
+              ),
+              value: settings.confirmAlerts,
+              onChanged: (value) => controller.updateSettings(
+                settings.copyWith(confirmAlerts: value),
+              ),
+            ),
+            SwitchListTile(
               title: const Text('Keep the screen awake'),
               subtitle: const Text('While Sigilbox is open'),
               value: settings.keepAwake,

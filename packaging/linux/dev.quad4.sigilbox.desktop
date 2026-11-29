@@ -1,6 +1,6 @@
 [Desktop Entry]
 Name=Sigilbox
-Comment=Offline authenticator
+Comment=Offline authenticator for TOTP, HOTP, and Steam Guard
 Exec=sigilbox
 Icon=dev.quad4.sigilbox
 Terminal=false

@@ -12,11 +12,14 @@ import 'package:sigilbox/crypto/vault_codec.dart';
 import 'package:sigilbox/import/importers.dart';
 import 'package:sigilbox/models/account.dart';
 import 'package:sigilbox/models/settings.dart';
+import 'package:sigilbox/services/alerts.dart';
 import 'package:sigilbox/services/byte_writer.dart';
 import 'package:sigilbox/services/clipboard_guard.dart';
 import 'package:sigilbox/services/platform_guard.dart';
 import 'package:sigilbox/services/secure_keys.dart';
 import 'package:sigilbox/services/vault_file.dart';
+import 'package:sigilbox/steam/steam_api.dart';
+import 'package:sigilbox/steam/steam_types.dart';
 
 enum Session { loading, setup, locked, duress, unlocked, recover }
 
@@ -51,7 +54,13 @@ class VaultController extends ChangeNotifier {
   List<Account> _accounts = [];
   final Map<String, String> _codes = {};
   Timer? _clock;
+  Timer? _confirmTimer;
   bool _disposed = false;
+  bool _confirmBusy = false;
+  bool _alertsAsked = false;
+  bool _alertsGranted = false;
+  final _steam = SteamApi();
+  final Map<String, Set<String>> _seenConfirms = {};
 
   Session session = Session.loading;
   AppSettings settings = AppSettings.defaults;
@@ -64,6 +73,7 @@ class VaultController extends ChangeNotifier {
   int _fails = 0;
   int _lockUntil = 0;
   DateTime? _pausedAt;
+  Map<String, int> confirmCounts = {};
 
   VaultHeader? get header => _header;
   bool get hasPassphrase => _header?.hasPassphrase ?? false;
@@ -339,6 +349,7 @@ class VaultController extends ChangeNotifier {
     if (session != Session.unlocked) return;
     if (!hasPassphrase && !settings.biometric) return;
     _stopClock();
+    _stopConfirms();
     _clearMemory();
     session = Session.locked;
     _notify();
@@ -352,13 +363,15 @@ class VaultController extends ChangeNotifier {
       _accounts[index] = account;
     }
     await _persist();
-    _recompute();
+    _recompute(force: true);
     _notify();
     return null;
   }
 
   Future<void> deleteAccount(String id) async {
     _accounts = _accounts.where((account) => account.id != id).toList();
+    _seenConfirms.remove(id);
+    confirmCounts.remove(id);
     await _persist();
     _recompute();
     _notify();
@@ -436,7 +449,7 @@ class VaultController extends ChangeNotifier {
       _accounts = merged;
     }
     await _persist();
-    _recompute();
+    _recompute(force: true);
     _notify();
   }
 
@@ -817,6 +830,7 @@ class VaultController extends ChangeNotifier {
     if (session == Session.unlocked && previousBio != next.biometric) {
       await _syncKeys();
     }
+    if (session == Session.unlocked) _startConfirms();
     _notify();
   }
 
@@ -824,6 +838,7 @@ class VaultController extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     _stopClock();
+    _stopConfirms();
     _clipboard.dispose();
     _clearMemory();
     super.dispose();
@@ -841,6 +856,7 @@ class VaultController extends ChangeNotifier {
     session = Session.unlocked;
     await _syncKeys();
     _startClock();
+    _startConfirms();
   }
 
   Future<void> _syncKeys() async {
@@ -890,6 +906,7 @@ class VaultController extends ChangeNotifier {
     _dek = null;
     _accounts = [];
     _codes.clear();
+    _codeStep.clear();
     revealedId = null;
     query = '';
   }
@@ -908,8 +925,130 @@ class VaultController extends ChangeNotifier {
     _clock = null;
   }
 
-  void _recompute() {
+  void _startConfirms() {
+    _confirmTimer?.cancel();
+    if (kIsWeb || session != Session.unlocked || !settings.confirmAlerts) {
+      confirmCounts = {};
+      _notify();
+      return;
+    }
+    _pollConfirms();
+    _confirmTimer = Timer.periodic(const Duration(seconds: 30), (_) {
+      _pollConfirms();
+    });
+  }
+
+  void _stopConfirms() {
+    _confirmTimer?.cancel();
+    _confirmTimer = null;
+    confirmCounts = {};
+  }
+
+  Future<void> _pollConfirms() async {
+    if (_confirmBusy ||
+        _disposed ||
+        kIsWeb ||
+        session != Session.unlocked ||
+        !settings.confirmAlerts) {
+      return;
+    }
+    _confirmBusy = true;
+    try {
+      final counts = <String, int>{};
+      final names = <String>[];
+      var added = 0;
+      for (final account in List<Account>.from(_accounts)) {
+        if (!account.canConfirm || account.activationPending) continue;
+        final token = account.accessToken ?? '';
+        if (token.isEmpty) continue;
+        List<SteamConfirmation> items;
+        try {
+          items = await _fetchConfirms(account);
+        } catch (_) {
+          final previous = confirmCounts[account.id];
+          if (previous != null) counts[account.id] = previous;
+          continue;
+        }
+        if (!_vaultOpen) return;
+        counts[account.id] = items.length;
+        final ids = items.map((item) => item.id).toSet();
+        final prior = _seenConfirms[account.id];
+        final fresh = prior == null ? ids.length : ids.difference(prior).length;
+        if (fresh > 0) {
+          names.add(account.name);
+          added += fresh;
+        }
+        _seenConfirms[account.id] = ids;
+      }
+      if (!_vaultOpen) return;
+      confirmCounts = counts;
+      _notify();
+      if (added == 0 || !_vaultOpen) return;
+      final granted = await _ensureAlerts();
+      if (!granted || !_vaultOpen) return;
+      final who = names.first.trim().isEmpty ? 'Steam' : names.first.trim();
+      final body = added == 1
+          ? 'A confirmation is waiting for $who.'
+          : '$added Steam confirmations are waiting.';
+      await showAlert(title: 'Steam confirmation', body: body);
+    } finally {
+      _confirmBusy = false;
+    }
+  }
+
+  Future<bool> _ensureAlerts() async {
+    if (_alertsAsked) return _alertsGranted;
+    _alertsAsked = true;
+    _alertsGranted = await requestAlerts();
+    return _alertsGranted;
+  }
+
+  Future<List<SteamConfirmation>> _fetchConfirms(Account account) async {
+    final identity = decodeSteamSecret(account.identitySecret!);
+    try {
+      return await _steam.confirmations(
+        steamId: account.steamId!,
+        deviceId: account.deviceId!,
+        accessToken: account.accessToken!,
+        sessionId: account.sessionId ?? newSteamSessionId(),
+        identitySecret: identity,
+      );
+    } on SteamException {
+      final refresh = account.refreshToken ?? '';
+      if (refresh.isEmpty) rethrow;
+      final access = await _steam.refreshAccess(
+        refreshToken: refresh,
+        steamId: account.steamId!,
+      );
+      final updated = account.copyWith(
+        accessToken: access,
+        sessionId: account.sessionId ?? newSteamSessionId(),
+      );
+      await saveAccount(updated);
+      return _steam.confirmations(
+        steamId: updated.steamId!,
+        deviceId: updated.deviceId!,
+        accessToken: access,
+        sessionId: updated.sessionId ?? newSteamSessionId(),
+        identitySecret: identity,
+      );
+    }
+  }
+
+  bool get _vaultOpen => !_disposed && session == Session.unlocked;
+
+  final Map<String, int> _codeStep = {};
+
+  void _recompute({bool force = false}) {
     final unix = _unix();
+    if (!force && _codesCurrent(unix)) return;
+    _codeStep
+      ..clear()
+      ..addEntries(
+        _accounts.map(
+          (account) => MapEntry(account.id, _codeStepFor(account, unix)),
+        ),
+      );
     _codes
       ..clear()
       ..addEntries(
@@ -918,6 +1057,20 @@ class VaultController extends ChangeNotifier {
               MapEntry(account.id, codeForAccount(account, unixSeconds: unix)),
         ),
       );
+  }
+
+  bool _codesCurrent(int unix) {
+    if (_codeStep.length != _accounts.length) return false;
+    for (final account in _accounts) {
+      if (_codeStep[account.id] != _codeStepFor(account, unix)) return false;
+    }
+    return true;
+  }
+
+  int _codeStepFor(Account account, int unix) {
+    if (account.kind == OtpKind.hotp) return account.counter;
+    final period = account.period <= 0 ? 30 : account.period;
+    return unix ~/ period;
   }
 
   Future<void> _loadSettings() async {
@@ -952,6 +1105,7 @@ class VaultController extends ChangeNotifier {
       duressWipe: prefs.getBool('duress_wipe') ?? false,
       sort: _enum(SortMode.values, prefs.getString('sort'), SortMode.issuer),
       keepAwake: prefs.getBool('keep_awake') ?? false,
+      confirmAlerts: prefs.getBool('confirm_alerts') ?? true,
     );
     if (settings.duressScreen == LauncherStyle.sigil) {
       settings = settings.copyWith(duressScreen: LauncherStyle.calculator);
@@ -971,6 +1125,7 @@ class VaultController extends ChangeNotifier {
     await prefs.setBool('duress_wipe', settings.duressWipe);
     await prefs.setString('sort', settings.sort.name);
     await prefs.setBool('keep_awake', settings.keepAwake);
+    await prefs.setBool('confirm_alerts', settings.confirmAlerts);
   }
 
   Future<void> _registerFail() async {

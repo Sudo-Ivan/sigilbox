@@ -7,6 +7,7 @@ import 'package:sigilbox/services/platform_guard.dart';
 import 'package:sigilbox/state/vault_controller.dart';
 import 'package:sigilbox/theme.dart';
 import 'package:sigilbox/ui/account_form_screen.dart';
+import 'package:sigilbox/ui/account_mark.dart';
 import 'package:sigilbox/ui/dialogs.dart';
 import 'package:sigilbox/ui/frame.dart';
 import 'package:sigilbox/ui/root_screen.dart';
@@ -293,17 +294,11 @@ class AccountTile extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
             child: Row(
               children: [
-                CircleAvatar(
-                  backgroundColor: issuerColor(
-                    account.issuer.isEmpty ? account.name : account.issuer,
-                  ),
-                  child: Text(
-                    _letter(account),
-                    style: const TextStyle(
-                      color: AppColors.ink,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
+                AccountMark(
+                  issuer: account.issuer,
+                  name: account.name,
+                  kind: account.kind,
+                  icon: account.icon,
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -343,6 +338,7 @@ class AccountTile extends StatelessWidget {
                     ],
                   ),
                 ),
+                if (account.kind == OtpKind.steam) _steamActions(context),
                 if (account.kind == OtpKind.hotp)
                   IconButton(
                     tooltip: 'Next code',
@@ -356,6 +352,56 @@ class AccountTile extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _steamActions(BuildContext context) {
+    final waiting =
+        context.watch<VaultController>().confirmCounts[account.id] ?? 0;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (!account.activationPending)
+          IconButton(
+            tooltip: 'Sign in with QR',
+            visualDensity: VisualDensity.compact,
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => SteamQrScreen(accountId: account.id),
+              ),
+            ),
+            icon: const Icon(Icons.qr_code_2),
+          )
+        else
+          IconButton(
+            tooltip: 'Finish Steam setup',
+            visualDensity: VisualDensity.compact,
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) =>
+                    SteamFlowScreen(accountId: account.id, finish: true),
+              ),
+            ),
+            icon: const Icon(Icons.sms_outlined),
+          ),
+        Badge(
+          isLabelVisible: waiting > 0,
+          label: Text(waiting > 9 ? '9+' : '$waiting'),
+          child: IconButton(
+            tooltip: 'Confirmations',
+            visualDensity: VisualDensity.compact,
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => SteamConfirmScreen(accountId: account.id),
+              ),
+            ),
+            icon: const Icon(Icons.verified_user_outlined),
+          ),
+        ),
+      ],
     );
   }
 
@@ -468,12 +514,6 @@ class AccountTile extends StatelessWidget {
       ),
     );
     if (yes == true) await controller.deleteAccount(account.id);
-  }
-
-  String _letter(Account account) {
-    final source = account.issuer.isEmpty ? account.name : account.issuer;
-    if (source.isEmpty) return '?';
-    return source.substring(0, 1).toUpperCase();
   }
 }
 

@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:sigilbox/models/account.dart';
+import 'package:sigilbox/models/service_icons.dart';
 import 'package:sigilbox/state/vault_controller.dart';
+import 'package:sigilbox/ui/account_mark.dart';
 import 'package:sigilbox/ui/frame.dart';
 
 class AccountFormScreen extends StatefulWidget {
@@ -38,10 +40,13 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
   bool _activationPending = false;
   int _sort = 0;
   bool _favorite = false;
+  String? _icon;
 
   @override
   void initState() {
     super.initState();
+    _issuer.addListener(_paint);
+    _name.addListener(_paint);
     final existing = widget.accountId == null
         ? null
         : context.read<VaultController>().accountById(widget.accountId!);
@@ -68,10 +73,37 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
     _algorithm = existing.algorithm;
     _digits = existing.digits;
     _period = existing.period;
+    _icon = existing.icon;
+  }
+
+  void _paint() {
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _pickIcon() async {
+    final picked = await pickServiceIcon(context, _icon);
+    if (picked == null || !mounted) return;
+    setState(() => _icon = picked == 'auto' ? null : picked);
+  }
+
+  String _iconLabel() {
+    if (_icon == 'generic') return 'Letter';
+    final service = iconFor(
+      issuer: _issuer.text,
+      name: _name.text,
+      steam: _kind == OtpKind.steam,
+      choice: _icon,
+    );
+    if (_icon == null) {
+      return service == null ? 'Auto, letter' : 'Auto, ${service.label}';
+    }
+    return service?.label ?? 'Letter';
   }
 
   @override
   void dispose() {
+    _issuer.removeListener(_paint);
+    _name.removeListener(_paint);
     _issuer.dispose();
     _name.dispose();
     _secret.dispose();
@@ -116,6 +148,7 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
         sort: _sort,
         note: _note.text,
         favorite: _favorite,
+        icon: _icon,
         steamId: _steamId.text,
         revocationCode: _revocation.text,
         identitySecret: _identity.text,
@@ -170,6 +203,20 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
             TextField(
               controller: _name,
               decoration: const InputDecoration(labelText: 'Account'),
+            ),
+            const SizedBox(height: 12),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: AccountMark(
+                issuer: _issuer.text,
+                name: _name.text,
+                kind: _kind,
+                icon: _icon,
+              ),
+              title: Text(_iconLabel()),
+              subtitle: const Text('Matched from the name, or choose a letter'),
+              trailing: const Icon(Icons.expand_more),
+              onTap: _pickIcon,
             ),
             const SizedBox(height: 12),
             TextField(

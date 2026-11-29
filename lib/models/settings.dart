@@ -18,6 +18,7 @@ class AppSettings {
     required this.duressWipe,
     required this.sort,
     required this.keepAwake,
+    required this.confirmAlerts,
   });
 
   static const defaults = AppSettings(
@@ -31,6 +32,7 @@ class AppSettings {
     duressWipe: false,
     sort: SortMode.issuer,
     keepAwake: false,
+    confirmAlerts: true,
   );
 
   final bool blockScreenshots;
@@ -43,6 +45,7 @@ class AppSettings {
   final bool duressWipe;
   final SortMode sort;
   final bool keepAwake;
+  final bool confirmAlerts;
 
   Duration? get clipboardDuration => switch (clipboard) {
     ClipboardPolicy.off => null,
@@ -73,6 +76,7 @@ class AppSettings {
     bool? duressWipe,
     SortMode? sort,
     bool? keepAwake,
+    bool? confirmAlerts,
   }) {
     return AppSettings(
       blockScreenshots: blockScreenshots ?? this.blockScreenshots,
@@ -85,6 +89,7 @@ class AppSettings {
       duressWipe: duressWipe ?? this.duressWipe,
       sort: sort ?? this.sort,
       keepAwake: keepAwake ?? this.keepAwake,
+      confirmAlerts: confirmAlerts ?? this.confirmAlerts,
     );
   }
 }

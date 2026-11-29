@@ -34,7 +34,9 @@ Sigilbox is an offline authenticator for phones, desktops, and the browser. It k
 
 - TOTP codes with SHA-1, SHA-256, or SHA-512, 6 to 8 digits, and a 15, 30, or 60 second period
 - HOTP codes with a counter you advance after a site consumes one
-- Steam Guard codes, enrollment, and trade confirmations
+- Steam Guard codes, enrollment, QR sign-in, and trade confirmations
+- Account icons matched from the name, with a manual pick or a letter
+- Steam confirmation alerts while the vault is unlocked
 - A short setup before the first vault, then an optional PIN or password, biometric unlock, and auto lock
 - A YubiKey HMAC-SHA1 slot as a second factor, over USB on Linux and Android or NFC on Android and iOS
 - Pin accounts to the top, and show the next code during the last five seconds
@@ -54,11 +56,11 @@ A browser vault always needs a passphrase. Browsers do not offer a hardware keys
 
 When a hardware key is enrolled, the PIN or password is not enough on its own. Unlock also needs a fresh HMAC-SHA1 from slot 2, over USB or NFC. That response is mixed into the wrap key and is not stored. Biometric unlock is turned off while a hardware key is enrolled, because a stored data key would skip the key. The duress PIN still uses only the passphrase, so it works without the key. macOS, Windows, and the browser do not read the key.
 
-Android turns on `FLAG_SECURE` by default, refuses auto backup, and ships the release build through R8. The release manifest requests the camera, biometric, vibration, NFC, and internet permissions. Internet is used for Steam enrollment, confirmations, and QR sign-in. Codes still work with the network off. The camera permission is used only while a QR scan is open.
+Android turns on `FLAG_SECURE` by default, refuses auto backup, and ships the release build through R8. The release manifest requests the camera, biometric, vibration, NFC, internet, and notification permissions. Internet is used for Steam enrollment, confirmations, QR sign-in, and confirmation alerts. Codes still work with the network off. The camera permission is used only while a QR scan is open. Alerts run only while the vault is unlocked.
 
 A duress PIN does not unlock the vault. If wipe is on, that PIN deletes the local vault and leaves the disguise in place. Restore from an encrypted backup afterward. The disguise is for a casual look at the home screen. Android settings can still show the Sigilbox package name.
 
-Steam enrollment asks for the account password, then an email code, a current authenticator code, or a mobile approval when Steam requires one. An SMS code finishes the move. The revocation code is shown so it can be written down. The shared secret, identity secret, device id, and session stay in the encrypted vault. A seed export keeps the shared secret and leaves out the identity secret and the session. Confirmations can be allowed or denied from a Steam account. That account can also scan the sign-in QR Steam shows on another device and allow or deny the login. The browser cannot call Steam, so enrollment, confirmations, and QR sign-in are in the phone and desktop apps.
+Steam enrollment asks for the account password, then an email code, a current authenticator code, or a mobile approval when Steam requires one. An SMS code finishes the move. The revocation code is shown so it can be written down. The shared secret, identity secret, device id, and session stay in the encrypted vault. A seed export keeps the shared secret and leaves out the identity secret and the session. From a Steam account you can allow or deny confirmations, and scan the sign-in QR Steam shows on another device. The account card has those actions. While the vault is unlocked, Sigilbox can notify you when a confirmation is waiting. The browser cannot call Steam, so enrollment, confirmations, QR sign-in, and alerts are in the phone and desktop apps. Account icons are chosen from the issuer or account name. You can pick a different icon, or a letter.
 
 Steam maFiles import the shared secret, identity secret, account name, Steam ID, device id, and revocation code. Session cookies are dropped.
 
@@ -85,8 +87,8 @@ Each GitHub release lists file SHA-256 sums and the Android signing certificate 
 The container serves the web app and does not store vaults. Codes stay in the browser that opens the page.
 
 ```bash
-podman build -t sigilbox:0.1.7 .
-podman run --rm --read-only --cap-drop=ALL --security-opt=no-new-privileges --user 65532:65532 --tmpfs /tmp:rw,nosuid,nodev,noexec,size=32m -p 127.0.0.1:8080:8080 sigilbox:0.1.7
+podman build -t sigilbox:0.1.8 .
+podman run --rm --read-only --cap-drop=ALL --security-opt=no-new-privileges --user 65532:65532 --tmpfs /tmp:rw,nosuid,nodev,noexec,size=32m -p 127.0.0.1:8080:8080 sigilbox:0.1.8
 ```
 
 `podman compose up --build` uses the same limits. The process listens on port 8080 as user 65532, with every capability dropped and a read only root filesystem. Put TLS in front of it before you publish it past localhost.

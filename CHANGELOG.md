@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.8
+
+- Account icons are matched from the name, and you can pick one or keep a letter
+- A Steam card opens QR sign-in and shows how many confirmations are waiting
+- Steam confirmation alerts run while the vault is unlocked and stop when it locks
+
 ## 0.1.7
 
 - A Steam account can scan the sign-in QR Steam shows on another device and allow or deny that login

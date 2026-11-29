@@ -10,11 +10,12 @@
   </developer>
   <url type="homepage">https://github.com/Sudo-Ivan/sigilbox</url>
   <description>
-    <p>Sigilbox keeps one time codes on the device. The vault is encrypted and the app does not need a network connection to show a code.</p>
+    <p>Sigilbox keeps one time codes on the device. The vault is encrypted. Codes do not need a network connection. Steam enrollment, confirmations, and QR sign-in contact Steam only when you start them.</p>
   </description>
   <launchable type="desktop-id">dev.quad4.sigilbox.desktop</launchable>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.1.8" date="2026-11-29"/>
     <release version="0.1.7" date="2026-11-29"/>
     <release version="0.1.6" date="2026-11-29"/>
     <release version="0.1.5" date="2026-11-29"/>

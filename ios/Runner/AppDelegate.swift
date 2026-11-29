@@ -1,6 +1,7 @@
 import CoreNFC
 import Flutter
 import UIKit
+import UserNotifications
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate, NFCTagReaderSessionDelegate {
@@ -31,6 +32,33 @@ import UIKit
         result(nil)
       case "hardwareHmac":
         self.startHardware(call: call, result: result)
+      default:
+        result(FlutterMethodNotImplemented)
+      }
+    }
+    let alerts = FlutterMethodChannel(
+      name: "dev.quad4.sigilbox/alerts",
+      binaryMessenger: engineBridge.applicationRegistrar.messenger()
+    )
+    alerts.setMethodCallHandler { call, result in
+      let args = call.arguments as? [String: Any]
+      switch call.method {
+      case "request":
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { ok, _ in
+          DispatchQueue.main.async { result(ok) }
+        }
+      case "show":
+        let content = UNMutableNotificationContent()
+        content.title = args?["title"] as? String ?? "Sigilbox"
+        content.body = args?["body"] as? String ?? ""
+        let request = UNNotificationRequest(
+          identifier: "sigilbox.confirmations",
+          content: content,
+          trigger: nil
+        )
+        UNUserNotificationCenter.current().add(request) { _ in
+          DispatchQueue.main.async { result(nil) }
+        }
       default:
         result(FlutterMethodNotImplemented)
       }

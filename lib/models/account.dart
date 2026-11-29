@@ -3,6 +3,7 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:sigilbox/crypto/base32.dart';
+import 'package:sigilbox/models/service_icons.dart';
 
 enum OtpKind { totp, hotp, steam }
 
@@ -35,6 +36,7 @@ class Account {
     this.refreshToken,
     this.sessionId,
     this.activationPending = false,
+    this.icon,
   });
 
   final String id;
@@ -60,6 +62,7 @@ class Account {
   final String? refreshToken;
   final String? sessionId;
   final bool activationPending;
+  final String? icon;
 
   bool get canConfirm =>
       kind == OtpKind.steam &&
@@ -101,6 +104,7 @@ class Account {
     String? refreshToken,
     String? sessionId,
     bool? activationPending,
+    String? icon,
     bool clearSteamId = false,
     bool clearRevocation = false,
     bool clearIdentity = false,
@@ -134,6 +138,7 @@ class Account {
       refreshToken: clearSession ? null : (refreshToken ?? this.refreshToken),
       sessionId: clearSession ? null : (sessionId ?? this.sessionId),
       activationPending: activationPending ?? this.activationPending,
+      icon: icon ?? this.icon,
     );
   }
 
@@ -162,6 +167,7 @@ class Account {
       if (refreshToken != null) 'refreshToken': refreshToken,
       if (sessionId != null) 'sessionId': sessionId,
       if (activationPending) 'activationPending': true,
+      if (icon != null) 'icon': icon,
     };
   }
 
@@ -200,6 +206,7 @@ class Account {
       refreshToken: _optional(json['refreshToken']),
       sessionId: _optional(json['sessionId']),
       activationPending: json['activationPending'] == true,
+      icon: storedIcon(_optional(json['icon'])),
     );
   }
 }
@@ -268,6 +275,7 @@ Account normalizeDraft({
   String? refreshToken,
   String? sessionId,
   bool activationPending = false,
+  String? icon,
 }) {
   final trimmedIssuer = issuer.trim();
   final trimmedName = name.trim();
@@ -297,6 +305,7 @@ Account normalizeDraft({
       refreshToken: _token(refreshToken),
       sessionId: _sessionId(sessionId),
       activationPending: activationPending,
+      icon: storedIcon(icon),
     );
   }
   final raw = decodeBase32(secret);
@@ -315,6 +324,7 @@ Account normalizeDraft({
     sort: sort,
     note: note.trim(),
     favorite: favorite,
+    icon: storedIcon(icon),
   );
 }
 

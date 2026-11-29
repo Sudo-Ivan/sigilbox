@@ -14,6 +14,7 @@ ALLOWED_ANDROID = {
     "android.permission.VIBRATE",
     "android.permission.NFC",
     "android.permission.INTERNET",
+    "android.permission.POST_NOTIFICATIONS",
 }
 BANNED_ANDROID = {
     "android.permission.READ_EXTERNAL_STORAGE",

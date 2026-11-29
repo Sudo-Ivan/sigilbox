@@ -1,0 +1,45 @@
+name: sigilbox
+description: Offline TOTP, HOTP, and Steam Guard authenticator for desktop, web, and mobile.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  material_ui: ^1.11.0
+  crypto: ^3.0.6
+  cryptography: ^2.7.0
+  cryptography_flutter: ^2.3.4
+  file_picker: ^8.1.7
+  flutter_secure_storage: ^9.2.4
+  local_auth: ^2.3.0
+  mobile_scanner: ^7.0.1
+  path_provider: ^2.1.5
+  provider: ^6.1.5
+  shared_preferences: ^2.5.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/brand/
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-400.ttf
+          weight: 400
+        - asset: assets/fonts/Inter-500.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-600.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-700.ttf
+          weight: 700

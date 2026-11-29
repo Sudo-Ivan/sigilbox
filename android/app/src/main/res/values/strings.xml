@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sigilbox</string>
+    <string name="label_calculator">Calculator</string>
+    <string name="label_calendar">Calendar</string>
+</resources>

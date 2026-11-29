@@ -1,0 +1,11 @@
+-keep class dev.quad4.sigilbox.** { *; }
+-keep class io.flutter.app.** { *; }
+-keep class io.flutter.plugin.** { *; }
+-keep class io.flutter.util.** { *; }
+-keep class io.flutter.view.** { *; }
+-keep class io.flutter.** { *; }
+-keep class io.flutter.plugins.** { *; }
+-keep class com.it_nomads.fluttersecurestorage.** { *; }
+-keep class com.github.dart_lang.jni.** { *; }
+-dontwarn io.flutter.embedding.**
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod

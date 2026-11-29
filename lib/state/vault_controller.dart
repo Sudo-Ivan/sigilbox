@@ -1,0 +1,738 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:cryptography/cryptography.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:local_auth/local_auth.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sigilbox/crypto/otp.dart';
+import 'package:sigilbox/crypto/vault_codec.dart';
+import 'package:sigilbox/import/importers.dart';
+import 'package:sigilbox/models/account.dart';
+import 'package:sigilbox/models/settings.dart';
+import 'package:sigilbox/services/byte_writer.dart';
+import 'package:sigilbox/services/clipboard_guard.dart';
+import 'package:sigilbox/services/platform_guard.dart';
+import 'package:sigilbox/services/secure_keys.dart';
+import 'package:sigilbox/services/vault_file.dart';
+
+enum Session { loading, setup, locked, duress, unlocked, recover }
+
+enum UnlockResult { ok, duress, failed, throttled }
+
+class VaultController extends ChangeNotifier {
+  VaultController({
+    VaultFile? file,
+    SecureKeys? keys,
+    ClipboardGuard? clipboard,
+    LocalAuthentication? auth,
+  })  : _file = file ?? openVaultFile(),
+        _keys = keys ?? SecureKeys(),
+        _clipboard = clipboard ?? ClipboardGuard(),
+        _auth = auth ?? LocalAuthentication();
+
+  final VaultFile _file;
+  final SecureKeys _keys;
+  final ClipboardGuard _clipboard;
+  final LocalAuthentication _auth;
+
+  SharedPreferences? _prefs;
+  Uint8List? _dek;
+  VaultHeader? _header;
+  List<Account> _accounts = [];
+  final Map<String, String> _codes = {};
+  Timer? _clock;
+  bool _disposed = false;
+
+  Session session = Session.loading;
+  AppSettings settings = AppSettings.defaults;
+  bool busy = false;
+  bool biometricAvailable = false;
+  String? lastError;
+  String query = '';
+  String groupFilter = '';
+  String? revealedId;
+  int _fails = 0;
+  int _lockUntil = 0;
+  DateTime? _pausedAt;
+
+  VaultHeader? get header => _header;
+  bool get hasPassphrase => _header?.hasPassphrase ?? false;
+  bool get hasDuress => _header?.duress != null;
+  String get factor => _header?.factor ?? 'none';
+  List<Account> get accounts => List.unmodifiable(_accounts);
+  bool get webNeedsPassphrase => kIsWeb;
+
+  int get lockoutSeconds {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    if (_lockUntil <= now) return 0;
+    return ((_lockUntil - now) / 1000).ceil();
+  }
+
+  List<String> get groups {
+    final values = _accounts.map((account) => account.group).where((group) => group.isNotEmpty).toSet().toList();
+    values.sort();
+    return values;
+  }
+
+  List<Account> get visible {
+    final needle = query.trim().toLowerCase();
+    final list = _accounts.where((account) {
+      if (groupFilter.isNotEmpty && account.group != groupFilter) return false;
+      if (needle.isEmpty) return true;
+      return account.issuer.toLowerCase().contains(needle) ||
+          account.name.toLowerCase().contains(needle) ||
+          account.group.toLowerCase().contains(needle);
+    }).toList();
+    switch (settings.sort) {
+      case SortMode.name:
+        list.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+      case SortMode.manual:
+        list.sort((a, b) => a.sort.compareTo(b.sort));
+      case SortMode.issuer:
+        list.sort((a, b) {
+          final byIssuer = a.issuer.toLowerCase().compareTo(b.issuer.toLowerCase());
+          if (byIssuer != 0) return byIssuer;
+          return a.name.toLowerCase().compareTo(b.name.toLowerCase());
+        });
+    }
+    return list;
+  }
+
+  Account? accountById(String id) {
+    for (final account in _accounts) {
+      if (account.id == id) return account;
+    }
+    return null;
+  }
+
+  String? codeFor(String id) => _codes[id];
+
+  int secondsLeft(Account account) {
+    if (account.kind == OtpKind.hotp) return account.period;
+    return remainingSeconds(_unix(), account.period);
+  }
+
+  Future<void> boot() async {
+    await _loadSettings();
+    await PlatformGuard.setSecure(settings.blockScreenshots);
+    await PlatformGuard.setLauncher(_launcherName(settings.launcher));
+    biometricAvailable = await _probeBiometric();
+    try {
+      if (!await _file.exists()) {
+        session = settings.launcher == LauncherStyle.sigil ? Session.setup : Session.duress;
+        _notify();
+        return;
+      }
+      final bytes = await _file.read();
+      if (bytes == null) {
+        session = Session.recover;
+        lastError = 'The vault file could not be read';
+        _notify();
+        return;
+      }
+      final parsed = unpackVault(bytes);
+      _header = parsed.header;
+      if (!parsed.header.hasPassphrase) {
+        if (settings.biometric) {
+          session = Session.locked;
+        } else {
+          final dek = await _keys.readDek();
+          if (dek == null) {
+            session = Session.recover;
+            lastError = 'The vault key is missing. Import a backup to restore it';
+          } else {
+            final payload = await openWithDek(bytes, dek);
+            await _accept(dek, payload, parsed.header);
+          }
+        }
+      } else {
+        session = Session.locked;
+      }
+    } on FormatException {
+      session = Session.recover;
+      lastError = 'The vault file could not be read';
+    }
+    _notify();
+  }
+
+  Future<String?> create({
+    String? passphrase,
+    String factor = 'none',
+    List<Account> accounts = const [],
+  }) async {
+    final trimmed = passphrase?.trim() ?? '';
+    if (trimmed.isEmpty && kIsWeb) return 'A passphrase is required in the browser';
+    if (trimmed.isNotEmpty) {
+      final check = _checkPassphrase(trimmed, factor);
+      if (check != null) return check;
+    }
+    busy = true;
+    _notify();
+    final dek = randomBytes(32);
+    final payload = _encode(_indexed(accounts));
+    try {
+      final sealed = await sealVault(
+        dek: dek,
+        payload: payload,
+        purpose: 'vault',
+        passphrase: trimmed.isEmpty ? null : trimmed,
+        factor: trimmed.isEmpty ? 'none' : factor,
+      );
+      await _file.write(sealed);
+      await _accept(dek, Uint8List.fromList(payload), unpackVault(sealed).header);
+      return null;
+    } catch (_) {
+      wipeBytes(dek);
+      return 'Could not create the vault';
+    } finally {
+      wipeBytes(payload);
+      busy = false;
+      _notify();
+    }
+  }
+
+  Future<UnlockResult> unlock(String passphrase) async {
+    if (busy) return UnlockResult.failed;
+    if (lockoutSeconds > 0) return UnlockResult.throttled;
+    busy = true;
+    lastError = null;
+    _notify();
+    try {
+      final bytes = await _file.read();
+      if (bytes == null || _header == null) {
+        session = Session.recover;
+        return UnlockResult.failed;
+      }
+      if (!_header!.hasPassphrase) return UnlockResult.failed;
+      final opened = await openWithPassphrase(bytes, passphrase);
+      if (opened is OpenOk) {
+        await _accept(opened.dek, opened.payload, opened.header);
+        await _resetFails();
+        return UnlockResult.ok;
+      }
+      if (opened is OpenDuress) {
+        _header = opened.header;
+        await _resetFails();
+        if (settings.duressWipe) await _wipeKeepingDisguise();
+        session = Session.duress;
+        return UnlockResult.duress;
+      }
+      await _registerFail();
+      return lockoutSeconds > 0 ? UnlockResult.throttled : UnlockResult.failed;
+    } finally {
+      busy = false;
+      _notify();
+    }
+  }
+
+  Future<UnlockResult> unlockBiometric() async {
+    if (!settings.biometric || !biometricAvailable || busy) return UnlockResult.failed;
+    busy = true;
+    _notify();
+    try {
+      final ok = await _authenticate();
+      if (!ok) return UnlockResult.failed;
+      final dek = await _keys.readBio() ?? (_header?.hasPassphrase == true ? null : await _keys.readDek());
+      if (dek == null) return UnlockResult.failed;
+      final bytes = await _file.read();
+      if (bytes == null) return UnlockResult.failed;
+      try {
+        final payload = await openWithDek(bytes, dek);
+        final header = _header ?? unpackVault(bytes).header;
+        await _accept(dek, payload, header);
+        return UnlockResult.ok;
+      } on SecretBoxAuthenticationError {
+        wipeBytes(dek);
+        await _keys.deleteBio();
+        return UnlockResult.failed;
+      }
+    } finally {
+      busy = false;
+      _notify();
+    }
+  }
+
+  void onBackground() {
+    _pausedAt = DateTime.now();
+    if (session == Session.unlocked && settings.autoLockDuration == Duration.zero) {
+      lock();
+    }
+  }
+
+  void onForeground() {
+    final paused = _pausedAt;
+    _pausedAt = null;
+    final duration = settings.autoLockDuration;
+    if (session != Session.unlocked || duration == null || paused == null) return;
+    if (DateTime.now().difference(paused) >= duration) lock();
+  }
+
+  void lock() {
+    if (session != Session.unlocked) return;
+    if (!hasPassphrase && !settings.biometric) return;
+    _stopClock();
+    _clearMemory();
+    session = Session.locked;
+    _notify();
+  }
+
+  Future<String?> saveAccount(Account account) async {
+    final index = _accounts.indexWhere((item) => item.id == account.id);
+    if (index < 0) {
+      _accounts = [..._accounts, account.copyWith(sort: _accounts.length)];
+    } else {
+      _accounts[index] = account;
+    }
+    await _persist();
+    _recompute();
+    _notify();
+    return null;
+  }
+
+  Future<void> deleteAccount(String id) async {
+    _accounts = _accounts.where((account) => account.id != id).toList();
+    await _persist();
+    _recompute();
+    _notify();
+  }
+
+  Future<void> reorder(int oldIndex, int newIndex) async {
+    if (settings.sort != SortMode.manual || query.isNotEmpty || groupFilter.isNotEmpty) return;
+    final item = _accounts.removeAt(oldIndex);
+    _accounts.insert(newIndex, item);
+    _accounts = [for (var i = 0; i < _accounts.length; i++) _accounts[i].copyWith(sort: i)];
+    await _persist();
+    _notify();
+  }
+
+  Future<void> advanceHotp(String id) async {
+    final index = _accounts.indexWhere((account) => account.id == id);
+    if (index < 0 || _accounts[index].kind != OtpKind.hotp) return;
+    _accounts[index] = _accounts[index].copyWith(counter: _accounts[index].counter + 1);
+    _recompute();
+    await _persist();
+    _notify();
+  }
+
+  Future<void> copyCode(String id) async {
+    final code = _codes[id];
+    if (code == null) return;
+    revealedId = id;
+    await _clipboard.copy(code, settings.clipboardDuration);
+    _notify();
+  }
+
+  void reveal(String id) {
+    revealedId = revealedId == id ? null : id;
+    _notify();
+  }
+
+  void setQuery(String value) {
+    query = value;
+    _notify();
+  }
+
+  void setGroup(String value) {
+    groupFilter = value;
+    _notify();
+  }
+
+  Future<ImportBatch> readImport(Uint8List bytes, {String? password}) {
+    return parseImport(bytes, password: password);
+  }
+
+  Future<void> commitImport(List<Account> incoming, {required bool replace}) async {
+    if (replace) {
+      _accounts = _indexed(incoming);
+    } else {
+      final merged = [..._accounts];
+      for (final account in incoming) {
+        if (merged.any((item) => sameAccountSecret(item, account))) continue;
+        merged.add(account.copyWith(sort: merged.length));
+      }
+      _accounts = merged;
+    }
+    await _persist();
+    _recompute();
+    _notify();
+  }
+
+  Future<Uint8List?> pickFile() async {
+    final result = await FilePicker.platform.pickFiles(withData: true, type: FileType.any);
+    if (result == null || result.files.isEmpty) return null;
+    final picked = result.files.single;
+    if (picked.bytes != null) return Uint8List.fromList(picked.bytes!);
+    return null;
+  }
+
+  Future<bool> saveFile(String fileName, Uint8List bytes) async {
+    final path = await FilePicker.platform.saveFile(dialogTitle: fileName, fileName: fileName, bytes: bytes);
+    if (path == null) return false;
+    await writeBytesAtPath(path, bytes);
+    return true;
+  }
+
+  Future<Uint8List> buildBackup(String password) async {
+    final payload = _encode(_accounts);
+    try {
+      return await sealVault(
+        dek: randomBytes(32),
+        payload: payload,
+        purpose: 'backup',
+        passphrase: password,
+        factor: 'password',
+      );
+    } finally {
+      wipeBytes(payload);
+    }
+  }
+
+  Uint8List buildSeeds() {
+    return Uint8List.fromList(utf8.encode(jsonEncode({
+      'kind': 'sigilbox-seeds',
+      'version': 1,
+      'accounts': _accounts.map((account) => account.toJson()).toList(),
+    })));
+  }
+
+  Future<bool> confirmPassphrase(String passphrase) async {
+    if (_header?.hasPassphrase != true) return passphrase == 'EXPORT';
+    final bytes = await _file.read();
+    if (bytes == null) return false;
+    final opened = await openWithPassphrase(bytes, passphrase);
+    if (opened is OpenOk) {
+      wipeBytes(opened.dek);
+      wipeBytes(opened.payload);
+      return true;
+    }
+    return false;
+  }
+
+  Future<String?> changePassphrase(String? current, String next, String factor) async {
+    final header = _header;
+    final dek = _dek;
+    if (header == null || dek == null) return 'Unlock the vault first';
+    final check = _checkPassphrase(next, factor);
+    if (check != null) return check;
+    if (header.hasPassphrase) {
+      final ok = await confirmPassphrase(current ?? '');
+      if (!ok) return 'Current passphrase did not match';
+    }
+    final payload = _encode(_accounts);
+    try {
+      final sealed = await sealVault(
+        dek: dek,
+        payload: payload,
+        purpose: 'vault',
+        passphrase: next,
+        factor: factor,
+        duress: header.duress,
+        padSalt: header.padSalt,
+        params: header.params,
+      );
+      await _file.write(sealed);
+      _header = unpackVault(sealed).header;
+      await _syncKeys();
+      return null;
+    } finally {
+      wipeBytes(payload);
+      _notify();
+    }
+  }
+
+  Future<String?> removePassphrase(String current) async {
+    if (kIsWeb) return 'The browser vault needs a passphrase';
+    final header = _header;
+    final dek = _dek;
+    if (header == null || dek == null || !header.hasPassphrase) return 'No passphrase is set';
+    final ok = await confirmPassphrase(current);
+    if (!ok) return 'Current passphrase did not match';
+    final payload = _encode(_accounts);
+    try {
+      final sealed = await sealVault(
+        dek: dek,
+        payload: payload,
+        purpose: 'vault',
+        duress: header.duress,
+        padSalt: header.padSalt,
+      );
+      await _file.write(sealed);
+      _header = unpackVault(sealed).header;
+      settings = settings.copyWith(biometric: false, launcher: LauncherStyle.sigil);
+      await _saveSettings();
+      await _syncKeys();
+      await PlatformGuard.setLauncher('sigil');
+      return null;
+    } finally {
+      wipeBytes(payload);
+      _notify();
+    }
+  }
+
+  Future<String?> enableDuress(String pin) async {
+    final header = _header;
+    if (header == null || !header.hasPassphrase) return 'Set a vault PIN first';
+    if (!RegExp(r'^\d{4,12}$').hasMatch(pin)) return 'Duress PIN must be 4 to 12 digits';
+    final bytes = await _file.read();
+    if (bytes == null) return 'Vault is missing';
+    final opened = await openWithPassphrase(bytes, pin);
+    if (opened is OpenOk) {
+      wipeBytes(opened.dek);
+      wipeBytes(opened.payload);
+      return 'Choose a PIN that is different from the vault PIN';
+    }
+    if (opened is OpenDuress) return 'That duress PIN is already set';
+    final record = await sealDuress(pin, header.params);
+    final updated = header.copy(duress: record);
+    await _file.write(replaceHeader(bytes, updated));
+    _header = updated;
+    _notify();
+    return null;
+  }
+
+  Future<void> clearDuress() async {
+    final header = _header;
+    final bytes = await _file.read();
+    if (header == null || bytes == null || header.duress == null) return;
+    final updated = header.copy(clearDuress: true);
+    await _file.write(replaceHeader(bytes, updated));
+    _header = updated;
+    settings = settings.copyWith(duressWipe: false);
+    await _saveSettings();
+    _notify();
+  }
+
+  Future<String?> setLauncher(LauncherStyle style) async {
+    if (style != LauncherStyle.sigil && !hasPassphrase) {
+      return 'Set a PIN before disguising the app';
+    }
+    if (style == LauncherStyle.calculator && factor == 'password') {
+      return 'Calculator disguise needs a numeric PIN';
+    }
+    await updateSettings(settings.copyWith(launcher: style));
+    return null;
+  }
+
+  Future<void> updateSettings(AppSettings next) async {
+    final previousBio = settings.biometric;
+    settings = next;
+    await _saveSettings();
+    await PlatformGuard.setSecure(next.blockScreenshots);
+    await PlatformGuard.setLauncher(_launcherName(next.launcher));
+    if (session == Session.unlocked && previousBio != next.biometric) {
+      await _syncKeys();
+    }
+    _notify();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    _stopClock();
+    _clipboard.dispose();
+    _clearMemory();
+    super.dispose();
+  }
+
+  Future<void> _accept(Uint8List dek, Uint8List payload, VaultHeader header) async {
+    _dek = dek;
+    _header = header;
+    _accounts = _decode(payload);
+    wipeBytes(payload);
+    session = Session.unlocked;
+    await _syncKeys();
+    _startClock();
+  }
+
+  Future<void> _syncKeys() async {
+    final dek = _dek;
+    if (dek == null || !_keys.canHoldKey) return;
+    if (settings.biometric) {
+      await _keys.writeBio(dek);
+    } else {
+      await _keys.deleteBio();
+    }
+    if (_header?.hasPassphrase != true) {
+      await _keys.writeDek(dek);
+    } else {
+      await _keys.deleteDek();
+    }
+  }
+
+  Future<void> _persist() async {
+    final dek = _dek;
+    final bytes = await _file.read();
+    if (dek == null || bytes == null) return;
+    final payload = _encode(_accounts);
+    try {
+      await _file.write(await resealPayload(bytes, dek, payload));
+    } finally {
+      wipeBytes(payload);
+    }
+  }
+
+  Future<void> _wipeKeepingDisguise() async {
+    _clearMemory();
+    await _file.delete();
+    await _keys.deleteAll();
+    _header = null;
+    if (settings.launcher == LauncherStyle.sigil) {
+      final disguise = settings.duressScreen == LauncherStyle.sigil ? LauncherStyle.calculator : settings.duressScreen;
+      settings = settings.copyWith(launcher: disguise);
+      await _saveSettings();
+      await PlatformGuard.setLauncher(_launcherName(disguise));
+    }
+  }
+
+  void _clearMemory() {
+    wipeBytes(_dek);
+    _dek = null;
+    _accounts = [];
+    _codes.clear();
+    revealedId = null;
+    query = '';
+  }
+
+  void _startClock() {
+    _clock?.cancel();
+    _recompute();
+    _clock = Timer.periodic(const Duration(seconds: 1), (_) {
+      _recompute();
+      _notify();
+    });
+  }
+
+  void _stopClock() {
+    _clock?.cancel();
+    _clock = null;
+  }
+
+  void _recompute() {
+    final unix = _unix();
+    _codes
+      ..clear()
+      ..addEntries(_accounts.map((account) => MapEntry(account.id, codeForAccount(account, unixSeconds: unix))));
+  }
+
+  Future<void> _loadSettings() async {
+    final prefs = await SharedPreferences.getInstance();
+    _prefs = prefs;
+    _fails = prefs.getInt('lock_fails') ?? 0;
+    _lockUntil = prefs.getInt('lock_until') ?? 0;
+    settings = AppSettings(
+      blockScreenshots: prefs.getBool('block_screenshots') ?? true,
+      clipboard: _enum(ClipboardPolicy.values, prefs.getString('clipboard'), ClipboardPolicy.s30),
+      hideCodes: prefs.getBool('hide_codes') ?? false,
+      biometric: prefs.getBool('biometric') ?? false,
+      autoLock: _enum(AutoLock.values, prefs.getString('auto_lock'), AutoLock.m1),
+      launcher: _enum(LauncherStyle.values, prefs.getString('launcher'), LauncherStyle.sigil),
+      duressScreen: _enum(LauncherStyle.values, prefs.getString('duress_screen'), LauncherStyle.calculator),
+      duressWipe: prefs.getBool('duress_wipe') ?? false,
+      sort: _enum(SortMode.values, prefs.getString('sort'), SortMode.issuer),
+    );
+    if (settings.duressScreen == LauncherStyle.sigil) {
+      settings = settings.copyWith(duressScreen: LauncherStyle.calculator);
+    }
+  }
+
+  Future<void> _saveSettings() async {
+    final prefs = _prefs;
+    if (prefs == null) return;
+    await prefs.setBool('block_screenshots', settings.blockScreenshots);
+    await prefs.setString('clipboard', settings.clipboard.name);
+    await prefs.setBool('hide_codes', settings.hideCodes);
+    await prefs.setBool('biometric', settings.biometric);
+    await prefs.setString('auto_lock', settings.autoLock.name);
+    await prefs.setString('launcher', settings.launcher.name);
+    await prefs.setString('duress_screen', settings.duressScreen.name);
+    await prefs.setBool('duress_wipe', settings.duressWipe);
+    await prefs.setString('sort', settings.sort.name);
+  }
+
+  Future<void> _registerFail() async {
+    _fails += 1;
+    if (_fails >= 5) {
+      final shift = (_fails - 4).clamp(1, 6).toInt();
+      _lockUntil = DateTime.now().millisecondsSinceEpoch + (1000 << shift);
+    }
+    await _prefs?.setInt('lock_fails', _fails);
+    await _prefs?.setInt('lock_until', _lockUntil);
+  }
+
+  Future<void> _resetFails() async {
+    _fails = 0;
+    _lockUntil = 0;
+    await _prefs?.setInt('lock_fails', 0);
+    await _prefs?.setInt('lock_until', 0);
+  }
+
+  Future<bool> _probeBiometric() async {
+    if (!PlatformGuard.supportsBiometric) return false;
+    try {
+      return await _auth.canCheckBiometrics;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<bool> _authenticate() async {
+    try {
+      return await _auth.authenticate(
+        localizedReason: 'Unlock Sigilbox',
+        options: const AuthenticationOptions(biometricOnly: true, stickyAuth: true),
+      );
+    } on PlatformException {
+      return false;
+    }
+  }
+
+  void _notify() {
+    if (!_disposed) notifyListeners();
+  }
+
+  int _unix() => DateTime.now().millisecondsSinceEpoch ~/ 1000;
+
+  String _launcherName(LauncherStyle style) => switch (style) {
+        LauncherStyle.sigil => 'sigil',
+        LauncherStyle.calculator => 'calculator',
+        LauncherStyle.calendar => 'calendar',
+      };
+}
+
+String? _checkPassphrase(String value, String factor) {
+  if (factor == 'pin') {
+    if (!RegExp(r'^\d{4,12}$').hasMatch(value)) return 'PIN must be 4 to 12 digits';
+    return null;
+  }
+  if (value.length < 8 || value.length > 128) return 'Password must be 8 to 128 characters';
+  return null;
+}
+
+List<Account> _indexed(List<Account> accounts) {
+  return [for (var i = 0; i < accounts.length; i++) accounts[i].copyWith(sort: i)];
+}
+
+Uint8List _encode(List<Account> accounts) {
+  return Uint8List.fromList(utf8.encode(jsonEncode({
+    'accounts': accounts.map((account) => account.toJson()).toList(),
+  })));
+}
+
+List<Account> _decode(Uint8List payload) {
+  final decoded = jsonDecode(utf8.decode(payload));
+  if (decoded is! Map || decoded['accounts'] is! List) return [];
+  return [
+    for (final item in decoded['accounts'] as List)
+      if (item is Map) Account.fromJson(Map<String, Object?>.from(item)),
+  ];
+}
+
+T _enum<T extends Enum>(List<T> values, String? raw, T fallback) {
+  for (final value in values) {
+    if (value.name == raw) return value;
+  }
+  return fallback;
+}

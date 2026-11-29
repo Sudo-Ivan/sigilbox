@@ -236,6 +236,110 @@ SteamFinalizeResult parseFinalizeAuthenticator(Uint8List body) {
   );
 }
 
+Uint8List protoAuthSessionInfo(BigInt clientId) {
+  return (_Writer()..varintField(1, clientId)).bytes;
+}
+
+Uint8List protoMobileConfirmation({
+  required int version,
+  required BigInt clientId,
+  required BigInt steamId,
+  required List<int> signature,
+  required bool confirm,
+  required int persistence,
+}) {
+  return (_Writer()
+        ..varintField(1, version)
+        ..varintField(2, clientId)
+        ..fixed64(3, steamId)
+        ..payload(4, signature)
+        ..varintField(5, confirm ? 1 : 0)
+        ..varintField(6, persistence))
+      .bytes;
+}
+
+SteamQrDetails parseAuthSessionInfo(Uint8List body) {
+  var version = 0;
+  var ip = '';
+  var city = '';
+  var state = '';
+  var country = '';
+  var device = '';
+  var platform = 0;
+  var history = 0;
+  var locationMismatch = false;
+  var highUsage = false;
+  var persistence = 1;
+  for (final field in _read(body)) {
+    switch (field.number) {
+      case 1:
+        ip = _ip(field.raw);
+      case 3:
+        city = _place(field.raw);
+      case 4:
+        state = _place(field.raw);
+      case 5:
+        country = _place(field.raw);
+      case 6:
+        final value = field.value.toInt();
+        platform = value >= 0 && value <= 3 ? value : 0;
+      case 7:
+        device = _label(field.raw, 60);
+      case 8:
+        final value = field.value.toInt();
+        if (value > 0 && value < 16) version = value;
+      case 9:
+        final value = field.value.toInt();
+        history = value >= 0 && value <= 2 ? value : 0;
+      case 10:
+        locationMismatch = field.value != BigInt.zero;
+      case 11:
+        highUsage = field.value != BigInt.zero;
+      case 12:
+        final value = field.value.toInt();
+        if (value == 0 || value == 1) persistence = value;
+    }
+  }
+  return SteamQrDetails(
+    version: version,
+    ip: ip,
+    city: city,
+    state: state,
+    country: country,
+    device: device,
+    platform: platform,
+    history: history,
+    locationMismatch: locationMismatch,
+    highUsage: highUsage,
+    persistence: persistence,
+  );
+}
+
+String _ip(Uint8List raw) {
+  final text = utf8.decode(raw, allowMalformed: true).trim();
+  if (text.isEmpty || text.length > 45) return '';
+  if (!RegExp(r'^[0-9a-fA-F:.]+$').hasMatch(text)) return '';
+  return text;
+}
+
+String _place(Uint8List raw) {
+  final text = utf8.decode(raw, allowMalformed: true).trim();
+  if (text.isEmpty || text.length > 40) return '';
+  if (!RegExp(r"^[\p{L}\p{N} .,'-]+$", unicode: true).hasMatch(text)) {
+    return '';
+  }
+  return text;
+}
+
+String _label(Uint8List raw, int max) {
+  final text = utf8
+      .decode(raw, allowMalformed: true)
+      .replaceAll(RegExp(r'[\u0000-\u001f\u007f]'), ' ')
+      .trim();
+  if (text.isEmpty || text.length > max) return '';
+  return text;
+}
+
 SteamTokens parsePoll(Uint8List body) {
   var access = '';
   var refresh = '';

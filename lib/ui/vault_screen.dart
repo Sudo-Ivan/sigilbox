@@ -14,6 +14,7 @@ import 'package:sigilbox/ui/scan_screen.dart';
 import 'package:sigilbox/ui/settings_screen.dart';
 import 'package:sigilbox/ui/steam_confirm_screen.dart';
 import 'package:sigilbox/ui/steam_flow_screen.dart';
+import 'package:sigilbox/ui/steam_qr_screen.dart';
 
 class VaultScreen extends StatelessWidget {
   const VaultScreen({super.key});
@@ -379,6 +380,12 @@ class AccountTile extends StatelessWidget {
                 title: const Text('Finish Steam setup'),
                 onTap: () => Navigator.pop(context, 'finish'),
               ),
+            if (account.kind == OtpKind.steam && !account.activationPending)
+              ListTile(
+                leading: const Icon(Icons.qr_code_scanner),
+                title: const Text('Approve a sign-in'),
+                onTap: () => Navigator.pop(context, 'qr'),
+              ),
             if (account.kind == OtpKind.steam)
               ListTile(
                 leading: const Icon(Icons.verified_user_outlined),
@@ -415,6 +422,13 @@ class AccountTile extends StatelessWidget {
         MaterialPageRoute(
           builder: (_) => SteamFlowScreen(accountId: account.id, finish: true),
         ),
+      );
+      return;
+    }
+    if (choice == 'qr') {
+      await Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => SteamQrScreen(accountId: account.id)),
       );
       return;
     }

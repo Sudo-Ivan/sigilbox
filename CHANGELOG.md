@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.7
+
+- A Steam account can scan the sign-in QR Steam shows on another device and allow or deny that login
+
 ## 0.1.6
 
 - Steam enrollment finishes the SMS step with Steam's two-factor request and the server clock

@@ -83,6 +83,58 @@ void main() {
     );
   });
 
+  test('steam sign-in QR keeps the client id and signature', () {
+    final challenge = parseSteamQr('https://s.team/q/1/1234567890123456789');
+    expect(challenge.version, 1);
+    expect(challenge.clientId, BigInt.parse('1234567890123456789'));
+    expect(
+      () => parseSteamQr('https://example.com/q/1/1234567890123456789'),
+      throwsA(isA<SteamException>()),
+    );
+    expect(
+      base64Encode(
+        steamLoginSignature(
+          secret: base64Decode('zvIayp3JPvtvX/QGHqSqKUccSRQ='),
+          version: 1,
+          clientId: BigInt.parse('1234567890123456789'),
+          steamId: BigInt.parse('76561198000000000'),
+        ),
+      ),
+      'He3Y+PMGk2004lCChCVmbqOHZu9viEZwZEbniefiyJY=',
+    );
+    final details = parseAuthSessionInfo(
+      Uint8List.fromList([
+        ..._bytesField(1, utf8.encode('203.0.113.8')),
+        ..._bytesField(3, utf8.encode('Seattle')),
+        ..._bytesField(5, utf8.encode('US')),
+        ..._varintField(6, BigInt.one),
+        ..._bytesField(7, utf8.encode('Office PC')),
+        ..._varintField(9, BigInt.two),
+        ..._varintField(10, BigInt.one),
+        ..._varintField(12, BigInt.one),
+      ]),
+    );
+    expect(details.ip, '203.0.113.8');
+    expect(details.city, 'Seattle');
+    expect(details.country, 'US');
+    expect(details.device, 'Office PC');
+    expect(details.platform, 1);
+    expect(details.history, 2);
+    expect(details.locationMismatch, isTrue);
+    expect(details.persistence, 1);
+    expect(
+      protoMobileConfirmation(
+        version: 1,
+        clientId: challenge.clientId,
+        steamId: BigInt.parse('76561198000000000'),
+        signature: List<int>.filled(32, 7),
+        confirm: true,
+        persistence: 1,
+      ),
+      isNotEmpty,
+    );
+  });
+
   test('login protobuf keeps the client id and guard kind', () {
     final requestId = Uint8List.fromList([1, 2, 3, 4]);
     final body = protoBegin(

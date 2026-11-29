@@ -179,19 +179,85 @@ class SteamApi {
     return time;
   }
 
+  Future<SteamQrLogin> describeQrLogin({
+    required String accessToken,
+    required String steamId,
+    required String challenge,
+    String? refreshToken,
+  }) async {
+    final parsed = parseSteamQr(challenge);
+    final id = _steamId(steamId);
+    final sent = await _postQr(
+      '/IAuthenticationService/GetAuthSessionInfo/v1/',
+      protoAuthSessionInfo(parsed.clientId),
+      accessToken: accessToken,
+      steamId: id,
+      refreshToken: refreshToken,
+    );
+    if (sent.eresult == 2) {
+      throw const SteamException(
+        'That sign-in QR expired. Refresh it on the other device and scan again.',
+      );
+    }
+    _throwQr(sent.eresult);
+    return SteamQrLogin(
+      version: parsed.version,
+      clientId: parsed.clientId,
+      details: parseAuthSessionInfo(sent.body),
+      accessToken: sent.token,
+    );
+  }
+
+  Future<String> decideQrLogin({
+    required String accessToken,
+    required String steamId,
+    required List<int> sharedSecret,
+    required int version,
+    required BigInt clientId,
+    required bool confirm,
+    int persistence = 1,
+    String? refreshToken,
+  }) async {
+    final id = _steamId(steamId);
+    if (version < 1 || version > 8) {
+      throw const SteamException('That QR code is not a Steam sign-in.');
+    }
+    if (clientId <= BigInt.zero || clientId.bitLength > 64) {
+      throw const SteamException('That QR code is not a Steam sign-in.');
+    }
+    final keep = persistence == 0 ? 0 : 1;
+    final signature = steamLoginSignature(
+      secret: sharedSecret,
+      version: version,
+      clientId: clientId,
+      steamId: BigInt.parse(id),
+    );
+    final sent = await _postQr(
+      '/IAuthenticationService/UpdateAuthSessionWithMobileConfirmation/v1/',
+      protoMobileConfirmation(
+        version: version,
+        clientId: clientId,
+        steamId: BigInt.parse(id),
+        signature: signature,
+        confirm: confirm,
+        persistence: keep,
+      ),
+      accessToken: accessToken,
+      steamId: id,
+      refreshToken: refreshToken,
+    );
+    if (sent.eresult == 2) {
+      throw const SteamException('Steam did not accept that sign-in.');
+    }
+    _throwQr(sent.eresult);
+    return sent.token;
+  }
+
   Future<String> refreshAccess({
     required String refreshToken,
     required String steamId,
-  }) async {
-    final raw = await _postForm(
-      '/IAuthenticationService/GenerateAccessTokenForApp/v1/',
-      {'refresh_token': refreshToken, 'steamid': steamId},
-    );
-    final token = _responseMap(raw)['access_token']?.toString().trim() ?? '';
-    if (token.isEmpty || token.contains(RegExp(r'[\r\n;]'))) {
-      throw const SteamException('Steam did not refresh the session');
-    }
-    return token;
+  }) {
+    return _refreshAccess(refreshToken: refreshToken, steamId: steamId);
   }
 
   Future<List<SteamConfirmation>> confirmations({
@@ -323,6 +389,66 @@ class SteamSession {
       'Steam did not finish the sign-in. Approve it in the Steam app, or try again.',
     );
   }
+}
+
+SteamQrChallenge parseSteamQr(String raw) {
+  final uri = Uri.tryParse(raw.trim());
+  final parts = uri?.pathSegments.where((part) => part.isNotEmpty).toList();
+  final version = parts == null || parts.length != 3
+      ? null
+      : int.tryParse(parts[1]);
+  final client = parts == null || parts.length != 3
+      ? null
+      : BigInt.tryParse(parts[2]);
+  if (uri == null ||
+      uri.scheme != 'https' ||
+      uri.host.toLowerCase() != 's.team' ||
+      parts == null ||
+      parts.length != 3 ||
+      parts[0] != 'q' ||
+      version == null ||
+      version < 1 ||
+      version > 8 ||
+      client == null ||
+      client <= BigInt.zero ||
+      client.bitLength > 64) {
+    throw const SteamException('That QR code is not a Steam sign-in.');
+  }
+  return SteamQrChallenge(version: version, clientId: client);
+}
+
+Uint8List steamLoginSignature({
+  required List<int> secret,
+  required int version,
+  required BigInt clientId,
+  required BigInt steamId,
+}) {
+  if (secret.isEmpty || secret.length > 128) {
+    throw const SteamException('Shared secret is missing');
+  }
+  if (version < 1 || version > 65535) {
+    throw const SteamException('That QR code is not a Steam sign-in.');
+  }
+  if (clientId <= BigInt.zero ||
+      clientId.bitLength > 64 ||
+      steamId <= BigInt.zero ||
+      steamId.bitLength > 64) {
+    throw const SteamException('Steam ID is not valid');
+  }
+  final data = ByteData(18);
+  data.setUint16(0, version, Endian.little);
+  _putUint64(data, 2, clientId);
+  _putUint64(data, 10, steamId);
+  return Uint8List.fromList(
+    Hmac(sha256, secret).convert(data.buffer.asUint8List()).bytes,
+  );
+}
+
+void _putUint64(ByteData data, int offset, BigInt value) {
+  final masked = value.toUnsigned(64);
+  final low = BigInt.from(0xffffffff);
+  data.setUint32(offset, (masked & low).toInt(), Endian.little);
+  data.setUint32(offset + 4, (masked >> 32).toInt(), Endian.little);
 }
 
 String steamConfirmKey(List<int> secret, int unixSeconds, String tag) {
@@ -468,10 +594,80 @@ Future<Uint8List> _postProto(String path, Uint8List payload) {
   return _postForm(path, {'input_protobuf_encoded': base64Encode(payload)});
 }
 
+Future<String> _refreshAccess({
+  required String refreshToken,
+  required String steamId,
+}) async {
+  final raw = await _postForm(
+    '/IAuthenticationService/GenerateAccessTokenForApp/v1/',
+    {'refresh_token': refreshToken, 'steamid': steamId},
+  );
+  final token = _responseMap(raw)['access_token']?.toString().trim() ?? '';
+  if (token.isEmpty || token.contains(RegExp(r'[\r\n;]'))) {
+    throw const SteamException('Steam did not refresh the session');
+  }
+  return token;
+}
+
+Future<({int? eresult, Uint8List body, String token})> _postQr(
+  String path,
+  Uint8List payload, {
+  required String accessToken,
+  required String steamId,
+  String? refreshToken,
+}) async {
+  var token = accessToken;
+  var refreshed = false;
+  while (true) {
+    final sent = await _postService(
+      path,
+      payload,
+      accessToken: token,
+      expiredAsResult: true,
+    );
+    final dead = sent.eresult == 21 || sent.eresult == 27;
+    if (!dead) return (eresult: sent.eresult, body: sent.body, token: token);
+    final refresh = refreshToken?.trim() ?? '';
+    if (refreshed || refresh.isEmpty) {
+      throw const SteamException(
+        'The Steam session expired. Sign in again, then scan the QR code.',
+      );
+    }
+    token = await _refreshAccess(refreshToken: refresh, steamId: steamId);
+    refreshed = true;
+  }
+}
+
+void _throwQr(int? eresult) {
+  if (eresult == null || eresult == 1) return;
+  if (eresult == 8) {
+    throw const SteamException('Steam rejected that sign-in QR.');
+  }
+  if (eresult == 84 || eresult == 25) {
+    throw const SteamException(
+      'Steam is rate limiting sign-in approval. Wait and try again.',
+    );
+  }
+  throw SteamException(_eresultMessage(eresult));
+}
+
+String _steamId(String steamId) {
+  final id = steamId.trim();
+  final value = BigInt.tryParse(id);
+  if (!RegExp(r'^[0-9]{1,20}$').hasMatch(id) ||
+      value == null ||
+      value <= BigInt.zero ||
+      value.bitLength > 64) {
+    throw const SteamException('Steam ID is not valid');
+  }
+  return id;
+}
+
 Future<({int? eresult, Uint8List body})> _postService(
   String path,
   Uint8List payload, {
   required String accessToken,
+  bool expiredAsResult = false,
 }) async {
   final response = await steamSend(
     method: 'POST',
@@ -485,6 +681,9 @@ Future<({int? eresult, Uint8List body})> _postService(
     userAgent: 'Sigilbox',
   );
   if (response.status == 401) {
+    if (expiredAsResult) {
+      return (eresult: 21, body: Uint8List(0));
+    }
     throw const SteamException(
       'The Steam session expired. Sign in again, then finish the SMS code.',
     );

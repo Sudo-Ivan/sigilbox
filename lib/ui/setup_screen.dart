@@ -23,7 +23,7 @@ class _IntroPage {
 const _intro = <_IntroPage>[
   _IntroPage(
     title: 'Codes stay here',
-    body: 'Sigilbox generates TOTP, HOTP, and Steam Guard codes on this device. Codes stay here. Steam enrollment and confirmations contact Steam only when you start them.',
+    body: 'Sigilbox generates TOTP, HOTP, and Steam Guard codes on this device. Codes stay here. Steam enrollment, confirmations, and QR sign-in contact Steam only when you start them.',
     icon: Icons.phonelink_lock_outlined,
   ),
   _IntroPage(

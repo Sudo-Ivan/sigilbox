@@ -10,6 +10,6 @@ Future<SteamResponse> steamSend({
   String userAgent = 'Sigilbox',
 }) {
   throw SteamException(
-    'Steam enrollment and confirmations run in the phone and desktop apps',
+    'Steam enrollment, confirmations, and QR sign-in run in the phone and desktop apps',
   );
 }

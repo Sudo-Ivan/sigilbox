@@ -73,6 +73,55 @@ class SteamMaterial {
   final String refreshToken;
 }
 
+class SteamQrChallenge {
+  const SteamQrChallenge({required this.version, required this.clientId});
+
+  final int version;
+  final BigInt clientId;
+}
+
+class SteamQrDetails {
+  SteamQrDetails({
+    required this.version,
+    required this.ip,
+    required this.city,
+    required this.state,
+    required this.country,
+    required this.device,
+    required this.platform,
+    required this.history,
+    required this.locationMismatch,
+    required this.highUsage,
+    required this.persistence,
+  });
+
+  final int version;
+  final String ip;
+  final String city;
+  final String state;
+  final String country;
+  final String device;
+  final int platform;
+  final int history;
+  final bool locationMismatch;
+  final bool highUsage;
+  final int persistence;
+}
+
+class SteamQrLogin {
+  SteamQrLogin({
+    required this.version,
+    required this.clientId,
+    required this.details,
+    required this.accessToken,
+  });
+
+  final int version;
+  final BigInt clientId;
+  final SteamQrDetails details;
+  final String accessToken;
+}
+
 class SteamConfirmation {
   SteamConfirmation({
     required this.id,

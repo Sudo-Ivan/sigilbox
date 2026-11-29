@@ -31,31 +31,37 @@ class PinPad extends StatelessWidget {
       '0',
       'del',
     ];
-    return GridView.count(
-      crossAxisCount: 3,
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      mainAxisSpacing: 10,
-      crossAxisSpacing: 10,
-      childAspectRatio: 1.7,
-      children: [
-        for (final label in labels)
-          _Key(
-            label: label,
-            enabled: enabled,
-            onTap: !enabled
-                ? null
-                : () {
-                    if (label == 'del') {
-                      onBackspace();
-                    } else if (label == 'ok') {
-                      onSubmit();
-                    } else {
-                      onDigit(label);
-                    }
-                  },
-          ),
-      ],
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 300),
+        child: GridView.count(
+          crossAxisCount: 3,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          mainAxisSpacing: 10,
+          crossAxisSpacing: 10,
+          childAspectRatio: 1.55,
+          children: [
+            for (final label in labels)
+              _Key(
+                label: label,
+                enabled: enabled,
+                onTap: !enabled
+                    ? null
+                    : () {
+                        if (label == 'del') {
+                          onBackspace();
+                        } else if (label == 'ok') {
+                          onSubmit();
+                        } else {
+                          onDigit(label);
+                        }
+                      },
+              ),
+          ],
+        ),
+      ),
     );
   }
 }

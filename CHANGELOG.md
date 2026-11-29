@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.4
+
+- PIN entry stays a normal size on desktop, web, and wide or landscape screens
+- The lock screen shows when a hardware key is required, including on Android and Linux
+- Linux and Windows keep a tray icon with show, lock, and quit
+
 ## 0.1.3
 
 - Windows desktop release is a zip of the release build, and it compiles on current MSVC

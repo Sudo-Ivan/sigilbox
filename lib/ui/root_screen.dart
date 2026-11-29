@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:sigilbox/models/settings.dart';
+import 'package:sigilbox/services/platform_guard.dart';
 import 'package:sigilbox/state/vault_controller.dart';
 import 'package:sigilbox/ui/disguise.dart';
 import 'package:sigilbox/ui/lock_screen.dart';
@@ -75,7 +76,11 @@ class RootScreen extends StatelessWidget {
   }
 
   Future<bool> _secret(VaultController controller, String secret) async {
-    final result = await controller.unlock(secret);
+    var result = await controller.unlock(secret);
+    if (result == UnlockResult.needsHardware &&
+        PlatformGuard.supportsHardwareKey) {
+      result = await controller.unlock(secret, touchHardware: true);
+    }
     return result == UnlockResult.ok || result == UnlockResult.duress;
   }
 }

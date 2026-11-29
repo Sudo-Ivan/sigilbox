@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:sigilbox/app_info.dart';
+import 'package:sigilbox/services/desktop_tray.dart';
 import 'package:sigilbox/state/vault_controller.dart';
 import 'package:sigilbox/theme.dart';
 import 'package:sigilbox/ui/root_screen.dart';
@@ -31,6 +32,7 @@ class _SigilboxAppState extends State<SigilboxApp> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _controller.boot();
+    DesktopTray.attach(_controller);
   }
 
   @override

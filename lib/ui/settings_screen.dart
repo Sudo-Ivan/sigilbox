@@ -6,6 +6,7 @@ import 'package:sigilbox/services/platform_guard.dart';
 import 'package:sigilbox/state/vault_controller.dart';
 import 'package:sigilbox/theme.dart';
 import 'package:sigilbox/ui/dialogs.dart';
+import 'package:sigilbox/ui/frame.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -16,207 +17,218 @@ class SettingsScreen extends StatelessWidget {
     final settings = controller.settings;
     return Scaffold(
       appBar: AppBar(title: const Text('Settings')),
-      body: ListView(
-        children: [
-          const _Header('Lock'),
-          ListTile(
-            title: const Text('Change passphrase'),
-            subtitle: Text(
-              controller.factor == 'none'
-                  ? 'None set'
-                  : controller.factor == 'pin'
-                  ? 'PIN'
-                  : 'Password',
-            ),
-            onTap: () => _changePassphrase(context),
-          ),
-          if (!controller.webNeedsPassphrase && controller.hasPassphrase)
+      body: PageFrame(
+        maxWidth: 640,
+        child: ListView(
+          children: [
+            const _Header('Lock'),
             ListTile(
-              title: const Text('Remove passphrase'),
-              onTap: () => _removePassphrase(context),
-            ),
-          SwitchListTile(
-            title: const Text('Biometric unlock'),
-            subtitle: Text(
-              controller.hasHardware
-                  ? 'Turn the hardware key off before using biometrics'
-                  : controller.biometricAvailable
-                  ? 'Stores a vault key in secure storage'
-                  : 'No biometrics on this device',
-            ),
-            value: settings.biometric && !controller.hasHardware,
-            onChanged: controller.biometricAvailable && !controller.hasHardware
-                ? (value) => controller.updateSettings(
-                    settings.copyWith(biometric: value),
-                  )
-                : null,
-          ),
-          ListTile(
-            title: const Text('Auto lock'),
-            subtitle: Text(autoLockLabel(settings.autoLock)),
-            onTap: () => _pick<AutoLock>(
-              context,
-              'Auto lock',
-              AutoLock.values,
-              settings.autoLock,
-              autoLockLabel,
-              (value) =>
-                  controller.updateSettings(settings.copyWith(autoLock: value)),
-            ),
-          ),
-          const _Header('Privacy'),
-          SwitchListTile(
-            title: const Text('Block screenshots'),
-            subtitle: Text(
-              PlatformGuard.supportsSecureFlag
-                  ? 'Android blocks screenshots and screen recording'
-                  : 'Android only. Other platforms cover codes in the app switcher',
-            ),
-            value: settings.blockScreenshots,
-            onChanged: (value) => controller.updateSettings(
-              settings.copyWith(blockScreenshots: value),
-            ),
-          ),
-          ListTile(
-            title: const Text('Clear clipboard'),
-            subtitle: Text(clipboardLabel(settings.clipboard)),
-            onTap: () => _pick<ClipboardPolicy>(
-              context,
-              'Clear clipboard',
-              ClipboardPolicy.values,
-              settings.clipboard,
-              clipboardLabel,
-              (value) => controller.updateSettings(
-                settings.copyWith(clipboard: value),
+              title: const Text('Change passphrase'),
+              subtitle: Text(
+                controller.factor == 'none'
+                    ? 'None set'
+                    : controller.factor == 'pin'
+                    ? 'PIN'
+                    : 'Password',
               ),
+              onTap: () => _changePassphrase(context),
             ),
-          ),
-          SwitchListTile(
-            title: const Text('Hide codes until tap'),
-            value: settings.hideCodes,
-            onChanged: (value) =>
-                controller.updateSettings(settings.copyWith(hideCodes: value)),
-          ),
-          SwitchListTile(
-            title: const Text('Keep the screen awake'),
-            subtitle: const Text('While Sigilbox is open'),
-            value: settings.keepAwake,
-            onChanged: (value) =>
-                controller.updateSettings(settings.copyWith(keepAwake: value)),
-          ),
-          const _Header('Hardware key'),
-          ListTile(
-            title: Text(
-              controller.hasHardware
-                  ? 'Replace hardware key'
-                  : 'Enroll a hardware key',
-            ),
-            subtitle: Text(
-              PlatformGuard.supportsHardwareKey
-                  ? 'YubiKey HMAC-SHA1 on slot 2, over USB or NFC, in addition to the PIN or password'
-                  : 'USB on Linux and Android. NFC on Android and iOS',
-            ),
-            onTap: PlatformGuard.supportsHardwareKey
-                ? () => _hardware(context, enroll: true)
-                : null,
-          ),
-          if (controller.hasHardware)
-            ListTile(
-              title: const Text('Remove hardware key'),
-              onTap: () => _hardware(context, enroll: false),
-            ),
-          const _Header('Disguise'),
-          ListTile(
-            title: const Text('Launcher icon'),
-            subtitle: Text(
-              '${launcherLabel(settings.launcher)}. Home screen updates can take a moment',
-            ),
-            onTap: () => _launcher(context),
-          ),
-          ListTile(
-            title: const Text('Duress screen'),
-            subtitle: Text(launcherLabel(settings.duressScreen)),
-            onTap: () => _pick<LauncherStyle>(
-              context,
-              'Duress screen',
-              const [LauncherStyle.calculator, LauncherStyle.calendar],
-              settings.duressScreen,
-              launcherLabel,
-              (value) => controller.updateSettings(
-                settings.copyWith(duressScreen: value),
+            if (!controller.webNeedsPassphrase && controller.hasPassphrase)
+              ListTile(
+                title: const Text('Remove passphrase'),
+                onTap: () => _removePassphrase(context),
               ),
-            ),
-          ),
-          ListTile(
-            title: Text(
-              controller.hasDuress ? 'Change duress PIN' : 'Set duress PIN',
-            ),
-            subtitle: const Text('Opens the disguise and does not show codes'),
-            onTap: () => _duress(context),
-          ),
-          if (controller.hasDuress)
             SwitchListTile(
-              title: const Text('Duress PIN wipes the vault'),
-              subtitle: const Text(
-                'The disguise stays. Restore only from a backup',
+              title: const Text('Biometric unlock'),
+              subtitle: Text(
+                controller.hasHardware
+                    ? 'Turn the hardware key off before using biometrics'
+                    : controller.biometricAvailable
+                    ? 'Stores a vault key in secure storage'
+                    : 'No biometrics on this device',
               ),
-              value: settings.duressWipe,
-              onChanged: (value) => _wipeToggle(context, value),
+              value: settings.biometric && !controller.hasHardware,
+              onChanged:
+                  controller.biometricAvailable && !controller.hasHardware
+                  ? (value) => controller.updateSettings(
+                      settings.copyWith(biometric: value),
+                    )
+                  : null,
             ),
-          if (controller.hasDuress)
             ListTile(
-              title: const Text('Remove duress PIN'),
-              onTap: () => controller.clearDuress(),
+              title: const Text('Auto lock'),
+              subtitle: Text(autoLockLabel(settings.autoLock)),
+              onTap: () => _pick<AutoLock>(
+                context,
+                'Auto lock',
+                AutoLock.values,
+                settings.autoLock,
+                autoLockLabel,
+                (value) => controller.updateSettings(
+                  settings.copyWith(autoLock: value),
+                ),
+              ),
             ),
-          const _Header('Backup'),
-          ListTile(
-            title: const Text('Export encrypted backup'),
-            onTap: () => _exportBackup(context),
-          ),
-          ListTile(
-            title: const Text('Export seed file'),
-            subtitle: const Text('Not encrypted. Confirm before saving'),
-            onTap: () => _exportSeeds(context),
-          ),
-          ListTile(
-            title: const Text('Import'),
-            onTap: () async {
-              final batch = await pickImport(context, controller);
-              if (batch == null || !context.mounted) return;
-              await commitImport(context, controller, batch);
-            },
-          ),
-          const _Header('List'),
-          ListTile(
-            title: const Text('Sort'),
-            subtitle: Text(sortLabel(settings.sort)),
-            onTap: () => _pick<SortMode>(
-              context,
-              'Sort',
-              SortMode.values,
-              settings.sort,
-              sortLabel,
-              (value) =>
-                  controller.updateSettings(settings.copyWith(sort: value)),
+            const _Header('Privacy'),
+            SwitchListTile(
+              title: const Text('Block screenshots'),
+              subtitle: Text(
+                PlatformGuard.supportsSecureFlag
+                    ? 'Android blocks screenshots and screen recording'
+                    : 'Android only. Other platforms cover codes in the app switcher',
+              ),
+              value: settings.blockScreenshots,
+              onChanged: (value) => controller.updateSettings(
+                settings.copyWith(blockScreenshots: value),
+              ),
             ),
-          ),
-          const _Header('About'),
-          const ListTile(
-            title: Text(appName),
-            subtitle: Text(
-              'Version $appVersion. Apache License 2.0. Codes are generated on device.',
+            ListTile(
+              title: const Text('Clear clipboard'),
+              subtitle: Text(clipboardLabel(settings.clipboard)),
+              onTap: () => _pick<ClipboardPolicy>(
+                context,
+                'Clear clipboard',
+                ClipboardPolicy.values,
+                settings.clipboard,
+                clipboardLabel,
+                (value) => controller.updateSettings(
+                  settings.copyWith(clipboard: value),
+                ),
+              ),
             ),
-          ),
-          const _Header('Vault'),
-          ListTile(
-            title: const Text(
-              'Erase vault',
-              style: TextStyle(color: AppColors.danger),
+            SwitchListTile(
+              title: const Text('Hide codes until tap'),
+              value: settings.hideCodes,
+              onChanged: (value) => controller.updateSettings(
+                settings.copyWith(hideCodes: value),
+              ),
             ),
-            subtitle: const Text('Deletes every account and shows setup again'),
-            onTap: () => _erase(context),
-          ),
-        ],
+            SwitchListTile(
+              title: const Text('Keep the screen awake'),
+              subtitle: const Text('While Sigilbox is open'),
+              value: settings.keepAwake,
+              onChanged: (value) => controller.updateSettings(
+                settings.copyWith(keepAwake: value),
+              ),
+            ),
+            const _Header('Hardware key'),
+            ListTile(
+              title: Text(
+                controller.hasHardware
+                    ? 'Replace hardware key'
+                    : 'Enroll a hardware key',
+              ),
+              subtitle: Text(
+                PlatformGuard.supportsHardwareKey
+                    ? 'YubiKey HMAC-SHA1 on slot 2, over USB or NFC, in addition to the PIN or password'
+                    : 'USB on Linux and Android. NFC on Android and iOS',
+              ),
+              onTap: PlatformGuard.supportsHardwareKey
+                  ? () => _hardware(context, enroll: true)
+                  : null,
+            ),
+            if (controller.hasHardware)
+              ListTile(
+                title: const Text('Remove hardware key'),
+                onTap: () => _hardware(context, enroll: false),
+              ),
+            const _Header('Disguise'),
+            ListTile(
+              title: const Text('Launcher icon'),
+              subtitle: Text(
+                '${launcherLabel(settings.launcher)}. Home screen updates can take a moment',
+              ),
+              onTap: () => _launcher(context),
+            ),
+            ListTile(
+              title: const Text('Duress screen'),
+              subtitle: Text(launcherLabel(settings.duressScreen)),
+              onTap: () => _pick<LauncherStyle>(
+                context,
+                'Duress screen',
+                const [LauncherStyle.calculator, LauncherStyle.calendar],
+                settings.duressScreen,
+                launcherLabel,
+                (value) => controller.updateSettings(
+                  settings.copyWith(duressScreen: value),
+                ),
+              ),
+            ),
+            ListTile(
+              title: Text(
+                controller.hasDuress ? 'Change duress PIN' : 'Set duress PIN',
+              ),
+              subtitle: const Text(
+                'Opens the disguise and does not show codes',
+              ),
+              onTap: () => _duress(context),
+            ),
+            if (controller.hasDuress)
+              SwitchListTile(
+                title: const Text('Duress PIN wipes the vault'),
+                subtitle: const Text(
+                  'The disguise stays. Restore only from a backup',
+                ),
+                value: settings.duressWipe,
+                onChanged: (value) => _wipeToggle(context, value),
+              ),
+            if (controller.hasDuress)
+              ListTile(
+                title: const Text('Remove duress PIN'),
+                onTap: () => controller.clearDuress(),
+              ),
+            const _Header('Backup'),
+            ListTile(
+              title: const Text('Export encrypted backup'),
+              onTap: () => _exportBackup(context),
+            ),
+            ListTile(
+              title: const Text('Export seed file'),
+              subtitle: const Text('Not encrypted. Confirm before saving'),
+              onTap: () => _exportSeeds(context),
+            ),
+            ListTile(
+              title: const Text('Import'),
+              onTap: () async {
+                final batch = await pickImport(context, controller);
+                if (batch == null || !context.mounted) return;
+                await commitImport(context, controller, batch);
+              },
+            ),
+            const _Header('List'),
+            ListTile(
+              title: const Text('Sort'),
+              subtitle: Text(sortLabel(settings.sort)),
+              onTap: () => _pick<SortMode>(
+                context,
+                'Sort',
+                SortMode.values,
+                settings.sort,
+                sortLabel,
+                (value) =>
+                    controller.updateSettings(settings.copyWith(sort: value)),
+              ),
+            ),
+            const _Header('About'),
+            const ListTile(
+              title: Text(appName),
+              subtitle: Text(
+                'Version $appVersion. Apache License 2.0. Codes are generated on device.',
+              ),
+            ),
+            const _Header('Vault'),
+            ListTile(
+              title: const Text(
+                'Erase vault',
+                style: TextStyle(color: AppColors.danger),
+              ),
+              subtitle: const Text(
+                'Deletes every account and shows setup again',
+              ),
+              onTap: () => _erase(context),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -232,6 +244,7 @@ class SettingsScreen extends StatelessWidget {
     final choice = await showModalBottomSheet<T>(
       context: context,
       backgroundColor: AppColors.raised,
+      constraints: sheetConstraints,
       builder: (context) => SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -256,6 +269,7 @@ class SettingsScreen extends StatelessWidget {
     final factor = await showModalBottomSheet<String>(
       context: context,
       backgroundColor: AppColors.raised,
+      constraints: sheetConstraints,
       builder: (context) => SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -323,6 +337,7 @@ class SettingsScreen extends StatelessWidget {
     final choice = await showModalBottomSheet<LauncherStyle>(
       context: context,
       backgroundColor: AppColors.raised,
+      constraints: sheetConstraints,
       builder: (context) => SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,

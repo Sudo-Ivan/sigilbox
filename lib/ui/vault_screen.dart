@@ -8,6 +8,7 @@ import 'package:sigilbox/state/vault_controller.dart';
 import 'package:sigilbox/theme.dart';
 import 'package:sigilbox/ui/account_form_screen.dart';
 import 'package:sigilbox/ui/dialogs.dart';
+import 'package:sigilbox/ui/frame.dart';
 import 'package:sigilbox/ui/root_screen.dart';
 import 'package:sigilbox/ui/scan_screen.dart';
 import 'package:sigilbox/ui/settings_screen.dart';
@@ -55,65 +56,68 @@ class VaultScreen extends StatelessWidget {
         onPressed: () => _add(context),
         child: const Icon(Icons.add),
       ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-            child: TextField(
-              onChanged: controller.setQuery,
-              decoration: const InputDecoration(
-                hintText: 'Search',
-                prefixIcon: Icon(Icons.search),
-                isDense: true,
+      body: PageFrame(
+        maxWidth: 840,
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: TextField(
+                onChanged: controller.setQuery,
+                decoration: const InputDecoration(
+                  hintText: 'Search',
+                  prefixIcon: Icon(Icons.search),
+                  isDense: true,
+                ),
               ),
             ),
-          ),
-          if (controller.groups.isNotEmpty)
-            SizedBox(
-              height: 42,
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: ChoiceChip(
-                      label: const Text('All'),
-                      selected: controller.groupFilter.isEmpty,
-                      onSelected: (_) => controller.setGroup(''),
-                    ),
-                  ),
-                  for (final group in controller.groups)
+            if (controller.groups.isNotEmpty)
+              SizedBox(
+                height: 42,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  children: [
                     Padding(
                       padding: const EdgeInsets.only(right: 8),
                       child: ChoiceChip(
-                        label: Text(group),
-                        selected: controller.groupFilter == group,
-                        onSelected: (_) => controller.setGroup(group),
+                        label: const Text('All'),
+                        selected: controller.groupFilter.isEmpty,
+                        onSelected: (_) => controller.setGroup(''),
                       ),
                     ),
-                ],
+                    for (final group in controller.groups)
+                      Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: ChoiceChip(
+                          label: Text(group),
+                          selected: controller.groupFilter == group,
+                          onSelected: (_) => controller.setGroup(group),
+                        ),
+                      ),
+                  ],
+                ),
               ),
+            Expanded(
+              child: items.isEmpty
+                  ? const _Empty()
+                  : canReorder
+                  ? ReorderableListView.builder(
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+                      itemCount: items.length,
+                      onReorderItem: controller.reorder,
+                      itemBuilder: (context, index) =>
+                          _tile(context, controller, items[index]),
+                    )
+                  : ListView.builder(
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+                      itemCount: items.length,
+                      itemBuilder: (context, index) =>
+                          _tile(context, controller, items[index]),
+                    ),
             ),
-          Expanded(
-            child: items.isEmpty
-                ? const _Empty()
-                : canReorder
-                ? ReorderableListView.builder(
-                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
-                    itemCount: items.length,
-                    onReorderItem: controller.reorder,
-                    itemBuilder: (context, index) =>
-                        _tile(context, controller, items[index]),
-                  )
-                : ListView.builder(
-                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
-                    itemCount: items.length,
-                    itemBuilder: (context, index) =>
-                        _tile(context, controller, items[index]),
-                  ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -135,6 +139,7 @@ class VaultScreen extends StatelessWidget {
     final choice = await showModalBottomSheet<String>(
       context: context,
       backgroundColor: AppColors.raised,
+      constraints: sheetConstraints,
       builder: (context) => SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -344,6 +349,7 @@ class AccountTile extends StatelessWidget {
     final choice = await showModalBottomSheet<String>(
       context: context,
       backgroundColor: AppColors.raised,
+      constraints: sheetConstraints,
       builder: (context) => SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:sigilbox/ui/frame.dart';
 
 class CalculatorView extends StatefulWidget {
   const CalculatorView({super.key, required this.acceptSecret, this.onSecret});
@@ -180,50 +181,55 @@ class _CalculatorViewState extends State<CalculatorView> {
       child: Scaffold(
         backgroundColor: const Color(0xFFF2F2F4),
         body: SafeArea(
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final cellW = (constraints.maxWidth - 24 - 30) / 4;
-              final cellH = ((constraints.maxHeight * 0.68) - 40) / 5;
-              final aspect = cellH <= 0 ? 1.2 : cellW / cellH;
-              return Column(
-                children: [
-                  SizedBox(
-                    height: constraints.maxHeight * 0.28,
-                    child: Align(
-                      alignment: Alignment.bottomRight,
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(24, 12, 24, 12),
-                        child: Text(
-                          _shown,
-                          key: const Key('calc-display'),
-                          maxLines: 1,
-                          style: const TextStyle(
-                            fontSize: 56,
-                            fontWeight: FontWeight.w500,
-                            color: Color(0xFF1C1C1E),
+          child: PageFrame(
+            maxWidth: 420,
+            maxHeight: 760,
+            alignment: Alignment.center,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final cellW = (constraints.maxWidth - 24 - 30) / 4;
+                final cellH = ((constraints.maxHeight * 0.68) - 40) / 5;
+                final aspect = cellH <= 0 ? 1.2 : cellW / cellH;
+                return Column(
+                  children: [
+                    SizedBox(
+                      height: constraints.maxHeight * 0.28,
+                      child: Align(
+                        alignment: Alignment.bottomRight,
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(24, 12, 24, 12),
+                          child: Text(
+                            _shown,
+                            key: const Key('calc-display'),
+                            maxLines: 1,
+                            style: const TextStyle(
+                              fontSize: 56,
+                              fontWeight: FontWeight.w500,
+                              color: Color(0xFF1C1C1E),
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-                      child: GridView.count(
-                        crossAxisCount: 4,
-                        physics: const NeverScrollableScrollPhysics(),
-                        mainAxisSpacing: 10,
-                        crossAxisSpacing: 10,
-                        childAspectRatio: aspect,
-                        children: [
-                          for (final key in keys) _CalcButton(data: key),
-                        ],
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                        child: GridView.count(
+                          crossAxisCount: 4,
+                          physics: const NeverScrollableScrollPhysics(),
+                          mainAxisSpacing: 10,
+                          crossAxisSpacing: 10,
+                          childAspectRatio: aspect,
+                          children: [
+                            for (final key in keys) _CalcButton(data: key),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                ],
-              );
-            },
+                  ],
+                );
+              },
+            ),
           ),
         ),
       ),
@@ -357,124 +363,135 @@ class _CalendarViewState extends State<CalendarView> {
             ),
           ],
         ),
-        body: ListView(
-          children: [
-            if (_searching)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                child: TextField(
-                  controller: _search,
-                  autofocus: true,
-                  obscureText: true,
-                  enableSuggestions: false,
-                  autocorrect: false,
-                  decoration: const InputDecoration(
-                    hintText: 'Search events',
-                    filled: true,
-                    fillColor: Colors.white,
-                    border: OutlineInputBorder(),
+        body: PageFrame(
+          maxWidth: 720,
+          child: ListView(
+            children: [
+              if (_searching)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                  child: TextField(
+                    controller: _search,
+                    autofocus: true,
+                    obscureText: true,
+                    enableSuggestions: false,
+                    autocorrect: false,
+                    decoration: const InputDecoration(
+                      hintText: 'Search events',
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(),
+                    ),
+                    onSubmitted: (_) => _submit(),
                   ),
-                  onSubmitted: (_) => _submit(),
+                ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(8, 12, 8, 4),
+                child: Row(
+                  children: [
+                    for (final label in const [
+                      'S',
+                      'M',
+                      'T',
+                      'W',
+                      'T',
+                      'F',
+                      'S',
+                    ])
+                      Expanded(
+                        child: Center(
+                          child: Text(
+                            label,
+                            style: const TextStyle(
+                              color: Color(0xFF6B7280),
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
               ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(8, 12, 8, 4),
-              child: Row(
-                children: [
-                  for (final label in const ['S', 'M', 'T', 'W', 'T', 'F', 'S'])
-                    Expanded(
-                      child: Center(
+              GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 7,
+                ),
+                itemCount: lead + days,
+                itemBuilder: (context, index) {
+                  if (index < lead) return const SizedBox.shrink();
+                  final day = index - lead + 1;
+                  final date = DateTime(_month.year, _month.month, day);
+                  final selected =
+                      _selected != null &&
+                      _selected!.year == date.year &&
+                      _selected!.month == date.month &&
+                      _selected!.day == date.day;
+                  return InkWell(
+                    onTap: () => setState(() {
+                      _selected = date;
+                      _note = 'No events';
+                    }),
+                    child: Center(
+                      child: Container(
+                        width: 36,
+                        height: 36,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: selected ? const Color(0xFF314155) : null,
+                          shape: BoxShape.circle,
+                        ),
                         child: Text(
-                          label,
-                          style: const TextStyle(
-                            color: Color(0xFF6B7280),
-                            fontWeight: FontWeight.w600,
+                          '$day',
+                          style: TextStyle(
+                            color: selected
+                                ? Colors.white
+                                : const Color(0xFF1F2933),
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
                       ),
                     ),
-                ],
+                  );
+                },
               ),
-            ),
-            GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 7,
-              ),
-              itemCount: lead + days,
-              itemBuilder: (context, index) {
-                if (index < lead) return const SizedBox.shrink();
-                final day = index - lead + 1;
-                final date = DateTime(_month.year, _month.month, day);
-                final selected =
-                    _selected != null &&
-                    _selected!.year == date.year &&
-                    _selected!.month == date.month &&
-                    _selected!.day == date.day;
-                return InkWell(
-                  onTap: () => setState(() {
-                    _selected = date;
-                    _note = 'No events';
-                  }),
-                  child: Center(
-                    child: Container(
-                      width: 36,
-                      height: 36,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: selected ? const Color(0xFF314155) : null,
-                        shape: BoxShape.circle,
-                      ),
-                      child: Text(
-                        '$day',
-                        style: TextStyle(
-                          color: selected
-                              ? Colors.white
-                              : const Color(0xFF1F2933),
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
+              const Divider(height: 1),
+              Padding(
+                padding: const EdgeInsets.all(20),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    _note,
+                    style: const TextStyle(
+                      color: Color(0xFF6B7280),
+                      fontSize: 16,
                     ),
-                  ),
-                );
-              },
-            ),
-            const Divider(height: 1),
-            Padding(
-              padding: const EdgeInsets.all(20),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  _note,
-                  style: const TextStyle(
-                    color: Color(0xFF6B7280),
-                    fontSize: 16,
                   ),
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  IconButton(
-                    onPressed: () => setState(
-                      () => _month = DateTime(_month.year, _month.month - 1),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    IconButton(
+                      onPressed: () => setState(
+                        () => _month = DateTime(_month.year, _month.month - 1),
+                      ),
+                      icon: const Icon(Icons.chevron_left),
                     ),
-                    icon: const Icon(Icons.chevron_left),
-                  ),
-                  IconButton(
-                    onPressed: () => setState(
-                      () => _month = DateTime(_month.year, _month.month + 1),
+                    IconButton(
+                      onPressed: () => setState(
+                        () => _month = DateTime(_month.year, _month.month + 1),
+                      ),
+                      icon: const Icon(Icons.chevron_right),
                     ),
-                    icon: const Icon(Icons.chevron_right),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

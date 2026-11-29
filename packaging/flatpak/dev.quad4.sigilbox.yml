@@ -8,6 +8,7 @@ finish-args:
   - --socket=fallback-x11
   - --socket=wayland
   - --device=dri
+  - --talk-name=org.kde.StatusNotifierWatcher
   - --filesystem=xdg-documents:ro
 modules:
   - name: sigilbox

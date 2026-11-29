@@ -6,6 +6,19 @@
 </p>
 
 <p align="center">
+  <img src="assets/brand/platform-windows.svg" alt="Windows" width="22" height="22">
+  &nbsp;&nbsp;&nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/platform-apple-dark.svg">
+    <img src="assets/brand/platform-apple-light.svg" alt="Apple" width="22" height="22">
+  </picture>
+  &nbsp;&nbsp;&nbsp;
+  <img src="assets/brand/platform-linux.svg" alt="Linux" width="22" height="22">
+  &nbsp;&nbsp;&nbsp;
+  <img src="assets/brand/platform-docker.svg" alt="Docker" width="22" height="22">
+</p>
+
+<p align="center">
   <a href="https://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://github.com/Sudo-Ivan/sigilbox">
     <img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="60">
   </a>
@@ -31,6 +44,7 @@ Sigilbox is an offline authenticator for phones, desktops, and the browser. It k
 - Screenshot blocking on Android, a cover in the app switcher, and optional clipboard clearing
 - A duress PIN that opens a calculator or calendar and can wipe the local vault
 - An Android launcher icon and label that can switch to a calculator or calendar
+- A tray icon on Linux and Windows. Closing the window hides the app. The tray menu can show it, lock the vault, or quit
 
 ## Security model
 
@@ -60,7 +74,7 @@ Android release builds are arm64 APKs. iOS release builds are unsigned `.ipa` ar
 
 Linux releases include an AppImage that uses the upstream FUSE 3 type 2 runtime, and a Flatpak. Build them locally with `sh tool/package_appimage.sh` and `sh tool/package_flatpak.sh` after the Linux bundle exists.
 
-Windows releases are a zip of the desktop build. Unzip it and run `sigilbox.exe`.
+Windows releases are a zip of the desktop build. Unzip it and run `sigilbox.exe`. Linux and Windows builds add a tray icon. Closing the window hides Sigilbox, and Quit is on the tray menu.
 
 Each GitHub release lists file SHA-256 sums and the Android signing certificate SHA-256. Obtainium and App Verifier use that certificate to check an update. The certificate is the upload key when `android/key.properties` is present, and the debug key otherwise. A CycloneDX SBOM, an OpenVEX document from the OSV API, and GitHub build provenance and SBOM attestations are attached to the tag.
 
@@ -69,8 +83,8 @@ Each GitHub release lists file SHA-256 sums and the Android signing certificate 
 The container serves the web app and does not store vaults. Codes stay in the browser that opens the page.
 
 ```bash
-podman build -t sigilbox:0.1.3 .
-podman run --rm --read-only --cap-drop=ALL --security-opt=no-new-privileges --user 65532:65532 --tmpfs /tmp:rw,nosuid,nodev,noexec,size=32m -p 127.0.0.1:8080:8080 sigilbox:0.1.3
+podman build -t sigilbox:0.1.4 .
+podman run --rm --read-only --cap-drop=ALL --security-opt=no-new-privileges --user 65532:65532 --tmpfs /tmp:rw,nosuid,nodev,noexec,size=32m -p 127.0.0.1:8080:8080 sigilbox:0.1.4
 ```
 
 `podman compose up --build` uses the same limits. The process listens on port 8080 as user 65532, with every capability dropped and a read only root filesystem. Put TLS in front of it before you publish it past localhost.

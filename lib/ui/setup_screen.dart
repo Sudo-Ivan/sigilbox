@@ -4,6 +4,7 @@ import 'package:sigilbox/models/account.dart';
 import 'package:sigilbox/state/vault_controller.dart';
 import 'package:sigilbox/theme.dart';
 import 'package:sigilbox/ui/dialogs.dart';
+import 'package:sigilbox/ui/frame.dart';
 import 'package:sigilbox/ui/pin_pad.dart';
 import 'package:sigilbox/ui/root_screen.dart';
 
@@ -139,33 +140,35 @@ class _SetupScreenState extends State<SetupScreen> {
     final controller = context.watch<VaultController>();
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
-          child: Column(
-            children: [
-              Expanded(child: _locking ? _lock(controller) : _story()),
-              if (!widget.restore) ...[
-                const SizedBox(height: 12),
-                _Dots(
-                  count: _introCount + 1,
-                  index: _step.clamp(0, _introCount),
-                ),
-              ],
-              if (!_locking) ...[
-                const SizedBox(height: 16),
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton(
-                    onPressed: () => _go(_step + 1),
-                    child: const Text('Next'),
+        child: PageFrame(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
+            child: Column(
+              children: [
+                Expanded(child: _locking ? _lock(controller) : _story()),
+                if (!widget.restore) ...[
+                  const SizedBox(height: 12),
+                  _Dots(
+                    count: _introCount + 1,
+                    index: _step.clamp(0, _introCount),
                   ),
-                ),
-                TextButton(
-                  onPressed: () => _go(_introCount),
-                  child: const Text('Set a lock'),
-                ),
+                ],
+                if (!_locking) ...[
+                  const SizedBox(height: 16),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton(
+                      onPressed: () => _go(_step + 1),
+                      child: const Text('Next'),
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () => _go(_introCount),
+                    child: const Text('Set a lock'),
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ),

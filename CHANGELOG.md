@@ -2,7 +2,7 @@
 
 ## 0.1.3
 
-- Windows desktop release is a zip of the release build
+- Windows desktop release is a zip of the release build, and it compiles on current MSVC
 
 ## 0.1.2
 

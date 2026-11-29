@@ -6,25 +6,27 @@ import 'package:sigilbox/crypto/vault_codec.dart';
 
 class SecureKeys {
   SecureKeys({FlutterSecureStorage? storage})
-      : _storage = storage ??
-            const FlutterSecureStorage(
-              aOptions: AndroidOptions(
-                encryptedSharedPreferences: true,
-                resetOnError: false,
-                keyCipherAlgorithm: KeyCipherAlgorithm.RSA_ECB_OAEPwithSHA_256andMGF1Padding,
-                storageCipherAlgorithm: StorageCipherAlgorithm.AES_GCM_NoPadding,
-              ),
-              iOptions: IOSOptions(
-                accessibility: KeychainAccessibility.first_unlock_this_device,
-                synchronizable: false,
-              ),
-              mOptions: MacOsOptions(
-                accessibility: KeychainAccessibility.first_unlock_this_device,
-                synchronizable: false,
-                useDataProtectionKeyChain: true,
-              ),
-              wOptions: WindowsOptions(useBackwardCompatibility: false),
-            );
+    : _storage =
+          storage ??
+          const FlutterSecureStorage(
+            aOptions: AndroidOptions(
+              encryptedSharedPreferences: true,
+              resetOnError: false,
+              keyCipherAlgorithm:
+                  KeyCipherAlgorithm.RSA_ECB_OAEPwithSHA_256andMGF1Padding,
+              storageCipherAlgorithm: StorageCipherAlgorithm.AES_GCM_NoPadding,
+            ),
+            iOptions: IOSOptions(
+              accessibility: KeychainAccessibility.first_unlock_this_device,
+              synchronizable: false,
+            ),
+            mOptions: MacOsOptions(
+              accessibility: KeychainAccessibility.first_unlock_this_device,
+              synchronizable: false,
+              useDataProtectionKeyChain: true,
+            ),
+            wOptions: WindowsOptions(useBackwardCompatibility: false),
+          );
 
   static const _dek = 'sigilbox.dek.v1';
   static const _bio = 'sigilbox.bio.v1';

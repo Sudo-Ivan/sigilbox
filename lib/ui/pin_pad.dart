@@ -17,7 +17,20 @@ class PinPad extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const labels = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'ok', '0', 'del'];
+    const labels = [
+      '1',
+      '2',
+      '3',
+      '4',
+      '5',
+      '6',
+      '7',
+      '8',
+      '9',
+      'ok',
+      '0',
+      'del',
+    ];
     return GridView.count(
       crossAxisCount: 3,
       shrinkWrap: true,
@@ -65,14 +78,19 @@ class _Key extends StatelessWidget {
         onTap: onTap,
         child: Center(
           child: label == 'del'
-              ? Icon(Icons.backspace_outlined, color: enabled ? AppColors.paper : AppColors.mist)
+              ? Icon(
+                  Icons.backspace_outlined,
+                  color: enabled ? AppColors.paper : AppColors.mist,
+                )
               : Text(
                   label == 'ok' ? 'OK' : label,
                   style: TextStyle(
                     fontFamily: 'Inter',
                     fontSize: 20,
                     fontWeight: FontWeight.w600,
-                    color: primary ? AppColors.copperDeep : (enabled ? AppColors.paper : AppColors.mist),
+                    color: primary
+                        ? AppColors.copperDeep
+                        : (enabled ? AppColors.paper : AppColors.mist),
                   ),
                 ),
         ),

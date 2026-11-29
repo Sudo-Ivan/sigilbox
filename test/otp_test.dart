@@ -10,16 +10,45 @@ void main() {
   final secret = utf8.encode('12345678901234567890');
 
   test('totp matches rfc 6238 sha1 vectors', () {
-    expect(generateTotp(secret: secret, unixSeconds: 59, digits: 8), '94287082');
-    expect(generateTotp(secret: secret, unixSeconds: 1111111109, digits: 8), '07081804');
-    expect(generateTotp(secret: secret, unixSeconds: 1111111111, digits: 8), '14050471');
-    expect(generateTotp(secret: secret, unixSeconds: 1234567890, digits: 8), '89005924');
-    expect(generateTotp(secret: secret, unixSeconds: 2000000000, digits: 8), '69279037');
-    expect(generateTotp(secret: secret, unixSeconds: 20000000000, digits: 8), '65353130');
+    expect(
+      generateTotp(secret: secret, unixSeconds: 59, digits: 8),
+      '94287082',
+    );
+    expect(
+      generateTotp(secret: secret, unixSeconds: 1111111109, digits: 8),
+      '07081804',
+    );
+    expect(
+      generateTotp(secret: secret, unixSeconds: 1111111111, digits: 8),
+      '14050471',
+    );
+    expect(
+      generateTotp(secret: secret, unixSeconds: 1234567890, digits: 8),
+      '89005924',
+    );
+    expect(
+      generateTotp(secret: secret, unixSeconds: 2000000000, digits: 8),
+      '69279037',
+    );
+    expect(
+      generateTotp(secret: secret, unixSeconds: 20000000000, digits: 8),
+      '65353130',
+    );
   });
 
   test('hotp matches rfc 4226 vectors', () {
-    const expected = ['755224', '287082', '359152', '969429', '338314', '254676', '287922', '162583', '399871', '520489'];
+    const expected = [
+      '755224',
+      '287082',
+      '359152',
+      '969429',
+      '338314',
+      '254676',
+      '287922',
+      '162583',
+      '399871',
+      '520489',
+    ];
     for (var counter = 0; counter < expected.length; counter++) {
       expect(generateHotp(secret: secret, counter: counter), expected[counter]);
     }

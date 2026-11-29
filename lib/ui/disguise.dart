@@ -51,7 +51,11 @@ class _CalculatorViewState extends State<CalculatorView> {
 
   Future<void> _equals() async {
     final token = _shown;
-    final secret = widget.acceptSecret && _op == null && !_replace && RegExp(r'^\d{4,12}$').hasMatch(token);
+    final secret =
+        widget.acceptSecret &&
+        _op == null &&
+        !_replace &&
+        RegExp(r'^\d{4,12}$').hasMatch(token);
     if (secret) {
       final consumed = await widget.onSecret?.call(token) ?? false;
       if (consumed || !mounted) return;
@@ -112,7 +116,9 @@ class _CalculatorViewState extends State<CalculatorView> {
     }
     var text = value.toStringAsPrecision(10);
     if (text.contains('.')) {
-      text = text.replaceFirst(RegExp(r'0+$'), '').replaceFirst(RegExp(r'\.$'), '');
+      text = text
+          .replaceFirst(RegExp(r'0+$'), '')
+          .replaceFirst(RegExp(r'\.$'), '');
     }
     return text;
   }
@@ -142,12 +148,16 @@ class _CalculatorViewState extends State<CalculatorView> {
     final keys = [
       _CalcKey('C', _clear, muted: true),
       _CalcKey('⌫', _backspace, muted: true),
-      _CalcKey('%', () => setState(() {
-            final value = double.tryParse(_shown);
-            if (value == null) return;
-            _shown = _format(value / 100);
-            _replace = true;
-          }), muted: true),
+      _CalcKey(
+        '%',
+        () => setState(() {
+          final value = double.tryParse(_shown);
+          if (value == null) return;
+          _shown = _format(value / 100);
+          _replace = true;
+        }),
+        muted: true,
+      ),
       _CalcKey('/', () => _operator('/'), accent: true),
       _CalcKey('7', () => _digit('7')),
       _CalcKey('8', () => _digit('8')),
@@ -187,7 +197,11 @@ class _CalculatorViewState extends State<CalculatorView> {
                           _shown,
                           key: const Key('calc-display'),
                           maxLines: 1,
-                          style: const TextStyle(fontSize: 56, fontWeight: FontWeight.w500, color: Color(0xFF1C1C1E)),
+                          style: const TextStyle(
+                            fontSize: 56,
+                            fontWeight: FontWeight.w500,
+                            color: Color(0xFF1C1C1E),
+                          ),
                         ),
                       ),
                     ),
@@ -201,7 +215,9 @@ class _CalculatorViewState extends State<CalculatorView> {
                         mainAxisSpacing: 10,
                         crossAxisSpacing: 10,
                         childAspectRatio: aspect,
-                        children: [for (final key in keys) _CalcButton(data: key)],
+                        children: [
+                          for (final key in keys) _CalcButton(data: key),
+                        ],
                       ),
                     ),
                   ),
@@ -216,7 +232,12 @@ class _CalculatorViewState extends State<CalculatorView> {
 }
 
 class _CalcKey {
-  const _CalcKey(this.label, this.onTap, {this.accent = false, this.muted = false});
+  const _CalcKey(
+    this.label,
+    this.onTap, {
+    this.accent = false,
+    this.muted = false,
+  });
 
   final String label;
   final VoidCallback onTap;
@@ -234,8 +255,8 @@ class _CalcButton extends StatelessWidget {
     final color = data.accent
         ? const Color(0xFF3A7AFE)
         : data.muted
-            ? const Color(0xFFD8D8DE)
-            : Colors.white;
+        ? const Color(0xFFD8D8DE)
+        : Colors.white;
     return Material(
       color: color,
       borderRadius: BorderRadius.circular(18),
@@ -363,7 +384,13 @@ class _CalendarViewState extends State<CalendarView> {
                   for (final label in const ['S', 'M', 'T', 'W', 'T', 'F', 'S'])
                     Expanded(
                       child: Center(
-                        child: Text(label, style: const TextStyle(color: Color(0xFF6B7280), fontWeight: FontWeight.w600)),
+                        child: Text(
+                          label,
+                          style: const TextStyle(
+                            color: Color(0xFF6B7280),
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                       ),
                     ),
                 ],
@@ -372,13 +399,16 @@ class _CalendarViewState extends State<CalendarView> {
             GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 7),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 7,
+              ),
               itemCount: lead + days,
               itemBuilder: (context, index) {
                 if (index < lead) return const SizedBox.shrink();
                 final day = index - lead + 1;
                 final date = DateTime(_month.year, _month.month, day);
-                final selected = _selected != null &&
+                final selected =
+                    _selected != null &&
                     _selected!.year == date.year &&
                     _selected!.month == date.month &&
                     _selected!.day == date.day;
@@ -398,7 +428,12 @@ class _CalendarViewState extends State<CalendarView> {
                       ),
                       child: Text(
                         '$day',
-                        style: TextStyle(color: selected ? Colors.white : const Color(0xFF1F2933), fontWeight: FontWeight.w500),
+                        style: TextStyle(
+                          color: selected
+                              ? Colors.white
+                              : const Color(0xFF1F2933),
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ),
                   ),
@@ -410,7 +445,13 @@ class _CalendarViewState extends State<CalendarView> {
               padding: const EdgeInsets.all(20),
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: Text(_note, style: const TextStyle(color: Color(0xFF6B7280), fontSize: 16)),
+                child: Text(
+                  _note,
+                  style: const TextStyle(
+                    color: Color(0xFF6B7280),
+                    fontSize: 16,
+                  ),
+                ),
               ),
             ),
             Padding(
@@ -419,11 +460,15 @@ class _CalendarViewState extends State<CalendarView> {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   IconButton(
-                    onPressed: () => setState(() => _month = DateTime(_month.year, _month.month - 1)),
+                    onPressed: () => setState(
+                      () => _month = DateTime(_month.year, _month.month - 1),
+                    ),
                     icon: const Icon(Icons.chevron_left),
                   ),
                   IconButton(
-                    onPressed: () => setState(() => _month = DateTime(_month.year, _month.month + 1)),
+                    onPressed: () => setState(
+                      () => _month = DateTime(_month.year, _month.month + 1),
+                    ),
                     icon: const Icon(Icons.chevron_right),
                   ),
                 ],

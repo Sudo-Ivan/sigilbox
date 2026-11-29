@@ -35,9 +35,15 @@ class AppTheme {
         surfaceContainerHighest: AppColors.raised,
       ),
       textTheme: text.copyWith(
-        titleLarge: text.titleLarge?.copyWith(fontWeight: FontWeight.w700, letterSpacing: -0.4),
+        titleLarge: text.titleLarge?.copyWith(
+          fontWeight: FontWeight.w700,
+          letterSpacing: -0.4,
+        ),
         titleMedium: text.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-        bodyMedium: text.bodyMedium?.copyWith(color: AppColors.paperSoft, height: 1.45),
+        bodyMedium: text.bodyMedium?.copyWith(
+          color: AppColors.paperSoft,
+          height: 1.45,
+        ),
         bodySmall: text.bodySmall?.copyWith(color: AppColors.mist, height: 1.4),
       ),
       appBarTheme: const AppBarTheme(
@@ -85,9 +91,14 @@ class AppTheme {
         style: FilledButton.styleFrom(
           backgroundColor: AppColors.copper,
           foregroundColor: AppColors.copperDeep,
-          textStyle: const TextStyle(fontFamily: 'Inter', fontWeight: FontWeight.w600),
+          textStyle: const TextStyle(
+            fontFamily: 'Inter',
+            fontWeight: FontWeight.w600,
+          ),
           minimumSize: const Size.fromHeight(48),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -95,21 +106,32 @@ class AppTheme {
           foregroundColor: AppColors.paper,
           side: const BorderSide(color: AppColors.line),
           minimumSize: const Size.fromHeight(48),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
         ),
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: AppColors.hover,
-        contentTextStyle: const TextStyle(fontFamily: 'Inter', color: AppColors.paper),
+        contentTextStyle: const TextStyle(
+          fontFamily: 'Inter',
+          color: AppColors.paper,
+        ),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
-      dividerTheme: const DividerThemeData(color: AppColors.line, thickness: 1, space: 1),
+      dividerTheme: const DividerThemeData(
+        color: AppColors.line,
+        thickness: 1,
+        space: 1,
+      ),
       listTileTheme: const ListTileThemeData(
         iconColor: AppColors.mist,
         textColor: AppColors.paper,
       ),
-      progressIndicatorTheme: const ProgressIndicatorThemeData(color: AppColors.copper),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(
+        color: AppColors.copper,
+      ),
       dialogTheme: DialogThemeData(
         backgroundColor: AppColors.raised,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),

@@ -7,6 +7,36 @@ import 'package:sigilbox/ui/dialogs.dart';
 import 'package:sigilbox/ui/pin_pad.dart';
 import 'package:sigilbox/ui/root_screen.dart';
 
+class _IntroPage {
+  const _IntroPage({
+    required this.title,
+    required this.body,
+    required this.icon,
+  });
+
+  final String title;
+  final String body;
+  final IconData icon;
+}
+
+const _intro = <_IntroPage>[
+  _IntroPage(
+    title: 'Codes stay here',
+    body: 'Sigilbox generates TOTP, HOTP, and Steam Guard codes on this device. Nothing is uploaded.',
+    icon: Icons.phonelink_lock_outlined,
+  ),
+  _IntroPage(
+    title: 'Add an account your way',
+    body: 'Scan a QR code, paste an otpauth link, type a secret, or import a backup from another authenticator.',
+    icon: Icons.qr_code_2,
+  ),
+  _IntroPage(
+    title: 'The vault is sealed',
+    body: 'Secrets sit in an AES-256-GCM vault. A PIN or password wraps the key with Argon2id, and a YubiKey can be required as well. Android blocks screenshots, and copied codes can clear themselves.',
+    icon: Icons.enhanced_encryption_outlined,
+  ),
+];
+
 class SetupScreen extends StatefulWidget {
   const SetupScreen({super.key, this.restore = false});
 
@@ -19,17 +49,29 @@ class SetupScreen extends StatefulWidget {
 class _SetupScreenState extends State<SetupScreen> {
   final _password = TextEditingController();
   final _confirm = TextEditingController();
+  int _step = 0;
   String _factor = 'pin';
   String _pin = '';
   String? _firstPin;
   String? _error;
   List<Account> _pending = const [];
 
+  int get _introCount => widget.restore ? 0 : _intro.length;
+
+  bool get _locking => _step >= _introCount;
+
   @override
   void dispose() {
     _password.dispose();
     _confirm.dispose();
     super.dispose();
+  }
+
+  void _go(int step) {
+    setState(() {
+      _step = step;
+      _error = null;
+    });
   }
 
   Future<void> _submit({required bool skip}) async {
@@ -69,7 +111,11 @@ class _SetupScreenState extends State<SetupScreen> {
         factor = 'password';
       }
     }
-    final error = await controller.create(passphrase: passphrase, factor: factor, accounts: _pending);
+    final error = await controller.create(
+      passphrase: passphrase,
+      factor: factor,
+      accounts: _pending,
+    );
     if (!mounted) return;
     if (error != null) {
       setState(() => _error = error);
@@ -91,96 +137,220 @@ class _SetupScreenState extends State<SetupScreen> {
   @override
   Widget build(BuildContext context) {
     final controller = context.watch<VaultController>();
-    final pinMode = _factor == 'pin';
     return Scaffold(
       body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
-          children: [
-            const Center(child: BrandMark()),
-            const SizedBox(height: 18),
-            Text('Sigilbox', style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w700), textAlign: TextAlign.center),
-            const SizedBox(height: 8),
-            const Text(
-              'Codes stay on this device. A passphrase wraps the vault key with Argon2id.',
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 24),
-            SegmentedButton<String>(
-              segments: const [
-                ButtonSegment(value: 'pin', label: Text('PIN')),
-                ButtonSegment(value: 'password', label: Text('Password')),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
+          child: Column(
+            children: [
+              Expanded(child: _locking ? _lock(controller) : _story()),
+              if (!widget.restore) ...[
+                const SizedBox(height: 12),
+                _Dots(
+                  count: _introCount + 1,
+                  index: _step.clamp(0, _introCount),
+                ),
               ],
-              selected: {_factor},
-              onSelectionChanged: (value) => setState(() {
-                _factor = value.first;
-                _error = null;
-                _firstPin = null;
-                _pin = '';
-              }),
-            ),
-            const SizedBox(height: 20),
-            if (pinMode) ...[
-              Text(
-                _firstPin == null ? 'Choose a PIN' : 'Enter the PIN again',
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: AppColors.mist),
-              ),
-              const SizedBox(height: 16),
-              PinDots(length: _pin.length),
-              const SizedBox(height: 16),
-              PinPad(
-                enabled: !controller.busy,
-                onDigit: (digit) {
-                  if (_pin.length >= 12) return;
-                  setState(() => _pin += digit);
-                },
-                onBackspace: () {
-                  if (_pin.isEmpty) return;
-                  setState(() => _pin = _pin.substring(0, _pin.length - 1));
-                },
-                onSubmit: () => _submit(skip: false),
-              ),
-            ] else ...[
-              TextField(
-                controller: _password,
-                obscureText: true,
-                enableSuggestions: false,
-                autocorrect: false,
-                decoration: const InputDecoration(labelText: 'Password'),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: _confirm,
-                obscureText: true,
-                enableSuggestions: false,
-                autocorrect: false,
-                decoration: const InputDecoration(labelText: 'Confirm password'),
-                onSubmitted: (_) => _submit(skip: false),
-              ),
-              const SizedBox(height: 16),
-              FilledButton(
-                onPressed: controller.busy ? null : () => _submit(skip: false),
-                child: controller.busy
-                    ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2))
-                    : const Text('Create vault'),
-              ),
+              if (!_locking) ...[
+                const SizedBox(height: 16),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    onPressed: () => _go(_step + 1),
+                    child: const Text('Next'),
+                  ),
+                ),
+                TextButton(
+                  onPressed: () => _go(_introCount),
+                  child: const Text('Set a lock'),
+                ),
+              ],
             ],
-            if (_error != null) ...[
-              const SizedBox(height: 12),
-              Text(_error!, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.danger)),
-            ],
-            if (_pending.isNotEmpty) ...[
-              const SizedBox(height: 12),
-              Text('${_pending.length} accounts ready to import', textAlign: TextAlign.center, style: const TextStyle(color: AppColors.mist)),
-            ],
-            const SizedBox(height: 8),
-            TextButton(onPressed: controller.busy ? null : _import, child: const Text('Import a backup or export')),
-            if (!controller.webNeedsPassphrase)
-              TextButton(onPressed: controller.busy ? null : () => _submit(skip: true), child: const Text('Skip for now')),
-          ],
+          ),
         ),
       ),
+    );
+  }
+
+  Widget _story() {
+    final page = _intro[_step];
+    return ListView(
+      children: [
+        if (_step > 0)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton(
+              onPressed: () => _go(_step - 1),
+              child: const Text('Back'),
+            ),
+          )
+        else
+          const SizedBox(height: 48),
+        const SizedBox(height: 12),
+        const Center(child: BrandMark()),
+        const SizedBox(height: 28),
+        Icon(page.icon, size: 36, color: AppColors.copper),
+        const SizedBox(height: 16),
+        Text(
+          page.title,
+          style: Theme.of(context).textTheme.headlineMedium
+              ?.copyWith(fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 12),
+        Text(page.body),
+      ],
+    );
+  }
+
+  Widget _lock(VaultController controller) {
+    final pinMode = _factor == 'pin';
+    return ListView(
+      children: [
+        if (!widget.restore)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton(
+              onPressed: controller.busy ? null : () => _go(_introCount - 1),
+              child: const Text('Back'),
+            ),
+          )
+        else
+          const SizedBox(height: 28),
+        const Center(child: BrandMark()),
+        const SizedBox(height: 18),
+        Text(
+          widget.restore ? 'Start again' : 'Choose a lock',
+          style: Theme.of(context).textTheme.headlineMedium
+              ?.copyWith(fontWeight: FontWeight.w700),
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 8),
+        Text(
+          widget.restore
+              ? 'Import a backup or a seed file, then choose a new lock. This device no longer has a readable vault.'
+              : 'A PIN is 4 to 12 digits. A password is at least 8 characters. You can skip this on a phone or desktop. A browser vault always needs a passphrase.',
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 24),
+        SegmentedButton<String>(
+          segments: const [
+            ButtonSegment(value: 'pin', label: Text('PIN')),
+            ButtonSegment(value: 'password', label: Text('Password')),
+          ],
+          selected: {_factor},
+          onSelectionChanged: controller.busy
+              ? null
+              : (value) => setState(() {
+                  _factor = value.first;
+                  _error = null;
+                  _firstPin = null;
+                  _pin = '';
+                }),
+        ),
+        const SizedBox(height: 20),
+        if (pinMode) ...[
+          Text(
+            _firstPin == null ? 'Choose a PIN' : 'Enter the PIN again',
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: AppColors.mist),
+          ),
+          const SizedBox(height: 16),
+          PinDots(length: _pin.length),
+          const SizedBox(height: 16),
+          PinPad(
+            enabled: !controller.busy,
+            onDigit: (digit) {
+              if (_pin.length >= 12) return;
+              setState(() => _pin += digit);
+            },
+            onBackspace: () {
+              if (_pin.isEmpty) return;
+              setState(() => _pin = _pin.substring(0, _pin.length - 1));
+            },
+            onSubmit: () => _submit(skip: false),
+          ),
+        ] else ...[
+          TextField(
+            controller: _password,
+            obscureText: true,
+            enableSuggestions: false,
+            autocorrect: false,
+            decoration: const InputDecoration(labelText: 'Password'),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _confirm,
+            obscureText: true,
+            enableSuggestions: false,
+            autocorrect: false,
+            decoration: const InputDecoration(labelText: 'Confirm password'),
+            onSubmitted: (_) => _submit(skip: false),
+          ),
+          const SizedBox(height: 16),
+          FilledButton(
+            onPressed: controller.busy ? null : () => _submit(skip: false),
+            child: controller.busy
+                ? const SizedBox(
+                    width: 22,
+                    height: 22,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Text('Create vault'),
+          ),
+        ],
+        if (_error != null) ...[
+          const SizedBox(height: 12),
+          Text(
+            _error!,
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: AppColors.danger),
+          ),
+        ],
+        if (_pending.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          Text(
+            '${_pending.length} accounts ready to import',
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: AppColors.mist),
+          ),
+        ],
+        const SizedBox(height: 8),
+        TextButton(
+          onPressed: controller.busy ? null : _import,
+          child: const Text('Import a backup or export'),
+        ),
+        if (!controller.webNeedsPassphrase)
+          TextButton(
+            onPressed: controller.busy ? null : () => _submit(skip: true),
+            child: const Text('Skip for now'),
+          ),
+      ],
+    );
+  }
+}
+
+class _Dots extends StatelessWidget {
+  const _Dots({required this.count, required this.index});
+
+  final int count;
+  final int index;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        for (var i = 0; i < count; i++)
+          Container(
+            width: i == index ? 18 : 7,
+            height: 7,
+            margin: const EdgeInsets.symmetric(horizontal: 4),
+            decoration: BoxDecoration(
+              color: i == index ? AppColors.copper : AppColors.line,
+              borderRadius: BorderRadius.circular(8),
+            ),
+          ),
+      ],
     );
   }
 }

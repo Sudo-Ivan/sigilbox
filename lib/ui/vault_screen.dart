@@ -19,20 +19,31 @@ class VaultScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = context.watch<VaultController>();
     final items = controller.visible;
-    final canReorder = controller.settings.sort == SortMode.manual && controller.query.isEmpty && controller.groupFilter.isEmpty;
+    final canReorder =
+        controller.settings.sort == SortMode.manual &&
+        controller.query.isEmpty &&
+        controller.groupFilter.isEmpty;
     return Scaffold(
       appBar: AppBar(
         title: const Text('Sigilbox'),
-        leading: const Padding(padding: EdgeInsets.all(10), child: BrandMark(size: 32)),
+        leading: const Padding(
+          padding: EdgeInsets.all(10),
+          child: BrandMark(size: 32),
+        ),
         actions: [
           IconButton(
-            tooltip: controller.canLock ? 'Lock' : 'Lock is available after a PIN is set',
+            tooltip: controller.canLock
+                ? 'Lock'
+                : 'Lock is available after a PIN is set',
             onPressed: controller.canLock ? controller.lock : null,
             icon: const Icon(Icons.lock_outline),
           ),
           IconButton(
             tooltip: 'Settings',
-            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SettingsScreen())),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const SettingsScreen()),
+            ),
             icon: const Icon(Icons.settings_outlined),
           ),
         ],
@@ -88,24 +99,30 @@ class VaultScreen extends StatelessWidget {
             child: items.isEmpty
                 ? const _Empty()
                 : canReorder
-                    ? ReorderableListView.builder(
-                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
-                        itemCount: items.length,
-                        onReorderItem: controller.reorder,
-                        itemBuilder: (context, index) => _tile(context, controller, items[index]),
-                      )
-                    : ListView.builder(
-                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
-                        itemCount: items.length,
-                        itemBuilder: (context, index) => _tile(context, controller, items[index]),
-                      ),
+                ? ReorderableListView.builder(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+                    itemCount: items.length,
+                    onReorderItem: controller.reorder,
+                    itemBuilder: (context, index) =>
+                        _tile(context, controller, items[index]),
+                  )
+                : ListView.builder(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+                    itemCount: items.length,
+                    itemBuilder: (context, index) =>
+                        _tile(context, controller, items[index]),
+                  ),
           ),
         ],
       ),
     );
   }
 
-  Widget _tile(BuildContext context, VaultController controller, Account account) {
+  Widget _tile(
+    BuildContext context,
+    VaultController controller,
+    Account account,
+  ) {
     return Padding(
       key: ValueKey(account.id),
       padding: const EdgeInsets.only(bottom: 10),
@@ -149,11 +166,17 @@ class VaultScreen extends StatelessWidget {
     );
     if (choice == null || !context.mounted) return;
     if (choice == 'manual') {
-      await Navigator.push(context, MaterialPageRoute(builder: (_) => const AccountFormScreen()));
+      await Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => const AccountFormScreen()),
+      );
       return;
     }
     if (choice == 'scan') {
-      final raw = await Navigator.push<String>(context, MaterialPageRoute(builder: (_) => const ScanScreen()));
+      final raw = await Navigator.push<String>(
+        context,
+        MaterialPageRoute(builder: (_) => const ScanScreen()),
+      );
       if (raw == null || !context.mounted) return;
       final batch = await parsePasted(context, controller, raw);
       if (batch == null || !context.mounted) return;
@@ -161,7 +184,12 @@ class VaultScreen extends StatelessWidget {
       return;
     }
     if (choice == 'paste') {
-      final text = await promptText(context: context, title: 'Paste a link', label: 'otpauth link', obscure: false);
+      final text = await promptText(
+        context: context,
+        title: 'Paste a link',
+        label: 'otpauth link',
+        obscure: false,
+      );
       if (text == null || !context.mounted) return;
       final batch = await parsePasted(context, controller, text);
       if (batch == null || !context.mounted) return;
@@ -187,9 +215,16 @@ class _Empty extends StatelessWidget {
           children: [
             BrandMark(size: 84),
             SizedBox(height: 16),
-            Text('No accounts yet', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+            Text(
+              'No accounts yet',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+            ),
             SizedBox(height: 6),
-            Text('Add a TOTP, HOTP, or Steam Guard account.', textAlign: TextAlign.center, style: TextStyle(color: AppColors.mist)),
+            Text(
+              'Add a TOTP, HOTP, or Steam Guard account.',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: AppColors.mist),
+            ),
           ],
         ),
       ),
@@ -206,7 +241,8 @@ class AccountTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = context.watch<VaultController>();
     final code = controller.codeFor(account.id) ?? '';
-    final hidden = controller.settings.hideCodes && controller.revealedId != account.id;
+    final hidden =
+        controller.settings.hideCodes && controller.revealedId != account.id;
     final left = controller.secondsLeft(account);
     final progress = account.kind == OtpKind.hotp ? 1.0 : left / account.period;
     return RepaintBoundary(
@@ -226,8 +262,11 @@ class AccountTile extends StatelessWidget {
             await controller.copyCode(account.id);
             if (!context.mounted) return;
             final clear = controller.settings.clipboardDuration;
-            final detail = clear == null ? 'Copied' : 'Copied. Clipboard clears in ${clear.inSeconds} seconds';
-            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(detail)));
+            final detail = clear == null
+                ? 'Copied'
+                : 'Copied. Clipboard clears in ${clear.inSeconds} seconds';
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text(detail)));
           },
           onLongPress: () => _menu(context),
           child: Padding(
@@ -235,10 +274,15 @@ class AccountTile extends StatelessWidget {
             child: Row(
               children: [
                 CircleAvatar(
-                  backgroundColor: issuerColor(account.issuer.isEmpty ? account.name : account.issuer),
+                  backgroundColor: issuerColor(
+                    account.issuer.isEmpty ? account.name : account.issuer,
+                  ),
                   child: Text(
                     _letter(account),
-                    style: const TextStyle(color: AppColors.ink, fontWeight: FontWeight.w700),
+                    style: const TextStyle(
+                      color: AppColors.ink,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -246,9 +290,18 @@ class AccountTile extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(account.issuer.isEmpty ? account.name : account.issuer, style: const TextStyle(fontWeight: FontWeight.w600)),
+                      Text(
+                        account.issuer.isEmpty ? account.name : account.issuer,
+                        style: const TextStyle(fontWeight: FontWeight.w600),
+                      ),
                       if (account.name.isNotEmpty && account.issuer.isNotEmpty)
-                        Text(account.name, style: const TextStyle(color: AppColors.mist, fontSize: 13)),
+                        Text(
+                          account.name,
+                          style: const TextStyle(
+                            color: AppColors.mist,
+                            fontSize: 13,
+                          ),
+                        ),
                       const SizedBox(height: 6),
                       Text(
                         hidden ? '••••••' : formatCode(code),
@@ -259,6 +312,14 @@ class AccountTile extends StatelessWidget {
                           fontFeatures: [FontFeature.tabularFigures()],
                         ),
                       ),
+                      if (!hidden && account.kind != OtpKind.hotp && left <= 5)
+                        Text(
+                          'Next ${formatCode(codeForAccount(account, unixSeconds: DateTime.now().millisecondsSinceEpoch ~/ 1000 + account.period))}',
+                          style: const TextStyle(
+                            color: AppColors.mist,
+                            fontSize: 13,
+                          ),
+                        ),
                     ],
                   ),
                 ),
@@ -288,12 +349,20 @@ class AccountTile extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
+              leading: const Icon(Icons.push_pin_outlined),
+              title: Text(account.favorite ? 'Unpin' : 'Pin to top'),
+              onTap: () => Navigator.pop(context, 'pin'),
+            ),
+            ListTile(
               leading: const Icon(Icons.edit_outlined),
               title: const Text('Edit'),
               onTap: () => Navigator.pop(context, 'edit'),
             ),
             ListTile(
-              leading: const Icon(Icons.delete_outline, color: AppColors.danger),
+              leading: const Icon(
+                Icons.delete_outline,
+                color: AppColors.danger,
+              ),
               title: const Text('Delete'),
               onTap: () => Navigator.pop(context, 'delete'),
             ),
@@ -302,8 +371,19 @@ class AccountTile extends StatelessWidget {
       ),
     );
     if (choice == null || !context.mounted) return;
+    if (choice == 'pin') {
+      await controller.saveAccount(
+        account.copyWith(favorite: !account.favorite),
+      );
+      return;
+    }
     if (choice == 'edit') {
-      await Navigator.push(context, MaterialPageRoute(builder: (_) => AccountFormScreen(accountId: account.id)));
+      await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => AccountFormScreen(accountId: account.id),
+        ),
+      );
       return;
     }
     final yes = await showDialog<bool>(
@@ -312,8 +392,14 @@ class AccountTile extends StatelessWidget {
         title: const Text('Delete account'),
         content: const Text('This removes the secret from the vault.'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
-          TextButton(onPressed: () => Navigator.pop(context, true), child: const Text('Delete')),
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Delete'),
+          ),
         ],
       ),
     );

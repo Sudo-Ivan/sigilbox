@@ -21,7 +21,8 @@ String generateHotp({
   final mac = Hmac(_hash(algorithm), secret).convert(message).bytes;
   final offset = mac.last & 0x0f;
   if (offset + 4 > mac.length) throw StateError('bad hmac offset');
-  final binary = ((mac[offset] & 0x7f) << 24) |
+  final binary =
+      ((mac[offset] & 0x7f) << 24) |
       (mac[offset + 1] << 16) |
       (mac[offset + 2] << 8) |
       mac[offset + 3];
@@ -66,7 +67,8 @@ String generateSteam({
   final mac = Hmac(sha1, secret).convert(message).bytes;
   final offset = mac.last & 0x0f;
   if (offset + 4 > mac.length) throw StateError('bad hmac offset');
-  var full = ((mac[offset] & 0x7f) << 24) |
+  var full =
+      ((mac[offset] & 0x7f) << 24) |
       (mac[offset + 1] << 16) |
       (mac[offset + 2] << 8) |
       mac[offset + 3];
@@ -82,7 +84,11 @@ String codeForAccount(Account account, {required int unixSeconds}) {
   final secret = account.secretBytes;
   switch (account.kind) {
     case OtpKind.steam:
-      return generateSteam(secret: secret, unixSeconds: unixSeconds, period: account.period);
+      return generateSteam(
+        secret: secret,
+        unixSeconds: unixSeconds,
+        period: account.period,
+      );
     case OtpKind.hotp:
       return generateHotp(
         secret: secret,
@@ -117,7 +123,7 @@ String formatCode(String code) {
 }
 
 Hash _hash(OtpAlgorithm algorithm) => switch (algorithm) {
-      OtpAlgorithm.sha1 => sha1,
-      OtpAlgorithm.sha256 => sha256,
-      OtpAlgorithm.sha512 => sha512,
-    };
+  OtpAlgorithm.sha1 => sha1,
+  OtpAlgorithm.sha256 => sha256,
+  OtpAlgorithm.sha512 => sha512,
+};

@@ -38,7 +38,11 @@ class _LockScreenState extends State<LockScreen> {
 
   Future<void> _tryBiometric() async {
     final controller = context.read<VaultController>();
-    if (!controller.settings.biometric || !controller.biometricAvailable) return;
+    if (!controller.settings.biometric ||
+        !controller.biometricAvailable ||
+        controller.hasHardware) {
+      return;
+    }
     final result = await controller.unlockBiometric();
     if (!mounted || result == UnlockResult.ok) return;
     if (result == UnlockResult.failed && controller.factor == 'none') {
@@ -49,15 +53,23 @@ class _LockScreenState extends State<LockScreen> {
   Future<void> _submit() async {
     final controller = context.read<VaultController>();
     final secret = controller.factor == 'password' ? _password.text : _pin;
-    final result = await controller.unlock(secret);
+    var result = await controller.unlock(secret);
     if (!mounted) return;
+    if (result == UnlockResult.needsHardware) {
+      setState(() => _error = 'Hold the key on the phone or plug it in');
+      result = await controller.unlock(secret, touchHardware: true);
+      if (!mounted) return;
+    }
     if (result == UnlockResult.ok || result == UnlockResult.duress) return;
     setState(() {
       _pin = '';
       _password.clear();
-      _error = result == UnlockResult.throttled
-          ? 'Try again in ${controller.lockoutSeconds} seconds'
-          : 'Passphrase did not match';
+      _error = switch (result) {
+        UnlockResult.throttled =>
+          'Try again in ${controller.lockoutSeconds} seconds',
+        UnlockResult.hardwareUnread => 'Hardware key was not read',
+        _ => 'Passphrase did not match',
+      };
     });
   }
 
@@ -74,14 +86,18 @@ class _LockScreenState extends State<LockScreen> {
           children: [
             const Center(child: BrandMark()),
             const SizedBox(height: 18),
-            const Text('Sigilbox', textAlign: TextAlign.center, style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700)),
+            const Text(
+              'Sigilbox',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
+            ),
             const SizedBox(height: 8),
             Text(
               lockedOut
                   ? 'Try again in ${controller.lockoutSeconds} seconds'
                   : biometricOnly
-                      ? 'Use biometrics to unlock'
-                      : 'Enter your passphrase',
+                  ? 'Use biometrics to unlock'
+                  : 'Enter your passphrase',
               textAlign: TextAlign.center,
               style: const TextStyle(color: AppColors.mist),
             ),
@@ -117,16 +133,29 @@ class _LockScreenState extends State<LockScreen> {
               FilledButton(
                 onPressed: controller.busy || lockedOut ? null : _submit,
                 child: controller.busy
-                    ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2))
+                    ? const SizedBox(
+                        width: 22,
+                        height: 22,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
                     : const Text('Unlock'),
               ),
             ],
             if (_error != null) ...[
               const SizedBox(height: 12),
-              Text(_error!, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.danger)),
+              Text(
+                _error!,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: AppColors.danger),
+              ),
             ],
-            if (controller.settings.biometric && controller.biometricAvailable)
-              TextButton(onPressed: controller.busy ? null : _tryBiometric, child: const Text('Use biometrics')),
+            if (controller.settings.biometric &&
+                controller.biometricAvailable &&
+                !controller.hasHardware)
+              TextButton(
+                onPressed: controller.busy ? null : _tryBiometric,
+                child: const Text('Use biometrics'),
+              ),
           ],
         ),
       ),

@@ -4,7 +4,10 @@ import 'dart:typed_data';
 const base32Alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 
 Uint8List decodeBase32(String input) {
-  final cleaned = input.toUpperCase().replaceAll(RegExp(r'[\s-]'), '').replaceAll('=', '');
+  final cleaned = input
+      .toUpperCase()
+      .replaceAll(RegExp(r'[\s-]'), '')
+      .replaceAll('=', '');
   if (cleaned.isEmpty) throw const FormatException('empty secret');
   var buffer = 0;
   var bits = 0;
@@ -44,7 +47,9 @@ Uint8List decodeBase64Loose(String input) {
   var trimmed = input.trim();
   if (trimmed.isEmpty) throw const FormatException('empty secret');
   final remainder = trimmed.length % 4;
-  if (remainder != 0) trimmed = trimmed.padRight(trimmed.length + (4 - remainder), '=');
+  if (remainder != 0) {
+    trimmed = trimmed.padRight(trimmed.length + (4 - remainder), '=');
+  }
   try {
     return Uint8List.fromList(base64.decode(trimmed));
   } on FormatException {

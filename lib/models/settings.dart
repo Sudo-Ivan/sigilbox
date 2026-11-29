@@ -17,6 +17,7 @@ class AppSettings {
     required this.duressScreen,
     required this.duressWipe,
     required this.sort,
+    required this.keepAwake,
   });
 
   static const defaults = AppSettings(
@@ -29,6 +30,7 @@ class AppSettings {
     duressScreen: LauncherStyle.calculator,
     duressWipe: false,
     sort: SortMode.issuer,
+    keepAwake: false,
   );
 
   final bool blockScreenshots;
@@ -40,24 +42,25 @@ class AppSettings {
   final LauncherStyle duressScreen;
   final bool duressWipe;
   final SortMode sort;
+  final bool keepAwake;
 
   Duration? get clipboardDuration => switch (clipboard) {
-        ClipboardPolicy.off => null,
-        ClipboardPolicy.s15 => const Duration(seconds: 15),
-        ClipboardPolicy.s30 => const Duration(seconds: 30),
-        ClipboardPolicy.s60 => const Duration(seconds: 60),
-        ClipboardPolicy.m2 => const Duration(minutes: 2),
-        ClipboardPolicy.m5 => const Duration(minutes: 5),
-      };
+    ClipboardPolicy.off => null,
+    ClipboardPolicy.s15 => const Duration(seconds: 15),
+    ClipboardPolicy.s30 => const Duration(seconds: 30),
+    ClipboardPolicy.s60 => const Duration(seconds: 60),
+    ClipboardPolicy.m2 => const Duration(minutes: 2),
+    ClipboardPolicy.m5 => const Duration(minutes: 5),
+  };
 
   Duration? get autoLockDuration => switch (autoLock) {
-        AutoLock.immediate => Duration.zero,
-        AutoLock.s30 => const Duration(seconds: 30),
-        AutoLock.m1 => const Duration(minutes: 1),
-        AutoLock.m5 => const Duration(minutes: 5),
-        AutoLock.m15 => const Duration(minutes: 15),
-        AutoLock.never => null,
-      };
+    AutoLock.immediate => Duration.zero,
+    AutoLock.s30 => const Duration(seconds: 30),
+    AutoLock.m1 => const Duration(minutes: 1),
+    AutoLock.m5 => const Duration(minutes: 5),
+    AutoLock.m15 => const Duration(minutes: 15),
+    AutoLock.never => null,
+  };
 
   AppSettings copyWith({
     bool? blockScreenshots,
@@ -69,6 +72,7 @@ class AppSettings {
     LauncherStyle? duressScreen,
     bool? duressWipe,
     SortMode? sort,
+    bool? keepAwake,
   }) {
     return AppSettings(
       blockScreenshots: blockScreenshots ?? this.blockScreenshots,
@@ -80,36 +84,37 @@ class AppSettings {
       duressScreen: duressScreen ?? this.duressScreen,
       duressWipe: duressWipe ?? this.duressWipe,
       sort: sort ?? this.sort,
+      keepAwake: keepAwake ?? this.keepAwake,
     );
   }
 }
 
 String clipboardLabel(ClipboardPolicy value) => switch (value) {
-      ClipboardPolicy.off => 'Off',
-      ClipboardPolicy.s15 => '15 seconds',
-      ClipboardPolicy.s30 => '30 seconds',
-      ClipboardPolicy.s60 => '1 minute',
-      ClipboardPolicy.m2 => '2 minutes',
-      ClipboardPolicy.m5 => '5 minutes',
-    };
+  ClipboardPolicy.off => 'Off',
+  ClipboardPolicy.s15 => '15 seconds',
+  ClipboardPolicy.s30 => '30 seconds',
+  ClipboardPolicy.s60 => '1 minute',
+  ClipboardPolicy.m2 => '2 minutes',
+  ClipboardPolicy.m5 => '5 minutes',
+};
 
 String autoLockLabel(AutoLock value) => switch (value) {
-      AutoLock.immediate => 'Immediately',
-      AutoLock.s30 => '30 seconds',
-      AutoLock.m1 => '1 minute',
-      AutoLock.m5 => '5 minutes',
-      AutoLock.m15 => '15 minutes',
-      AutoLock.never => 'Never',
-    };
+  AutoLock.immediate => 'Immediately',
+  AutoLock.s30 => '30 seconds',
+  AutoLock.m1 => '1 minute',
+  AutoLock.m5 => '5 minutes',
+  AutoLock.m15 => '15 minutes',
+  AutoLock.never => 'Never',
+};
 
 String launcherLabel(LauncherStyle value) => switch (value) {
-      LauncherStyle.sigil => 'Sigilbox',
-      LauncherStyle.calculator => 'Calculator',
-      LauncherStyle.calendar => 'Calendar',
-    };
+  LauncherStyle.sigil => 'Sigilbox',
+  LauncherStyle.calculator => 'Calculator',
+  LauncherStyle.calendar => 'Calendar',
+};
 
 String sortLabel(SortMode value) => switch (value) {
-      SortMode.issuer => 'Issuer',
-      SortMode.name => 'Account name',
-      SortMode.manual => 'Manual',
-    };
+  SortMode.issuer => 'Issuer',
+  SortMode.name => 'Account name',
+  SortMode.manual => 'Manual',
+};

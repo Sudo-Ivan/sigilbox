@@ -25,6 +25,7 @@ class Account {
     required this.group,
     required this.sort,
     required this.note,
+    this.favorite = false,
     this.steamId,
     this.revocationCode,
   });
@@ -42,6 +43,7 @@ class Account {
   final String group;
   final int sort;
   final String note;
+  final bool favorite;
   final String? steamId;
   final String? revocationCode;
 
@@ -69,6 +71,7 @@ class Account {
     String? group,
     int? sort,
     String? note,
+    bool? favorite,
     String? steamId,
     String? revocationCode,
     bool clearSteamId = false,
@@ -88,8 +91,11 @@ class Account {
       group: group ?? this.group,
       sort: sort ?? this.sort,
       note: note ?? this.note,
+      favorite: favorite ?? this.favorite,
       steamId: clearSteamId ? null : (steamId ?? this.steamId),
-      revocationCode: clearRevocation ? null : (revocationCode ?? this.revocationCode),
+      revocationCode: clearRevocation
+          ? null
+          : (revocationCode ?? this.revocationCode),
     );
   }
 
@@ -108,6 +114,7 @@ class Account {
       'group': group,
       'sort': sort,
       'note': note,
+      if (favorite) 'favorite': true,
       if (steamId != null) 'steamId': steamId,
       if (revocationCode != null) 'revocationCode': revocationCode,
     };
@@ -128,6 +135,7 @@ class Account {
       group: _text(json['group']),
       sort: _int(json['sort'], 0),
       note: _text(json['note']),
+      favorite: json['favorite'] == true,
       steamId: _optional(json['steamId']),
       revocationCode: _optional(json['revocationCode']),
     );
@@ -161,10 +169,16 @@ String? validateDraft({
     return 'Digits must be 6, 7, or 8';
   }
   try {
-    final bytes = kind == OtpKind.steam ? decodeSteamSecret(secret) : decodeBase32(secret);
-    if (bytes.isEmpty || bytes.length > 128) return 'Secret length is not valid';
+    final bytes = kind == OtpKind.steam
+        ? decodeSteamSecret(secret)
+        : decodeBase32(secret);
+    if (bytes.isEmpty || bytes.length > 128) {
+      return 'Secret length is not valid';
+    }
   } on FormatException {
-    return kind == OtpKind.steam ? 'Secret must be base32 or base64' : 'Secret must be base32';
+    return kind == OtpKind.steam
+        ? 'Secret must be base32 or base64'
+        : 'Secret must be base32';
   }
   return null;
 }
@@ -182,6 +196,7 @@ Account normalizeDraft({
   required String group,
   required int sort,
   required String note,
+  bool favorite = false,
   String? steamId,
   String? revocationCode,
 }) {
@@ -203,6 +218,7 @@ Account normalizeDraft({
       group: group.trim(),
       sort: sort,
       note: note.trim(),
+      favorite: favorite,
       steamId: _blankToNull(steamId),
       revocationCode: _blankToNull(revocationCode),
     );
@@ -222,6 +238,7 @@ Account normalizeDraft({
     group: group.trim(),
     sort: sort,
     note: note.trim(),
+    favorite: favorite,
   );
 }
 

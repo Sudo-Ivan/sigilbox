@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:provider/provider.dart';
+import 'package:sigilbox/state/vault_controller.dart';
 import 'package:sigilbox/ui/disguise.dart';
+import 'package:sigilbox/ui/setup_screen.dart';
 
 void main() {
   testWidgets('calculator adds and a digit token can unlock', (tester) async {
@@ -36,8 +39,60 @@ void main() {
   });
 
   testWidgets('calendar shows the current month', (tester) async {
-    await tester.pumpWidget(const MaterialApp(home: CalendarView(acceptSecret: false)));
+    await tester.pumpWidget(
+      const MaterialApp(home: CalendarView(acceptSecret: false)),
+    );
     expect(find.byIcon(Icons.search), findsOneWidget);
     expect(find.text('No events', skipOffstage: false), findsOneWidget);
   });
+
+  testWidgets('onboarding walks to the lock step and can step back', (
+    tester,
+  ) async {
+    await tester.pumpWidget(_setupApp());
+    expect(find.text('Codes stay here'), findsOneWidget);
+
+    await tester.tap(find.text('Next'));
+    await tester.pump();
+    expect(find.text('Add an account your way'), findsOneWidget);
+
+    await tester.tap(find.text('Next'));
+    await tester.pump();
+    expect(find.text('The vault is sealed'), findsOneWidget);
+
+    await tester.tap(find.text('Next'));
+    await tester.pump();
+    expect(find.text('Choose a lock'), findsOneWidget);
+    expect(find.text('PIN'), findsOneWidget);
+
+    await tester.tap(find.text('Back'));
+    await tester.pump();
+    expect(find.text('The vault is sealed'), findsOneWidget);
+  });
+
+  testWidgets('set a lock skips the intro', (tester) async {
+    await tester.pumpWidget(_setupApp());
+    await tester.tap(find.text('Set a lock'));
+    await tester.pump();
+    expect(find.text('Choose a lock'), findsOneWidget);
+    expect(find.text('Codes stay here'), findsNothing);
+  });
+
+  testWidgets('restore opens on the lock step', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(800, 2200));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(_setupApp(restore: true));
+    expect(find.text('Start again'), findsOneWidget);
+    expect(find.text('Import a backup or export'), findsOneWidget);
+    expect(find.text('Skip for now'), findsOneWidget);
+    expect(find.text('Next'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+}
+
+Widget _setupApp({bool restore = false}) {
+  return ChangeNotifierProvider(
+    create: (_) => VaultController(),
+    child: MaterialApp(home: SetupScreen(restore: restore)),
+  );
 }

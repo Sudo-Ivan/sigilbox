@@ -15,17 +15,21 @@ class RootScreen extends StatelessWidget {
     final controller = context.watch<VaultController>();
     switch (controller.session) {
       case Session.loading:
-        return const Scaffold(
-          body: Center(child: CircularProgressIndicator()),
-        );
+        return const Scaffold(body: Center(child: CircularProgressIndicator()));
       case Session.setup:
         return const SetupScreen();
       case Session.locked:
         if (controller.settings.launcher == LauncherStyle.calculator) {
-          return CalculatorView(acceptSecret: true, onSecret: (secret) => _secret(controller, secret));
+          return CalculatorView(
+            acceptSecret: true,
+            onSecret: (secret) => _secret(controller, secret),
+          );
         }
         if (controller.settings.launcher == LauncherStyle.calendar) {
-          return CalendarView(acceptSecret: true, onSecret: (secret) => _secret(controller, secret));
+          return CalendarView(
+            acceptSecret: true,
+            onSecret: (secret) => _secret(controller, secret),
+          );
         }
         return const LockScreen();
       case Session.duress:
@@ -48,10 +52,18 @@ class RootScreen extends StatelessWidget {
                 children: [
                   const BrandMark(size: 72),
                   const SizedBox(height: 16),
-                  Text(controller.lastError ?? 'The vault could not be opened', textAlign: TextAlign.center),
+                  Text(
+                    controller.lastError ?? 'The vault could not be opened',
+                    textAlign: TextAlign.center,
+                  ),
                   const SizedBox(height: 16),
                   FilledButton(
-                    onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SetupScreen(restore: true))),
+                    onPressed: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const SetupScreen(restore: true),
+                      ),
+                    ),
                     child: const Text('Start over from a backup'),
                   ),
                 ],

@@ -33,4 +33,5 @@ class ClipboardGuard {
   }
 }
 
-bool clipboardStillHolds(String? current, String expected) => current == expected;
+bool clipboardStillHolds(String? current, String expected) =>
+    current == expected;

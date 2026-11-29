@@ -29,14 +29,18 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
   String? _error;
   String? _id;
   int _sort = 0;
+  bool _favorite = false;
 
   @override
   void initState() {
     super.initState();
-    final existing = widget.accountId == null ? null : context.read<VaultController>().accountById(widget.accountId!);
+    final existing = widget.accountId == null
+        ? null
+        : context.read<VaultController>().accountById(widget.accountId!);
     if (existing == null) return;
     _id = existing.id;
     _sort = existing.sort;
+    _favorite = existing.favorite;
     _issuer.text = existing.issuer;
     _name.text = existing.name;
     _secret.text = existing.secret;
@@ -92,6 +96,7 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
       group: _group.text,
       sort: _sort,
       note: _note.text,
+      favorite: _favorite,
       steamId: _steamId.text,
       revocationCode: _revocation.text,
     );
@@ -113,7 +118,10 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
             items: const [
               DropdownMenuItem(value: OtpKind.totp, child: Text('TOTP')),
               DropdownMenuItem(value: OtpKind.hotp, child: Text('HOTP')),
-              DropdownMenuItem(value: OtpKind.steam, child: Text('Steam Guard')),
+              DropdownMenuItem(
+                value: OtpKind.steam,
+                child: Text('Steam Guard'),
+              ),
             ],
             onChanged: (value) {
               if (value == null) return;
@@ -121,9 +129,16 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
             },
           ),
           const SizedBox(height: 12),
-          TextField(controller: _issuer, decoration: const InputDecoration(labelText: 'Issuer'), textCapitalization: TextCapitalization.words),
+          TextField(
+            controller: _issuer,
+            decoration: const InputDecoration(labelText: 'Issuer'),
+            textCapitalization: TextCapitalization.words,
+          ),
           const SizedBox(height: 12),
-          TextField(controller: _name, decoration: const InputDecoration(labelText: 'Account')),
+          TextField(
+            controller: _name,
+            decoration: const InputDecoration(labelText: 'Account'),
+          ),
           const SizedBox(height: 12),
           TextField(
             controller: _secret,
@@ -145,8 +160,14 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
               decoration: const InputDecoration(labelText: 'Algorithm'),
               items: const [
                 DropdownMenuItem(value: OtpAlgorithm.sha1, child: Text('SHA1')),
-                DropdownMenuItem(value: OtpAlgorithm.sha256, child: Text('SHA256')),
-                DropdownMenuItem(value: OtpAlgorithm.sha512, child: Text('SHA512')),
+                DropdownMenuItem(
+                  value: OtpAlgorithm.sha256,
+                  child: Text('SHA256'),
+                ),
+                DropdownMenuItem(
+                  value: OtpAlgorithm.sha512,
+                  child: Text('SHA512'),
+                ),
               ],
               onChanged: (value) {
                 if (value == null) return;
@@ -193,12 +214,22 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
             ),
             const SizedBox(height: 12),
           ],
-          TextField(controller: _group, decoration: const InputDecoration(labelText: 'Group')),
+          TextField(
+            controller: _group,
+            decoration: const InputDecoration(labelText: 'Group'),
+          ),
           const SizedBox(height: 12),
-          TextField(controller: _note, decoration: const InputDecoration(labelText: 'Note'), maxLines: 2),
+          TextField(
+            controller: _note,
+            decoration: const InputDecoration(labelText: 'Note'),
+            maxLines: 2,
+          ),
           if (steam) ...[
             const SizedBox(height: 12),
-            TextField(controller: _steamId, decoration: const InputDecoration(labelText: 'Steam ID')),
+            TextField(
+              controller: _steamId,
+              decoration: const InputDecoration(labelText: 'Steam ID'),
+            ),
             const SizedBox(height: 12),
             TextField(
               controller: _revocation,
@@ -210,7 +241,10 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
           ],
           if (_error != null) ...[
             const SizedBox(height: 12),
-            Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+            Text(
+              _error!,
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
           ],
           const SizedBox(height: 20),
           FilledButton(onPressed: _save, child: const Text('Save')),

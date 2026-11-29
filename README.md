@@ -1,15 +1,31 @@
 <p align="center">
-  <img src="assets/brand/wordmark.png" alt="Sigilbox" width="640">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/wordmark-dark.png">
+    <img src="assets/brand/wordmark-light.png" alt="Sigilbox" width="420">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://github.com/Sudo-Ivan/sigilbox">
+    <img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="60">
+  </a>
 </p>
 
 Sigilbox is an offline authenticator for phones, desktops, and the browser. It keeps TOTP, HOTP, and Steam Guard codes on the device.
+
+> [!WARNING]
+> Sigilbox is personal software. It is built using LLMs with human direction and supervision. Use it at your own risk.
+> Linting, static analysis, dynamic analysis, and tests are used to check the app. They are not an independent security review.
 
 ## Features
 
 - TOTP codes with SHA-1, SHA-256, or SHA-512, 6 to 8 digits, and a 15, 30, or 60 second period
 - HOTP codes with a counter you advance after a site consumes one
 - Steam Guard codes using the same alphabet and vectors as [steam-guard-cli](https://github.com/Sudo-Ivan/steam-guard-cli)
-- Optional PIN or password, biometric unlock, and auto lock
+- A short setup before the first vault, then an optional PIN or password, biometric unlock, and auto lock
+- A YubiKey HMAC-SHA1 slot as a second factor, over USB on Linux and Android or NFC on Android and iOS
+- Pin accounts to the top, and show the next code during the last five seconds
+- Optional keep screen awake while Sigilbox is open
 - Encrypted backups and a separate seed export
 - Imports for otpauth links, Google Authenticator migration links, unencrypted Aegis JSON, 2FAS services, Bitwarden items, and Steam maFiles
 - Screenshot blocking on Android, a cover in the app switcher, and optional clipboard clearing
@@ -20,7 +36,9 @@ Sigilbox is an offline authenticator for phones, desktops, and the browser. It k
 
 Account secrets live in a vault sealed with AES-256-GCM. The data key is random. When you set a PIN or password, Argon2id wraps that key using 19 MiB of memory, 2 iterations, and parallelism 1. The operating system secure store holds the raw key only when you skip a passphrase, or when biometric unlock is on.
 
-A browser vault always needs a passphrase. Browsers do not offer a hardware keystore, so only the wrapped vault stays in local storage.
+A browser vault always needs a passphrase. Browsers do not offer a hardware keystore, so only the wrapped vault stays in local storage. A hardware key cannot be enrolled in the browser.
+
+When a hardware key is enrolled, the PIN or password is not enough on its own. Unlock also needs a fresh HMAC-SHA1 from slot 2, over USB or NFC. That response is mixed into the wrap key and is not stored. Biometric unlock is turned off while a hardware key is enrolled, because a stored data key would skip the key. The duress PIN still uses only the passphrase, so it works without the key. macOS, Windows, and the browser do not read the key.
 
 Android turns on `FLAG_SECURE` by default, refuses auto backup, and ships the release build through R8. The release manifest does not request network access. The camera permission is used only while a QR scan is open.
 
@@ -35,6 +53,14 @@ There is no forgotten-passphrase recovery. Keep an encrypted backup, and its pas
 An encrypted backup starts with the ASCII magic `SGX1`, a header length, a JSON header, a 12 byte nonce, and AES-256-GCM ciphertext. The header records the Argon2id parameters, the salt, and the wrapped data key. The on-device vault uses the same container. A backup always asks for a passphrase of at least 8 characters, which can differ from the daily PIN.
 
 A seed export is JSON with `"kind": "sigilbox-seeds"`. It is not encrypted.
+
+## Packages
+
+Android release builds are arm64 APKs. iOS release builds are unsigned `.ipa` archives produced with `flutter build ios --release --no-codesign`. A signed store build needs an Apple signing identity that is not in this repository.
+
+Linux releases include an AppImage that uses the upstream FUSE 3 type 2 runtime, and a Flatpak. Build them locally with `sh tool/package_appimage.sh` and `sh tool/package_flatpak.sh` after the Linux bundle exists.
+
+Each GitHub release lists file SHA-256 sums and the Android signing certificate SHA-256. Obtainium and App Verifier use that certificate to check an update. The certificate is the upload key when `android/key.properties` is present, and the debug key otherwise. A CycloneDX SBOM, an OpenVEX document from the OSV API, and GitHub build provenance and SBOM attestations are attached to the tag.
 
 ## Build
 

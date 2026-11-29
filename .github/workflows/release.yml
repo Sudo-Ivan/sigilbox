@@ -1,0 +1,152 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.tool_cache }}/flutter-sdk
+          key: flutter-stable-${{ runner.os }}
+      - run: tool/ci_flutter.sh
+      - name: Optional upload key
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+            printf '%s\n' \
+              "storePassword=$ANDROID_KEYSTORE_PASSWORD" \
+              "keyPassword=$ANDROID_KEY_PASSWORD" \
+              "keyAlias=$ANDROID_KEY_ALIAS" \
+              "storeFile=$RUNNER_TEMP/upload.jks" > android/key.properties
+          fi
+      - run: flutter pub get
+      - run: flutter build apk --release --target-platform android-arm64
+      - name: Signing certificate
+        run: |
+          mkdir -p dist
+          python3 tool/cert_sha.py build/app/outputs/flutter-apk/app-release.apk > dist/signing-cert.txt
+      - name: MobSF static scan
+        run: tool/mobsf_scan.sh build/app/outputs/flutter-apk/app-release.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: |
+            build/app/outputs/flutter-apk/app-release.apk
+            dist/mobsf-report.json
+            dist/signing-cert.txt
+
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.tool_cache }}/flutter-sdk
+          key: flutter-stable-${{ runner.os }}
+      - run: tool/ci_flutter.sh
+      - run: flutter pub get
+      - run: flutter build ios --release --no-codesign
+      - name: Unsigned IPA
+        run: |
+          mkdir -p dist/Payload
+          cp -a build/ios/iphoneos/Runner.app dist/Payload/
+          (cd dist && zip -r Sigilbox-unsigned.ipa Payload)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios
+          path: dist/Sigilbox-unsigned.ipa
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.tool_cache }}/flutter-sdk
+          key: flutter-stable-${{ runner.os }}
+      - name: Linux packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev curl
+          . tool/ci_flutter.sh
+          flutter pub get
+          flutter build linux --release
+          sh tool/package_appimage.sh
+      - name: Flatpak
+        run: |
+          sudo apt-get install -y flatpak
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user -y flathub org.freedesktop.Platform//24.08 org.freedesktop.Sdk//24.08
+          sh tool/package_flatpak.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: |
+            dist/Sigilbox-x86_64.AppImage
+            dist/Sigilbox.flatpak
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [android, ios, linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist/incoming
+      - name: Collect artifacts
+        run: |
+          mkdir -p dist/out
+          find dist/incoming -type f \( -name '*.apk' -o -name '*.ipa' -o -name '*.AppImage' -o -name '*.flatpak' -o -name 'mobsf-report.json' -o -name 'signing-cert.txt' \) -exec cp {} dist/out/ \;
+          python3 tool/sbom.py
+          python3 tool/osv_scan.py
+          cp dist/sigilbox.cdx.json dist/sigilbox.openvex.json dist/out/
+          python3 tool/checksums.py dist/out > dist/notes-sums.md
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            dist/out/*.apk
+            dist/out/*.ipa
+            dist/out/*.AppImage
+            dist/out/*.flatpak
+      - uses: actions/attest-sbom@v2
+        with:
+          subject-path: |
+            dist/out/*.apk
+            dist/out/*.ipa
+            dist/out/*.AppImage
+            dist/out/*.flatpak
+          sbom-path: dist/out/sigilbox.cdx.json
+      - name: Release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=${GITHUB_REF_NAME}
+          previous=$(git describe --tags --abbrev=0 "${tag}^" 2>/dev/null || true)
+          python3 tool/release_notes.py "$previous" > dist/notes.md
+          printf '\n' >> dist/notes.md
+          cat dist/notes-sums.md >> dist/notes.md
+          gh release create "$tag" dist/out/* --title "$tag" --notes-file dist/notes.md || gh release upload "$tag" dist/out/* --clobber

@@ -27,9 +27,13 @@ Future<ImportBatch> parseImport(Uint8List bytes, {String? password}) async {
     throw const ImportException('That file is too large');
   }
   if (looksLikeVault(bytes)) {
-    if (password == null || password.isEmpty) throw const BackupPasswordRequired();
+    if (password == null || password.isEmpty) {
+      throw const BackupPasswordRequired();
+    }
     final opened = await openWithPassphrase(bytes, password);
-    if (opened is! OpenOk) throw const ImportException('Could not open that backup');
+    if (opened is! OpenOk) {
+      throw const ImportException('Could not open that backup');
+    }
     try {
       return _accountsFromPayload(opened.payload);
     } finally {
@@ -37,7 +41,10 @@ Future<ImportBatch> parseImport(Uint8List bytes, {String? password}) async {
       wipeBytes(opened.payload);
     }
   }
-  final text = utf8.decode(bytes, allowMalformed: true).replaceFirst('\uFEFF', '').trim();
+  final text = utf8
+      .decode(bytes, allowMalformed: true)
+      .replaceFirst('\uFEFF', '')
+      .trim();
   if (text.isEmpty) throw const ImportException('That file is empty');
   if (text.startsWith('{') || text.startsWith('[')) {
     final decoded = jsonDecode(text);
@@ -55,8 +62,13 @@ ImportBatch _accountsFromPayload(Uint8List payload) {
 ImportBatch _fromText(String text) {
   final accounts = <Account>[];
   final notes = <String>[];
-  final matches = RegExp(r'otpauth(?:-migration)?://\S+', caseSensitive: false).allMatches(text);
-  if (matches.isEmpty) throw const ImportException('No account links were found');
+  final matches = RegExp(
+    r'otpauth(?:-migration)?://\S+',
+    caseSensitive: false,
+  ).allMatches(text);
+  if (matches.isEmpty) {
+    throw const ImportException('No account links were found');
+  }
   for (final match in matches) {
     try {
       accounts.addAll(_fromUri(match.group(0)!));
@@ -66,7 +78,9 @@ ImportBatch _fromText(String text) {
       notes.add('Skipped a link that could not be read');
     }
   }
-  if (accounts.isEmpty) throw const ImportException('No account links were found');
+  if (accounts.isEmpty) {
+    throw const ImportException('No account links were found');
+  }
   return ImportBatch(accounts, notes);
 }
 
@@ -74,7 +88,9 @@ ImportBatch _fromJson(Object? decoded) {
   if (decoded is List) {
     final accounts = <Account>[];
     for (final item in decoded) {
-      if (item is Map) accounts.addAll(_fromMap(Map<String, Object?>.from(item)));
+      if (item is Map) {
+        accounts.addAll(_fromMap(Map<String, Object?>.from(item)));
+      }
     }
     if (accounts.isEmpty) throw const ImportException('No accounts were found');
     return ImportBatch(accounts, const []);
@@ -82,7 +98,9 @@ ImportBatch _fromJson(Object? decoded) {
   if (decoded is Map) {
     final map = Map<String, Object?>.from(decoded);
     if (map['db'] is String) {
-      throw const ImportException('This Aegis file is encrypted. Export an unencrypted JSON from Aegis first');
+      throw const ImportException(
+        'This Aegis file is encrypted. Export an unencrypted JSON from Aegis first',
+      );
     }
     final accounts = _fromMap(map);
     if (accounts.isEmpty) throw const ImportException('No accounts were found');
@@ -99,7 +117,9 @@ List<Account> _fromMap(Map<String, Object?> map) {
   if (db is Map && db['entries'] is List) return _aegis(db['entries'] as List);
   if (map['services'] is List) return _twoFas(map['services'] as List);
   if (map['items'] is List) return _bitwarden(map['items'] as List);
-  if (map['shared_secret'] != null && map['account_name'] != null) return [_maFile(map)];
+  if (map['shared_secret'] != null && map['account_name'] != null) {
+    return [_maFile(map)];
+  }
   if (map['entries'] is List) return _aegis(map['entries'] as List);
   if (map['accounts'] is List) return _accountList(map['accounts'] as List);
   if (map['secret'] != null || map['otpauth'] != null) {
@@ -114,7 +134,9 @@ List<Account> _accountList(List<dynamic> raw) {
   for (final item in raw) {
     if (item is! Map) continue;
     final map = Map<String, Object?>.from(item);
-    if (map['kind'] != null && map['secret'] != null && map['encoding'] != null) {
+    if (map['kind'] != null &&
+        map['secret'] != null &&
+        map['encoding'] != null) {
       accounts.add(Account.fromJson(map));
       continue;
     }
@@ -136,8 +158,8 @@ List<Account> _aegis(List<dynamic> entries) {
     final kind = type == 'hotp'
         ? OtpKind.hotp
         : type == 'steam'
-            ? OtpKind.steam
-            : OtpKind.totp;
+        ? OtpKind.steam
+        : OtpKind.totp;
     accounts.add(
       normalizeDraft(
         issuer: map['issuer']?.toString() ?? '',
@@ -232,7 +254,9 @@ Account _maFile(Map<String, Object?> map) {
     group: '',
     sort: 0,
     note: '',
-    steamId: _steamId(map['steamid']) ?? (session is Map ? _steamId(session['SteamID']) : null),
+    steamId:
+        _steamId(map['steamid']) ??
+        (session is Map ? _steamId(session['SteamID']) : null),
     revocationCode: map['revocation_code']?.toString(),
   );
 }
@@ -245,12 +269,15 @@ Account? _looseAccount(Map<String, Object?> map) {
   }
   final secret = map['secret']?.toString() ?? '';
   if (secret.isEmpty) return null;
-  final type = map['type']?.toString().toLowerCase() ?? map['kind']?.toString().toLowerCase() ?? 'totp';
+  final type =
+      map['type']?.toString().toLowerCase() ??
+      map['kind']?.toString().toLowerCase() ??
+      'totp';
   final kind = type == 'hotp'
       ? OtpKind.hotp
       : type == 'steam'
-          ? OtpKind.steam
-          : OtpKind.totp;
+      ? OtpKind.steam
+      : OtpKind.totp;
   return normalizeDraft(
     issuer: map['issuer']?.toString() ?? '',
     name: map['name']?.toString() ?? map['account']?.toString() ?? '',
@@ -279,21 +306,25 @@ List<Account> _fromUri(String raw) {
   final secret = uri.queryParameters['secret'] ?? '';
   if (secret.isEmpty) throw const ImportException('Link has no secret');
   final host = uri.host.toLowerCase();
-  final label = Uri.decodeComponent(uri.path.startsWith('/') ? uri.path.substring(1) : uri.path);
+  final label = Uri.decodeComponent(
+    uri.path.startsWith('/') ? uri.path.substring(1) : uri.path,
+  );
   final parts = label.split(':');
   final pathIssuer = parts.length > 1 ? parts.first : '';
   final pathName = parts.length > 1 ? parts.sublist(1).join(':') : parts.first;
   final issuer = uri.queryParameters['issuer'] ?? pathIssuer;
   final encoder = uri.queryParameters['encoder']?.toLowerCase();
   final explicitDigits = uri.queryParameters['digits'];
-  final steam = host == 'steam' ||
+  final steam =
+      host == 'steam' ||
       encoder == 'steam' ||
-      (issuer.toLowerCase() == 'steam' && (explicitDigits == null || explicitDigits == '5'));
+      (issuer.toLowerCase() == 'steam' &&
+          (explicitDigits == null || explicitDigits == '5'));
   final kind = host == 'hotp'
       ? OtpKind.hotp
       : steam
-          ? OtpKind.steam
-          : OtpKind.totp;
+      ? OtpKind.steam
+      : OtpKind.totp;
   return [
     normalizeDraft(
       issuer: issuer,
@@ -301,8 +332,12 @@ List<Account> _fromUri(String raw) {
       secret: secret,
       kind: kind,
       algorithm: _algo(uri.queryParameters['algorithm']),
-      digits: kind == OtpKind.steam ? 5 : _asInt(uri.queryParameters['digits'], 6),
-      period: kind == OtpKind.steam ? 30 : _asInt(uri.queryParameters['period'], 30),
+      digits: kind == OtpKind.steam
+          ? 5
+          : _asInt(uri.queryParameters['digits'], 6),
+      period: kind == OtpKind.steam
+          ? 30
+          : _asInt(uri.queryParameters['period'], 30),
       counter: _asInt(uri.queryParameters['counter'], 0),
       group: '',
       sort: 0,
@@ -324,7 +359,9 @@ List<Account> _migration(Uint8List data) {
       reader.skip(wire);
     }
   }
-  if (accounts.isEmpty) throw const ImportException('Migration link had no accounts');
+  if (accounts.isEmpty) {
+    throw const ImportException('Migration link had no accounts');
+  }
   return accounts;
 }
 
@@ -429,7 +466,9 @@ class _Proto {
 
   Uint8List bytes() {
     final length = varint();
-    if (length < 0 || index + length > data.length) throw const FormatException('bad length');
+    if (length < 0 || index + length > data.length) {
+      throw const FormatException('bad length');
+    }
     final out = Uint8List.sublistView(data, index, index + length);
     index += length;
     return Uint8List.fromList(out);
@@ -455,8 +494,11 @@ class _Proto {
 String otpauthUri(Account account) {
   final kind = account.kind == OtpKind.hotp ? 'hotp' : 'totp';
   final labelName = account.name.isEmpty ? account.issuer : account.name;
-  final label = account.issuer.isEmpty ? labelName : '${account.issuer}:$labelName';
-  final secret = account.kind == OtpKind.steam || account.encoding == SecretEncoding.base64
+  final label = account.issuer.isEmpty
+      ? labelName
+      : '${account.issuer}:$labelName';
+  final secret =
+      account.kind == OtpKind.steam || account.encoding == SecretEncoding.base64
       ? encodeBase32(account.secretBytes)
       : account.secret;
   final query = <String, String>{

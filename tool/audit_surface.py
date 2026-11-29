@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Fail when a platform manifest asks for more access than Sigilbox uses."""
+
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+ANDROID = ROOT / "android/app/src/main/AndroidManifest.xml"
+IOS = ROOT / "ios/Runner/Info.plist"
+
+ALLOWED_ANDROID = {
+    "android.permission.CAMERA",
+    "android.permission.USE_BIOMETRIC",
+    "android.permission.VIBRATE",
+    "android.permission.NFC",
+}
+BANNED_ANDROID = {
+    "android.permission.INTERNET",
+    "android.permission.READ_EXTERNAL_STORAGE",
+    "android.permission.WRITE_EXTERNAL_STORAGE",
+    "android.permission.ACCESS_FINE_LOCATION",
+    "android.permission.ACCESS_COARSE_LOCATION",
+    "android.permission.READ_CONTACTS",
+    "android.permission.RECORD_AUDIO",
+    "android.permission.READ_SMS",
+    "android.permission.RECEIVE_SMS",
+}
+IOS_KEYS = {
+    "NSCameraUsageDescription",
+    "NSFaceIDUsageDescription",
+    "NFCReaderUsageDescription",
+}
+
+
+def permissions(text: str) -> set[str]:
+    found = set()
+    for line in text.splitlines():
+        if "uses-permission" not in line or "android:name=" not in line:
+            continue
+        found.add(line.split('android:name="', 1)[1].split('"', 1)[0])
+    return found
+
+
+def main() -> int:
+    android = ANDROID.read_text()
+    found = permissions(android)
+    extra = found - ALLOWED_ANDROID
+    banned = found & BANNED_ANDROID
+    if extra or banned:
+        print("Android permissions are outside the allow list:", sorted(extra | banned))
+        return 1
+    if 'android:allowBackup="true"' in android or "usesCleartextTraffic=\"true\"" in android:
+        print("Android backup or cleartext traffic is enabled")
+        return 1
+    ios = IOS.read_text()
+    for key in IOS_KEYS:
+        if f"<key>{key}</key>" not in ios:
+            print(f"iOS is missing {key}")
+            return 1
+    print("permission surface matches the allow list")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

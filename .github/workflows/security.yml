@@ -1,0 +1,37 @@
+name: security
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  surface:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tool/audit_surface.py
+      - run: python3 tool/osv_scan.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: openvex
+          path: dist/sigilbox.openvex.json
+
+  mobsf:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.tool_cache }}/flutter-sdk
+          key: flutter-stable-${{ runner.os }}
+      - run: tool/ci_flutter.sh
+      - run: flutter pub get
+      - run: flutter build apk --release --target-platform android-arm64
+      - name: MobSF static scan
+        run: tool/mobsf_scan.sh build/app/outputs/flutter-apk/app-release.apk

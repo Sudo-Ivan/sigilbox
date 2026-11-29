@@ -23,7 +23,14 @@ def font(size: int, bold: bool = True) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(str(path), size)
 
 
-def draw_mark(canvas: Image.Image, cx: int, cy: int, scale: float, hole: tuple[int, int, int, int]) -> None:
+def draw_mark(
+    canvas: Image.Image,
+    cx: int,
+    cy: int,
+    scale: float,
+    hole: tuple[int, int, int, int],
+    key: tuple[int, int, int, int] = PAPER,
+) -> None:
     draw = ImageDraw.Draw(canvas)
 
     def ring(radius: int, width: int, color: tuple[int, int, int, int]) -> None:
@@ -45,7 +52,7 @@ def draw_mark(canvas: Image.Image, cx: int, cy: int, scale: float, hole: tuple[i
     head_y = cy - int(36 * scale)
     draw.ellipse(
         (cx - head_r, head_y - head_r, cx + head_r, head_y + head_r),
-        fill=PAPER,
+        fill=key,
     )
     inner = int(24 * scale)
     draw.ellipse(
@@ -63,7 +70,7 @@ def draw_mark(canvas: Image.Image, cx: int, cy: int, scale: float, hole: tuple[i
             (cx + flare, bottom),
             (cx - flare, bottom),
         ],
-        fill=PAPER,
+        fill=key,
     )
 
 
@@ -79,13 +86,34 @@ def sigil_foreground(size: int) -> Image.Image:
     return image
 
 
-def wordmark(width: int = 1600, height: int = 480) -> Image.Image:
-    image = Image.new("RGBA", (width, height), INK)
-    mark = sigil_plate(360)
-    image.alpha_composite(mark, (64, 60))
+def wordmark(dark: bool) -> Image.Image:
+    title = "Sigilbox"
+    subtitle = "Offline authenticator"
+    title_font = font(96)
+    sub_font = font(30, bold=False)
+    probe = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
+    title_box = probe.textbbox((0, 0), title, font=title_font)
+    sub_box = probe.textbbox((0, 0), subtitle, font=sub_font)
+    text_w = max(title_box[2] - title_box[0], sub_box[2] - sub_box[0])
+    text_h = (title_box[3] - title_box[1]) + 12 + (sub_box[3] - sub_box[1])
+    mark_size = 232
+    gap = 32
+    pad = 12
+    width = pad * 2 + mark_size + gap + text_w
+    height = pad * 2 + max(mark_size, text_h)
+    image = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    mark = Image.new("RGBA", (mark_size, mark_size), (0, 0, 0, 0))
+    key = PAPER if dark else INK
+    draw_mark(mark, mark_size // 2, mark_size // 2, mark_size / 1024, (0, 0, 0, 0), key)
+    mark_y = (height - mark_size) // 2
+    image.alpha_composite(mark, (pad, mark_y))
     draw = ImageDraw.Draw(image)
-    draw.text((480, 150), "Sigilbox", font=font(120), fill=PAPER)
-    draw.text((484, 290), "Offline authenticator", font=font(36, bold=False), fill=MIST)
+    x = pad + mark_size + gap
+    y = (height - text_h) // 2 - title_box[1]
+    title_color = PAPER if dark else INK
+    sub_color = (196, 196, 204, 255) if dark else (90, 90, 98, 255)
+    draw.text((x, y), title, font=title_font, fill=title_color)
+    draw.text((x, y + (title_box[3] - title_box[1]) + 12), subtitle, font=sub_font, fill=sub_color)
     return image
 
 
@@ -195,7 +223,8 @@ def main() -> None:
     plate.save(ICON / "icon-1024.png")
     foreground.save(ICON / "fg-1024.png")
     plate.resize((512, 512), Image.Resampling.LANCZOS).save(BRAND / "mark.png")
-    wordmark().save(BRAND / "wordmark.png")
+    wordmark(dark=False).save(BRAND / "wordmark-light.png")
+    wordmark(dark=True).save(BRAND / "wordmark-dark.png")
     calculator_icon(1024).save(ICON / "calc-1024.png")
     calendar_icon(1024).save(ICON / "cal-1024.png")
     save_mipmaps("ic_launcher_calc", calculator_icon)

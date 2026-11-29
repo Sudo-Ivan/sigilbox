@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>dev.quad4.sigilbox</id>
+  <name>Sigilbox</name>
+  <summary>Offline authenticator for TOTP, HOTP, and Steam Guard codes</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <developer id="dev.quad4">
+    <name>Quad4</name>
+  </developer>
+  <url type="homepage">https://github.com/Sudo-Ivan/sigilbox</url>
+  <description>
+    <p>Sigilbox keeps one time codes on the device. The vault is encrypted and the app does not need a network connection to show a code.</p>
+  </description>
+  <launchable type="desktop-id">dev.quad4.sigilbox.desktop</launchable>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.2.0" date="2026-11-29"/>
+  </releases>
+</component>

@@ -12,6 +12,8 @@
 	<string>Sigilbox uses the camera to read account QR codes.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Sigilbox uses Face ID to unlock your vault.</string>
+	<key>NFCReaderUsageDescription</key>
+	<string>Sigilbox uses NFC to read a hardware key when you unlock the vault.</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

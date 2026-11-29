@@ -10,7 +10,9 @@ class ScanScreen extends StatefulWidget {
 }
 
 class _ScanScreenState extends State<ScanScreen> {
-  final _scanner = MobileScannerController(detectionSpeed: DetectionSpeed.noDuplicates);
+  final _scanner = MobileScannerController(
+    detectionSpeed: DetectionSpeed.noDuplicates,
+  );
   bool _handled = false;
 
   @override
@@ -47,7 +49,8 @@ class _ScanScreenState extends State<ScanScreen> {
               padding: const EdgeInsets.all(24),
               child: Text(
                 'Camera is unavailable. Paste the link instead.',
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: AppColors.mist),
+                style: Theme.of(context).textTheme.bodyLarge
+                    ?.copyWith(color: AppColors.mist),
                 textAlign: TextAlign.center,
               ),
             ),

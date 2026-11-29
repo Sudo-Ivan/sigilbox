@@ -28,11 +28,16 @@ Future<String?> promptText({
           autocorrect: false,
           decoration: InputDecoration(labelText: label),
           onSubmitted: (value) {
-            if (value.trim().length >= minLength) Navigator.pop(context, value.trim());
+            if (value.trim().length >= minLength) {
+              Navigator.pop(context, value.trim());
+            }
           },
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
+          ),
           TextButton(
             onPressed: () {
               final value = controller.text.trim();
@@ -48,17 +53,32 @@ Future<String?> promptText({
   return result;
 }
 
-Future<ImportBatch?> pickImport(BuildContext context, VaultController controller) async {
+Future<ImportBatch?> pickImport(
+  BuildContext context,
+  VaultController controller,
+) async {
   final bytes = await controller.pickFile();
   if (bytes == null || !context.mounted) return null;
   return _parse(context, controller, bytes);
 }
 
-Future<ImportBatch?> parsePasted(BuildContext context, VaultController controller, String text) {
-  return _parse(context, controller, Uint8List.fromList(utf8.encode(text.trim())));
+Future<ImportBatch?> parsePasted(
+  BuildContext context,
+  VaultController controller,
+  String text,
+) {
+  return _parse(
+    context,
+    controller,
+    Uint8List.fromList(utf8.encode(text.trim())),
+  );
 }
 
-Future<ImportBatch?> _parse(BuildContext context, VaultController controller, Uint8List bytes) async {
+Future<ImportBatch?> _parse(
+  BuildContext context,
+  VaultController controller,
+  Uint8List bytes,
+) async {
   try {
     return await controller.readImport(bytes);
   } on BackupPasswordRequired {
@@ -85,16 +105,31 @@ Future<ImportBatch?> _parse(BuildContext context, VaultController controller, Ui
   }
 }
 
-Future<void> commitImport(BuildContext context, VaultController controller, ImportBatch batch) async {
+Future<void> commitImport(
+  BuildContext context,
+  VaultController controller,
+  ImportBatch batch,
+) async {
   final replace = await showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
       title: Text('${batch.accounts.length} accounts'),
-      content: const Text('Add them to the vault, or replace every account already stored.'),
+      content: const Text(
+        'Add them to the vault, or replace every account already stored.',
+      ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
-        TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Add')),
-        TextButton(onPressed: () => Navigator.pop(context, true), child: const Text('Replace')),
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Cancel'),
+        ),
+        TextButton(
+          onPressed: () => Navigator.pop(context, false),
+          child: const Text('Add'),
+        ),
+        TextButton(
+          onPressed: () => Navigator.pop(context, true),
+          child: const Text('Replace'),
+        ),
       ],
     ),
   );
@@ -109,4 +144,5 @@ void _toast(BuildContext context, String message) {
   ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
 }
 
-VaultController vaultOf(BuildContext context) => context.read<VaultController>();
+VaultController vaultOf(BuildContext context) =>
+    context.read<VaultController>();

@@ -21,13 +21,19 @@ otpauth://hotp/Example:name?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&counter=7&di
   });
 
   test('steam otpauth uses the steam encoder', () async {
-    const raw = 'otpauth://totp/Steam:ivan?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&issuer=Steam&encoder=steam';
+    const raw =
+        'otpauth://totp/Steam:ivan?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&issuer=Steam&encoder=steam';
     final batch = await parseImport(Uint8List.fromList(utf8.encode(raw)));
     expect(batch.accounts.single.kind, OtpKind.steam);
     expect(batch.accounts.single.encoding, SecretEncoding.base64);
-    final again = await parseImport(Uint8List.fromList(utf8.encode(otpauthUri(batch.accounts.single))));
+    final again = await parseImport(
+      Uint8List.fromList(utf8.encode(otpauthUri(batch.accounts.single))),
+    );
     expect(again.accounts.single.kind, OtpKind.steam);
-    expect(again.accounts.single.secretBytes, batch.accounts.single.secretBytes);
+    expect(
+      again.accounts.single.secretBytes,
+      batch.accounts.single.secretBytes,
+    );
   });
 
   test('maFile drops session cookies and the identity secret', () async {
@@ -64,7 +70,9 @@ otpauth://hotp/Example:name?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&counter=7&di
       ..add(_varintField(6, 2));
     final payload = BytesBuilder()..add(_bytesField(1, entry.toBytes()));
     final data = base64Encode(payload.toBytes());
-    final batch = await parseImport(Uint8List.fromList(utf8.encode('otpauth-migration://offline?data=$data')));
+    final batch = await parseImport(
+      Uint8List.fromList(utf8.encode('otpauth-migration://offline?data=$data')),
+    );
     expect(batch.accounts.single.issuer, 'GitHub');
     expect(batch.accounts.single.name, 'ivan');
     expect(batch.accounts.single.kind, OtpKind.totp);
@@ -111,6 +119,10 @@ List<int> _bytesField(int field, List<int> data) {
   return [..._varint((field << 3) | 2), ..._varint(data.length), ...data];
 }
 
-List<int> _stringField(int field, String value) => _bytesField(field, utf8.encode(value));
+List<int> _stringField(int field, String value) =>
+    _bytesField(field, utf8.encode(value));
 
-List<int> _varintField(int field, int value) => [..._varint((field << 3) | 0), ..._varint(value)];
+List<int> _varintField(int field, int value) => [
+  ..._varint((field << 3) | 0),
+  ..._varint(value),
+];

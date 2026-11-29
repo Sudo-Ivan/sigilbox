@@ -20,7 +20,14 @@ import 'package:sigilbox/services/vault_file.dart';
 
 enum Session { loading, setup, locked, duress, unlocked, recover }
 
-enum UnlockResult { ok, duress, failed, throttled }
+enum UnlockResult {
+  ok,
+  duress,
+  failed,
+  throttled,
+  needsHardware,
+  hardwareUnread,
+}
 
 class VaultController extends ChangeNotifier {
   VaultController({
@@ -28,10 +35,10 @@ class VaultController extends ChangeNotifier {
     SecureKeys? keys,
     ClipboardGuard? clipboard,
     LocalAuthentication? auth,
-  })  : _file = file ?? openVaultFile(),
-        _keys = keys ?? SecureKeys(),
-        _clipboard = clipboard ?? ClipboardGuard(),
-        _auth = auth ?? LocalAuthentication();
+  }) : _file = file ?? openVaultFile(),
+       _keys = keys ?? SecureKeys(),
+       _clipboard = clipboard ?? ClipboardGuard(),
+       _auth = auth ?? LocalAuthentication();
 
   final VaultFile _file;
   final SecureKeys _keys;
@@ -60,6 +67,7 @@ class VaultController extends ChangeNotifier {
 
   VaultHeader? get header => _header;
   bool get hasPassphrase => _header?.hasPassphrase ?? false;
+  bool get hasHardware => _header?.hardware != null;
   bool get hasDuress => _header?.duress != null;
   String get factor => _header?.factor ?? 'none';
   List<Account> get accounts => List.unmodifiable(_accounts);
@@ -72,7 +80,11 @@ class VaultController extends ChangeNotifier {
   }
 
   List<String> get groups {
-    final values = _accounts.map((account) => account.group).where((group) => group.isNotEmpty).toSet().toList();
+    final values = _accounts
+        .map((account) => account.group)
+        .where((group) => group.isNotEmpty)
+        .toSet()
+        .toList();
     values.sort();
     return values;
   }
@@ -86,16 +98,31 @@ class VaultController extends ChangeNotifier {
           account.name.toLowerCase().contains(needle) ||
           account.group.toLowerCase().contains(needle);
     }).toList();
+    int favoriteFirst(Account a, Account b, int byField) {
+      if (a.favorite != b.favorite) return a.favorite ? -1 : 1;
+      return byField;
+    }
+
     switch (settings.sort) {
       case SortMode.name:
-        list.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+        list.sort(
+          (a, b) => favoriteFirst(
+            a,
+            b,
+            a.name.toLowerCase().compareTo(b.name.toLowerCase()),
+          ),
+        );
       case SortMode.manual:
-        list.sort((a, b) => a.sort.compareTo(b.sort));
+        list.sort((a, b) => favoriteFirst(a, b, a.sort.compareTo(b.sort)));
       case SortMode.issuer:
         list.sort((a, b) {
-          final byIssuer = a.issuer.toLowerCase().compareTo(b.issuer.toLowerCase());
-          if (byIssuer != 0) return byIssuer;
-          return a.name.toLowerCase().compareTo(b.name.toLowerCase());
+          final byIssuer = a.issuer.toLowerCase().compareTo(
+            b.issuer.toLowerCase(),
+          );
+          final byField = byIssuer != 0
+              ? byIssuer
+              : a.name.toLowerCase().compareTo(b.name.toLowerCase());
+          return favoriteFirst(a, b, byField);
         });
     }
     return list;
@@ -118,11 +145,14 @@ class VaultController extends ChangeNotifier {
   Future<void> boot() async {
     await _loadSettings();
     await PlatformGuard.setSecure(settings.blockScreenshots);
+    await PlatformGuard.setAwake(settings.keepAwake);
     await PlatformGuard.setLauncher(_launcherName(settings.launcher));
     biometricAvailable = await _probeBiometric();
     try {
       if (!await _file.exists()) {
-        session = settings.launcher == LauncherStyle.sigil ? Session.setup : Session.duress;
+        session = settings.launcher == LauncherStyle.sigil
+            ? Session.setup
+            : Session.duress;
         _notify();
         return;
       }
@@ -142,7 +172,8 @@ class VaultController extends ChangeNotifier {
           final dek = await _keys.readDek();
           if (dek == null) {
             session = Session.recover;
-            lastError = 'The vault key is missing. Import a backup to restore it';
+            lastError =
+                'The vault key is missing. Import a backup to restore it';
           } else {
             final payload = await openWithDek(bytes, dek);
             await _accept(dek, payload, parsed.header);
@@ -164,7 +195,9 @@ class VaultController extends ChangeNotifier {
     List<Account> accounts = const [],
   }) async {
     final trimmed = passphrase?.trim() ?? '';
-    if (trimmed.isEmpty && kIsWeb) return 'A passphrase is required in the browser';
+    if (trimmed.isEmpty && kIsWeb) {
+      return 'A passphrase is required in the browser';
+    }
     if (trimmed.isNotEmpty) {
       final check = _checkPassphrase(trimmed, factor);
       if (check != null) return check;
@@ -182,7 +215,11 @@ class VaultController extends ChangeNotifier {
         factor: trimmed.isEmpty ? 'none' : factor,
       );
       await _file.write(sealed);
-      await _accept(dek, Uint8List.fromList(payload), unpackVault(sealed).header);
+      await _accept(
+        dek,
+        Uint8List.fromList(payload),
+        unpackVault(sealed).header,
+      );
       return null;
     } catch (_) {
       wipeBytes(dek);
@@ -194,7 +231,10 @@ class VaultController extends ChangeNotifier {
     }
   }
 
-  Future<UnlockResult> unlock(String passphrase) async {
+  Future<UnlockResult> unlock(
+    String passphrase, {
+    bool touchHardware = false,
+  }) async {
     if (busy) return UnlockResult.failed;
     if (lockoutSeconds > 0) return UnlockResult.throttled;
     busy = true;
@@ -207,7 +247,24 @@ class VaultController extends ChangeNotifier {
         return UnlockResult.failed;
       }
       if (!_header!.hasPassphrase) return UnlockResult.failed;
-      final opened = await openWithPassphrase(bytes, passphrase);
+      Uint8List? mac;
+      final hardware = _header!.hardware;
+      if (touchHardware && hardware != null) {
+        try {
+          mac = await PlatformGuard.hardwareHmac(
+            hardware.challenge,
+            slot: hardware.slot,
+          );
+        } catch (_) {
+          return UnlockResult.hardwareUnread;
+        }
+      }
+      final opened = await openWithPassphrase(
+        bytes,
+        passphrase,
+        hardwareMac: mac,
+      );
+      if (opened is OpenNeedsHardware) return UnlockResult.needsHardware;
       if (opened is OpenOk) {
         await _accept(opened.dek, opened.payload, opened.header);
         await _resetFails();
@@ -229,13 +286,18 @@ class VaultController extends ChangeNotifier {
   }
 
   Future<UnlockResult> unlockBiometric() async {
-    if (!settings.biometric || !biometricAvailable || busy) return UnlockResult.failed;
+    if (hasHardware) return UnlockResult.failed;
+    if (!settings.biometric || !biometricAvailable || busy) {
+      return UnlockResult.failed;
+    }
     busy = true;
     _notify();
     try {
       final ok = await _authenticate();
       if (!ok) return UnlockResult.failed;
-      final dek = await _keys.readBio() ?? (_header?.hasPassphrase == true ? null : await _keys.readDek());
+      final dek =
+          await _keys.readBio() ??
+          (_header?.hasPassphrase == true ? null : await _keys.readDek());
       if (dek == null) return UnlockResult.failed;
       final bytes = await _file.read();
       if (bytes == null) return UnlockResult.failed;
@@ -257,7 +319,8 @@ class VaultController extends ChangeNotifier {
 
   void onBackground() {
     _pausedAt = DateTime.now();
-    if (session == Session.unlocked && settings.autoLockDuration == Duration.zero) {
+    if (session == Session.unlocked &&
+        settings.autoLockDuration == Duration.zero) {
       lock();
     }
   }
@@ -266,7 +329,9 @@ class VaultController extends ChangeNotifier {
     final paused = _pausedAt;
     _pausedAt = null;
     final duration = settings.autoLockDuration;
-    if (session != Session.unlocked || duration == null || paused == null) return;
+    if (session != Session.unlocked || duration == null || paused == null) {
+      return;
+    }
     if (DateTime.now().difference(paused) >= duration) lock();
   }
 
@@ -300,10 +365,16 @@ class VaultController extends ChangeNotifier {
   }
 
   Future<void> reorder(int oldIndex, int newIndex) async {
-    if (settings.sort != SortMode.manual || query.isNotEmpty || groupFilter.isNotEmpty) return;
+    if (settings.sort != SortMode.manual ||
+        query.isNotEmpty ||
+        groupFilter.isNotEmpty) {
+      return;
+    }
     final item = _accounts.removeAt(oldIndex);
     _accounts.insert(newIndex, item);
-    _accounts = [for (var i = 0; i < _accounts.length; i++) _accounts[i].copyWith(sort: i)];
+    _accounts = [
+      for (var i = 0; i < _accounts.length; i++) _accounts[i].copyWith(sort: i),
+    ];
     await _persist();
     _notify();
   }
@@ -311,7 +382,9 @@ class VaultController extends ChangeNotifier {
   Future<void> advanceHotp(String id) async {
     final index = _accounts.indexWhere((account) => account.id == id);
     if (index < 0 || _accounts[index].kind != OtpKind.hotp) return;
-    _accounts[index] = _accounts[index].copyWith(counter: _accounts[index].counter + 1);
+    _accounts[index] = _accounts[index].copyWith(
+      counter: _accounts[index].counter + 1,
+    );
     _recompute();
     await _persist();
     _notify();
@@ -344,7 +417,10 @@ class VaultController extends ChangeNotifier {
     return parseImport(bytes, password: password);
   }
 
-  Future<void> commitImport(List<Account> incoming, {required bool replace}) async {
+  Future<void> commitImport(
+    List<Account> incoming, {
+    required bool replace,
+  }) async {
     if (replace) {
       _accounts = _indexed(incoming);
     } else {
@@ -361,7 +437,10 @@ class VaultController extends ChangeNotifier {
   }
 
   Future<Uint8List?> pickFile() async {
-    final result = await FilePicker.platform.pickFiles(withData: true, type: FileType.any);
+    final result = await FilePicker.platform.pickFiles(
+      withData: true,
+      type: FileType.any,
+    );
     if (result == null || result.files.isEmpty) return null;
     final picked = result.files.single;
     if (picked.bytes != null) return Uint8List.fromList(picked.bytes!);
@@ -369,7 +448,11 @@ class VaultController extends ChangeNotifier {
   }
 
   Future<bool> saveFile(String fileName, Uint8List bytes) async {
-    final path = await FilePicker.platform.saveFile(dialogTitle: fileName, fileName: fileName, bytes: bytes);
+    final path = await FilePicker.platform.saveFile(
+      dialogTitle: fileName,
+      fileName: fileName,
+      bytes: bytes,
+    );
     if (path == null) return false;
     await writeBytesAtPath(path, bytes);
     return true;
@@ -391,18 +474,148 @@ class VaultController extends ChangeNotifier {
   }
 
   Uint8List buildSeeds() {
-    return Uint8List.fromList(utf8.encode(jsonEncode({
-      'kind': 'sigilbox-seeds',
-      'version': 1,
-      'accounts': _accounts.map((account) => account.toJson()).toList(),
-    })));
+    return Uint8List.fromList(
+      utf8.encode(
+        jsonEncode({
+          'kind': 'sigilbox-seeds',
+          'version': 1,
+          'accounts': _accounts.map((account) => account.toJson()).toList(),
+        }),
+      ),
+    );
+  }
+
+  Future<String?> enrollHardware(String passphrase) async {
+    final header = _header;
+    final dek = _dek;
+    final bytes = await _file.read();
+    if (header == null || dek == null || bytes == null) {
+      return 'Unlock the vault first';
+    }
+    if (!header.hasPassphrase) return 'Set a PIN or password first';
+    if (!PlatformGuard.supportsHardwareKey) {
+      return 'This device cannot talk to a hardware key';
+    }
+    Uint8List? currentMac;
+    if (header.hardware != null) {
+      try {
+        currentMac = await PlatformGuard.hardwareHmac(
+          header.hardware!.challenge,
+          slot: header.hardware!.slot,
+        );
+      } catch (_) {
+        return 'Touch the current hardware key';
+      }
+    }
+    final opened = await openWithPassphrase(
+      bytes,
+      passphrase,
+      hardwareMac: currentMac,
+    );
+    if (opened is! OpenOk) return 'Passphrase did not match';
+    wipeBytes(opened.dek);
+    wipeBytes(opened.payload);
+    final challenge = randomBytes(64);
+    late final Uint8List mac;
+    try {
+      mac = await PlatformGuard.hardwareHmac(challenge, slot: 2);
+    } catch (_) {
+      return 'Hardware key was not read';
+    }
+    final payload = await openWithDek(bytes, dek);
+    try {
+      final sealed = await sealVault(
+        dek: dek,
+        payload: payload,
+        purpose: 'vault',
+        passphrase: passphrase,
+        factor: header.factor,
+        params: header.params,
+        duress: header.duress,
+        padSalt: header.padSalt,
+        hardware: HardwareFactor(slot: 2, challenge: challenge),
+        hardwareMac: mac,
+      );
+      await _file.write(sealed);
+      _header = unpackVault(sealed).header;
+      if (settings.biometric) {
+        settings = settings.copyWith(biometric: false);
+        await _saveSettings();
+      }
+      await _keys.deleteBio();
+      _notify();
+      return null;
+    } finally {
+      wipeBytes(payload);
+      wipeBytes(mac);
+    }
+  }
+
+  Future<String?> clearHardware(String passphrase) async {
+    final header = _header;
+    final dek = _dek;
+    final bytes = await _file.read();
+    final hardware = header?.hardware;
+    if (header == null || dek == null || bytes == null || hardware == null) {
+      return 'No hardware key is enrolled';
+    }
+    late final Uint8List mac;
+    try {
+      mac = await PlatformGuard.hardwareHmac(
+        hardware.challenge,
+        slot: hardware.slot,
+      );
+    } catch (_) {
+      return 'Hardware key was not read';
+    }
+    final opened = await openWithPassphrase(
+      bytes,
+      passphrase,
+      hardwareMac: mac,
+    );
+    if (opened is! OpenOk) return 'Passphrase did not match';
+    wipeBytes(opened.dek);
+    wipeBytes(opened.payload);
+    wipeBytes(mac);
+    final payload = await openWithDek(bytes, dek);
+    try {
+      final sealed = await sealVault(
+        dek: dek,
+        payload: payload,
+        purpose: 'vault',
+        passphrase: passphrase,
+        factor: header.factor,
+        params: header.params,
+        duress: header.duress,
+        padSalt: header.padSalt,
+      );
+      await _file.write(sealed);
+      _header = unpackVault(sealed).header;
+      _notify();
+      return null;
+    } finally {
+      wipeBytes(payload);
+    }
   }
 
   Future<bool> confirmPassphrase(String passphrase) async {
     if (_header?.hasPassphrase != true) return passphrase == 'EXPORT';
     final bytes = await _file.read();
     if (bytes == null) return false;
-    final opened = await openWithPassphrase(bytes, passphrase);
+    var opened = await openWithPassphrase(bytes, passphrase);
+    if (opened is OpenNeedsHardware) {
+      final hardware = opened.header.hardware;
+      if (hardware == null) return false;
+      try {
+        final mac = await PlatformGuard.hardwareHmac(
+          hardware.challenge,
+          slot: hardware.slot,
+        );
+        opened = await openWithPassphrase(bytes, passphrase, hardwareMac: mac);
+      } catch (_) {
+        return false;
+      }
+    }
     if (opened is OpenOk) {
       wipeBytes(opened.dek);
       wipeBytes(opened.payload);
@@ -411,13 +624,65 @@ class VaultController extends ChangeNotifier {
     return false;
   }
 
-  Future<String?> changePassphrase(String? current, String next, String factor) async {
+  Future<String?> eraseVault(String confirmation) async {
+    if (session != Session.unlocked || _dek == null) {
+      return 'Unlock the vault first';
+    }
+    final trimmed = confirmation.trim();
+    if (hasPassphrase) {
+      final ok = await confirmPassphrase(trimmed);
+      if (!ok) return 'Passphrase did not match';
+    } else if (trimmed != 'ERASE') {
+      return 'Type ERASE to confirm';
+    }
+    await _file.delete();
+    await _keys.deleteAll();
+    _stopClock();
+    _clearMemory();
+    _header = null;
+    settings = AppSettings.defaults;
+    await _saveSettings();
+    await _resetFails();
+    await PlatformGuard.setSecure(settings.blockScreenshots);
+    await PlatformGuard.setAwake(settings.keepAwake);
+    await PlatformGuard.setLauncher(_launcherName(settings.launcher));
+    session = Session.setup;
+    lastError = null;
+    _notify();
+    return null;
+  }
+
+  Future<String?> changePassphrase(
+    String? current,
+    String next,
+    String factor,
+  ) async {
     final header = _header;
     final dek = _dek;
     if (header == null || dek == null) return 'Unlock the vault first';
     final check = _checkPassphrase(next, factor);
     if (check != null) return check;
-    if (header.hasPassphrase) {
+    Uint8List? mac;
+    if (header.hardware != null) {
+      try {
+        mac = await PlatformGuard.hardwareHmac(
+          header.hardware!.challenge,
+          slot: header.hardware!.slot,
+        );
+      } catch (_) {
+        return 'Touch the hardware key';
+      }
+      final bytes = await _file.read();
+      if (bytes == null) return 'Vault is missing';
+      final opened = await openWithPassphrase(
+        bytes,
+        current ?? '',
+        hardwareMac: mac,
+      );
+      if (opened is! OpenOk) return 'Current passphrase did not match';
+      wipeBytes(opened.dek);
+      wipeBytes(opened.payload);
+    } else if (header.hasPassphrase) {
       final ok = await confirmPassphrase(current ?? '');
       if (!ok) return 'Current passphrase did not match';
     }
@@ -432,6 +697,8 @@ class VaultController extends ChangeNotifier {
         duress: header.duress,
         padSalt: header.padSalt,
         params: header.params,
+        hardware: header.hardware,
+        hardwareMac: mac,
       );
       await _file.write(sealed);
       _header = unpackVault(sealed).header;
@@ -447,7 +714,10 @@ class VaultController extends ChangeNotifier {
     if (kIsWeb) return 'The browser vault needs a passphrase';
     final header = _header;
     final dek = _dek;
-    if (header == null || dek == null || !header.hasPassphrase) return 'No passphrase is set';
+    if (header == null || dek == null || !header.hasPassphrase) {
+      return 'No passphrase is set';
+    }
+    if (header.hardware != null) return 'Remove the hardware key first';
     final ok = await confirmPassphrase(current);
     if (!ok) return 'Current passphrase did not match';
     final payload = _encode(_accounts);
@@ -461,7 +731,10 @@ class VaultController extends ChangeNotifier {
       );
       await _file.write(sealed);
       _header = unpackVault(sealed).header;
-      settings = settings.copyWith(biometric: false, launcher: LauncherStyle.sigil);
+      settings = settings.copyWith(
+        biometric: false,
+        launcher: LauncherStyle.sigil,
+      );
       await _saveSettings();
       await _syncKeys();
       await PlatformGuard.setLauncher('sigil');
@@ -475,10 +748,24 @@ class VaultController extends ChangeNotifier {
   Future<String?> enableDuress(String pin) async {
     final header = _header;
     if (header == null || !header.hasPassphrase) return 'Set a vault PIN first';
-    if (!RegExp(r'^\d{4,12}$').hasMatch(pin)) return 'Duress PIN must be 4 to 12 digits';
+    if (!RegExp(r'^\d{4,12}$').hasMatch(pin)) {
+      return 'Duress PIN must be 4 to 12 digits';
+    }
     final bytes = await _file.read();
     if (bytes == null) return 'Vault is missing';
-    final opened = await openWithPassphrase(bytes, pin);
+    Uint8List? mac;
+    if (header.hardware != null) {
+      try {
+        mac = await PlatformGuard.hardwareHmac(
+          header.hardware!.challenge,
+          slot: header.hardware!.slot,
+        );
+      } catch (_) {
+        return 'Touch the hardware key';
+      }
+    }
+    final opened = await openWithPassphrase(bytes, pin, hardwareMac: mac);
+    if (opened is OpenNeedsHardware) return 'Touch the hardware key';
     if (opened is OpenOk) {
       wipeBytes(opened.dek);
       wipeBytes(opened.payload);
@@ -521,6 +808,7 @@ class VaultController extends ChangeNotifier {
     settings = next;
     await _saveSettings();
     await PlatformGuard.setSecure(next.blockScreenshots);
+    await PlatformGuard.setAwake(next.keepAwake);
     await PlatformGuard.setLauncher(_launcherName(next.launcher));
     if (session == Session.unlocked && previousBio != next.biometric) {
       await _syncKeys();
@@ -537,7 +825,11 @@ class VaultController extends ChangeNotifier {
     super.dispose();
   }
 
-  Future<void> _accept(Uint8List dek, Uint8List payload, VaultHeader header) async {
+  Future<void> _accept(
+    Uint8List dek,
+    Uint8List payload,
+    VaultHeader header,
+  ) async {
     _dek = dek;
     _header = header;
     _accounts = _decode(payload);
@@ -580,7 +872,9 @@ class VaultController extends ChangeNotifier {
     await _keys.deleteAll();
     _header = null;
     if (settings.launcher == LauncherStyle.sigil) {
-      final disguise = settings.duressScreen == LauncherStyle.sigil ? LauncherStyle.calculator : settings.duressScreen;
+      final disguise = settings.duressScreen == LauncherStyle.sigil
+          ? LauncherStyle.calculator
+          : settings.duressScreen;
       settings = settings.copyWith(launcher: disguise);
       await _saveSettings();
       await PlatformGuard.setLauncher(_launcherName(disguise));
@@ -614,7 +908,12 @@ class VaultController extends ChangeNotifier {
     final unix = _unix();
     _codes
       ..clear()
-      ..addEntries(_accounts.map((account) => MapEntry(account.id, codeForAccount(account, unixSeconds: unix))));
+      ..addEntries(
+        _accounts.map(
+          (account) =>
+              MapEntry(account.id, codeForAccount(account, unixSeconds: unix)),
+        ),
+      );
   }
 
   Future<void> _loadSettings() async {
@@ -624,14 +923,31 @@ class VaultController extends ChangeNotifier {
     _lockUntil = prefs.getInt('lock_until') ?? 0;
     settings = AppSettings(
       blockScreenshots: prefs.getBool('block_screenshots') ?? true,
-      clipboard: _enum(ClipboardPolicy.values, prefs.getString('clipboard'), ClipboardPolicy.s30),
+      clipboard: _enum(
+        ClipboardPolicy.values,
+        prefs.getString('clipboard'),
+        ClipboardPolicy.s30,
+      ),
       hideCodes: prefs.getBool('hide_codes') ?? false,
       biometric: prefs.getBool('biometric') ?? false,
-      autoLock: _enum(AutoLock.values, prefs.getString('auto_lock'), AutoLock.m1),
-      launcher: _enum(LauncherStyle.values, prefs.getString('launcher'), LauncherStyle.sigil),
-      duressScreen: _enum(LauncherStyle.values, prefs.getString('duress_screen'), LauncherStyle.calculator),
+      autoLock: _enum(
+        AutoLock.values,
+        prefs.getString('auto_lock'),
+        AutoLock.m1,
+      ),
+      launcher: _enum(
+        LauncherStyle.values,
+        prefs.getString('launcher'),
+        LauncherStyle.sigil,
+      ),
+      duressScreen: _enum(
+        LauncherStyle.values,
+        prefs.getString('duress_screen'),
+        LauncherStyle.calculator,
+      ),
       duressWipe: prefs.getBool('duress_wipe') ?? false,
       sort: _enum(SortMode.values, prefs.getString('sort'), SortMode.issuer),
+      keepAwake: prefs.getBool('keep_awake') ?? false,
     );
     if (settings.duressScreen == LauncherStyle.sigil) {
       settings = settings.copyWith(duressScreen: LauncherStyle.calculator);
@@ -650,6 +966,7 @@ class VaultController extends ChangeNotifier {
     await prefs.setString('duress_screen', settings.duressScreen.name);
     await prefs.setBool('duress_wipe', settings.duressWipe);
     await prefs.setString('sort', settings.sort.name);
+    await prefs.setBool('keep_awake', settings.keepAwake);
   }
 
   Future<void> _registerFail() async {
@@ -682,7 +999,10 @@ class VaultController extends ChangeNotifier {
     try {
       return await _auth.authenticate(
         localizedReason: 'Unlock Sigilbox',
-        options: const AuthenticationOptions(biometricOnly: true, stickyAuth: true),
+        options: const AuthenticationOptions(
+          biometricOnly: true,
+          stickyAuth: true,
+        ),
       );
     } on PlatformException {
       return false;
@@ -696,29 +1016,39 @@ class VaultController extends ChangeNotifier {
   int _unix() => DateTime.now().millisecondsSinceEpoch ~/ 1000;
 
   String _launcherName(LauncherStyle style) => switch (style) {
-        LauncherStyle.sigil => 'sigil',
-        LauncherStyle.calculator => 'calculator',
-        LauncherStyle.calendar => 'calendar',
-      };
+    LauncherStyle.sigil => 'sigil',
+    LauncherStyle.calculator => 'calculator',
+    LauncherStyle.calendar => 'calendar',
+  };
 }
 
 String? _checkPassphrase(String value, String factor) {
   if (factor == 'pin') {
-    if (!RegExp(r'^\d{4,12}$').hasMatch(value)) return 'PIN must be 4 to 12 digits';
+    if (!RegExp(r'^\d{4,12}$').hasMatch(value)) {
+      return 'PIN must be 4 to 12 digits';
+    }
     return null;
   }
-  if (value.length < 8 || value.length > 128) return 'Password must be 8 to 128 characters';
+  if (value.length < 8 || value.length > 128) {
+    return 'Password must be 8 to 128 characters';
+  }
   return null;
 }
 
 List<Account> _indexed(List<Account> accounts) {
-  return [for (var i = 0; i < accounts.length; i++) accounts[i].copyWith(sort: i)];
+  return [
+    for (var i = 0; i < accounts.length; i++) accounts[i].copyWith(sort: i),
+  ];
 }
 
 Uint8List _encode(List<Account> accounts) {
-  return Uint8List.fromList(utf8.encode(jsonEncode({
-    'accounts': accounts.map((account) => account.toJson()).toList(),
-  })));
+  return Uint8List.fromList(
+    utf8.encode(
+      jsonEncode({
+        'accounts': accounts.map((account) => account.toJson()).toList(),
+      }),
+    ),
+  );
 }
 
 List<Account> _decode(Uint8List payload) {

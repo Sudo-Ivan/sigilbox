@@ -9,6 +9,7 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterFragmentActivity() {
+    private val hardware by lazy { HardwareKey(this) }
     override fun onCreate(savedInstanceState: Bundle?) {
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         super.onCreate(savedInstanceState)
@@ -30,6 +31,35 @@ class MainActivity : FlutterFragmentActivity() {
                 "setLauncher" -> {
                     setLauncher(call.argument<String>("which") ?: "sigil")
                     result.success(null)
+                }
+                "setAwake" -> {
+                    val on = call.argument<Boolean>("on") ?: false
+                    if (on) {
+                        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                    } else {
+                        window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                    }
+                    result.success(null)
+                }
+                "hardwareHmac" -> {
+                    val raw = call.argument<String>("challenge")
+                    val slot = call.argument<Int>("slot") ?: 2
+                    if (raw.isNullOrEmpty()) {
+                        result.error("hardware", "Hardware key was not read", null)
+                    } else {
+                        Thread {
+                            try {
+                                val mac = hardware.hmac(android.util.Base64.decode(raw, android.util.Base64.DEFAULT), slot)
+                                runOnUiThread {
+                                    result.success(android.util.Base64.encodeToString(mac, android.util.Base64.NO_WRAP))
+                                }
+                            } catch (error: Exception) {
+                                runOnUiThread {
+                                    result.error("hardware", error.message ?: "Hardware key was not read", null)
+                                }
+                            }
+                        }.start()
+                    }
                 }
                 else -> result.notImplemented()
             }

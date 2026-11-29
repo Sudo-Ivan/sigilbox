@@ -9,9 +9,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
+      - uses: actions/cache@v4
         with:
-          channel: stable
+          path: ${{ runner.tool_cache }}/flutter-sdk
+          key: flutter-stable-${{ runner.os }}
+      - name: Flutter SDK
+        run: tool/ci_flutter.sh
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
+      - run: python3 tool/audit_surface.py

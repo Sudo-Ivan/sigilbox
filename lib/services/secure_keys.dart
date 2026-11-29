@@ -9,13 +9,7 @@ class SecureKeys {
     : _storage =
           storage ??
           const FlutterSecureStorage(
-            aOptions: AndroidOptions(
-              encryptedSharedPreferences: true,
-              resetOnError: false,
-              keyCipherAlgorithm:
-                  KeyCipherAlgorithm.RSA_ECB_OAEPwithSHA_256andMGF1Padding,
-              storageCipherAlgorithm: StorageCipherAlgorithm.AES_GCM_NoPadding,
-            ),
+            aOptions: AndroidOptions(resetOnError: false),
             iOptions: IOSOptions(
               accessibility: KeychainAccessibility.first_unlock_this_device,
               synchronizable: false,
@@ -23,7 +17,7 @@ class SecureKeys {
             mOptions: MacOsOptions(
               accessibility: KeychainAccessibility.first_unlock_this_device,
               synchronizable: false,
-              useDataProtectionKeyChain: true,
+              usesDataProtectionKeychain: true,
             ),
             wOptions: WindowsOptions(useBackwardCompatibility: false),
           );

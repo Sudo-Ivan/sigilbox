@@ -18,6 +18,10 @@ import 'package:sigilbox/services/clipboard_guard.dart';
 import 'package:sigilbox/services/platform_guard.dart';
 import 'package:sigilbox/services/secure_keys.dart';
 import 'package:sigilbox/services/vault_file.dart';
+import 'package:sigilbox/sync/sync_merge.dart';
+import 'package:sigilbox/sync/sync_model.dart';
+import 'package:sigilbox/sync/sync_service.dart';
+import 'package:sigilbox/sync/sync_transport_platform.dart';
 import 'package:sigilbox/steam/steam_api.dart';
 import 'package:sigilbox/steam/steam_types.dart';
 
@@ -32,7 +36,7 @@ enum UnlockResult {
   hardwareUnread,
 }
 
-class VaultController extends ChangeNotifier {
+class VaultController extends ChangeNotifier implements SyncHost {
   VaultController({
     VaultFile? file,
     SecureKeys? keys,
@@ -52,6 +56,8 @@ class VaultController extends ChangeNotifier {
   Uint8List? _dek;
   VaultHeader? _header;
   List<Account> _accounts = [];
+  Map<String, int> _tombstones = {};
+  SyncConfig _syncConfig = SyncConfig.empty;
   final Map<String, String> _codes = {};
   Timer? _clock;
   Timer? _confirmTimer;
@@ -215,7 +221,11 @@ class VaultController extends ChangeNotifier {
     busy = true;
     _notify();
     final dek = randomBytes(32);
-    final payload = _encode(_indexed(accounts));
+    final payload = _encodeVault(
+      _indexed(accounts),
+      const {},
+      SyncConfig.empty,
+    );
     try {
       final sealed = await sealVault(
         dek: dek,
@@ -329,6 +339,7 @@ class VaultController extends ChangeNotifier {
 
   void onBackground() {
     _pausedAt = DateTime.now();
+    if (_sync != null) unawaited(_sync!.pause());
     if (session == Session.unlocked &&
         settings.autoLockDuration == Duration.zero) {
       lock();
@@ -336,6 +347,7 @@ class VaultController extends ChangeNotifier {
   }
 
   void onForeground() {
+    if (_sync != null) unawaited(_sync!.resume());
     final paused = _pausedAt;
     _pausedAt = null;
     final duration = settings.autoLockDuration;
@@ -356,25 +368,31 @@ class VaultController extends ChangeNotifier {
   }
 
   Future<String?> saveAccount(Account account) async {
+    final stamped = account.copyWith(
+      modified: DateTime.now().millisecondsSinceEpoch,
+    );
     final index = _accounts.indexWhere((item) => item.id == account.id);
     if (index < 0) {
-      _accounts = [..._accounts, account.copyWith(sort: _accounts.length)];
+      _accounts = [..._accounts, stamped.copyWith(sort: _accounts.length)];
     } else {
-      _accounts[index] = account;
+      _accounts[index] = stamped;
     }
     await _persist();
     _recompute(force: true);
     _notify();
+    _syncLocalChange();
     return null;
   }
 
   Future<void> deleteAccount(String id) async {
     _accounts = _accounts.where((account) => account.id != id).toList();
+    _tombstones[id] = DateTime.now().millisecondsSinceEpoch;
     _seenConfirms.remove(id);
     confirmCounts.remove(id);
     await _persist();
     _recompute();
     _notify();
+    _syncLocalChange();
   }
 
   Future<void> reorder(int oldIndex, int newIndex) async {
@@ -397,10 +415,12 @@ class VaultController extends ChangeNotifier {
     if (index < 0 || _accounts[index].kind != OtpKind.hotp) return;
     _accounts[index] = _accounts[index].copyWith(
       counter: _accounts[index].counter + 1,
+      modified: DateTime.now().millisecondsSinceEpoch,
     );
     _recompute();
     await _persist();
     _notify();
+    _syncLocalChange();
   }
 
   Future<void> copyCode(String id) async {
@@ -451,6 +471,7 @@ class VaultController extends ChangeNotifier {
     await _persist();
     _recompute(force: true);
     _notify();
+    _syncLocalChange();
   }
 
   Future<Uint8List?> pickFile() async {
@@ -703,7 +724,7 @@ class VaultController extends ChangeNotifier {
       final ok = await confirmPassphrase(current ?? '');
       if (!ok) return 'Current passphrase did not match';
     }
-    final payload = _encode(_accounts);
+    final payload = _encodeVault(_accounts, _tombstones, _syncConfig);
     try {
       final sealed = await sealVault(
         dek: dek,
@@ -737,7 +758,7 @@ class VaultController extends ChangeNotifier {
     if (header.hardware != null) return 'Remove the hardware key first';
     final ok = await confirmPassphrase(current);
     if (!ok) return 'Current passphrase did not match';
-    final payload = _encode(_accounts);
+    final payload = _encodeVault(_accounts, _tombstones, _syncConfig);
     try {
       final sealed = await sealVault(
         dek: dek,
@@ -851,12 +872,101 @@ class VaultController extends ChangeNotifier {
   ) async {
     _dek = dek;
     _header = header;
-    _accounts = _decode(payload);
+    final decoded = _decodeVault(payload);
+    _accounts = decoded.accounts;
+    _tombstones = decoded.tombstones;
+    _syncConfig = decoded.sync;
     wipeBytes(payload);
     session = Session.unlocked;
     await _syncKeys();
     _startClock();
     _startConfirms();
+    unawaited(_startSync());
+  }
+
+  @override
+  SyncConfig get syncConfig => _syncConfig;
+
+  @override
+  bool get isUnlocked => session == Session.unlocked;
+
+  SyncService? _sync;
+
+  SyncService get syncService {
+    return _sync ??= SyncService(
+      host: this,
+      transport: newSyncTransport(),
+      probe: newNetworkProbe(),
+    );
+  }
+
+  SyncService? get syncServiceOrNull => _sync;
+
+  void _syncLocalChange() {
+    if (_sync != null && session == Session.unlocked) {
+      _sync!.notifyLocalChange();
+    }
+  }
+
+  Future<void> _startSync() async {
+    if (session != Session.unlocked) return;
+    if (!_syncConfig.enabled) return;
+    await syncService.start();
+  }
+
+  @override
+  SyncSnapshot snapshotForSync() {
+    return SyncSnapshot(
+      accounts: List<Account>.unmodifiable(_accounts),
+      tombstones: Map<String, int>.unmodifiable(_tombstones),
+    );
+  }
+
+  @override
+  Future<MergeReport> applySyncMerge(
+    SyncSnapshot remote, {
+    bool force = false,
+  }) async {
+    final result = mergeSnapshots(
+      snapshotForSync(),
+      remote,
+      DateTime.now().millisecondsSinceEpoch,
+    );
+    if (result.report.outcome == SyncOutcome.needsConfirm && !force) {
+      return result.report;
+    }
+    _accounts = result.accounts;
+    _tombstones = result.tombstones;
+    await _persist();
+    _recompute(force: true);
+    _notify();
+    result.report.outcome = SyncOutcome.applied;
+    return result.report;
+  }
+
+  @override
+  Future<void> updateSyncConfig(SyncConfig config) async {
+    var next = config;
+    if (next.enabled && (next.identity == null || next.deviceId.isEmpty)) {
+      final ed = Ed25519();
+      final pair = await ed.newKeyPair();
+      final priv = await pair.extractPrivateKeyBytes();
+      final pub = (await pair.extractPublicKey()).bytes;
+      next = next.copyWith(
+        deviceId: next.deviceId.isEmpty
+            ? randomBytes(8)
+                  .map((b) => b.toRadixString(16).padLeft(2, '0'))
+                  .join()
+            : next.deviceId,
+        identity: SyncIdentity(
+          priv: base64Encode(priv),
+          pub: base64Encode(pub),
+        ),
+      );
+    }
+    _syncConfig = next;
+    await _persist();
+    _notify();
   }
 
   Future<void> _syncKeys() async {
@@ -878,7 +988,11 @@ class VaultController extends ChangeNotifier {
     final dek = _dek;
     final bytes = await _file.read();
     if (dek == null || bytes == null) return;
-    final payload = _encode(_accounts);
+    final cutoff =
+        DateTime.now().millisecondsSinceEpoch -
+        const Duration(days: 90).inMilliseconds;
+    _tombstones.removeWhere((_, deletedAt) => deletedAt < cutoff);
+    final payload = _encodeVault(_accounts, _tombstones, _syncConfig);
     try {
       await _file.write(await resealPayload(bytes, dek, payload));
     } finally {
@@ -902,9 +1016,13 @@ class VaultController extends ChangeNotifier {
   }
 
   void _clearMemory() {
+    final sync = _sync;
+    if (sync != null) unawaited(sync.stop());
     wipeBytes(_dek);
     _dek = null;
     _accounts = [];
+    _tombstones = {};
+    _syncConfig = SyncConfig.empty;
     _codes.clear();
     _codeStep.clear();
     revealedId = null;
@@ -1053,10 +1171,17 @@ class VaultController extends ChangeNotifier {
       ..clear()
       ..addEntries(
         _accounts.map(
-          (account) =>
-              MapEntry(account.id, codeForAccount(account, unixSeconds: unix)),
+          (account) => MapEntry(account.id, _safeCode(account, unix)),
         ),
       );
+  }
+
+  String _safeCode(Account account, int unix) {
+    try {
+      return codeForAccount(account, unixSeconds: unix);
+    } catch (_) {
+      return '------';
+    }
   }
 
   bool _codesCurrent(int unix) {
@@ -1210,13 +1335,52 @@ Uint8List _encode(List<Account> accounts) {
   );
 }
 
-List<Account> _decode(Uint8List payload) {
+Uint8List _encodeVault(
+  List<Account> accounts,
+  Map<String, int> tombstones,
+  SyncConfig sync,
+) {
+  return Uint8List.fromList(
+    utf8.encode(
+      jsonEncode({
+        'accounts': accounts.map((account) => account.toJson()).toList(),
+        if (tombstones.isNotEmpty) 'tombstones': tombstones,
+        if (sync.enabled || sync.identity != null) 'sync': sync.toJson(),
+      }),
+    ),
+  );
+}
+
+({List<Account> accounts, Map<String, int> tombstones, SyncConfig sync})
+_decodeVault(Uint8List payload) {
   final decoded = jsonDecode(utf8.decode(payload));
-  if (decoded is! Map || decoded['accounts'] is! List) return [];
-  return [
-    for (final item in decoded['accounts'] as List)
-      if (item is Map) Account.fromJson(Map<String, Object?>.from(item)),
-  ];
+  if (decoded is! Map || decoded['accounts'] is! List) {
+    return (
+      accounts: <Account>[],
+      tombstones: <String, int>{},
+      sync: SyncConfig.empty,
+    );
+  }
+  final tombstones = <String, int>{};
+  final rawTombstones = decoded['tombstones'];
+  if (rawTombstones is Map) {
+    for (final entry in rawTombstones.entries) {
+      final value = entry.value;
+      if (value is int && value >= 0) {
+        tombstones[entry.key.toString()] = value;
+      } else if (value is num && value.isFinite && value >= 0) {
+        tombstones[entry.key.toString()] = value.toInt();
+      }
+    }
+  }
+  return (
+    accounts: [
+      for (final item in decoded['accounts'] as List)
+        if (item is Map) Account.fromJson(Map<String, Object?>.from(item)),
+    ],
+    tombstones: tombstones,
+    sync: SyncConfig.fromJson(decoded['sync']),
+  );
 }
 
 T _enum<T extends Enum>(List<T> values, String? raw, T fallback) {

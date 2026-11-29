@@ -49,10 +49,16 @@
 					<string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
 					<key>UISceneStoryboardFile</key>
 					<string>Main</string>
-				</dict>
+					<key>NSLocalNetworkUsageDescription</key>
+	<string>Sigilbox uses the local network to sync your vault with your paired devices.</string>
+</dict>
 			</array>
-		</dict>
-	</dict>
+			<key>NSLocalNetworkUsageDescription</key>
+	<string>Sigilbox uses the local network to sync your vault with your paired devices.</string>
+</dict>
+		<key>NSLocalNetworkUsageDescription</key>
+	<string>Sigilbox uses the local network to sync your vault with your paired devices.</string>
+</dict>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>
@@ -72,5 +78,7 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Sigilbox uses the local network to sync your vault with your paired devices.</string>
 </dict>
 </plist>

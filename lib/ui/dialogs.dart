@@ -13,44 +13,74 @@ Future<String?> promptText({
   bool obscure = true,
   String confirmLabel = 'Continue',
   int minLength = 1,
-}) async {
-  final controller = TextEditingController();
-  final result = await showDialog<String>(
+}) {
+  return showDialog<String>(
     context: context,
-    builder: (context) {
-      return AlertDialog(
-        title: Text(title),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          obscureText: obscure,
-          enableSuggestions: false,
-          autocorrect: false,
-          decoration: InputDecoration(labelText: label),
-          onSubmitted: (value) {
-            if (value.trim().length >= minLength) {
-              Navigator.pop(context, value.trim());
-            }
-          },
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () {
-              final value = controller.text.trim();
-              if (value.length >= minLength) Navigator.pop(context, value);
-            },
-            child: Text(confirmLabel),
-          ),
-        ],
-      );
-    },
+    builder: (context) => _PromptDialog(
+      title: title,
+      label: label,
+      obscure: obscure,
+      confirmLabel: confirmLabel,
+      minLength: minLength,
+    ),
   );
-  controller.dispose();
-  return result;
+}
+
+class _PromptDialog extends StatefulWidget {
+  const _PromptDialog({
+    required this.title,
+    required this.label,
+    required this.obscure,
+    required this.confirmLabel,
+    required this.minLength,
+  });
+
+  final String title;
+  final String label;
+  final bool obscure;
+  final String confirmLabel;
+  final int minLength;
+
+  @override
+  State<_PromptDialog> createState() => _PromptDialogState();
+}
+
+class _PromptDialogState extends State<_PromptDialog> {
+  final _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    final value = _controller.text.trim();
+    if (value.length >= widget.minLength) Navigator.pop(context, value);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text(widget.title),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        obscureText: widget.obscure,
+        enableSuggestions: false,
+        autocorrect: false,
+        decoration: InputDecoration(labelText: widget.label),
+        onSubmitted: (_) => _submit(),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Cancel'),
+        ),
+        TextButton(onPressed: _submit, child: Text(widget.confirmLabel)),
+      ],
+    );
+  }
 }
 
 Future<ImportBatch?> pickImport(

@@ -26,6 +26,7 @@ class Account {
     required this.group,
     required this.sort,
     required this.note,
+    this.modified = 0,
     this.favorite = false,
     this.steamId,
     this.revocationCode,
@@ -52,6 +53,7 @@ class Account {
   final String group;
   final int sort;
   final String note;
+  final int modified;
   final bool favorite;
   final String? steamId;
   final String? revocationCode;
@@ -94,6 +96,7 @@ class Account {
     String? group,
     int? sort,
     String? note,
+    int? modified,
     bool? favorite,
     String? steamId,
     String? revocationCode,
@@ -124,6 +127,7 @@ class Account {
       group: group ?? this.group,
       sort: sort ?? this.sort,
       note: note ?? this.note,
+      modified: modified ?? this.modified,
       favorite: favorite ?? this.favorite,
       steamId: clearSteamId ? null : (steamId ?? this.steamId),
       revocationCode: clearRevocation
@@ -157,6 +161,7 @@ class Account {
       'group': group,
       'sort': sort,
       'note': note,
+      if (modified > 0) 'modified': modified,
       if (favorite) 'favorite': true,
       if (steamId != null) 'steamId': steamId,
       if (revocationCode != null) 'revocationCode': revocationCode,
@@ -182,29 +187,33 @@ class Account {
   }
 
   static Account fromJson(Map<String, Object?> json) {
+    final kind = _kind(json['kind']);
     return Account(
       id: _text(json['id'], fallback: newAccountId()),
-      issuer: _text(json['issuer']),
-      name: _text(json['name']),
+      issuer: _cap(_text(json['issuer']), 200),
+      name: _cap(_text(json['name']), 200),
       secret: _text(json['secret']),
       encoding: _encoding(json['encoding']),
-      kind: _kind(json['kind']),
+      kind: kind,
       algorithm: _algorithm(json['algorithm']),
-      digits: _int(json['digits'], 6),
-      period: _int(json['period'], 30),
-      counter: _int(json['counter'], 0),
-      group: _text(json['group']),
+      digits: kind == OtpKind.steam ? 5 : clampDigits(_int(json['digits'], 6)),
+      period: kind == OtpKind.steam
+          ? 30
+          : clampPeriod(_int(json['period'], 30)),
+      counter: clampCounter(_int(json['counter'], 0)),
+      group: _cap(_text(json['group']), 200),
       sort: _int(json['sort'], 0),
-      note: _text(json['note']),
+      note: _cap(_text(json['note']), 2000),
+      modified: clampCounter(_int(json['modified'], 0)),
       favorite: json['favorite'] == true,
-      steamId: _optional(json['steamId']),
+      steamId: _lenient(_steamId, json['steamId']),
       revocationCode: _optional(json['revocationCode']),
-      identitySecret: _optional(json['identitySecret']),
-      deviceId: _optional(json['deviceId']),
-      serial: _optional(json['serial']),
-      accessToken: _optional(json['accessToken']),
-      refreshToken: _optional(json['refreshToken']),
-      sessionId: _optional(json['sessionId']),
+      identitySecret: _lenient(_canonicalSecret, json['identitySecret']),
+      deviceId: _lenient(_deviceId, json['deviceId']),
+      serial: _lenient(_serial, json['serial']),
+      accessToken: _lenient(_token, json['accessToken']),
+      refreshToken: _lenient(_token, json['refreshToken']),
+      sessionId: _lenient(_sessionId, json['sessionId']),
       activationPending: json['activationPending'] == true,
       icon: storedIcon(_optional(json['icon'])),
     );
@@ -317,9 +326,9 @@ Account normalizeDraft({
     encoding: SecretEncoding.base32,
     kind: kind,
     algorithm: algorithm,
-    digits: digits,
-    period: period,
-    counter: counter,
+    digits: clampDigits(digits),
+    period: clampPeriod(period),
+    counter: clampCounter(counter),
     group: group.trim(),
     sort: sort,
     note: note.trim(),
@@ -414,9 +423,32 @@ String? _sessionId(String? value) {
 
 int _int(Object? value, int fallback) {
   if (value is int) return value;
-  if (value is num) return value.toInt();
+  if (value is num) {
+    if (!value.isFinite) return fallback;
+    return value.toInt();
+  }
   if (value is String) return int.tryParse(value) ?? fallback;
   return fallback;
+}
+
+int clampDigits(int digits) => digits < 6 ? 6 : (digits > 8 ? 8 : digits);
+
+int clampPeriod(int period) => period < 1 || period > 86400 ? 30 : period;
+
+int clampCounter(int counter) => counter < 0 ? 0 : counter;
+
+String _cap(String value, int max) {
+  return value.length > max ? value.substring(0, max) : value;
+}
+
+String? _lenient(String? Function(String?) check, Object? value) {
+  final text = _optional(value);
+  if (text == null) return null;
+  try {
+    return check(text);
+  } on FormatException {
+    return null;
+  }
 }
 
 OtpKind _kind(Object? value) {

@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+- Device to device sync over the local network, off by default. Pairing uses six words or a QR and a four digit confirmation. The vault stays encrypted end to end, sync only runs while both devices are open and unlocked, and never on cellular or a VPN. Auto sync is limited to networks you trust, remembered by a network fingerprint instead of the wifi name so no location permission is needed. Large deletions ask before they apply
+- Imported backup files are checked before use. Hostile Argon2 parameters, bad salt or key sizes, and malformed hardware records are rejected instead of crashing or forcing heavy work
+- Accounts from imports are clamped to sane digit counts, periods, and field sizes, so a malformed file cannot break code generation or lock you out
+- Steam traffic follows redirects by hand and only to the same host, so login tokens are never sent to a different server
+- Vault files and exported backups are written with owner-only permissions
+- Steam alert text no longer shows on the lock screen, sensitive copies are marked so Android does not surface them in the clipboard preview, and the USB permission receiver is not exported
+- The YubiKey lookup checks the USB vendor field instead of any matching text, and notify-send arguments can no longer be read as options
+- Android needs version 10 or newer. Release builds fail instead of signing with the debug certificate when the upload key is missing, unless a build property allows it
+- The main activity is no longer exported, the profile installer receiver and the fingerprint permission are merged out of the release manifest, and the surface audit checks all three
+- flutter_secure_storage is updated to version 10, which stores new values with AES-GCM and moves existing stored keys forward on first use
+
 ## 0.1.8
 
 - Account icons are matched from the name, and you can pick one or keep a letter

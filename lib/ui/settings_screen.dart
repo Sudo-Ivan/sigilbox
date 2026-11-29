@@ -7,6 +7,8 @@ import 'package:sigilbox/state/vault_controller.dart';
 import 'package:sigilbox/theme.dart';
 import 'package:sigilbox/ui/dialogs.dart';
 import 'package:sigilbox/ui/frame.dart';
+import 'package:sigilbox/ui/sync_screen.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -187,6 +189,26 @@ class SettingsScreen extends StatelessWidget {
                 title: const Text('Remove duress PIN'),
                 onTap: () => controller.clearDuress(),
               ),
+            const _Header('Sync'),
+            ListTile(
+              title: const Text('Sync'),
+              subtitle: Text(
+                kIsWeb
+                    ? 'Not available in the browser'
+                    : !controller.syncConfig.enabled
+                    ? 'Off. Pair devices over your local network'
+                    : (controller.syncServiceOrNull?.pending != null
+                          ? 'Needs your attention'
+                          : 'On. Devices pair over your local network'),
+              ),
+              onTap: kIsWeb
+                  ? null
+                  : () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (context) => const SyncScreen(),
+                      ),
+                    ),
+            ),
             const _Header('Backup'),
             ListTile(
               title: const Text('Export encrypted backup'),

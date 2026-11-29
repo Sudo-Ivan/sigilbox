@@ -47,6 +47,7 @@ Sigilbox is an offline authenticator for phones, desktops, and the browser. It k
 - A duress PIN that opens a calculator or calendar and can wipe the local vault
 - An Android launcher icon and label that can switch to a calculator or calendar
 - A tray icon on Linux and Windows. Closing the window hides the app. The tray menu can show it, lock the vault, or quit
+- Optional device to device sync over the local network, paired with a one time code
 
 ## Security model
 
@@ -65,6 +66,18 @@ Steam enrollment asks for the account password, then an email code, a current au
 Steam maFiles import the shared secret, identity secret, account name, Steam ID, device id, and revocation code. Session cookies are dropped.
 
 There is no forgotten-passphrase recovery. Keep an encrypted backup, and its password, somewhere else. This project has not had an independent security review.
+
+## Sync
+
+Sync is off by default. When you turn it on, Sigilbox copies the whole vault to your other devices. That includes Steam login tokens. Everything moves encrypted end to end over your local network. There are no servers and no cloud. Sync only runs while both apps are open and both vaults are unlocked.
+
+Pairing uses a one time code. One device shows six words and a QR. The other device scans or types them. Both devices then show the same four digit number, and each person confirms it matches. The code works once and expires after two minutes.
+
+Devices find each other with a small broadcast on the local network. The broadcast carries a keyed tag, not a name or a key, so other devices on the network learn nothing about the pairing. After the first sync, changes move on their own: a few seconds after you edit an account, every few minutes while a paired device is around, and when you join a trusted network.
+
+Auto sync only runs on networks you trust. You trust a network while connected to it. Sigilbox cannot read the wifi name, because Android requires the location permission for that and this app does not ask for it. Instead it remembers a fingerprint made from the gateway address and the network range. Sync never runs on cellular or on a VPN-only connection.
+
+Limits. Both devices must be open and unlocked at the same time, on the same network. Sync is not in the web app. If one device deletes many accounts, the other asks before applying the same deletions. If two edits conflict, the newer edit wins, with a consistent tie break so both sides agree.
 
 ## Backup file
 

@@ -32,6 +32,10 @@ It handles the usual code types (TOTP and HOTP) and Steam Guard, including appro
 > Sigilbox is personal software. It is built using LLMs with human direction and supervision. Use it at your own risk.
 > Linting, static analysis, dynamic analysis, and tests are used to check the app. They are not an independent security review.
 
+## Screenshots
+
+<p align="center"><img src="assets/screenshots/accounts.webp" width="280" alt="Account list with service logos and live one-time codes"> <img src="assets/screenshots/icons.webp" width="280" alt="Icon picker showing the built-in pack of service logos"></p>
+
 ## Install
 
 - Android 10 or newer: add the repo to [Obtainium](https://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://github.com/Sudo-Ivan/sigilbox) with the button above, or download the APK from the [latest release](https://github.com/Sudo-Ivan/sigilbox/releases/latest).

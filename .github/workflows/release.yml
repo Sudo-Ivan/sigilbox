@@ -112,6 +112,30 @@ jobs:
             dist/Sigilbox-x86_64.AppImage
             dist/Sigilbox.flatpak
 
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.tool_cache }}/flutter-sdk
+          key: flutter-stable-${{ runner.os }}
+      - run: tool/ci_flutter.sh
+      - run: flutter config --enable-windows-desktop
+      - run: flutter pub get
+      - run: flutter build windows --release
+      - name: Zip
+        run: |
+          mkdir -p dist
+          tar -a -c -f dist/Sigilbox-windows-x64.zip -C build/windows/x64/runner/Release .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: dist/Sigilbox-windows-x64.zip
+
   container:
     runs-on: ubuntu-latest
     permissions:
@@ -136,7 +160,7 @@ jobs:
 
   publish:
     if: startsWith(github.ref, 'refs/tags/')
-    needs: [android, ios, linux]
+    needs: [android, ios, linux, windows]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -148,7 +172,7 @@ jobs:
       - name: Collect artifacts
         run: |
           mkdir -p dist/out
-          find dist/incoming -type f \( -name '*.apk' -o -name '*.ipa' -o -name '*.AppImage' -o -name '*.flatpak' -o -name 'mobsf-report.json' -o -name 'signing-cert.txt' \) -exec cp {} dist/out/ \;
+          find dist/incoming -type f \( -name '*.apk' -o -name '*.ipa' -o -name '*.AppImage' -o -name '*.flatpak' -o -name '*.zip' -o -name 'mobsf-report.json' -o -name 'signing-cert.txt' \) -exec cp {} dist/out/ \;
           python3 tool/sbom.py
           python3 tool/osv_scan.py
           cp dist/sigilbox.cdx.json dist/sigilbox.openvex.json dist/out/
@@ -160,6 +184,7 @@ jobs:
             dist/out/*.ipa
             dist/out/*.AppImage
             dist/out/*.flatpak
+            dist/out/*.zip
       - uses: actions/attest-sbom@v2
         with:
           subject-path: |
@@ -167,6 +192,7 @@ jobs:
             dist/out/*.ipa
             dist/out/*.AppImage
             dist/out/*.flatpak
+            dist/out/*.zip
           sbom-path: dist/out/sigilbox.cdx.json
       - name: Release notes
         env:

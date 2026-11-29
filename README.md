@@ -60,6 +60,8 @@ Android release builds are arm64 APKs. iOS release builds are unsigned `.ipa` ar
 
 Linux releases include an AppImage that uses the upstream FUSE 3 type 2 runtime, and a Flatpak. Build them locally with `sh tool/package_appimage.sh` and `sh tool/package_flatpak.sh` after the Linux bundle exists.
 
+Windows releases are a zip of the desktop build. Unzip it and run `sigilbox.exe`.
+
 Each GitHub release lists file SHA-256 sums and the Android signing certificate SHA-256. Obtainium and App Verifier use that certificate to check an update. The certificate is the upload key when `android/key.properties` is present, and the debug key otherwise. A CycloneDX SBOM, an OpenVEX document from the OSV API, and GitHub build provenance and SBOM attestations are attached to the tag.
 
 ## Self hosting
@@ -67,8 +69,8 @@ Each GitHub release lists file SHA-256 sums and the Android signing certificate 
 The container serves the web app and does not store vaults. Codes stay in the browser that opens the page.
 
 ```bash
-podman build -t sigilbox:0.1.2 .
-podman run --rm --read-only --cap-drop=ALL --security-opt=no-new-privileges --user 65532:65532 --tmpfs /tmp:rw,nosuid,nodev,noexec,size=32m -p 127.0.0.1:8080:8080 sigilbox:0.1.2
+podman build -t sigilbox:0.1.3 .
+podman run --rm --read-only --cap-drop=ALL --security-opt=no-new-privileges --user 65532:65532 --tmpfs /tmp:rw,nosuid,nodev,noexec,size=32m -p 127.0.0.1:8080:8080 sigilbox:0.1.3
 ```
 
 `podman compose up --build` uses the same limits. The process listens on port 8080 as user 65532, with every capability dropped and a read only root filesystem. Put TLS in front of it before you publish it past localhost.
@@ -86,6 +88,8 @@ flutter run
 Android builds need a JDK that Gradle 9.5 can run. JDK 21 works. JDK 27 does not yet, because Gradle cannot read those class files. If `java -version` is newer, point `JAVA_HOME` at a JDK 21 install before `flutter build apk`.
 
 Linux builds need GTK 3 and libsecret.
+
+Windows builds need Visual Studio with the desktop C++ workload. `flutter build windows --release` writes the app under `build/windows/x64/runner/Release`.
 
 Redraw the marks with `python3 tool/render_brand.py`, then `dart run flutter_launcher_icons`.
 

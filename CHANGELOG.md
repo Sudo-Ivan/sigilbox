@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- Windows desktop release is a zip of the release build
+
 ## 0.1.2
 
 - The release SBOM includes a serial number so GitHub can attest it

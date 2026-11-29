@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
+- Account icons use the Simple Icons logo pack, searchable in the picker. Brands the pack no longer carries keep the letter mark
 - Device to device sync over the local network, off by default. Pairing uses six words or a QR and a four digit confirmation. The vault stays encrypted end to end, sync only runs while both devices are open and unlocked, and never on cellular or a VPN. Auto sync is limited to networks you trust, remembered by a network fingerprint instead of the wifi name so no location permission is needed. Large deletions ask before they apply
 - Imported backup files are checked before use. Hostile Argon2 parameters, bad salt or key sizes, and malformed hardware records are rejected instead of crashing or forcing heavy work
 - Accounts from imports are clamped to sane digit counts, periods, and field sizes, so a malformed file cannot break code generation or lock you out

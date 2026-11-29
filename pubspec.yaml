@@ -1,7 +1,7 @@
 name: sigilbox
 description: Offline TOTP, HOTP, and Steam Guard authenticator for desktop, web, and mobile. Steam enrollment, confirmations, and QR sign-in run in the phone and desktop apps.
 publish_to: "none"
-version: 0.1.8+9
+version: 0.2.0+10
 
 environment:
   sdk: ^3.14.0

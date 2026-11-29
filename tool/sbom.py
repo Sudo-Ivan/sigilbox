@@ -2,6 +2,7 @@
 """Write a CycloneDX SBOM from pubspec.lock. Uses the Python standard library only."""
 
 import json
+import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -53,15 +54,18 @@ def main() -> None:
                 else [],
             }
         )
+    version = app_version()
+    serial = uuid.uuid5(uuid.NAMESPACE_URL, f"https://github.com/Sudo-Ivan/sigilbox/sbom/{version}")
     bom = {
         "bomFormat": "CycloneDX",
         "specVersion": "1.5",
+        "serialNumber": f"urn:uuid:{serial}",
         "version": 1,
         "metadata": {
             "component": {
                 "type": "application",
                 "name": "sigilbox",
-                "version": app_version(),
+                "version": version,
             }
         },
         "components": components,

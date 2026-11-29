@@ -67,8 +67,8 @@ Each GitHub release lists file SHA-256 sums and the Android signing certificate 
 The container serves the web app and does not store vaults. Codes stay in the browser that opens the page.
 
 ```bash
-podman build -t sigilbox:0.1.1 .
-podman run --rm --read-only --cap-drop=ALL --security-opt=no-new-privileges --user 65532:65532 --tmpfs /tmp:rw,nosuid,nodev,noexec,size=32m -p 127.0.0.1:8080:8080 sigilbox:0.1.1
+podman build -t sigilbox:0.1.2 .
+podman run --rm --read-only --cap-drop=ALL --security-opt=no-new-privileges --user 65532:65532 --tmpfs /tmp:rw,nosuid,nodev,noexec,size=32m -p 127.0.0.1:8080:8080 sigilbox:0.1.2
 ```
 
 `podman compose up --build` uses the same limits. The process listens on port 8080 as user 65532, with every capability dropped and a read only root filesystem. Put TLS in front of it before you publish it past localhost.

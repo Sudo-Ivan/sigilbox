@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- The release SBOM includes a serial number so GitHub can attest it
+
 ## 0.1.1
 
 - Linux release installs libsecret and builds on current Clang

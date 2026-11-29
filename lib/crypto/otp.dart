@@ -17,7 +17,9 @@ String generateHotp({
   if (counter < 0) throw ArgumentError.value(counter, 'counter');
   if (digits < 6 || digits > 8) throw ArgumentError.value(digits, 'digits');
   final message = Uint8List(8);
-  ByteData.sublistView(message).setUint64(0, counter);
+  final data = ByteData.sublistView(message);
+  data.setUint32(0, counter ~/ 0x100000000);
+  data.setUint32(4, counter & 0xffffffff);
   final mac = Hmac(_hash(algorithm), secret).convert(message).bytes;
   final offset = mac.last & 0x0f;
   if (offset + 4 > mac.length) throw StateError('bad hmac offset');
@@ -63,7 +65,10 @@ String generateSteam({
     throw ArgumentError('invalid steam inputs');
   }
   final message = Uint8List(8);
-  ByteData.sublistView(message).setUint64(0, unixSeconds ~/ period);
+  final data = ByteData.sublistView(message);
+  final counter = unixSeconds ~/ period;
+  data.setUint32(0, counter ~/ 0x100000000);
+  data.setUint32(4, counter & 0xffffffff);
   final mac = Hmac(sha1, secret).convert(message).bytes;
   final offset = mac.last & 0x0f;
   if (offset + 4 > mac.length) throw StateError('bad hmac offset');

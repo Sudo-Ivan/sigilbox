@@ -104,7 +104,9 @@ Uint8List _frame(Uint8List body) {
 
 Uint8List _nonce(int counter) {
   final nonce = Uint8List(12);
-  ByteData.sublistView(nonce).setUint64(4, counter);
+  final data = ByteData.sublistView(nonce);
+  data.setUint32(4, counter ~/ 0x100000000);
+  data.setUint32(8, counter & 0xffffffff);
   return nonce;
 }
 

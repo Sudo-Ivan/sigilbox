@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- Linux release installs libsecret and builds on current Clang
+- GHCR images are pushed as OCI layers compressed with zstd
+- Smoother mark, a larger Android launcher glyph, and regenerated Android and iOS icons
+
 ## 0.1.0
 
 - Offline TOTP, HOTP, and Steam Guard codes for Android, iOS, web, Linux, macOS, and Windows

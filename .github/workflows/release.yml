@@ -94,7 +94,7 @@ jobs:
       - name: Linux packages
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev curl
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libsecret-1-dev curl
           . tool/ci_flutter.sh
           flutter pub get
           flutter build linux --release
@@ -125,9 +125,13 @@ jobs:
         run: |
           image=ghcr.io/sudo-ivan/sigilbox
           echo "$GH_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
-          docker build --build-arg "VERSION=${GITHUB_REF_NAME}" -t "$image:${GITHUB_REF_NAME}" -t "$image:latest" .
-          docker push "$image:${GITHUB_REF_NAME}"
-          docker push "$image:latest"
+          docker buildx create --name sigilbox --driver docker-container --use || docker buildx use sigilbox
+          docker buildx build \
+            --build-arg "VERSION=${GITHUB_REF_NAME}" \
+            --tag "$image:${GITHUB_REF_NAME}" \
+            --tag "$image:latest" \
+            --output "type=image,push=true,oci-mediatypes=true,compression=zstd,compression-level=3,force-compression=true" \
+            .
           gh api --method PATCH -H "Accept: application/vnd.github+json" /user/packages/container/sigilbox -f visibility=public || true
 
   publish:

@@ -34,8 +34,17 @@ def draw_mark(
     draw = ImageDraw.Draw(canvas)
 
     def ring(radius: int, width: int, color: tuple[int, int, int, int]) -> None:
-        box = (cx - radius, cy - radius, cx + radius, cy + radius)
-        draw.ellipse(box, outline=color, width=width)
+        if radius <= 0 or width <= 0:
+            return
+        mask = Image.new("L", canvas.size, 0)
+        mask_draw = ImageDraw.Draw(mask)
+        mask_draw.ellipse((cx - radius, cy - radius, cx + radius, cy + radius), fill=255)
+        inner = radius - width
+        if inner > 0:
+            mask_draw.ellipse((cx - inner, cy - inner, cx + inner, cy + inner), fill=0)
+        layer = Image.new("RGBA", canvas.size, color)
+        layer.putalpha(mask)
+        canvas.alpha_composite(layer)
 
     ring(int(292 * scale), max(2, int(28 * scale)), COPPER)
     ring(int(236 * scale), max(2, int(10 * scale)), COPPER_DIM)
@@ -74,16 +83,27 @@ def draw_mark(
     )
 
 
+def supersample(size: int, paint) -> Image.Image:
+    big = paint(size * 8)
+    return big.resize((size, size), Image.Resampling.LANCZOS)
+
+
 def sigil_plate(size: int) -> Image.Image:
-    image = Image.new("RGBA", (size, size), INK)
-    draw_mark(image, size // 2, size // 2, size / 1024, INK)
-    return image
+    def paint(dim: int) -> Image.Image:
+        image = Image.new("RGBA", (dim, dim), INK)
+        draw_mark(image, dim // 2, dim // 2, dim / 1024, INK)
+        return image
+
+    return supersample(size, paint)
 
 
 def sigil_foreground(size: int) -> Image.Image:
-    image = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    draw_mark(image, size // 2, size // 2, (size / 1024) * 0.62, (0, 0, 0, 0))
-    return image
+    def paint(dim: int) -> Image.Image:
+        image = Image.new("RGBA", (dim, dim), (0, 0, 0, 0))
+        draw_mark(image, dim // 2, dim // 2, dim / 1024, (0, 0, 0, 0))
+        return image
+
+    return supersample(size, paint)
 
 
 def wordmark(dark: bool) -> Image.Image:
@@ -102,9 +122,14 @@ def wordmark(dark: bool) -> Image.Image:
     width = pad * 2 + mark_size + gap + text_w
     height = pad * 2 + max(mark_size, text_h)
     image = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-    mark = Image.new("RGBA", (mark_size, mark_size), (0, 0, 0, 0))
     key = PAPER if dark else INK
-    draw_mark(mark, mark_size // 2, mark_size // 2, mark_size / 1024, (0, 0, 0, 0), key)
+
+    def paint(dim: int) -> Image.Image:
+        mark = Image.new("RGBA", (dim, dim), (0, 0, 0, 0))
+        draw_mark(mark, dim // 2, dim // 2, dim / 1024, (0, 0, 0, 0), key)
+        return mark
+
+    mark = supersample(mark_size, paint)
     mark_y = (height - mark_size) // 2
     image.alpha_composite(mark, (pad, mark_y))
     draw = ImageDraw.Draw(image)

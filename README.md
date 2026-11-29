@@ -21,7 +21,7 @@ Sigilbox is an offline authenticator for phones, desktops, and the browser. It k
 
 - TOTP codes with SHA-1, SHA-256, or SHA-512, 6 to 8 digits, and a 15, 30, or 60 second period
 - HOTP codes with a counter you advance after a site consumes one
-- Steam Guard codes using the same alphabet and vectors as [steam-guard-cli](https://github.com/Sudo-Ivan/steam-guard-cli)
+- Steam Guard codes in the Steam alphabet
 - A short setup before the first vault, then an optional PIN or password, biometric unlock, and auto lock
 - A YubiKey HMAC-SHA1 slot as a second factor, over USB on Linux and Android or NFC on Android and iOS
 - Pin accounts to the top, and show the next code during the last five seconds
@@ -67,8 +67,8 @@ Each GitHub release lists file SHA-256 sums and the Android signing certificate 
 The container serves the web app and does not store vaults. Codes stay in the browser that opens the page.
 
 ```bash
-podman build -t sigilbox:0.1.0 .
-podman run --rm --read-only --cap-drop=ALL --security-opt=no-new-privileges --user 65532:65532 --tmpfs /tmp:rw,nosuid,nodev,noexec,size=32m -p 127.0.0.1:8080:8080 sigilbox:0.1.0
+podman build -t sigilbox:0.1.1 .
+podman run --rm --read-only --cap-drop=ALL --security-opt=no-new-privileges --user 65532:65532 --tmpfs /tmp:rw,nosuid,nodev,noexec,size=32m -p 127.0.0.1:8080:8080 sigilbox:0.1.1
 ```
 
 `podman compose up --build` uses the same limits. The process listens on port 8080 as user 65532, with every capability dropped and a read only root filesystem. Put TLS in front of it before you publish it past localhost.
@@ -84,6 +84,8 @@ flutter run
 ```
 
 Android builds need a JDK that Gradle 9.5 can run. JDK 21 works. JDK 27 does not yet, because Gradle cannot read those class files. If `java -version` is newer, point `JAVA_HOME` at a JDK 21 install before `flutter build apk`.
+
+Linux builds need GTK 3 and libsecret.
 
 Redraw the marks with `python3 tool/render_brand.py`, then `dart run flutter_launcher_icons`.
 

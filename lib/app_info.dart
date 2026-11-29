@@ -1,2 +1,2 @@
 const appName = 'Sigilbox';
-const appVersion = '0.1.0';
+const appVersion = '0.1.1';

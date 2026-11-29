@@ -54,7 +54,7 @@ void main() {
     }
   });
 
-  test('steam guard matches steam-guard-cli vectors', () {
+  test('steam guard matches the known vectors', () {
     final first = decodeBase64Loose('zvIayp3JPvtvX/QGHqSqKUccSRQ=');
     expect(generateSteam(secret: first, unixSeconds: 0), '88QMM');
     expect(generateSteam(secret: first, unixSeconds: 30), '4X6HJ');

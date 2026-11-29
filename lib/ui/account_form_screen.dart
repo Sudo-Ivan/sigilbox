@@ -21,6 +21,8 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
   final _note = TextEditingController();
   final _steamId = TextEditingController();
   final _revocation = TextEditingController();
+  final _identity = TextEditingController();
+  final _device = TextEditingController();
   final _counter = TextEditingController(text: '0');
   OtpKind _kind = OtpKind.totp;
   OtpAlgorithm _algorithm = OtpAlgorithm.sha1;
@@ -29,6 +31,11 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
   bool _reveal = false;
   String? _error;
   String? _id;
+  String? _serial;
+  String? _access;
+  String? _refresh;
+  String? _session;
+  bool _activationPending = false;
   int _sort = 0;
   bool _favorite = false;
 
@@ -49,6 +56,13 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
     _note.text = existing.note;
     _steamId.text = existing.steamId ?? '';
     _revocation.text = existing.revocationCode ?? '';
+    _identity.text = existing.identitySecret ?? '';
+    _device.text = existing.deviceId ?? '';
+    _serial = existing.serial;
+    _access = existing.accessToken;
+    _refresh = existing.refreshToken;
+    _session = existing.sessionId;
+    _activationPending = existing.activationPending;
     _counter.text = '${existing.counter}';
     _kind = existing.kind;
     _algorithm = existing.algorithm;
@@ -65,6 +79,8 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
     _note.dispose();
     _steamId.dispose();
     _revocation.dispose();
+    _identity.dispose();
+    _device.dispose();
     _counter.dispose();
     super.dispose();
   }
@@ -84,23 +100,36 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
       setState(() => _error = error);
       return;
     }
-    final account = normalizeDraft(
-      id: _id,
-      issuer: _issuer.text,
-      name: _name.text,
-      secret: _secret.text,
-      kind: _kind,
-      algorithm: _algorithm,
-      digits: _digits,
-      period: _period,
-      counter: counter,
-      group: _group.text,
-      sort: _sort,
-      note: _note.text,
-      favorite: _favorite,
-      steamId: _steamId.text,
-      revocationCode: _revocation.text,
-    );
+    final Account account;
+    try {
+      account = normalizeDraft(
+        id: _id,
+        issuer: _issuer.text,
+        name: _name.text,
+        secret: _secret.text,
+        kind: _kind,
+        algorithm: _algorithm,
+        digits: _digits,
+        period: _period,
+        counter: counter,
+        group: _group.text,
+        sort: _sort,
+        note: _note.text,
+        favorite: _favorite,
+        steamId: _steamId.text,
+        revocationCode: _revocation.text,
+        identitySecret: _identity.text,
+        deviceId: _device.text,
+        serial: _serial,
+        accessToken: _access,
+        refreshToken: _refresh,
+        sessionId: _session,
+        activationPending: _kind == OtpKind.steam && _activationPending,
+      );
+    } on FormatException catch (error) {
+      setState(() => _error = error.message);
+      return;
+    }
     await context.read<VaultController>().saveAccount(account);
     if (mounted) Navigator.pop(context);
   }
@@ -243,6 +272,27 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
                 enableSuggestions: false,
                 autocorrect: false,
                 decoration: const InputDecoration(labelText: 'Revocation code'),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _identity,
+                obscureText: !_reveal,
+                enableSuggestions: false,
+                autocorrect: false,
+                decoration: const InputDecoration(
+                  labelText: 'Identity secret',
+                  helperText: 'Needed for confirmations',
+                ),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _device,
+                enableSuggestions: false,
+                autocorrect: false,
+                decoration: const InputDecoration(
+                  labelText: 'Device id',
+                  helperText: 'Looks like android: and a UUID',
+                ),
               ),
             ],
             if (_error != null) ...[

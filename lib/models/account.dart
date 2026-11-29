@@ -28,6 +28,13 @@ class Account {
     this.favorite = false,
     this.steamId,
     this.revocationCode,
+    this.identitySecret,
+    this.deviceId,
+    this.serial,
+    this.accessToken,
+    this.refreshToken,
+    this.sessionId,
+    this.activationPending = false,
   });
 
   final String id;
@@ -46,6 +53,19 @@ class Account {
   final bool favorite;
   final String? steamId;
   final String? revocationCode;
+  final String? identitySecret;
+  final String? deviceId;
+  final String? serial;
+  final String? accessToken;
+  final String? refreshToken;
+  final String? sessionId;
+  final bool activationPending;
+
+  bool get canConfirm =>
+      kind == OtpKind.steam &&
+      (identitySecret?.isNotEmpty ?? false) &&
+      (deviceId?.isNotEmpty ?? false) &&
+      (steamId?.isNotEmpty ?? false);
 
   String get label {
     if (issuer.isEmpty) return name;
@@ -74,8 +94,17 @@ class Account {
     bool? favorite,
     String? steamId,
     String? revocationCode,
+    String? identitySecret,
+    String? deviceId,
+    String? serial,
+    String? accessToken,
+    String? refreshToken,
+    String? sessionId,
+    bool? activationPending,
     bool clearSteamId = false,
     bool clearRevocation = false,
+    bool clearIdentity = false,
+    bool clearSession = false,
   }) {
     return Account(
       id: id,
@@ -96,6 +125,15 @@ class Account {
       revocationCode: clearRevocation
           ? null
           : (revocationCode ?? this.revocationCode),
+      identitySecret: clearIdentity
+          ? null
+          : (identitySecret ?? this.identitySecret),
+      deviceId: clearIdentity ? null : (deviceId ?? this.deviceId),
+      serial: serial ?? this.serial,
+      accessToken: clearSession ? null : (accessToken ?? this.accessToken),
+      refreshToken: clearSession ? null : (refreshToken ?? this.refreshToken),
+      sessionId: clearSession ? null : (sessionId ?? this.sessionId),
+      activationPending: activationPending ?? this.activationPending,
     );
   }
 
@@ -117,7 +155,24 @@ class Account {
       if (favorite) 'favorite': true,
       if (steamId != null) 'steamId': steamId,
       if (revocationCode != null) 'revocationCode': revocationCode,
+      if (identitySecret != null) 'identitySecret': identitySecret,
+      if (deviceId != null) 'deviceId': deviceId,
+      if (serial != null) 'serial': serial,
+      if (accessToken != null) 'accessToken': accessToken,
+      if (refreshToken != null) 'refreshToken': refreshToken,
+      if (sessionId != null) 'sessionId': sessionId,
+      if (activationPending) 'activationPending': true,
     };
+  }
+
+  Map<String, Object?> toSeedJson() {
+    final json = toJson();
+    json.remove('identitySecret');
+    json.remove('deviceId');
+    json.remove('accessToken');
+    json.remove('refreshToken');
+    json.remove('sessionId');
+    return json;
   }
 
   static Account fromJson(Map<String, Object?> json) {
@@ -138,6 +193,13 @@ class Account {
       favorite: json['favorite'] == true,
       steamId: _optional(json['steamId']),
       revocationCode: _optional(json['revocationCode']),
+      identitySecret: _optional(json['identitySecret']),
+      deviceId: _optional(json['deviceId']),
+      serial: _optional(json['serial']),
+      accessToken: _optional(json['accessToken']),
+      refreshToken: _optional(json['refreshToken']),
+      sessionId: _optional(json['sessionId']),
+      activationPending: json['activationPending'] == true,
     );
   }
 }
@@ -199,6 +261,13 @@ Account normalizeDraft({
   bool favorite = false,
   String? steamId,
   String? revocationCode,
+  String? identitySecret,
+  String? deviceId,
+  String? serial,
+  String? accessToken,
+  String? refreshToken,
+  String? sessionId,
+  bool activationPending = false,
 }) {
   final trimmedIssuer = issuer.trim();
   final trimmedName = name.trim();
@@ -219,8 +288,15 @@ Account normalizeDraft({
       sort: sort,
       note: note.trim(),
       favorite: favorite,
-      steamId: _blankToNull(steamId),
+      steamId: _steamId(steamId),
       revocationCode: _blankToNull(revocationCode),
+      identitySecret: _canonicalSecret(identitySecret),
+      deviceId: _deviceId(deviceId),
+      serial: _serial(serial),
+      accessToken: _token(accessToken),
+      refreshToken: _token(refreshToken),
+      sessionId: _sessionId(sessionId),
+      activationPending: activationPending,
     );
   }
   final raw = decodeBase32(secret);
@@ -269,6 +345,61 @@ String? _optional(Object? value) {
 String? _blankToNull(String? value) {
   final text = value?.trim() ?? '';
   return text.isEmpty ? null : text;
+}
+
+String? _steamId(String? value) {
+  final text = _blankToNull(value);
+  if (text == null) return null;
+  if (!RegExp(r'^[0-9]{1,20}$').hasMatch(text)) {
+    throw const FormatException('Steam ID is not valid');
+  }
+  return text;
+}
+
+String? _canonicalSecret(String? value) {
+  final text = _blankToNull(value);
+  if (text == null) return null;
+  final bytes = decodeSteamSecret(text);
+  if (bytes.isEmpty || bytes.length > 128) {
+    throw const FormatException('Identity secret is not valid');
+  }
+  return base64Encode(bytes);
+}
+
+String? _deviceId(String? value) {
+  final text = _blankToNull(value);
+  if (text == null) return null;
+  if (!RegExp(r'^[A-Za-z0-9:._-]{1,80}$').hasMatch(text)) {
+    throw const FormatException('Device id is not valid');
+  }
+  return text;
+}
+
+String? _serial(String? value) {
+  final text = _blankToNull(value);
+  if (text == null) return null;
+  if (!RegExp(r'^[0-9]{1,32}$').hasMatch(text)) {
+    throw const FormatException('Serial is not valid');
+  }
+  return text;
+}
+
+String? _token(String? value) {
+  final text = _blankToNull(value);
+  if (text == null) return null;
+  if (text.length > 4096 || text.contains(RegExp(r'[\r\n;]'))) {
+    throw const FormatException('Session is not valid');
+  }
+  return text;
+}
+
+String? _sessionId(String? value) {
+  final text = _blankToNull(value);
+  if (text == null) return null;
+  if (!RegExp(r'^[A-Za-z0-9]{8,64}$').hasMatch(text)) {
+    throw const FormatException('Session is not valid');
+  }
+  return text;
 }
 
 int _int(Object? value, int fallback) {

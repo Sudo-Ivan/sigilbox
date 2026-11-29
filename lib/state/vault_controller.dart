@@ -398,6 +398,10 @@ class VaultController extends ChangeNotifier {
     _notify();
   }
 
+  Future<void> copyText(String value) async {
+    await _clipboard.copy(value, settings.clipboardDuration);
+  }
+
   void reveal(String id) {
     revealedId = revealedId == id ? null : id;
     _notify();
@@ -479,7 +483,7 @@ class VaultController extends ChangeNotifier {
         jsonEncode({
           'kind': 'sigilbox-seeds',
           'version': 1,
-          'accounts': _accounts.map((account) => account.toJson()).toList(),
+          'accounts': _accounts.map((account) => account.toSeedJson()).toList(),
         }),
       ),
     );

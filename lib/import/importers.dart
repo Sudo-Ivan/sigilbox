@@ -258,7 +258,34 @@ Account _maFile(Map<String, Object?> map) {
         _steamId(map['steamid']) ??
         (session is Map ? _steamId(session['SteamID']) : null),
     revocationCode: map['revocation_code']?.toString(),
+    identitySecret: _optionalSteamSecret(map['identity_secret']),
+    deviceId: _optionalDevice(map['device_id']),
+    serial: _optionalSerial(map['serial_number']),
   );
+}
+
+String? _optionalSerial(Object? value) {
+  final text = value?.toString().trim() ?? '';
+  if (!RegExp(r'^[0-9]{1,32}$').hasMatch(text)) return null;
+  return text;
+}
+
+String? _optionalSteamSecret(Object? value) {
+  final text = value?.toString().trim() ?? '';
+  if (text.isEmpty) return null;
+  try {
+    final bytes = decodeSteamSecret(text);
+    if (bytes.isEmpty || bytes.length > 128) return null;
+    return base64Encode(bytes);
+  } on FormatException {
+    return null;
+  }
+}
+
+String? _optionalDevice(Object? value) {
+  final text = value?.toString().trim() ?? '';
+  if (!RegExp(r'^[A-Za-z0-9:._-]{1,80}$').hasMatch(text)) return null;
+  return text;
 }
 
 Account? _looseAccount(Map<String, Object?> map) {

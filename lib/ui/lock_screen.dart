@@ -109,7 +109,7 @@ class _LockScreenState extends State<LockScreen> {
             padding: const EdgeInsets.fromLTRB(24, 48, 24, 24),
             children: [
               const Center(child: BrandMark()),
-              const SizedBox(height: 18),
+              const SizedBox(height: 8),
               const Text(
                 'Sigilbox',
                 textAlign: TextAlign.center,

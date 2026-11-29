@@ -36,12 +36,13 @@ otpauth://hotp/Example:name?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&counter=7&di
     );
   });
 
-  test('maFile drops session cookies and the identity secret', () async {
+  test('maFile keeps the identity secret and drops the session cookie', () async {
     final raw = jsonEncode({
       'account_name': 'ivan',
       'shared_secret': 'zvIayp3JPvtvX/QGHqSqKUccSRQ=',
       'identity_secret': 'AAAAAAAAAAAAAAAAAAAAAA==',
       'revocation_code': 'R12345',
+      'device_id': 'android:01234567-89ab-4cde-8fab-0123456789ab',
       'steamid': '76561198000000000',
       'Session': {
         'SteamID': '76561198000000000',
@@ -50,13 +51,18 @@ otpauth://hotp/Example:name?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&counter=7&di
       },
     });
     final batch = await parseImport(Uint8List.fromList(utf8.encode(raw)));
-    final encoded = jsonEncode(batch.accounts.single.toJson());
-    expect(batch.accounts.single.kind, OtpKind.steam);
-    expect(batch.accounts.single.name, 'ivan');
-    expect(batch.accounts.single.revocationCode, 'R12345');
+    final account = batch.accounts.single;
+    final encoded = jsonEncode(account.toJson());
+    expect(account.kind, OtpKind.steam);
+    expect(account.name, 'ivan');
+    expect(account.revocationCode, 'R12345');
+    expect(account.identitySecret, 'AAAAAAAAAAAAAAAAAAAAAA==');
+    expect(account.deviceId, 'android:01234567-89ab-4cde-8fab-0123456789ab');
     expect(encoded.contains('should-not-stick'), isFalse);
     expect(encoded.contains('identity_secret'), isFalse);
     expect(encoded.contains('session'), isFalse);
+    expect(account.toSeedJson().containsKey('identitySecret'), isFalse);
+    expect(account.toSeedJson().containsKey('deviceId'), isFalse);
   });
 
   test('google authenticator migration payload', () async {

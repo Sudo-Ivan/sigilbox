@@ -117,11 +117,8 @@ def wordmark(dark: bool) -> Image.Image:
     text_w = max(title_box[2] - title_box[0], sub_box[2] - sub_box[0])
     text_h = (title_box[3] - title_box[1]) + 12 + (sub_box[3] - sub_box[1])
     mark_size = 232
-    gap = 32
-    pad = 12
-    width = pad * 2 + mark_size + gap + text_w
-    height = pad * 2 + max(mark_size, text_h)
-    image = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    gap = 12
+    pad = 8
     key = PAPER if dark else INK
 
     def paint(dim: int) -> Image.Image:
@@ -130,10 +127,16 @@ def wordmark(dark: bool) -> Image.Image:
         return mark
 
     mark = supersample(mark_size, paint)
-    mark_y = (height - mark_size) // 2
+    bounds = mark.getbbox()
+    if bounds is not None:
+        mark = mark.crop(bounds)
+    width = pad * 2 + mark.width + gap + text_w
+    height = pad * 2 + max(mark.height, text_h)
+    image = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    mark_y = (height - mark.height) // 2
     image.alpha_composite(mark, (pad, mark_y))
     draw = ImageDraw.Draw(image)
-    x = pad + mark_size + gap
+    x = pad + mark.width + gap - title_box[0]
     y = (height - text_h) // 2 - title_box[1]
     title_color = PAPER if dark else INK
     sub_color = (196, 196, 204, 255) if dark else (90, 90, 98, 255)

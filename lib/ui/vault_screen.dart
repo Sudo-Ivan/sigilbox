@@ -12,6 +12,8 @@ import 'package:sigilbox/ui/frame.dart';
 import 'package:sigilbox/ui/root_screen.dart';
 import 'package:sigilbox/ui/scan_screen.dart';
 import 'package:sigilbox/ui/settings_screen.dart';
+import 'package:sigilbox/ui/steam_confirm_screen.dart';
+import 'package:sigilbox/ui/steam_flow_screen.dart';
 
 class VaultScreen extends StatelessWidget {
   const VaultScreen({super.key});
@@ -165,11 +167,23 @@ class VaultScreen extends StatelessWidget {
               title: const Text('Import a file'),
               onTap: () => Navigator.pop(context, 'file'),
             ),
+            ListTile(
+              leading: const Icon(Icons.shield_outlined),
+              title: const Text('Set up Steam Guard'),
+              onTap: () => Navigator.pop(context, 'steam'),
+            ),
           ],
         ),
       ),
     );
     if (choice == null || !context.mounted) return;
+    if (choice == 'steam') {
+      await Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => const SteamFlowScreen()),
+      );
+      return;
+    }
     if (choice == 'manual') {
       await Navigator.push(
         context,
@@ -359,6 +373,18 @@ class AccountTile extends StatelessWidget {
               title: Text(account.favorite ? 'Unpin' : 'Pin to top'),
               onTap: () => Navigator.pop(context, 'pin'),
             ),
+            if (account.activationPending)
+              ListTile(
+                leading: const Icon(Icons.sms_outlined),
+                title: const Text('Finish Steam setup'),
+                onTap: () => Navigator.pop(context, 'finish'),
+              ),
+            if (account.kind == OtpKind.steam)
+              ListTile(
+                leading: const Icon(Icons.verified_user_outlined),
+                title: const Text('Confirmations'),
+                onTap: () => Navigator.pop(context, 'confirm'),
+              ),
             ListTile(
               leading: const Icon(Icons.edit_outlined),
               title: const Text('Edit'),
@@ -380,6 +406,24 @@ class AccountTile extends StatelessWidget {
     if (choice == 'pin') {
       await controller.saveAccount(
         account.copyWith(favorite: !account.favorite),
+      );
+      return;
+    }
+    if (choice == 'finish') {
+      await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => SteamFlowScreen(accountId: account.id, finish: true),
+        ),
+      );
+      return;
+    }
+    if (choice == 'confirm') {
+      await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => SteamConfirmScreen(accountId: account.id),
+        ),
       );
       return;
     }

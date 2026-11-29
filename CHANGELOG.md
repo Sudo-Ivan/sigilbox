@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.5
+
+- The wordmark sits closer to the name
+- Steam Guard can be enrolled from the vault, including the extra Steam code and the SMS finish
+- Steam confirmations can be allowed or denied, and a dead session can be signed in again
+- maFile import keeps the identity secret and still drops session cookies
+- Seed export leaves out the Steam identity secret and session
+
 ## 0.1.4
 
 - PIN entry stays a normal size on desktop, web, and wide or landscape screens

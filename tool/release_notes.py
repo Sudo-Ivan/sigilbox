@@ -36,6 +36,8 @@ def main() -> None:
     for subject in commits(previous):
         grouped[bucket(subject)].append(subject)
     lines = []
+    if not previous:
+        lines.extend(["First release of Sigilbox.", ""])
     for title in [name for name, _ in SECTIONS] + ["Other"]:
         items = grouped[title]
         if not items:

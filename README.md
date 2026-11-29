@@ -36,7 +36,7 @@ Sigilbox is an offline authenticator for phones, desktops, and the browser. It k
 
 Account secrets live in a vault sealed with AES-256-GCM. The data key is random. When you set a PIN or password, Argon2id wraps that key using 19 MiB of memory, 2 iterations, and parallelism 1. The operating system secure store holds the raw key only when you skip a passphrase, or when biometric unlock is on.
 
-A browser vault always needs a passphrase. Browsers do not offer a hardware keystore, so only the wrapped vault stays in local storage. A hardware key cannot be enrolled in the browser.
+A browser vault always needs a passphrase. Browsers do not offer a hardware keystore, so only the wrapped vault stays in local storage. A hardware key cannot be enrolled in the browser. Release web builds bundle CanvasKit in the app, omit source maps, and send a content security policy that allows WebAssembly from the same origin only.
 
 When a hardware key is enrolled, the PIN or password is not enough on its own. Unlock also needs a fresh HMAC-SHA1 from slot 2, over USB or NFC. That response is mixed into the wrap key and is not stored. Biometric unlock is turned off while a hardware key is enrolled, because a stored data key would skip the key. The duress PIN still uses only the passphrase, so it works without the key. macOS, Windows, and the browser do not read the key.
 
@@ -61,6 +61,19 @@ Android release builds are arm64 APKs. iOS release builds are unsigned `.ipa` ar
 Linux releases include an AppImage that uses the upstream FUSE 3 type 2 runtime, and a Flatpak. Build them locally with `sh tool/package_appimage.sh` and `sh tool/package_flatpak.sh` after the Linux bundle exists.
 
 Each GitHub release lists file SHA-256 sums and the Android signing certificate SHA-256. Obtainium and App Verifier use that certificate to check an update. The certificate is the upload key when `android/key.properties` is present, and the debug key otherwise. A CycloneDX SBOM, an OpenVEX document from the OSV API, and GitHub build provenance and SBOM attestations are attached to the tag.
+
+## Self hosting
+
+The container serves the web app and does not store vaults. Codes stay in the browser that opens the page.
+
+```bash
+podman build -t sigilbox:0.1.0 .
+podman run --rm --read-only --cap-drop=ALL --security-opt=no-new-privileges --user 65532:65532 --tmpfs /tmp:rw,nosuid,nodev,noexec,size=32m -p 127.0.0.1:8080:8080 sigilbox:0.1.0
+```
+
+`podman compose up --build` uses the same limits. The process listens on port 8080 as user 65532, with every capability dropped and a read only root filesystem. Put TLS in front of it before you publish it past localhost.
+
+The build stage is Chainguard Wolfi. The runtime stage is Chainguard nginx, which has no shell. Web resources are copied into the image. The server denies framing, sets a same origin content security policy, and allows the camera only for QR import.
 
 ## Build
 

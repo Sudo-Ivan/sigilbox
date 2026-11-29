@@ -84,7 +84,7 @@ import UIKit
         data: aid,
         expectedResponseLength: 32
       )
-      iso.sendCommand(apdu: select!) { _, _, _, selectError in
+      iso.sendCommand(apdu: select) { _, _, _, selectError in
         if selectError != nil {
           session.invalidate(errorMessage: "Hardware key was not read")
           return
@@ -97,7 +97,7 @@ import UIKit
           data: self.hardwareChallenge,
           expectedResponseLength: 20
         )
-        iso.sendCommand(apdu: command!) { data, sw1, sw2, commandError in
+        iso.sendCommand(apdu: command) { data, sw1, sw2, commandError in
           if commandError != nil || sw1 != 0x90 || sw2 != 0x00 || data.count < 20 {
             session.invalidate(errorMessage: "The hardware key rejected the challenge")
             return

@@ -20,9 +20,11 @@ lines.append("File SHA-256:")
 lines.append("")
 sums = []
 for path in sorted(root.iterdir()):
-    if not path.is_file() or path.name in {"signing-cert.txt", "mobsf-report.json"}:
-        continue
-    if path.suffix == ".json":
+    if not path.is_file() or path.name in {
+        "signing-cert.txt",
+        "mobsf-report.json",
+        "SHA256SUMS",
+    }:
         continue
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     sums.append(f"{digest}  {path.name}")

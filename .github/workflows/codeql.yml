@@ -7,19 +7,40 @@ on:
     - cron: "17 4 * * 1"
 
 jobs:
-  analyze:
+  python:
     runs-on: ubuntu-latest
     permissions:
       security-events: write
       contents: read
-    strategy:
-      fail-fast: false
-      matrix:
-        language: [java-kotlin, python]
     steps:
       - uses: actions/checkout@v4
       - uses: github/codeql-action/init@v3
         with:
-          languages: ${{ matrix.language }}
+          languages: python
           build-mode: none
+      - uses: github/codeql-action/analyze@v3
+
+  java:
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.tool_cache }}/flutter-sdk
+          key: flutter-stable-${{ runner.os }}
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: java-kotlin
+          build-mode: manual
+      - name: Flutter SDK
+        run: tool/ci_flutter.sh
+      - run: flutter pub get
+      - run: flutter build apk --debug --target-platform android-arm64
       - uses: github/codeql-action/analyze@v3

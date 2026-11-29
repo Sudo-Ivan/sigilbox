@@ -1,0 +1,15 @@
+.git
+.dart_tool
+build
+dist
+.cache
+android/.gradle
+android/build
+**/.symlinks
+**/ephemeral
+*.apk
+*.ipa
+*.flatpak
+*.AppImage
+*.jks
+*.keystore

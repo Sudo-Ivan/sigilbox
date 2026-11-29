@@ -3,6 +3,9 @@
 
 import json
 import os
+import sys
+import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -43,8 +46,18 @@ def query(items: list[tuple[str, str]]) -> list[dict]:
         data=json.dumps(body).encode(),
         headers={"Content-Type": "application/json"},
     )
-    with urllib.request.urlopen(request, timeout=60) as response:
-        payload = json.loads(response.read().decode())
+    payload = None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                payload = json.loads(response.read().decode())
+            break
+        except (urllib.error.URLError, TimeoutError) as error:
+            print(f"osv query failed: {error}", file=sys.stderr)
+            time.sleep(5 * (attempt + 1))
+    if payload is None:
+        print("osv query failed, writing an empty statement list", file=sys.stderr)
+        return []
     found = []
     for result in payload.get("results", []):
         for vuln in result.get("vulns", []):

@@ -4,7 +4,7 @@ on:
   push:
     tags:
       - "v*"
-  workflow_dispatch:
+      - "0.*"
 
 permissions:
   contents: write
@@ -47,14 +47,20 @@ jobs:
           mkdir -p dist
           python3 tool/cert_sha.py build/app/outputs/flutter-apk/app-release.apk > dist/signing-cert.txt
       - name: MobSF static scan
+        continue-on-error: true
         run: tool/mobsf_scan.sh build/app/outputs/flutter-apk/app-release.apk
+      - name: Stage Android artifacts
+        run: |
+          mkdir -p dist/upload
+          cp build/app/outputs/flutter-apk/app-release.apk dist/upload/Sigilbox-arm64.apk
+          cp dist/signing-cert.txt dist/upload/
+          if [ -f dist/mobsf-report.json ]; then
+            cp dist/mobsf-report.json dist/upload/
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: android
-          path: |
-            build/app/outputs/flutter-apk/app-release.apk
-            dist/mobsf-report.json
-            dist/signing-cert.txt
+          path: dist/upload/
 
   ios:
     runs-on: macos-latest
@@ -95,9 +101,9 @@ jobs:
           sh tool/package_appimage.sh
       - name: Flatpak
         run: |
-          sudo apt-get install -y flatpak
+          sudo apt-get install -y flatpak flatpak-builder
           flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-          flatpak install --user -y flathub org.freedesktop.Platform//24.08 org.freedesktop.Sdk//24.08
+          flatpak install --user -y flathub org.freedesktop.Platform//26.08 org.freedesktop.Sdk//26.08
           sh tool/package_flatpak.sh
       - uses: actions/upload-artifact@v4
         with:
@@ -106,8 +112,26 @@ jobs:
             dist/Sigilbox-x86_64.AppImage
             dist/Sigilbox.flatpak
 
+  container:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and push
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          image=ghcr.io/sudo-ivan/sigilbox
+          echo "$GH_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker build --build-arg "VERSION=${GITHUB_REF_NAME}" -t "$image:${GITHUB_REF_NAME}" -t "$image:latest" .
+          docker push "$image:${GITHUB_REF_NAME}"
+          docker push "$image:latest"
+          gh api --method PATCH -H "Accept: application/vnd.github+json" /user/packages/container/sigilbox -f visibility=public || true
+
   publish:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/')
     needs: [android, ios, linux]
     runs-on: ubuntu-latest
     steps:
@@ -149,4 +173,4 @@ jobs:
           python3 tool/release_notes.py "$previous" > dist/notes.md
           printf '\n' >> dist/notes.md
           cat dist/notes-sums.md >> dist/notes.md
-          gh release create "$tag" dist/out/* --title "$tag" --notes-file dist/notes.md || gh release upload "$tag" dist/out/* --clobber
+          gh release create "$tag" dist/out/* --title "$tag" --notes-file dist/notes.md

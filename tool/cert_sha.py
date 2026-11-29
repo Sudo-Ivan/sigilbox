@@ -7,12 +7,35 @@ import sys
 from pathlib import Path
 
 apk = Path(sys.argv[1])
-home = Path(os.environ.get("ANDROID_HOME") or Path.home() / "Android/Sdk")
-tools = sorted(home.joinpath("build-tools").glob("*/apksigner"))
-if not tools:
+
+
+def sdk_roots() -> list[Path]:
+    roots = []
+    for key in ("ANDROID_HOME", "ANDROID_SDK_ROOT"):
+        value = os.environ.get(key)
+        if value:
+            roots.append(Path(value))
+    roots.append(Path.home() / "Android/Sdk")
+    roots.append(Path("/usr/local/lib/android/sdk"))
+    local = Path("android/local.properties")
+    if local.exists():
+        for line in local.read_text().splitlines():
+            if line.startswith("sdk.dir="):
+                roots.append(Path(line.split("=", 1)[1].strip()))
+    return roots
+
+
+def apksigner() -> str:
+    found = []
+    for root in sdk_roots():
+        found.extend(root.joinpath("build-tools").glob("*/apksigner"))
+    if found:
+        return str(sorted(found)[-1])
     sys.exit("apksigner was not found")
+
+
 text = subprocess.check_output(
-    [str(tools[-1]), "verify", "--print-certs", str(apk)],
+    [apksigner(), "verify", "--print-certs", str(apk)],
     text=True,
 )
 for line in text.splitlines():

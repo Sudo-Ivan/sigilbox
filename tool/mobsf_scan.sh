@@ -4,6 +4,7 @@ set -eu
 apk=${1:?apk path}
 key=${MOBSF_API_KEY:-sigilbox-ci}
 mkdir -p dist
+docker rm -f sigilbox-mobsf >/dev/null 2>&1 || true
 docker run -d --name sigilbox-mobsf -p 8000:8000 -e MOBSF_API_KEY="$key" opensecurity/mobile-security-framework-mobsf:latest
 ready=0
 i=0

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.1
+
+- The browser build shows live codes again. A 64 bit counter operation that web builds cannot run made every code fall back to dashes
+- The README shows two screenshots of the app
+- flutter_secure_storage moves to version 11. That release drops the automatic migration of keys written before version 10, so if you are upgrading from before 0.2.0, install 0.2.0 first and open the app once, or keep a backup file ready. Without that, a vault with no passphrase or a biometric key asks you to import a backup
+- The vault file format is now version 2. The header is authenticated, so editing the Argon2 parameters, the purpose, the hardware slot, or the version number makes the file fail to open. Vaults upgrade themselves after the next unlock, backups write in the new format, and imports still read the old one
+- New vaults and backups use stronger Argon2id defaults, 64 MiB of memory and 3 iterations. Existing vaults keep the parameters they were created with
+- New PINs need 6 to 12 digits, up from 4. Shorter PINs on existing vaults still unlock. When you pick a PIN the app now warns that a copied vault file can be guessed quickly, and that a password or hardware key is stronger
+- Vault writes replace the file more carefully. The old copy is kept as a backup during the write and restored automatically if the vault file ever goes missing
+
 ## 0.2.0
 
 - Account icons use the Simple Icons logo pack, searchable in the picker. Brands the pack no longer carries keep the letter mark

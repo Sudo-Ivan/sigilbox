@@ -94,7 +94,7 @@ The rest of this file is for people who want to check how it works or build it.
 
 ### Security model
 
-Account secrets live in a vault sealed with AES-256-GCM. The data key is random. When you set a PIN or password, Argon2id wraps that key using 19 MiB of memory, 2 iterations, and parallelism 1. The operating system secure store holds the raw key only when you skip a passphrase, or when biometric unlock is on.
+Account secrets live in a vault sealed with AES-256-GCM. The data key is random. When you set a PIN or password, Argon2id wraps that key using 64 MiB of memory, 3 iterations, and parallelism 1 for new vaults. Vaults created by older versions keep the parameters they were made with. The operating system secure store holds the raw key only when you skip a passphrase, or when biometric unlock is on.
 
 A browser vault always needs a passphrase. Browsers do not offer a hardware keystore, so only the wrapped vault stays in local storage. A hardware key cannot be enrolled in the browser. Release web builds bundle CanvasKit in the app, omit source maps, and send a content security policy that allows WebAssembly from the same origin only.
 
@@ -118,7 +118,7 @@ Discovery uses a UDP broadcast on port 47891. The broadcast holds a short keyed 
 
 ### Backup file
 
-An encrypted backup starts with the ASCII magic `SGX1`, a header length, a JSON header, a 12 byte nonce, and AES-256-GCM ciphertext. The header records the Argon2id parameters, the salt, and the wrapped data key. The on-device vault uses the same container. A backup always asks for a passphrase of at least 8 characters, which can differ from the daily PIN.
+An encrypted backup starts with the ASCII magic `SGX1`, a header length, a JSON header, a 12 byte nonce, and AES-256-GCM ciphertext. The header records the Argon2id parameters, the salt, and the wrapped data key. Since format version 2 the header is authenticated: it feeds into the encryption as additional data, so editing any header field makes the file fail to open. The on-device vault uses the same container. A backup always asks for a passphrase of at least 8 characters, which can differ from the daily PIN.
 
 A seed export is JSON with `"kind": "sigilbox-seeds"`. It is not encrypted. Steam identity secrets and sessions are left out of it. An encrypted backup keeps them.
 
@@ -137,8 +137,8 @@ Each GitHub release lists file SHA-256 sums and the Android signing certificate 
 The container serves the web app and does not store vaults. Codes stay in the browser that opens the page.
 
 ```bash
-podman build -t sigilbox:0.2.0 .
-podman run --rm --read-only --cap-drop=ALL --security-opt=no-new-privileges --user 65532:65532 --tmpfs /tmp:rw,nosuid,nodev,noexec,size=32m -p 127.0.0.1:8080:8080 sigilbox:0.2.0
+podman build -t sigilbox:0.2.1 .
+podman run --rm --read-only --cap-drop=ALL --security-opt=no-new-privileges --user 65532:65532 --tmpfs /tmp:rw,nosuid,nodev,noexec,size=32m -p 127.0.0.1:8080:8080 sigilbox:0.2.1
 ```
 
 `podman compose up --build` uses the same limits. The process listens on port 8080 as user 65532, with every capability dropped and a read only root filesystem. Put TLS in front of it before you publish it past localhost.

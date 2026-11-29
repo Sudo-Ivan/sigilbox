@@ -38,9 +38,9 @@ class KdfParams {
 
   static KdfParams fromJson(Map<String, Object?> json) {
     return KdfParams(
-      memory: _asInt(json['memory'], defaultKdfMemory),
-      iterations: _asInt(json['iterations'], defaultKdfIterations),
-      parallelism: _asInt(json['parallelism'], defaultKdfParallelism),
+      memory: _intRange(json['memory'], 8, 262144, defaultKdfMemory),
+      iterations: _intRange(json['iterations'], 1, 16, defaultKdfIterations),
+      parallelism: _intRange(json['parallelism'], 1, 8, defaultKdfParallelism),
     );
   }
 }
@@ -68,9 +68,9 @@ class DuressRecord {
   static DuressRecord fromJson(Map<String, Object?> json) {
     return DuressRecord(
       params: KdfParams.fromJson(json),
-      salt: _b64(json['salt']),
-      wrapNonce: _b64(json['wrapNonce']),
-      wrapped: _b64(json['wrapped']),
+      salt: _b64Sized(json['salt'], 8, 64),
+      wrapNonce: _b64Sized(json['wrapNonce'], 12, 12),
+      wrapped: _b64Sized(json['wrapped'], 17, 256),
     );
   }
 }
@@ -89,11 +89,10 @@ class HardwareFactor {
   static HardwareFactor? fromJson(Object? raw) {
     if (raw is! Map) return null;
     final json = Map<String, Object?>.from(raw);
-    final challenge = json['challenge'];
-    if (challenge is! String || challenge.isEmpty) return null;
+    final slot = _intRange(json['slot'], 1, 2, 2);
     return HardwareFactor(
-      slot: _asInt(json['slot'], 2),
-      challenge: _b64(challenge),
+      slot: slot,
+      challenge: _b64Sized(json['challenge'], 1, 64),
     );
   }
 }
@@ -167,10 +166,14 @@ class VaultHeader {
       factor:
           json['factor']?.toString() ?? (kdf == 'none' ? 'none' : 'password'),
       params: kdf == 'none' ? KdfParams.standard : KdfParams.fromJson(json),
-      padSalt: _b64(json['padSalt']),
-      salt: json['salt'] == null ? null : _b64(json['salt']),
-      wrapNonce: json['wrapNonce'] == null ? null : _b64(json['wrapNonce']),
-      wrappedKey: json['wrappedKey'] == null ? null : _b64(json['wrappedKey']),
+      padSalt: _b64Sized(json['padSalt'], 8, 64),
+      salt: json['salt'] == null ? null : _b64Sized(json['salt'], 8, 64),
+      wrapNonce: json['wrapNonce'] == null
+          ? null
+          : _b64Sized(json['wrapNonce'], 12, 12),
+      wrappedKey: json['wrappedKey'] == null
+          ? null
+          : _b64Sized(json['wrappedKey'], 48, 48),
       duress: duressRaw is Map
           ? DuressRecord.fromJson(Map<String, Object?>.from(duressRaw))
           : null,
@@ -427,14 +430,20 @@ ParsedVault unpackVault(Uint8List bytes) {
   if (headerEnd + 12 + 16 > bytes.length) {
     throw const FormatException('bad vault');
   }
-  final decoded = jsonDecode(utf8.decode(bytes.sublist(8, headerEnd)));
-  if (decoded is! Map) throw const FormatException('bad vault');
-  final header = VaultHeader.fromJson(Map<String, Object?>.from(decoded));
-  return ParsedVault(
-    header,
-    Uint8List.fromList(bytes.sublist(headerEnd, headerEnd + 12)),
-    Uint8List.fromList(bytes.sublist(headerEnd + 12)),
-  );
+  try {
+    final decoded = jsonDecode(utf8.decode(bytes.sublist(8, headerEnd)));
+    if (decoded is! Map) throw const FormatException('bad vault');
+    final header = VaultHeader.fromJson(Map<String, Object?>.from(decoded));
+    return ParsedVault(
+      header,
+      Uint8List.fromList(bytes.sublist(headerEnd, headerEnd + 12)),
+      Uint8List.fromList(bytes.sublist(headerEnd + 12)),
+    );
+  } on FormatException {
+    rethrow;
+  } catch (_) {
+    throw const FormatException('bad vault');
+  }
 }
 
 bool looksLikeVault(Uint8List bytes) {
@@ -502,6 +511,22 @@ Uint8List _b64(Object? value) {
 
 int _asInt(Object? value, int fallback) {
   if (value is int) return value;
-  if (value is num) return value.toInt();
+  if (value is num && value.isFinite) return value.toInt();
   return fallback;
+}
+
+int _intRange(Object? value, int min, int max, int fallback) {
+  if (value == null) return fallback;
+  if (value is! int || value < min || value > max) {
+    throw const FormatException('bad vault');
+  }
+  return value;
+}
+
+Uint8List _b64Sized(Object? value, int min, int max) {
+  final bytes = _b64(value);
+  if (bytes.length < min || bytes.length > max) {
+    throw const FormatException('bad vault');
+  }
+  return bytes;
 }

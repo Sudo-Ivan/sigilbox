@@ -23,6 +23,7 @@ Future<void> showAlert({required String title, required String body}) async {
       await Process.run('notify-send', [
         '-a',
         'Sigilbox',
+        '--',
         cleanTitle.length > 60 ? cleanTitle.substring(0, 60) : cleanTitle,
         cleanBody.length > 160 ? cleanBody.substring(0, 160) : cleanBody,
       ]);

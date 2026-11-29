@@ -56,6 +56,18 @@ class PlatformGuard {
     } catch (_) {}
   }
 
+  static Future<bool> copySensitive(String text) async {
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return false;
+    try {
+      return await _channel.invokeMethod<bool>('copySensitive', {
+            'text': text,
+          }) ??
+          false;
+    } catch (_) {
+      return false;
+    }
+  }
+
   static Future<Uint8List> hardwareHmac(
     Uint8List challenge, {
     int slot = 2,

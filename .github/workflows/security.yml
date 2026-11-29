@@ -32,6 +32,9 @@ jobs:
           key: flutter-stable-${{ runner.os }}
       - run: tool/ci_flutter.sh
       - run: flutter pub get
-      - run: flutter build apk --release --target-platform android-arm64
+      - name: Unsigned test build
+        env:
+          ORG_GRADLE_PROJECT_allowDebugSigning: "true"
+        run: flutter build apk --release --target-platform android-arm64
       - name: MobSF static scan
         run: tool/mobsf_scan.sh build/app/outputs/flutter-apk/app-release.apk

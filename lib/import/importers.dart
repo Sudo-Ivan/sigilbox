@@ -23,6 +23,30 @@ class ImportBatch {
 }
 
 Future<ImportBatch> parseImport(Uint8List bytes, {String? password}) async {
+  try {
+    final batch = await _parseImport(bytes, password: password);
+    if (batch.accounts.length > 2000) {
+      throw const ImportException('That file has too many accounts');
+    }
+    return batch;
+  } on ImportException {
+    rethrow;
+  } on BackupPasswordRequired {
+    rethrow;
+  } on FormatException {
+    throw const ImportException('That file could not be read');
+  } on RangeError {
+    throw const ImportException('That file could not be read');
+  } on TypeError {
+    throw const ImportException('That file could not be read');
+  } on ArgumentError {
+    throw const ImportException('That file could not be read');
+  } on StateError {
+    throw const ImportException('That file could not be read');
+  }
+}
+
+Future<ImportBatch> _parseImport(Uint8List bytes, {String? password}) async {
   if (bytes.length > maxVaultBytes) {
     throw const ImportException('That file is too large');
   }
@@ -377,6 +401,9 @@ List<Account> _migration(Uint8List data) {
   final reader = _Proto(data);
   final accounts = <Account>[];
   while (!reader.done) {
+    if (accounts.length >= 2000) {
+      throw const FormatException('too many entries');
+    }
     final key = reader.varint();
     final field = key >> 3;
     final wire = key & 7;
@@ -493,7 +520,7 @@ class _Proto {
 
   Uint8List bytes() {
     final length = varint();
-    if (length < 0 || index + length > data.length) {
+    if (length < 0 || length > data.length - index) {
       throw const FormatException('bad length');
     }
     final out = Uint8List.sublistView(data, index, index + length);
@@ -506,15 +533,21 @@ class _Proto {
       case 0:
         varint();
       case 1:
-        index += 8;
+        _advance(8);
       case 2:
-        index += varint();
+        _advance(varint());
       case 5:
-        index += 4;
+        _advance(4);
       default:
         throw const FormatException('bad wire');
     }
-    if (index > data.length) throw const FormatException('bad length');
+  }
+
+  void _advance(int count) {
+    if (count < 0 || count > data.length - index) {
+      throw const FormatException('bad length');
+    }
+    index += count;
   }
 }
 

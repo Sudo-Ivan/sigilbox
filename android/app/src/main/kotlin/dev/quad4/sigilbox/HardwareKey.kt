@@ -11,6 +11,7 @@ import android.hardware.usb.UsbManager
 import android.nfc.NfcAdapter
 import android.nfc.tech.IsoDep
 import android.os.Build
+import androidx.core.content.ContextCompat
 import io.flutter.embedding.android.FlutterFragmentActivity
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
@@ -38,14 +39,10 @@ class HardwareKey(private val activity: FlutterFragmentActivity) {
             }
         }
         val filter = IntentFilter(action)
-        if (Build.VERSION.SDK_INT >= 33) {
-            activity.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
-        } else {
-            activity.registerReceiver(receiver, filter)
-        }
+        ContextCompat.registerReceiver(activity, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
         val flags = PendingIntent.FLAG_UPDATE_CURRENT or
             if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0
-        val pending = PendingIntent.getBroadcast(activity, 0, Intent(action), flags)
+        val pending = PendingIntent.getBroadcast(activity, 0, Intent(action).setPackage(activity.packageName), flags)
         try {
             usb.requestPermission(device, pending)
             if (!latch.await(30, TimeUnit.SECONDS) || !granted.get()) {

@@ -43,13 +43,23 @@ Future<List<int>> linuxHardwareHmac(List<int> challenge, int slot) async {
   }
 }
 
+bool hidUeventIsYubico(String uevent) {
+  for (final line in uevent.split('\n')) {
+    if (!line.startsWith('HID_ID=')) continue;
+    final fields = line.substring('HID_ID='.length).trim().split(':');
+    if (fields.length < 3) continue;
+    if (int.tryParse(fields[1], radix: 16) == 0x1050) return true;
+  }
+  return false;
+}
+
 String? _yubicoHidraw() {
   final root = Directory('/sys/class/hidraw');
   if (!root.existsSync()) return null;
   for (final entry in root.listSync()) {
     final uevent = File('${entry.path}/device/uevent');
     if (!uevent.existsSync()) continue;
-    if (!uevent.readAsStringSync().contains('00001050')) continue;
+    if (!hidUeventIsYubico(uevent.readAsStringSync())) continue;
     return '/dev/${entry.uri.pathSegments.last}';
   }
   return null;

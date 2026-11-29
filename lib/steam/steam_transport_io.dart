@@ -20,19 +20,46 @@ Future<SteamResponse> steamSend({
   try {
     client.connectionTimeout = const Duration(seconds: 20);
     client.userAgent = userAgent;
-    final request = await client
-        .openUrl(method, uri)
-        .timeout(const Duration(seconds: 20));
-    request.followRedirects = true;
-    request.maxRedirects = 2;
-    headers?.forEach(request.headers.set);
-    if (body != null) request.add(body);
-    final response = await request.close().timeout(const Duration(seconds: 20));
-    for (final hop in response.redirects) {
-      final location = hop.location;
-      if (location.scheme != 'https' || location.host != uri.host) {
+    var target = uri;
+    var verb = method;
+    Uint8List? payload = body;
+    HttpClientResponse? response;
+    var follows = 0;
+    while (response == null) {
+      final request = await client
+          .openUrl(verb, target)
+          .timeout(const Duration(seconds: 20));
+      request.followRedirects = false;
+      headers?.forEach(request.headers.set);
+      if (payload != null) request.add(payload);
+      final closed = await request.close().timeout(const Duration(seconds: 20));
+      final status = closed.statusCode;
+      final location = closed.headers.value('location');
+      final redirect =
+          (status == 301 ||
+              status == 302 ||
+              status == 303 ||
+              status == 307 ||
+              status == 308) &&
+          location != null;
+      if (!redirect) {
+        response = closed;
+        break;
+      }
+      await closed.drain<void>();
+      if (follows >= 2) {
         throw const SteamException('Steam redirected away from the request');
       }
+      follows += 1;
+      final next = target.resolve(location);
+      if (next.scheme != 'https' || next.host != uri.host) {
+        throw const SteamException('Steam redirected away from the request');
+      }
+      if (status != 307 && status != 308) {
+        verb = 'GET';
+        payload = null;
+      }
+      target = next;
     }
     final builder = BytesBuilder(copy: false);
     await for (final chunk in response.timeout(const Duration(seconds: 20))) {

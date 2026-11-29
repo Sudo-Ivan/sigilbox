@@ -98,4 +98,98 @@ void main() {
       throwsFormatException,
     );
   });
+
+  group('hostile headers throw only FormatException', () {
+    Future<Uint8List> patched(Map<String, Object?> edits) async {
+      final dek = randomBytes(32);
+      final sealed = await sealVault(
+        dek: dek,
+        payload: payload,
+        purpose: 'vault',
+        passphrase: '1234',
+        factor: 'pin',
+        params: tiny,
+      );
+      final parsed = unpackVault(sealed);
+      final header = parsed.header.toJson()..addAll(edits);
+      final headerBytes = utf8.encode(jsonEncode(header));
+      final len = ByteData.sublistView(Uint8List.fromList(sealed)).getUint32(4);
+      final tail = sealed.sublist(8 + len);
+      final out = BytesBuilder(copy: false)
+        ..add([0x53, 0x47, 0x58, 0x31])
+        ..add(
+          (ByteData(4)..setUint32(0, headerBytes.length)).buffer.asUint8List(),
+        )
+        ..add(headerBytes)
+        ..add(tail);
+      return Uint8List.fromList(out.toBytes());
+    }
+
+    test('huge kdf memory is rejected', () async {
+      final file = await patched({'memory': 99999999});
+      expect(() => unpackVault(file), throwsFormatException);
+    });
+
+    test('non-integer kdf values are rejected', () async {
+      final file = await patched({'iterations': 'lots'});
+      expect(() => unpackVault(file), throwsFormatException);
+    });
+
+    test('out of range iterations and parallelism are rejected', () async {
+      for (final edits in [
+        {'iterations': 0},
+        {'iterations': 99},
+        {'parallelism': 0},
+        {'parallelism': 64},
+        {'memory': 4},
+      ]) {
+        final file = await patched(edits);
+        expect(() => unpackVault(file), throwsFormatException);
+      }
+    });
+
+    test('bad salt and nonce sizes are rejected', () async {
+      for (final edits in [
+        {'salt': base64Encode(Uint8List(4))},
+        {'wrapNonce': base64Encode(Uint8List(11))},
+        {'wrappedKey': base64Encode(Uint8List(47))},
+        {'padSalt': base64Encode(Uint8List(100))},
+      ]) {
+        final file = await patched(edits);
+        expect(() => unpackVault(file), throwsFormatException);
+      }
+    });
+
+    test('bad hardware slots are rejected', () async {
+      final file = await patched({
+        'hardware': {'slot': 3, 'challenge': base64Encode(Uint8List(32))},
+      });
+      expect(() => unpackVault(file), throwsFormatException);
+    });
+
+    test('not-json and junk base64 throw FormatException', () async {
+      final headerBytes = utf8.encode('{not json');
+      final dek = randomBytes(32);
+      final sealed = await sealVault(
+        dek: dek,
+        payload: payload,
+        purpose: 'vault',
+      );
+      final len = ByteData.sublistView(Uint8List.fromList(sealed)).getUint32(4);
+      final tail = sealed.sublist(8 + len);
+      final out = BytesBuilder(copy: false)
+        ..add([0x53, 0x47, 0x58, 0x31])
+        ..add(
+          (ByteData(4)..setUint32(0, headerBytes.length)).buffer.asUint8List(),
+        )
+        ..add(headerBytes)
+        ..add(tail);
+      expect(
+        () => unpackVault(Uint8List.fromList(out.toBytes())),
+        throwsFormatException,
+      );
+      final file = await patched({'salt': '!!!not-base64!!!'});
+      expect(() => unpackVault(file), throwsFormatException);
+    });
+  });
 }

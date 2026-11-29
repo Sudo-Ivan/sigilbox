@@ -1,13 +1,15 @@
 import 'dart:async';
 
 import 'package:flutter/services.dart';
+import 'package:sigilbox/services/platform_guard.dart';
 
 class ClipboardGuard {
   Timer? _timer;
   String? _token;
 
   Future<void> copy(String value, Duration? clearAfter) async {
-    await Clipboard.setData(ClipboardData(text: value));
+    final marked = await PlatformGuard.copySensitive(value);
+    if (!marked) await Clipboard.setData(ClipboardData(text: value));
     _timer?.cancel();
     _token = null;
     if (clearAfter == null) return;

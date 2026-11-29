@@ -15,6 +15,7 @@ ALLOWED_ANDROID = {
     "android.permission.NFC",
     "android.permission.INTERNET",
     "android.permission.POST_NOTIFICATIONS",
+    "android.permission.ACCESS_NETWORK_STATE",
 }
 BANNED_ANDROID = {
     "android.permission.READ_EXTERNAL_STORAGE",
@@ -30,6 +31,7 @@ IOS_KEYS = {
     "NSCameraUsageDescription",
     "NSFaceIDUsageDescription",
     "NFCReaderUsageDescription",
+    "NSLocalNetworkUsageDescription",
 }
 
 
@@ -37,6 +39,8 @@ def permissions(text: str) -> set[str]:
     found = set()
     for line in text.splitlines():
         if "uses-permission" not in line or "android:name=" not in line:
+            continue
+        if 'tools:node="remove"' in line:
             continue
         found.add(line.split('android:name="', 1)[1].split('"', 1)[0])
     return found
@@ -53,11 +57,29 @@ def main() -> int:
     if 'android:allowBackup="true"' in android or "usesCleartextTraffic=\"true\"" in android:
         print("Android backup or cleartext traffic is enabled")
         return 1
+    main = android.split('android:name=".MainActivity"', 1)[1].split("</activity>", 1)[0]
+    if 'android:exported="false"' not in main:
+        print("MainActivity must not be exported")
+        return 1
+    gradle = (ROOT / "android/app/build.gradle.kts").read_text()
+    marker = "minSdk = maxOf(flutter.minSdkVersion, "
+    if marker not in gradle or int(gradle.split(marker, 1)[1].split(")", 1)[0]) < 29:
+        print("minSdk must be at least 29")
+        return 1
     ios = IOS.read_text()
     for key in IOS_KEYS:
         if f"<key>{key}</key>" not in ios:
             print(f"iOS is missing {key}")
             return 1
+    for name in ("Release", "DebugProfile"):
+        entitlements = (ROOT / f"macos/Runner/{name}.entitlements").read_text()
+        for key in (
+            "com.apple.security.network.client",
+            "com.apple.security.network.server",
+        ):
+            if f"<key>{key}</key>" not in entitlements:
+                print(f"macOS {name} entitlements missing {key}")
+                return 1
     print("permission surface matches the allow list")
     return 0
 

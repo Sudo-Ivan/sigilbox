@@ -5,10 +5,15 @@ import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.ComponentName
 import android.content.pm.PackageManager
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.os.Build
 import android.os.Bundle
+import android.os.PersistableBundle
 import android.view.WindowManager
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
@@ -55,6 +60,25 @@ class MainActivity : FlutterFragmentActivity() {
                         window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                     }
                     result.success(null)
+                }
+                "copySensitive" -> {
+                    val text = call.argument<String>("text") ?: ""
+                    val clip = ClipData.newPlainText("sigilbox", text)
+                    if (Build.VERSION.SDK_INT >= 33) {
+                        val extras = PersistableBundle()
+                        extras.putBoolean("android.content.extra.IS_SENSITIVE", true)
+                        clip.description.extras = extras
+                    }
+                    val clipboard = getSystemService(ClipboardManager::class.java)
+                    clipboard.setPrimaryClip(clip)
+                    result.success(true)
+                }
+                "networkInfo" -> {
+                    try {
+                        result.success(networkInfo())
+                    } catch (error: Exception) {
+                        result.success(mapOf("transport" to "none"))
+                    }
                 }
                 "hardwareHmac" -> {
                     val raw = call.argument<String>("challenge")
@@ -142,6 +166,7 @@ class MainActivity : FlutterFragmentActivity() {
                 .setContentTitle(title)
                 .setContentText(body)
                 .setAutoCancel(true)
+                .setVisibility(Notification.VISIBILITY_SECRET)
                 .setContentIntent(pending)
                 .build(),
         )
@@ -174,5 +199,57 @@ class MainActivity : FlutterFragmentActivity() {
     companion object {
         private const val CHANNEL = "dev.quad4.sigilbox/guard"
         private const val ALERTS = "dev.quad4.sigilbox/alerts"
+    }
+    private fun networkInfo(): Map<String, Any> {
+        val connectivity = getSystemService(ConnectivityManager::class.java)
+            ?: return mapOf("transport" to "none")
+        val network = connectivity.activeNetwork
+            ?: return mapOf("transport" to "none")
+        val capabilities = connectivity.getNetworkCapabilities(network)
+            ?: return mapOf("transport" to "none")
+        val transport = when {
+            capabilities.hasTransport(NetworkCapabilities.TRANSPORT_VPN) &&
+                !capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) &&
+                !capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> "vpn"
+            capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> "wifi"
+            capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> "ethernet"
+            capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> "cellular"
+            capabilities.hasTransport(NetworkCapabilities.TRANSPORT_VPN) -> "vpn"
+            else -> "none"
+        }
+        if (transport == "none" || transport == "cellular" || transport == "vpn") {
+            return mapOf("transport" to transport)
+        }
+        val link = connectivity.getLinkProperties(network)
+        var address = ""
+        var prefix = 0
+        var gateway = ""
+        if (link != null) {
+            for (linkAddress in link.linkAddresses) {
+                val host = linkAddress.address.hostAddress ?: continue
+                if (host.contains(".")) {
+                    address = host
+                    prefix = linkAddress.prefixLength
+                    break
+                }
+            }
+            for (route in link.routes) {
+                val routeGateway = route.gateway
+                if (route.isDefaultRoute && routeGateway != null) {
+                    val host = routeGateway.hostAddress ?: continue
+                    if (host.contains(".")) {
+                        gateway = host
+                        break
+                    }
+                }
+            }
+        }
+        if (address.isEmpty()) return mapOf("transport" to "none")
+        return mapOf(
+            "transport" to transport,
+            "gateway" to gateway,
+            "prefix" to prefix,
+            "address" to address,
+        )
     }
 }

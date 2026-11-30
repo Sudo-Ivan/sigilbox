@@ -9,3 +9,12 @@
 -keep class com.github.dart_lang.jni.** { *; }
 -dontwarn io.flutter.embedding.**
 -keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+
+-assumenosideeffects class android.util.Log {
+    public static int v(...);
+    public static int d(...);
+    public static int i(...);
+    public static int w(...);
+    public static int e(...);
+    public static int println(...);
+}

@@ -16,6 +16,7 @@ ALLOWED_ANDROID = {
     "android.permission.INTERNET",
     "android.permission.POST_NOTIFICATIONS",
     "android.permission.ACCESS_NETWORK_STATE",
+    "android.permission.HIDE_OVERLAY_WINDOWS",
 }
 BANNED_ANDROID = {
     "android.permission.READ_EXTERNAL_STORAGE",
@@ -65,6 +66,14 @@ def main() -> int:
     marker = "minSdk = maxOf(flutter.minSdkVersion, "
     if marker not in gradle or int(gradle.split(marker, 1)[1].split(")", 1)[0]) < 29:
         print("minSdk must be at least 29")
+        return 1
+    activity = (ROOT / "android/app/src/main/kotlin/dev/quad4/sigilbox/MainActivity.kt").read_text()
+    if "setHideOverlayWindows" not in activity:
+        print("MainActivity must hide overlay windows")
+        return 1
+    proguard = (ROOT / "android/app/proguard-rules.pro").read_text()
+    if "android.util.Log" not in proguard or "assumenosideeffects" not in proguard:
+        print("release builds must strip android.util.Log")
         return 1
     ios = IOS.read_text()
     for key in IOS_KEYS:

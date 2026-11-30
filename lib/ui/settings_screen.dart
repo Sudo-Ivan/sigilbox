@@ -314,7 +314,7 @@ class SettingsScreen extends StatelessWidget {
                 if (controller.hasDuress)
                   ListTile(
                     title: Text(context.l10n.duressPinRemove),
-                    onTap: () => controller.clearDuress(),
+                    onTap: () => _removeDuress(context),
                   ),
               ],
             ),
@@ -637,6 +637,13 @@ class SettingsScreen extends StatelessWidget {
 
   Future<void> _removePassphrase(BuildContext context) async {
     final controller = context.read<VaultController>();
+    final sure = await confirmDialog(
+      context,
+      title: context.l10n.removePassphrase,
+      body: 'The vault will no longer need a passphrase on this device. Anyone who can open the app storage may be able to open the vault.',
+      confirm: context.l10n.removePassphrase,
+    );
+    if (sure != true || !context.mounted) return;
     final current = await promptText(
       context: context,
       title: context.l10n.currentPassphrase,
@@ -669,6 +676,15 @@ class SettingsScreen extends StatelessWidget {
 
   Future<void> _hardware(BuildContext context, {required bool enroll}) async {
     final controller = context.read<VaultController>();
+    if (!enroll) {
+      final sure = await confirmDialog(
+        context,
+        title: context.l10n.hardwareKeyRemove,
+        body: 'The hardware key will no longer protect this vault. Only the passphrase will be needed.',
+        confirm: context.l10n.hardwareKeyRemove,
+      );
+      if (sure != true || !context.mounted) return;
+    }
     final passphrase = await promptText(
       context: context,
       title: enroll
@@ -705,6 +721,17 @@ class SettingsScreen extends StatelessWidget {
       context,
       error?.resolve(context.l10n) ?? context.l10n.duressPinSaved,
     );
+  }
+
+  Future<void> _removeDuress(BuildContext context) async {
+    final controller = context.read<VaultController>();
+    final sure = await confirmDialog(
+      context,
+      title: context.l10n.duressPinRemove,
+      body: 'The duress PIN will stop working. This does not delete the vault.',
+      confirm: context.l10n.duressPinRemove,
+    );
+    if (sure == true) await controller.clearDuress();
   }
 
   Future<void> _wipeToggle(BuildContext context, bool value) async {

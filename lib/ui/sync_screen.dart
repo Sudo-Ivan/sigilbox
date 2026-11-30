@@ -15,6 +15,7 @@ import 'package:sigilbox/ui/dialogs.dart';
 import 'package:sigilbox/ui/frame.dart';
 import 'package:sigilbox/ui/scan_screen.dart';
 import 'package:sigilbox/ui/widgets/app_card.dart';
+import 'package:sigilbox/ui/widgets/app_dialog.dart';
 import 'package:sigilbox/l10n/l10n.dart';
 
 String _mergeSummary(MergeReport report) {
@@ -287,7 +288,7 @@ class _SyncScreenState extends State<SyncScreen> {
                 : 'Trusted',
           ),
           trailing: TextButton(
-            onPressed: () => sync.forgetNetwork(network.fp),
+            onPressed: () => _forgetNetwork(context, sync, network.fp),
             child: Text(context.l10n.synRemove),
           ),
         ),
@@ -358,6 +359,20 @@ class _SyncScreenState extends State<SyncScreen> {
       if (result.time > best) best = result.time;
     }
     return 'Last sync: ${_timeLine(best)}';
+  }
+
+  Future<void> _forgetNetwork(
+    BuildContext context,
+    SyncService sync,
+    String fingerprint,
+  ) async {
+    final sure = await confirmDialog(
+      context,
+      title: 'Remove trusted network?',
+      body: 'Automatic sync will no longer run on this network.',
+      confirm: context.l10n.synRemove,
+    );
+    if (sure == true) await sync.forgetNetwork(fingerprint);
   }
 
   Future<void> _trustNetwork(BuildContext context, SyncService sync) async {

@@ -42,6 +42,7 @@ All notable changes to Sigilbox are recorded here. Versions follow Semantic Vers
 - The extension dependency tree no longer carries vulnerable minimatch versions
 - Relay settings reject room paths, and older saved room URLs are reduced to the relay base before the correct room is derived
 - Browser approval dialogs close themselves on timeout without popping unrelated routes, and dismissing one counts as a decline
+- Removing a passphrase, hardware key, duress PIN, or trusted sync network now asks for confirmation first
 
 ## 0.3.0 - 2026-11-30
 

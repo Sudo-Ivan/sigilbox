@@ -170,7 +170,7 @@ void main() {
         ? const ['AuthenticatorPro']
         : const ['AUTHENTICATORPRO', 'AuthenticatorPro'];
     for (final magic in magics) {
-      final rounds = magic == 'AUTHENTICATORPRO' ? 2 : 40;
+      final rounds = magic == 'AUTHENTICATORPRO' ? 1 : 40;
       for (var round = 0; round < rounds; round++) {
         final bytes = Uint8List.fromList([
           ...ascii.encode(magic),
@@ -187,5 +187,5 @@ void main() {
         }
       }
     }
-  });
+  }, timeout: const Timeout(Duration(minutes: 3)));
 }

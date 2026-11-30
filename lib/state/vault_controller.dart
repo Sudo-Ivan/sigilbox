@@ -35,6 +35,8 @@ enum UnlockResult {
   throttled,
   needsHardware,
   hardwareUnread,
+  biometricLockout,
+  biometricInvalidated,
 }
 
 class VaultController extends ChangeNotifier implements SyncHost {
@@ -356,11 +358,28 @@ class VaultController extends ChangeNotifier implements SyncHost {
     busy = true;
     _notify();
     try {
-      final ok = await _authenticate();
-      if (!ok) return UnlockResult.failed;
-      final dek =
-          await _keys.readBio() ??
-          (_header?.hasPassphrase == true ? null : await _keys.readDek());
+      Uint8List? dek;
+      if (PlatformGuard.supportsKeystoreBiometric) {
+        final bio = await PlatformGuard.bioUnlock();
+        if (bio.error == BioError.cancelled) return UnlockResult.failed;
+        if (bio.error == BioError.lockout) {
+          return UnlockResult.biometricLockout;
+        }
+        if (bio.error == BioError.keyInvalidated) {
+          settings = settings.copyWith(biometric: false);
+          await _saveSettings();
+          await PlatformGuard.bioClear();
+          await _keys.deleteBio();
+          return UnlockResult.biometricInvalidated;
+        }
+        dek = bio.dek;
+        // vaults enrolled before the keystore binding still have their copy
+        // in secure storage. the legacy path prompts once more and the
+        // migration in _syncKeys moves them over.
+        dek ??= await _legacyBiometricDek();
+      } else {
+        dek = await _legacyBiometricDek();
+      }
       if (dek == null) return UnlockResult.failed;
       final bytes = await _file.read();
       if (bytes == null) return UnlockResult.failed;
@@ -372,12 +391,20 @@ class VaultController extends ChangeNotifier implements SyncHost {
       } on SecretBoxAuthenticationError {
         wipeBytes(dek);
         await _keys.deleteBio();
+        await PlatformGuard.bioClear();
         return UnlockResult.failed;
       }
     } finally {
       busy = false;
       _notify();
     }
+  }
+
+  Future<Uint8List?> _legacyBiometricDek() async {
+    final ok = await _authenticate();
+    if (!ok) return null;
+    return await _keys.readBio() ??
+        (_header?.hasPassphrase == true ? null : await _keys.readDek());
   }
 
   void onBackground() {
@@ -645,6 +672,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
         await _saveSettings();
       }
       await _keys.deleteBio();
+      await PlatformGuard.bioClear();
       _notify();
       return null;
     } finally {
@@ -739,6 +767,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
     }
     await _file.delete();
     await _keys.deleteAll();
+    await PlatformGuard.bioClear();
     backup.stop();
     await backup.configure(const AutoBackupConfig());
     _stopClock();
@@ -1061,13 +1090,36 @@ class VaultController extends ChangeNotifier implements SyncHost {
   Future<void> _syncKeys() async {
     final dek = _dek;
     if (dek == null || !_keys.canHoldKey) return;
-    if (settings.biometric) {
-      await _keys.writeBio(dek);
+    var keystoreHolds = false;
+    if (PlatformGuard.supportsKeystoreBiometric) {
+      if (settings.biometric && !hasHardware) {
+        var status = await PlatformGuard.bioStatus();
+        if (status != null && !status.hasKey) {
+          // first enrollment, or migration of a copy written before the
+          // keystore binding existed. the prompt doubles as consent and the
+          // legacy copy only goes away after a successful enroll.
+          final error = await PlatformGuard.bioEnroll(dek);
+          if (error == null) status = await PlatformGuard.bioStatus();
+        }
+        keystoreHolds = status?.hasKey ?? false;
+        if (keystoreHolds) await _keys.deleteBio();
+      } else {
+        await PlatformGuard.bioClear();
+        await _keys.deleteBio();
+      }
     } else {
-      await _keys.deleteBio();
+      if (settings.biometric) {
+        await _keys.writeBio(dek);
+      } else {
+        await _keys.deleteBio();
+      }
     }
     if (_header?.hasPassphrase != true) {
-      await _keys.writeDek(dek);
+      if (keystoreHolds) {
+        await _keys.deleteDek();
+      } else {
+        await _keys.writeDek(dek);
+      }
     } else {
       await _keys.deleteDek();
     }
@@ -1165,6 +1217,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
     _clearMemory();
     backup.stop();
     await backup.configure(const AutoBackupConfig());
+    await PlatformGuard.bioClear();
     await _file.delete();
     await _keys.deleteAll();
     _header = null;

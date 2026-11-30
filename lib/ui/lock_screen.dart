@@ -50,9 +50,18 @@ class _LockScreenState extends State<LockScreen> {
     }
     final result = await controller.unlockBiometric();
     if (!mounted || result == UnlockResult.ok) return;
-    if (result == UnlockResult.failed && controller.factor == 'none') {
-      setState(() => _error = 'Biometrics did not unlock the vault');
-    }
+    setState(() {
+      _error = switch (result) {
+        UnlockResult.biometricLockout =>
+          'Biometrics are locked out. Use your passphrase or try again later',
+        UnlockResult.biometricInvalidated => 'Biometrics changed on this device. Unlock with your passphrase, then turn biometric unlock on again',
+        UnlockResult.failed =>
+          controller.factor == 'none'
+              ? 'Biometrics did not unlock the vault'
+              : null,
+        _ => null,
+      };
+    });
   }
 
   Future<void> _submit() async {

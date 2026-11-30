@@ -86,3 +86,9 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // matches the version local_auth_android resolves, declared explicitly
+    // because BioKey.kt compiles against BiometricPrompt directly
+    implementation("androidx.biometric:biometric:1.1.0")
+}

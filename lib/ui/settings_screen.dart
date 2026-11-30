@@ -77,7 +77,9 @@ class SettingsScreen extends StatelessWidget {
                     controller.hasHardware
                         ? 'Turn the hardware key off before using biometrics'
                         : controller.biometricAvailable
-                        ? 'Stores a vault key in secure storage'
+                        ? (PlatformGuard.supportsKeystoreBiometric
+                              ? 'Unlocks with your fingerprint or face. The key stays in the Android Keystore'
+                              : 'Stores a vault key in secure storage')
                         : 'No biometrics on this device',
                   ),
                   value: settings.biometric && !controller.hasHardware,

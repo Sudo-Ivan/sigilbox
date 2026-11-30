@@ -28,6 +28,7 @@ import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterFragmentActivity() {
     private val hardware by lazy { HardwareKey(this) }
+    private val bioKey by lazy { BioKey(this) }
     private var notifyPermissionResult: MethodChannel.Result? = null
     private val notificationPermission = registerForActivityResult(
         ActivityResultContracts.RequestPermission(),
@@ -150,6 +151,33 @@ class MainActivity : FlutterFragmentActivity() {
                             }
                         }.start()
                     }
+                }
+                "bioStatus" -> {
+                    try {
+                        result.success(bioKey.status())
+                    } catch (error: Exception) {
+                        result.error("failed", error.message, null)
+                    }
+                }
+                "bioEnroll" -> {
+                    val dekB64 = call.argument<String>("dek")
+                    val dek = try {
+                        android.util.Base64.decode(dekB64 ?: "", android.util.Base64.NO_WRAP)
+                    } catch (error: Exception) {
+                        null
+                    }
+                    if (dek == null || dek.size != 32) {
+                        result.error("failed", "Bad key material", null)
+                    } else {
+                        bioKey.enroll(dek, result)
+                    }
+                }
+                "bioUnlock" -> {
+                    bioKey.unlock(result)
+                }
+                "bioClear" -> {
+                    bioKey.clear()
+                    result.success(null)
                 }
                 "pickBackupFolder" -> {
                     if (pickFolderResult != null) {

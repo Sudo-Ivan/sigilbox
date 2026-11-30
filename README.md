@@ -114,5 +114,3 @@ Sigilbox is written with large language models under human direction. A person p
 Apache License 2.0. See [LICENSE](LICENSE).
 
 Inter, Atkinson Hyperlegible, IBM Plex Sans, IBM Plex Mono, JetBrains Mono, and Noto Sans Arabic are bundled under the SIL Open Font License. See [assets/fonts/OFL.txt](assets/fonts/OFL.txt) and the per-family license files next to it.
-
-Script coverage: Arabic renders everywhere because Noto Sans Arabic is bundled and wired as a font fallback. Cyrillic is covered by the bundled Latin fonts. Chinese, Japanese, and Korean render through system font fallback on Android, Linux, and desktop builds. On web the CSP blocks CDN font downloads and no CJK font is bundled (a full Noto CJK face is several megabytes per script), so CJK text on web depends on what the browser and platform can supply and may show fallback boxes on systems without CJK fonts installed.

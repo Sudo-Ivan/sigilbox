@@ -45,7 +45,7 @@ PLURAL_NEEDS = {
 }
 
 # languages with complete translations: identical-to-English is an error
-TRANSLATED_LANGS = {'es', 'fr', 'de'}
+TRANSLATED_LANGS = {'es', 'fr', 'de', 'pt', 'it', 'tr'}
 
 
 def plural_categories(msg):

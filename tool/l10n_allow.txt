@@ -18,3 +18,5 @@ sizeBytes
 confirmations
 durationMinutes
 stcConfirmations
+promptAccount
+importFmtSteam

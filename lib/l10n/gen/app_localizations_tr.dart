@@ -13,169 +13,170 @@ class AppLocalizationsTr extends AppLocalizations {
   String get appName => 'Sigilbox';
 
   @override
-  String get cancel => 'Cancel';
+  String get cancel => 'Vazgeç';
 
   @override
-  String get confirm => 'Confirm';
+  String get confirm => 'Onayla';
 
   @override
-  String get back => 'Back';
+  String get back => 'Geri';
 
   @override
-  String get next => 'Next';
+  String get next => 'İleri';
 
   @override
-  String get password => 'Password';
+  String get password => 'Parola';
 
   @override
-  String get save => 'Save';
+  String get save => 'Kaydet';
 
   @override
-  String get delete => 'Delete';
+  String get delete => 'Sil';
 
   @override
-  String get copy => 'Copy';
+  String get copy => 'Kopyala';
 
   @override
-  String get copied => 'Copied';
+  String get copied => 'Kopyalandı';
 
   @override
-  String get close => 'Close';
+  String get close => 'Kapat';
 
   @override
-  String get done => 'Done';
+  String get done => 'Bitti';
 
   @override
-  String get unlock => 'Unlock';
+  String get unlock => 'Kilidi aç';
 
   @override
   String get unlockTitle => 'Sigilbox';
 
   @override
-  String get enterPassphrase => 'Enter your passphrase';
+  String get enterPassphrase => 'Parola cümlenizi girin';
 
   @override
-  String get useBiometrics => 'Use biometrics';
+  String get useBiometrics => 'Biyometri kullan';
 
   @override
-  String get useBiometricsUnlock => 'Use biometrics to unlock';
+  String get useBiometricsUnlock => 'Kilidi açmak için biyometri kullanın';
 
   @override
   String get biometricsLockedOut =>
-      'Biometrics are locked out. Use your passphrase or try again later';
+      'Biyometri kilitlendi. Parola cümlenizi kullanın ya da daha sonra yeniden deneyin';
 
   @override
-  String get biometricsFailed => 'Biometrics did not unlock the vault';
+  String get biometricsFailed => 'Biyometri kasanın kilidini açamadı';
 
   @override
-  String get hardwareKeyRequired => 'Hardware key required';
+  String get hardwareKeyRequired => 'Donanım anahtarı gerekli';
 
   @override
-  String get hardwareKeyNotRead => 'Hardware key was not read';
+  String get hardwareKeyNotRead => 'Donanım anahtarı okunamadı';
 
   @override
-  String get hardwareKeyTouch => 'Touch the hardware key';
+  String get hardwareKeyTouch => 'Donanım anahtarına dokunun';
 
   @override
   String get enterPasswordThenKey =>
-      'Enter the password, then touch the hardware key';
+      'Parolayı girin, ardından donanım anahtarına dokunun';
 
   @override
-  String get enterPinThenKey => 'Enter the PIN, then touch the hardware key';
+  String get enterPinThenKey =>
+      'PIN\'i girin, ardından donanım anahtarına dokunun';
 
   @override
-  String get deviceCannotReadKey => 'This device cannot read the hardware key';
+  String get deviceCannotReadKey => 'Bu aygıt donanım anahtarını okuyamıyor';
 
   @override
   String get hardwareKeyTransportHint =>
-      'USB on Linux and Android. NFC on Android and iOS.';
+      'Linux ve Android\'de USB. Android ve iOS\'ta NFC.';
 
   @override
-  String get passphraseMismatch => 'Passphrase did not match';
+  String get passphraseMismatch => 'Parola cümlesi eşleşmiyor';
 
   @override
-  String get pinPadHint => 'Enter your PIN';
+  String get pinPadHint => 'PIN\'inizi girin';
 
   @override
-  String get setupWelcomeTitle => 'The vault is sealed';
+  String get setupWelcomeTitle => 'Kasa mühürlü';
 
   @override
-  String get setupChooseLock => 'Choose a lock';
+  String get setupChooseLock => 'Bir kilit seçin';
 
   @override
-  String get setupSetLock => 'Set a lock';
+  String get setupSetLock => 'Kilit belirle';
 
   @override
-  String get setupChoosePin => 'Choose a PIN';
+  String get setupChoosePin => 'Bir PIN seçin';
 
   @override
-  String get setupEnterPinAgain => 'Enter the PIN again';
+  String get setupEnterPinAgain => 'PIN\'i yeniden girin';
 
   @override
-  String get setupConfirmPassword => 'Confirm password';
+  String get setupConfirmPassword => 'Parolayı onayla';
 
   @override
-  String get setupCreateVault => 'Create vault';
+  String get setupCreateVault => 'Kasa oluştur';
 
   @override
-  String get setupPinsMismatch => 'PINs did not match';
+  String get setupPinsMismatch => 'PIN\'ler eşleşmiyor';
 
   @override
-  String get setupPasswordsMismatch => 'Passwords did not match';
+  String get setupPasswordsMismatch => 'Parolalar eşleşmiyor';
 
   @override
-  String get setupPinLength => 'PIN must be 6 to 12 digits';
+  String get setupPinLength => 'PIN 6 ile 12 hane arasında olmalı';
 
   @override
-  String get setupAddAccount => 'Add an account your way';
+  String get setupAddAccount => 'İstediğiniz gibi bir hesap ekleyin';
 
   @override
-  String get setupCodesStayHere => 'Codes stay here';
+  String get setupCodesStayHere => 'Kodlar burada kalır';
 
   @override
-  String get setupImportBackup => 'Import a backup or export';
+  String get setupImportBackup => 'Bir yedek ya da dışa aktarma içe aktarın';
 
   @override
-  String get setupSkipForNow => 'Skip for now';
+  String get setupSkipForNow => 'Şimdilik atla';
 
   @override
-  String get setupStartAgain => 'Start again';
+  String get setupStartAgain => 'Baştan başla';
 
   @override
-  String get importAccountsTitle => 'Import accounts';
+  String get importAccountsTitle => 'Hesapları içe aktar';
 
   @override
   String get importAccountsBody =>
-      'Add them to the vault, or replace every account already stored.';
+      'Kasaya ekleyin ya da daha önce kaydedilen tüm hesapların yerine geçirin.';
 
   @override
-  String get importFinished => 'Import finished.';
+  String get importFinished => 'İçe aktarma tamamlandı.';
 
   @override
-  String get importFileUnreadable => 'That file could not be read';
+  String get importFileUnreadable => 'O dosya okunamadı';
 
   @override
-  String get backupPassword => 'Backup password';
+  String get backupPassword => 'Yedek parolası';
 
   @override
-  String get chooseFile => 'Choose file';
+  String get chooseFile => 'Dosya seç';
 
   @override
-  String get continueButton => 'Continue';
+  String get continueButton => 'Devam';
 
   @override
-  String get replace => 'Replace';
+  String get replace => 'Yerine koy';
 
   @override
-  String get supportedFormats => 'Supported formats';
+  String get supportedFormats => 'Desteklenen biçimler';
 
   @override
   String importSummary(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# accounts imported.',
-      one: '# account imported.',
+      other: '# hesap içe aktarıldı.',
+      one: '# hesap içe aktarıldı.',
     );
     return '$_temp0';
   }
@@ -185,128 +186,128 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# entries were skipped.',
-      one: '# entry was skipped.',
+      other: '# kayıt atlandı.',
+      one: '# kayıt atlandı.',
     );
     return '$_temp0';
   }
 
   @override
-  String get scanQrTitle => 'Scan QR';
+  String get scanQrTitle => 'QR tara';
 
   @override
   String get cameraUnavailable =>
-      'Camera is unavailable. Paste the link instead.';
+      'Kamera kullanılamıyor. Bunun yerine bağlantıyı yapıştırın.';
 
   @override
-  String get shareQrTitle => 'Share as QR';
+  String get shareQrTitle => 'QR olarak paylaş';
 
   @override
   String get shareQrWarning =>
-      'Anyone who scans this can generate your codes. Show it only to a device you own.';
+      'Bunu tarayan herkes kodlarınızı üretebilir. Yalnızca kendi aygıtınıza gösterin.';
 
   @override
-  String get accountGone => 'That account is gone';
+  String get accountGone => 'O hesap artık yok';
 
   @override
-  String get vaultOpenError => 'The vault could not be opened';
+  String get vaultOpenError => 'Kasa açılamadı';
 
   @override
-  String get startFreshTitle => 'Start fresh?';
+  String get startFreshTitle => 'Baştan mı başlansın?';
 
   @override
-  String get startFresh => 'Start fresh';
+  String get startFresh => 'Baştan başla';
 
   @override
-  String get startFreshDelete => 'Delete and start fresh';
+  String get startFreshDelete => 'Sil ve baştan başla';
 
   @override
-  String get startFreshFromBackup => 'Start over from a backup';
+  String get startFreshFromBackup => 'Bir yedekten baştan başla';
 
   @override
-  String get addAccountTitle => 'Add account';
+  String get addAccountTitle => 'Hesap ekle';
 
   @override
-  String get addScanQr => 'Scan QR';
+  String get addScanQr => 'QR tara';
 
   @override
-  String get addScanQrHint => 'Point the camera at a setup code';
+  String get addScanQrHint => 'Kamerayı bir kurulum koduna doğrultun';
 
   @override
-  String get addManual => 'Enter manually';
+  String get addManual => 'Elle gir';
 
   @override
-  String get addManualHint => 'Type the secret and details yourself';
+  String get addManualHint => 'Gizli anahtarı ve ayrıntıları kendiniz yazın';
 
   @override
-  String get addImportFile => 'Import a file';
+  String get addImportFile => 'Dosya içe aktar';
 
   @override
-  String get addImportFileHint => 'Bring accounts in from another app';
+  String get addImportFileHint => 'Başka bir uygulamadan hesap getirin';
 
   @override
-  String get addImportImage => 'Import a QR image';
+  String get addImportImage => 'QR görseli içe aktar';
 
   @override
   String get addImportImageHint =>
-      'Read setup codes from a screenshot or photo';
+      'Ekran görüntüsünden ya da fotoğraftan kurulum kodları okuyun';
 
   @override
-  String get addPasteLink => 'Paste a link';
+  String get addPasteLink => 'Bağlantı yapıştır';
 
   @override
-  String get addPasteLinkHint => 'Use an otpauth link from the clipboard';
+  String get addPasteLinkHint => 'Panodaki bir otpauth bağlantısını kullanın';
 
   @override
-  String get addSteam => 'Set up Steam Guard';
+  String get addSteam => 'Steam Guard kur';
 
   @override
-  String get addSteamHint => 'Move a Steam authenticator here';
+  String get addSteamHint => 'Bir Steam doğrulayıcısını buraya taşıyın';
 
   @override
   String get vaultBrokenBody =>
-      'The broken vault file is deleted for good. Anything only stored in it cannot be recovered.';
+      'Bozuk kasa dosyası sonsuza dek silinir. Yalnızca orada bulunanlar geri getirilemez.';
 
   @override
   String shareQrClosesIn(int seconds) {
     String _temp0 = intl.Intl.pluralLogic(
       seconds,
       locale: localeName,
-      other: 'Closes in # seconds',
-      one: 'Closes in # second',
+      other: '# saniye içinde kapanır',
+      one: '# saniye içinde kapanır',
     );
     return '$_temp0';
   }
 
   @override
-  String get promptLinkLabel => 'otpauth link';
+  String get promptLinkLabel => 'otpauth bağlantısı';
 
   @override
   String get biometricInvalidated =>
-      'Biometrics changed on this device. Unlock with your passphrase, then turn biometric unlock on again';
+      'Bu aygıtta biyometri değişti. Parola cümlenizle kilidi açın, ardından biyometrik kilit açmayı yeniden etkinleştirin';
 
   @override
   String tryAgainInSeconds(int seconds) {
     String _temp0 = intl.Intl.pluralLogic(
       seconds,
       locale: localeName,
-      other: 'Try again in # seconds',
-      one: 'Try again in # second',
+      other: '# saniye içinde yeniden deneyin',
+      one: '# saniye içinde yeniden deneyin',
     );
     return '$_temp0';
   }
 
   @override
   String get hardwareKeyPlugIn =>
-      'Plug the key into a Linux or Android device, or hold it to an Android or iOS phone.';
+      'Anahtarı bir Linux ya da Android aygıtına takın ya da bir Android ya da iOS telefona yaklaştırın.';
 
   @override
   String get importPickFileBody =>
-      'Pick an export file from another app. Encrypted files ask for their backup password. Sigilbox vault copies and backups open with the passphrase that was current when they were written.';
+      'Başka bir uygulamadan dışa aktarılmış bir dosya seçin. Şifreli dosyalar yedek parolalarını sorar. Sigilbox kasa kopyaları ve yedekleri, yazıldıkları sırada geçerli olan parola cümlesiyle açılır.';
 
   @override
   String enterBackupPasswordFor(String app) {
-    return 'Enter the $app backup password';
+    return '$app yedek parolasını girin';
   }
 
   @override
@@ -314,166 +315,166 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# accounts',
-      one: '# account',
+      other: '# hesap',
+      one: '# hesap',
     );
     return '$_temp0';
   }
 
   @override
-  String get add => 'Add';
+  String get add => 'Ekle';
 
   @override
   String importFinishedWithSkipped(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Import finished. # entries were skipped.',
-      one: 'Import finished. # entry was skipped.',
+      other: 'İçe aktarma tamamlandı. # kayıt atlandı.',
+      one: 'İçe aktarma tamamlandı. # kayıt atlandı.',
     );
     return '$_temp0';
   }
 
   @override
-  String get language => 'Language';
+  String get language => 'Dil';
 
   @override
-  String get systemDefault => 'System default';
+  String get systemDefault => 'Sistem dili';
 
   @override
   String get setupPinExplain =>
-      'A PIN is 6 to 12 digits. A password is at least 8 characters. You can skip this on a phone or desktop. A browser vault always needs a passphrase.';
+      'PIN 6 ile 12 hanelidir. Parola en az 8 karakterdir. Telefon ya da masaüstünde bunu atlayabilirsiniz. Tarayıcı kasası her zaman parola cümlesi ister.';
 
   @override
   String get setupRestoreExplain =>
-      'Import a backup or a seed file, then choose a new lock. This device no longer has a readable vault.';
+      'Bir yedek ya da tohum dosyası içe aktarın, ardından yeni bir kilit seçin. Bu aygıtta artık okunabilir bir kasa yok.';
 
   @override
   String get setupAddExplain =>
-      'Scan a QR code, paste an otpauth link, type a secret, import a backup, or enroll Steam Guard on the phone or desktop app.';
+      'QR kodu tarayın, otpauth bağlantısı yapıştırın, gizli anahtar yazın, yedek içe aktarın ya da telefon ya da masaüstü uygulamasında Steam Guard kaydedin.';
 
   @override
   String get setupVaultExplain =>
-      'Secrets sit in an AES-256-GCM vault. A PIN or password wraps the key with Argon2id, and a YubiKey can be required as well. Android blocks screenshots, and copied codes can clear themselves.';
+      'Gizli anahtarlar AES-256-GCM kasasında durur. PIN ya da parola anahtarı Argon2id ile sarar ve ayrıca YubiKey de istenebilir. Android ekran görüntülerini engeller ve kopyalanan kodlar kendiliğinden silinebilir.';
 
   @override
   String get setupWelcomeBody =>
-      'Sigilbox generates TOTP, HOTP, and Steam Guard codes on this device. Codes stay here. Steam enrollment, confirmations, and QR sign-in contact Steam only when you start them.';
+      'Sigilbox bu aygıtta TOTP, HOTP ve Steam Guard kodları üretir. Kodlar burada kalır. Steam kaydı, onaylar ve QR ile giriş Steam\'e yalnızca siz başlattığınızda ulaşır.';
 
   @override
-  String get vaultEmptyTitle => 'No accounts yet';
+  String get vaultEmptyTitle => 'Henüz hesap yok';
 
   @override
-  String get vaultEmptyBody => 'Add a TOTP, HOTP, or Steam Guard account.';
+  String get vaultEmptyBody => 'TOTP, HOTP ya da Steam Guard hesabı ekleyin.';
 
   @override
-  String get vaultNoMatch => 'Nothing matches';
+  String get vaultNoMatch => 'Eşleşme yok';
 
   @override
-  String get vaultNoMatchHint => 'Try a different search or group.';
+  String get vaultNoMatchHint => 'Başka bir arama ya da grup deneyin.';
 
   @override
-  String get vaultAllAccounts => 'All accounts';
+  String get vaultAllAccounts => 'Tüm hesaplar';
 
   @override
-  String get vaultFavorites => 'Favorites';
+  String get vaultFavorites => 'Sık kullanılanlar';
 
   @override
-  String get vaultGroups => 'Groups';
+  String get vaultGroups => 'Gruplar';
 
   @override
-  String get search => 'Search';
+  String get search => 'Ara';
 
   @override
-  String get searchShortcut => 'Search (Ctrl+F)';
+  String get searchShortcut => 'Ara (Ctrl+F)';
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => 'Aramayı temizle';
 
   @override
-  String get settings => 'Settings';
+  String get settings => 'Ayarlar';
 
   @override
-  String get sync => 'Sync';
+  String get sync => 'Eşitle';
 
   @override
-  String get import => 'Import';
+  String get import => 'İçe aktar';
 
   @override
-  String get lock => 'Lock';
+  String get lock => 'Kilitle';
 
   @override
-  String get lockShortcut => 'Lock (Ctrl+L)';
+  String get lockShortcut => 'Kilitle (Ctrl+L)';
 
   @override
-  String get addAccountShortcut => 'Add account (Ctrl+N)';
+  String get addAccountShortcut => 'Hesap ekle (Ctrl+N)';
 
   @override
-  String get lockNeedsPin => 'Lock is available after a PIN is set';
+  String get lockNeedsPin => 'Kilit, PIN belirlendikten sonra kullanılabilir';
 
   @override
-  String get moreActions => 'More actions';
+  String get moreActions => 'Diğer işlemler';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'Düzenle';
 
   @override
-  String get shareAccount => 'Share this account';
+  String get shareAccount => 'Bu hesabı paylaş';
 
   @override
-  String get showQrCode => 'Show QR code';
+  String get showQrCode => 'QR kodunu göster';
 
   @override
-  String get deleteAccount => 'Delete account';
+  String get deleteAccount => 'Hesabı sil';
 
   @override
-  String get deleteAccountBody => 'This removes the secret from the vault.';
+  String get deleteAccountBody => 'Bu, gizli anahtarı kasadan kaldırır.';
 
   @override
   String get shareQrBody =>
-      'The QR code carries the account secret. Anyone who scans it can generate your codes.';
+      'QR kodu hesabın gizli anahtarını taşır. Tarayan herkes kodlarınızı üretebilir.';
 
   @override
-  String get pinToTop => 'Pin to top';
+  String get pinToTop => 'Başa sabitle';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Sabitlemeyi kaldır';
 
   @override
-  String get nextCode => 'Next code';
+  String get nextCode => 'Sonraki kod';
 
   @override
-  String get confirmations => 'Confirmations';
+  String get confirmations => 'Onaylar';
 
   @override
-  String get approveSignIn => 'Approve a sign-in';
+  String get approveSignIn => 'Giriş onayla';
 
   @override
-  String get finishSteamSetup => 'Finish Steam setup';
+  String get finishSteamSetup => 'Steam kurulumunu bitir';
 
   @override
-  String get signInWithQr => 'Sign in with QR';
+  String get signInWithQr => 'QR ile giriş';
 
   @override
-  String get linkedWebsites => 'Linked websites';
+  String get linkedWebsites => 'Bağlı siteler';
 
   @override
-  String get confirmPassphrase => 'Confirm passphrase';
+  String get confirmPassphrase => 'Parola cümlesini onayla';
 
   @override
-  String get passphrase => 'Passphrase';
+  String get passphrase => 'Parola cümlesi';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'Yeniden dene';
 
   @override
   String backupFailing(String error) {
-    return 'Automatic backups are failing. $error';
+    return 'Otomatik yedekler başarısız oluyor. $error';
   }
 
   @override
   String browserDomainsBody(String domains) {
-    return 'A paired browser can ask for this account\'s code on:\n\n$domains';
+    return 'Eşleşmiş bir tarayıcı bu hesabın kodunu şuralarda isteyebilir:  $domains';
   }
 
   @override
@@ -481,29 +482,29 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       seconds,
       locale: localeName,
-      other: 'code expires in # seconds',
-      one: 'code expires in # second',
+      other: 'kodun süresi # saniye içinde dolar',
+      one: 'kodun süresi # saniye içinde dolar',
     );
     return '$_temp0';
   }
 
   @override
-  String get on => 'On';
+  String get on => 'Açık';
 
   @override
-  String get off => 'Off';
+  String get off => 'Kapalı';
 
   @override
-  String get chooseIcon => 'Choose an icon';
+  String get chooseIcon => 'Simge seç';
 
   @override
-  String get searchIcons => 'Search icons';
+  String get searchIcons => 'Simge ara';
 
   @override
-  String get iconAuto => 'Auto';
+  String get iconAuto => 'Oto';
 
   @override
-  String get iconLetter => 'Letter';
+  String get iconLetter => 'Harf';
 
   @override
   String semanticsOptionCard(String title, String line) {
@@ -515,8 +516,8 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# seconds',
-      one: '# second',
+      other: '# saniye',
+      one: '# saniye',
     );
     return '$_temp0';
   }
@@ -526,277 +527,277 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# minutes',
-      one: '# minute',
+      other: '# dakika',
+      one: '# dakika',
     );
     return '$_temp0';
   }
 
   @override
-  String get autoLockImmediately => 'Immediately';
+  String get autoLockImmediately => 'Hemen';
 
   @override
-  String get autoLockNever => 'Never';
+  String get autoLockNever => 'Asla';
 
   @override
-  String get sortIssuer => 'Issuer';
+  String get sortIssuer => 'Yayıncı';
 
   @override
-  String get sortAccountName => 'Account name';
+  String get sortAccountName => 'Hesap adı';
 
   @override
-  String get sortManual => 'Manual';
+  String get sortManual => 'Elle';
 
   @override
-  String get launcherCalculator => 'Calculator';
+  String get launcherCalculator => 'Hesap makinesi';
 
   @override
-  String get launcherCalendar => 'Calendar';
+  String get launcherCalendar => 'Takvim';
 
   @override
-  String get settingsTitle => 'Settings';
+  String get settingsTitle => 'Ayarlar';
 
   @override
-  String get secDisplay => 'Display';
+  String get secDisplay => 'Ekran';
 
   @override
-  String get secSecurity => 'Security';
+  String get secSecurity => 'Güvenlik';
 
   @override
-  String get secBackup => 'Backup and import';
+  String get secBackup => 'Yedekleme ve içe aktarma';
 
   @override
-  String get secSync => 'Sync';
+  String get secSync => 'Eşitleme';
 
   @override
-  String get secBrowser => 'Browser extension';
+  String get secBrowser => 'Tarayıcı uzantısı';
 
   @override
-  String get secAbout => 'About';
+  String get secAbout => 'Hakkında';
 
   @override
-  String get appearanceTile => 'Appearance';
+  String get appearanceTile => 'Görünüm';
 
   @override
-  String get appearanceSubtitle => 'Theme, accent, fonts, and sizes';
+  String get appearanceSubtitle => 'Tema, vurgu, yazı tipleri ve boyutlar';
 
   @override
-  String get sortTile => 'Sort';
+  String get sortTile => 'Sıralama';
 
   @override
-  String get hideCodesTile => 'Hide codes until tap';
+  String get hideCodesTile => 'Dokunana dek kodları gizle';
 
   @override
-  String get keepAwakeTile => 'Keep the screen awake';
+  String get keepAwakeTile => 'Ekranı açık tut';
 
   @override
-  String get vaultPassphrase => 'Vault passphrase';
+  String get vaultPassphrase => 'Kasa parola cümlesi';
 
   @override
-  String get passphraseType => 'Passphrase type';
+  String get passphraseType => 'Parola cümlesi türü';
 
   @override
-  String get changePassphrase => 'Change passphrase';
+  String get changePassphrase => 'Parola cümlesini değiştir';
 
   @override
-  String get removePassphrase => 'Remove passphrase';
+  String get removePassphrase => 'Parola cümlesini kaldır';
 
   @override
-  String get passphraseUpdated => 'Passphrase updated';
+  String get passphraseUpdated => 'Parola cümlesi güncellendi';
 
   @override
-  String get passphraseRemoved => 'Passphrase removed';
+  String get passphraseRemoved => 'Parola cümlesi kaldırıldı';
 
   @override
-  String get currentPassphrase => 'Current passphrase';
+  String get currentPassphrase => 'Geçerli parola cümlesi';
 
   @override
-  String get newPassword => 'New password';
+  String get newPassword => 'Yeni parola';
 
   @override
-  String get atLeast8 => 'At least 8 characters';
+  String get atLeast8 => 'En az 8 karakter';
 
   @override
-  String get pinDigits => '4 to 12 digits';
+  String get pinDigits => '4 ile 12 hane';
 
   @override
   String get pinWeakWarning =>
-      'A PIN can be guessed quickly by anyone who copies the vault file. A password or a hardware key is much stronger.';
+      'Kasa dosyasını kopyalayan biri PIN\'i hızla tahmin edebilir. Parola ya da donanım anahtarı çok daha güçlüdür.';
 
   @override
-  String get passwordsMismatch => 'Passwords did not match';
+  String get passwordsMismatch => 'Parolalar eşleşmiyor';
 
   @override
-  String get entriesMismatch => 'Entries did not match';
+  String get entriesMismatch => 'Girdiler eşleşmiyor';
 
   @override
-  String get confirmMismatch => 'Confirmation did not match';
+  String get confirmMismatch => 'Onay eşleşmiyor';
 
   @override
-  String get repeat => 'Repeat';
+  String get repeat => 'Yinele';
 
   @override
-  String get current => 'Current';
+  String get current => 'Geçerli';
 
   @override
-  String get autoLockTile => 'Auto lock';
+  String get autoLockTile => 'Otomatik kilitleme';
 
   @override
-  String get biometricUnlock => 'Biometric unlock';
+  String get biometricUnlock => 'Biyometrik kilit açma';
 
   @override
   String get biometricSubtitle =>
-      'Unlocks with your fingerprint or face. The key stays in the Android Keystore';
+      'Parmak izi ya da yüzle açar. Anahtar Android Keystore\'da kalır';
 
   @override
-  String get biometricStoreKey => 'Stores a vault key in secure storage';
+  String get biometricStoreKey => 'Kasa anahtarını güvenli depolamada saklar';
 
   @override
   String get biometricHardwareConflict =>
-      'Turn the hardware key off before using biometrics';
+      'Biyometri kullanmadan önce donanım anahtarını kapatın';
 
   @override
-  String get noBiometrics => 'No biometrics on this device';
+  String get noBiometrics => 'Bu aygıtta biyometri yok';
 
   @override
-  String get hardwareKeyEnroll => 'Enroll a hardware key';
+  String get hardwareKeyEnroll => 'Donanım anahtarı kaydet';
 
   @override
-  String get hardwareKeyEnrolled => 'Hardware key enrolled';
+  String get hardwareKeyEnrolled => 'Donanım anahtarı kaydedildi';
 
   @override
-  String get hardwareKeyRemoved => 'Hardware key removed';
+  String get hardwareKeyRemoved => 'Donanım anahtarı kaldırıldı';
 
   @override
-  String get hardwareKeyRemove => 'Remove hardware key';
+  String get hardwareKeyRemove => 'Donanım anahtarını kaldır';
 
   @override
-  String get hardwareKeyReplace => 'Replace hardware key';
+  String get hardwareKeyReplace => 'Donanım anahtarını değiştir';
 
   @override
   String get hardwareKeySubtitle =>
-      'YubiKey HMAC-SHA1 on slot 2, over USB or NFC, in addition to the PIN or password';
+      'Yuva 2\'de YubiKey HMAC-SHA1, USB ya da NFC ile, PIN ya da parolaya ek olarak';
 
   @override
   String get hardwareKeyTransport =>
-      'USB on Linux and Android. NFC on Android and iOS';
+      'Linux ve Android\'de USB. Android ve iOS\'ta NFC';
 
   @override
-  String get blockScreenshots => 'Block screenshots';
+  String get blockScreenshots => 'Ekran görüntülerini engelle';
 
   @override
   String get blockScreenshotsAndroid =>
-      'Android blocks screenshots and screen recording';
+      'Android ekran görüntüsünü ve ekran kaydını engeller';
 
   @override
   String get blockScreenshotsOther =>
-      'Android only. Other platforms cover codes in the app switcher';
+      'Yalnızca Android. Diğer platformlar kodları uygulama seçicide örter';
 
   @override
-  String get clipboardTile => 'Clear clipboard';
+  String get clipboardTile => 'Panoyu temizle';
 
   @override
-  String get clipboardSection => 'Clipboard';
+  String get clipboardSection => 'Pano';
 
   @override
-  String get duressPin => 'Duress PIN';
+  String get duressPin => 'Baskı PIN\'i';
 
   @override
-  String get duressPinSet => 'Set duress PIN';
+  String get duressPinSet => 'Baskı PIN\'i belirle';
 
   @override
-  String get duressPinChange => 'Change duress PIN';
+  String get duressPinChange => 'Baskı PIN\'ini değiştir';
 
   @override
-  String get duressPinRemove => 'Remove duress PIN';
+  String get duressPinRemove => 'Baskı PIN\'ini kaldır';
 
   @override
-  String get duressPinSaved => 'Duress PIN saved';
+  String get duressPinSaved => 'Baskı PIN\'i kaydedildi';
 
   @override
-  String get duressPinWipes => 'Duress PIN wipes the vault';
+  String get duressPinWipes => 'Baskı PIN\'i kasayı siler';
 
   @override
-  String get duressScreen => 'Duress screen';
+  String get duressScreen => 'Baskı ekranı';
 
   @override
   String get duressKeepDisguise =>
-      'The disguise stays. Restore only from a backup';
+      'Kılık yerinde kalır. Yalnızca bir yedekten geri yükleyin';
 
   @override
-  String get disguiseTile => 'Disguise';
+  String get disguiseTile => 'Kılık';
 
   @override
-  String get disguiseSubtitle => 'Opens the disguise and does not show codes';
+  String get disguiseSubtitle => 'Kılığı açar ve kodları göstermez';
 
   @override
-  String get launcherIcon => 'Launcher icon';
+  String get launcherIcon => 'Uygulama simgesi';
 
   @override
   String launcherAppliedNote(String label) {
-    return '$label. Home screen updates can take a moment';
+    return '$label. Ana ekranın güncellenmesi biraz sürebilir';
   }
 
   @override
-  String get needsPinFirst => 'Set a PIN or password first';
+  String get needsPinFirst => 'Önce PIN ya da parola belirleyin';
 
   @override
-  String get lockTile => 'Lock';
+  String get lockTile => 'Kilit';
 
   @override
-  String get processSandbox => 'Process sandbox';
+  String get processSandbox => 'Süreç korumalı alanı';
 
   @override
-  String get autoBackups => 'Automatic backups';
+  String get autoBackups => 'Otomatik yedekler';
 
   @override
   String get backupCopyNote =>
-      'Copies of the encrypted vault, protected by your passphrase';
+      'Şifreli kasanın kopyaları, parola cümlenizle korunur';
 
   @override
   String get backupNoPassphraseNote =>
-      'Backups copy the encrypted vault, so they are only readable with a passphrase. This vault has none.';
+      'Yedekler şifreli kasayı kopyalar, bu yüzden yalnızca parola cümlesiyle okunabilirler. Bu kasanın parola cümlesi yok.';
 
   @override
   String get backupNeedFolder =>
-      'Automatic backups need a folder the app can write to. Use Export on this platform.';
+      'Otomatik yedekler uygulamanın yazabildiği bir klasör ister. Bu platformda Dışa aktar\'ı kullanın.';
 
   @override
-  String get backupNow => 'Back up now';
+  String get backupNow => 'Şimdi yedekle';
 
   @override
-  String get backupSaved => 'Backup saved';
+  String get backupSaved => 'Yedek kaydedildi';
 
   @override
-  String get backupVerified => 'Backup written and verified';
+  String get backupVerified => 'Yedek yazıldı ve doğrulandı';
 
   @override
   String get backupFolderHint =>
-      'Choose a folder under Documents, Downloads or Desktop because of the sandbox';
+      'Korumalı alan yüzünden Belgeler, İndirilenler ya da Masaüstü içinde bir klasör seçin';
 
   @override
-  String get folderBad => 'That folder could not be used';
+  String get folderBad => 'O klasör kullanılamadı';
 
   @override
-  String get folderTile => 'Folder';
+  String get folderTile => 'Klasör';
 
   @override
-  String get frequencyTile => 'Frequency';
+  String get frequencyTile => 'Sıklık';
 
   @override
-  String get freqAfterChange => 'After every change';
+  String get freqAfterChange => 'Her değişiklikten sonra';
 
   @override
-  String get freqDaily => 'Daily';
+  String get freqDaily => 'Günlük';
 
   @override
-  String get freqWeekly => 'Weekly';
+  String get freqWeekly => 'Haftalık';
 
   @override
-  String get backupsToKeep => 'Backups to keep';
+  String get backupsToKeep => 'Saklanacak yedekler';
 
   @override
-  String get lastBackup => 'Last backup';
+  String get lastBackup => 'Son yedek';
 
   @override
   String lastBackupNamed(String name, String size) {
@@ -804,113 +805,115 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get noBackupYet => 'No backup written yet';
+  String get noBackupYet => 'Henüz yedek yazılmadı';
 
   @override
-  String get notChosen => 'Not chosen';
+  String get notChosen => 'Seçilmedi';
 
   @override
-  String get exportEncrypted => 'Export encrypted backup';
+  String get exportEncrypted => 'Şifreli yedek dışa aktar';
 
   @override
-  String get exportSeed => 'Export seed file';
+  String get exportSeed => 'Tohum dosyası dışa aktar';
 
   @override
-  String get seedSavedNote => 'Seed file saved. It is not encrypted';
+  String get seedSavedNote => 'Tohum dosyası kaydedildi. Şifreli değil';
 
   @override
-  String get exportCancelled => 'Export cancelled';
+  String get exportCancelled => 'Dışa aktarma iptal edildi';
 
   @override
-  String get confirmExportTitle => 'Confirm export';
+  String get confirmExportTitle => 'Dışa aktarmayı onayla';
 
   @override
-  String get confirmEraseTitle => 'Confirm erase';
+  String get confirmEraseTitle => 'Silmeyi onayla';
 
   @override
-  String get confirmWipeTitle => 'Confirm wipe';
+  String get confirmWipeTitle => 'Yok etmeyi onayla';
 
   @override
-  String get typeExport => 'Type EXPORT';
+  String get typeExport => 'EXPORT yazın';
 
   @override
-  String get typeErase => 'Type ERASE';
+  String get typeErase => 'ERASE yazın';
 
   @override
-  String get typeWipe => 'Type WIPE';
+  String get typeWipe => 'WIPE yazın';
 
   @override
-  String get wipeNotEnabled => 'Wipe was not enabled';
+  String get wipeNotEnabled => 'Yok etme etkinleştirilmemişti';
 
   @override
-  String get notEncryptedConfirm => 'Not encrypted. Confirm before saving';
+  String get notEncryptedConfirm => 'Şifreli değil. Kaydetmeden önce onaylayın';
 
   @override
-  String get eraseVault => 'Erase vault';
+  String get eraseVault => 'Kasayı sil';
 
   @override
   String get eraseVaultSubtitle =>
-      'Deletes every account and shows setup again';
+      'Tüm hesapları siler ve kurulumu yeniden gösterir';
 
   @override
   String get eraseConfirmBody =>
-      'This deletes every account on this device. Backups you already saved are not deleted. There is no undo.';
+      'Bu, aygıttaki tüm hesapları siler. Daha önce kaydettiğiniz yedekler silinmez. Geri alınamaz.';
 
   @override
-  String get erase => 'Erase';
+  String get erase => 'Sil';
 
   @override
-  String get importTile => 'Import';
+  String get importTile => 'İçe aktar';
 
   @override
-  String get syncOff => 'Off. Pair devices over your local network';
+  String get syncOff => 'Kapalı. Yerel ağınızda aygıtlar eşleştirin';
 
   @override
-  String get syncOn => 'On. Devices pair over your local network';
+  String get syncOn => 'Açık. Aygıtlar yerel ağınızda eşleşir';
 
   @override
-  String get bridgeTile => 'Browser bridge';
+  String get bridgeTile => 'Tarayıcı köprüsü';
 
   @override
-  String get bridgeOff => 'Off. Let a paired browser ask for codes';
+  String get bridgeOff =>
+      'Kapalı. Eşleşmiş bir tarayıcının kod istemesine izin verin';
 
   @override
-  String get bridgeOn => 'On. Paired browsers can ask for linked codes';
+  String get bridgeOn =>
+      'Açık. Eşleşmiş tarayıcılar bağlı siteler için kod isteyebilir';
 
   @override
-  String get steamAlerts => 'Steam confirmation alerts';
+  String get steamAlerts => 'Steam onay uyarıları';
 
   @override
   String get steamAlertsSubtitle =>
-      'Notifies while the vault is unlocked. Checks stop when it locks.';
+      'Kasa açıkken uyarır. Kilitlenince denetimler durur.';
 
   @override
-  String get needsAttention => 'Needs your attention';
+  String get needsAttention => 'Dikkatiniz gerekiyor';
 
   @override
-  String get checking => 'Checking';
+  String get checking => 'Denetleniyor';
 
   @override
-  String get livePreviewNote => 'Live preview, applies everywhere';
+  String get livePreviewNote => 'Canlı önizleme, her yerde uygulanır';
 
   @override
   String aboutVersion(String version) {
-    return 'Version $version. Apache License 2.0. Codes are generated on device.';
+    return 'Sürüm $version. Apache License 2.0. Kodlar aygıtta üretilir.';
   }
 
   @override
-  String get noneSet => 'None set';
+  String get noneSet => 'Hiçbiri ayarlanmadı';
 
   @override
-  String get notAvailableBrowser => 'Not available in the browser';
+  String get notAvailableBrowser => 'Tarayıcıda kullanılamaz';
 
   @override
   String sizeBytes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# bytes',
-      one: '# byte',
+      other: '# bayt',
+      one: '# bayt',
     );
     return '$_temp0';
   }
@@ -921,351 +924,351 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get enrollHardwareKeyTitle => 'Enroll hardware key';
+  String get enrollHardwareKeyTitle => 'Donanım anahtarı kaydet';
 
   @override
-  String get whileAppOpen => 'While Sigilbox is open';
+  String get whileAppOpen => 'Sigilbox açıkken';
 
   @override
-  String get themeSigilDark => 'Sigil dark';
+  String get themeSigilDark => 'Sigil koyu';
 
   @override
-  String get themeAmoled => 'Amoled black';
+  String get themeAmoled => 'Amoled siyah';
 
   @override
-  String get themePaperLight => 'Paper light';
+  String get themePaperLight => 'Kâğıt açık';
 
   @override
-  String get themeDusk => 'Dusk';
+  String get themeDusk => 'Alacakaranlık';
 
   @override
-  String get themeContrast => 'High contrast';
+  String get themeContrast => 'Yüksek kontrast';
 
   @override
-  String get themeSystem => 'System';
+  String get themeSystem => 'Sistem';
 
   @override
-  String get accentCopper => 'Copper';
+  String get accentCopper => 'Bakır';
 
   @override
-  String get accentAmber => 'Amber';
+  String get accentAmber => 'Kehribar';
 
   @override
-  String get accentRose => 'Rose';
+  String get accentRose => 'Gül';
 
   @override
-  String get accentViolet => 'Violet';
+  String get accentViolet => 'Menekşe';
 
   @override
-  String get accentIndigo => 'Indigo';
+  String get accentIndigo => 'Çivit';
 
   @override
-  String get accentAzure => 'Azure';
+  String get accentAzure => 'Gök mavisi';
 
   @override
-  String get accentTeal => 'Teal';
+  String get accentTeal => 'Deniz mavisi';
 
   @override
-  String get accentGreen => 'Green';
+  String get accentGreen => 'Yeşil';
 
   @override
-  String get accentLime => 'Lime';
+  String get accentLime => 'Limon yeşili';
 
   @override
-  String get accentGraphite => 'Graphite';
+  String get accentGraphite => 'Grafit';
 
   @override
-  String get accentCustom => 'Custom';
+  String get accentCustom => 'Özel';
 
   @override
-  String get fontSameAsInterface => 'Same as the interface';
+  String get fontSameAsInterface => 'Arayüzle aynı';
 
   @override
-  String get densityCompact => 'Compact';
+  String get densityCompact => 'Sıkı';
 
   @override
-  String get densityComfortable => 'Comfortable';
+  String get densityComfortable => 'Rahat';
 
   @override
-  String get densitySpacious => 'Spacious';
+  String get densitySpacious => 'Ferah';
 
   @override
-  String get sizeSmall => 'Small';
+  String get sizeSmall => 'Küçük';
 
   @override
-  String get sizeMedium => 'Medium';
+  String get sizeMedium => 'Orta';
 
   @override
-  String get sizeLarge => 'Large';
+  String get sizeLarge => 'Büyük';
 
   @override
-  String get sizeXlarge => 'Extra large';
+  String get sizeXlarge => 'Çok büyük';
 
   @override
-  String get cornerSharp => 'Sharp';
+  String get cornerSharp => 'Keskin';
 
   @override
-  String get cornerRounded => 'Rounded';
+  String get cornerRounded => 'Yuvarlatılmış';
 
   @override
-  String get cornerRound => 'Round';
+  String get cornerRound => 'Yuvarlak';
 
   @override
-  String get motionSystem => 'System';
+  String get motionSystem => 'Sistem';
 
   @override
-  String get motionReduce => 'Reduce';
+  String get motionReduce => 'Azalt';
 
   @override
-  String get motionFull => 'Full';
+  String get motionFull => 'Tam';
 
   @override
-  String get appearancePreview => 'Preview';
+  String get appearancePreview => 'Önizleme';
 
   @override
   String get appearancePreviewNote =>
-      'Your codes and settings use these colors and fonts everywhere, including the lock screen.';
+      'Kodlarınız ve ayarlarınız kilit ekranı dahil her yerde bu renkleri ve yazı tiplerini kullanır.';
 
   @override
-  String get accentAdjusted => 'Adjusted for readability';
+  String get accentAdjusted => 'Okunabilirlik için ayarlandı';
 
   @override
-  String get themeSection => 'Theme';
+  String get themeSection => 'Tema';
 
   @override
-  String get accentSection => 'Accent';
+  String get accentSection => 'Vurgu';
 
   @override
-  String get interfaceFont => 'Interface font';
+  String get interfaceFont => 'Arayüz yazı tipi';
 
   @override
-  String get codeFontTile => 'Code font';
+  String get codeFontTile => 'Kod yazı tipi';
 
   @override
   String textSize(int percent) {
-    return 'Text size $percent%';
+    return 'Metin boyutu %$percent';
   }
 
   @override
-  String get reset => 'Reset';
+  String get reset => 'Sıfırla';
 
   @override
-  String get densityTile => 'Density';
+  String get densityTile => 'Yoğunluk';
 
   @override
-  String get codeSizeTile => 'Code size';
+  String get codeSizeTile => 'Kod boyutu';
 
   @override
-  String get cornersTile => 'Corners';
+  String get cornersTile => 'Köşeler';
 
   @override
-  String get motionTile => 'Motion';
+  String get motionTile => 'Animasyonlar';
 
   @override
-  String get countdownRings => 'Countdown rings';
+  String get countdownRings => 'Geri sayım halkaları';
 
   @override
-  String get resetAppearance => 'Reset appearance';
+  String get resetAppearance => 'Görünümü sıfırla';
 
   @override
   String get resetAppearanceBody =>
-      'Theme, accent, fonts, sizes, and density go back to the defaults.';
+      'Tema, vurgu, yazı tipleri, boyutlar ve yoğunluk varsayılanlara döner.';
 
   @override
   String themeSwatchSemantics(String name) {
-    return '$name theme';
+    return 'Tema $name';
   }
 
   @override
-  String get formAccount => 'Account';
+  String get formAccount => 'Hesap';
 
   @override
-  String get formAddWebsite => 'Add website';
+  String get formAddWebsite => 'Site ekle';
 
   @override
-  String get formAlgorithm => 'Algorithm';
+  String get formAlgorithm => 'Algoritma';
 
   @override
-  String get formAlreadyListed => 'Already listed';
+  String get formAlreadyListed => 'Zaten listede';
 
   @override
-  String get formMaxWebsites => 'At most 5 websites per account';
+  String get formMaxWebsites => 'Hesap başına en çok 5 site';
 
   @override
-  String get formCounter => 'Counter';
+  String get formCounter => 'Sayaç';
 
   @override
-  String get formDeviceId => 'Device id';
+  String get formDeviceId => 'Aygıt kimliği';
 
   @override
-  String get formDigits => 'Digits';
+  String get formDigits => 'Haneler';
 
   @override
-  String get formEditTitle => 'Edit account';
+  String get formEditTitle => 'Hesabı düzenle';
 
   @override
-  String get formGroup => 'Group';
+  String get formGroup => 'Grup';
 
   @override
   String get formWebsitesHint =>
-      'Hosts a paired browser may use, like example.com';
+      'Eşleşmiş tarayıcının kullanabileceği alan adları, örneğin example.com';
 
   @override
-  String get formIdentitySecret => 'Identity secret';
+  String get formIdentitySecret => 'Kimlik gizi';
 
   @override
-  String get formIssuer => 'Issuer';
+  String get formIssuer => 'Yayıncı';
 
   @override
-  String get formDeviceIdHint => 'Looks like android: and a UUID';
+  String get formDeviceIdHint => 'android: ardından UUID biçiminde görünür';
 
   @override
-  String get formIconHint => 'Matched from the name, or choose a letter';
+  String get formIconHint => 'İsimden seçilir, ya da bir harf seçin';
 
   @override
-  String get formNeededForConfirmations => 'Needed for confirmations';
+  String get formNeededForConfirmations => 'Onaylar için gerekli';
 
   @override
-  String get formNote => 'Note';
+  String get formNote => 'Not';
 
   @override
-  String get formPeriod => 'Period';
+  String get formPeriod => 'Süre';
 
   @override
-  String get formRevocationCode => 'Revocation code';
+  String get formRevocationCode => 'İptal kodu';
 
   @override
-  String get formSecret => 'Secret';
+  String get formSecret => 'Giz';
 
   @override
-  String get formSharedSecret => 'Shared secret';
+  String get formSharedSecret => 'Paylaşılan giz';
 
   @override
   String get formSteamId => 'Steam ID';
 
   @override
-  String get formInvalidHost => 'That is not a valid host name';
+  String get formInvalidHost => 'Bu geçerli bir alan adı değil';
 
   @override
-  String get formType => 'Type';
+  String get formType => 'Tür';
 
   @override
-  String get formWebsites => 'Websites';
+  String get formWebsites => 'Siteler';
 
   @override
   String formAutoService(String service) {
-    return 'Auto, $service';
+    return 'Oto, $service';
   }
 
   @override
-  String get formAutoLetter => 'Auto, letter';
+  String get formAutoLetter => 'Oto, harf';
 
   @override
-  String get iconLetterShort => 'Letter';
+  String get iconLetterShort => 'Harf';
 
   @override
-  String get hexColor => 'Hex color';
+  String get hexColor => 'Onaltılık renk';
 
   @override
-  String get hexColorHint => 'Use six hex digits, like d7a15e';
+  String get hexColorHint => 'Altı onaltılık hane kullanın, örneğin d7a15e';
 
   @override
-  String get useThisColor => 'Use this color';
+  String get useThisColor => 'Bu rengi kullan';
 
   @override
-  String get lightness => 'Lightness';
+  String get lightness => 'Açıklık';
 
   @override
   String accentSemantics(String label) {
-    return '$label accent';
+    return 'Vurgu $label';
   }
 
   @override
-  String get vaultFileUnreadable => 'The vault file could not be read';
+  String get vaultFileUnreadable => 'Kasa dosyası okunamadı';
 
   @override
-  String get passphraseRequiredBrowser =>
-      'A passphrase is required in the browser';
+  String get passphraseRequiredBrowser => 'Tarayıcıda parola cümlesi gerekli';
 
   @override
-  String get vaultCreateFailed => 'Could not create the vault';
+  String get vaultCreateFailed => 'Kasa oluşturulamadı';
 
   @override
-  String get fileOpenFailed => 'That file could not be opened';
+  String get fileOpenFailed => 'O dosya açılamadı';
 
   @override
-  String get fileSaveFailed => 'The file could not be saved';
+  String get fileSaveFailed => 'Dosya kaydedilemedi';
 
   @override
-  String get unlockFirst => 'Unlock the vault first';
+  String get unlockFirst => 'Önce kasanın kilidini açın';
 
   @override
-  String get setPinOrPasswordFirst => 'Set a PIN or password first';
+  String get setPinOrPasswordFirst => 'Önce PIN ya da parola belirleyin';
 
   @override
-  String get deviceNoHardwareKey => 'This device cannot talk to a hardware key';
+  String get deviceNoHardwareKey =>
+      'Bu aygıt donanım anahtarıyla iletişim kuramıyor';
 
   @override
-  String get touchCurrentHardwareKey => 'Touch the current hardware key';
+  String get touchCurrentHardwareKey => 'Geçerli donanım anahtarına dokunun';
 
   @override
-  String get noHardwareEnrolled => 'No hardware key is enrolled';
+  String get noHardwareEnrolled => 'Kayıtlı donanım anahtarı yok';
 
   @override
-  String get typeEraseConfirm => 'Type ERASE to confirm';
+  String get typeEraseConfirm => 'Onaylamak için ERASE yazın';
 
   @override
-  String get vaultMissing => 'Vault is missing';
+  String get vaultMissing => 'Kasa eksik';
 
   @override
-  String get currentPassphraseMismatch => 'Current passphrase did not match';
+  String get currentPassphraseMismatch => 'Geçerli parola cümlesi eşleşmiyor';
 
   @override
   String get browserVaultNeedsPassphrase =>
-      'The browser vault needs a passphrase';
+      'Tarayıcı kasası parola cümlesi ister';
 
   @override
-  String get noPassphraseSet => 'No passphrase is set';
+  String get noPassphraseSet => 'Parola cümlesi ayarlanmadı';
 
   @override
-  String get removeHardwareFirst => 'Remove the hardware key first';
+  String get removeHardwareFirst => 'Önce donanım anahtarını kaldırın';
 
   @override
-  String get setVaultPinFirst => 'Set a vault PIN first';
+  String get setVaultPinFirst => 'Önce kasa PIN\'i belirleyin';
 
   @override
-  String get duressPinLength => 'Duress PIN must be 4 to 12 digits';
+  String get duressPinLength => 'Baskı PIN\'i 4 ile 12 hane arasında olmalı';
 
   @override
-  String get duressPinDifferent =>
-      'Choose a PIN that is different from the vault PIN';
+  String get duressPinDifferent => 'Kasa PIN\'inizden farklı bir PIN seçin';
 
   @override
-  String get duressPinAlreadySet => 'That duress PIN is already set';
+  String get duressPinAlreadySet => 'O baskı PIN\'i zaten ayarlı';
 
   @override
-  String get setPinBeforeDisguise => 'Set a PIN before disguising the app';
+  String get setPinBeforeDisguise =>
+      'Uygulamayı kılığa sokmadan önce PIN belirleyin';
 
   @override
   String get calculatorNeedsNumericPin =>
-      'Calculator disguise needs a numeric PIN';
+      'Hesap makinesi kılığı sayısal PIN ister';
 
   @override
-  String get passwordLengthError => 'Password must be 8 to 128 characters';
+  String get passwordLengthError => 'Parola 8 ile 128 karakter arasında olmalı';
 
   @override
   String get saveFailedKeepsMemory =>
-      'Could not save your changes. They are kept in memory until the vault can be written. Try again or export a backup.';
+      'Değişiklikleriniz kaydedilemedi. Kasa yazılana dek bellekte kalırlar. Yeniden deneyin ya da bir yedek dışa aktarın.';
 
   @override
-  String get steamConfirmationTitle => 'Steam confirmation';
+  String get steamConfirmationTitle => 'Steam onayı';
 
   @override
-  String get browserApprovalAlert => 'A paired browser is asking for approval';
+  String get browserApprovalAlert => 'Eşleşmiş bir tarayıcı onay istiyor';
 
   @override
   String steamConfirmationWaiting(String who) {
-    return 'A confirmation is waiting for $who.';
+    return '$who için bir onay bekliyor.';
   }
 
   @override
@@ -1273,169 +1276,164 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# Steam confirmations are waiting.',
-      one: '# Steam confirmation is waiting.',
+      other: '# Steam onayı bekliyor.',
+      one: '# Steam onayı bekliyor.',
     );
     return '$_temp0';
   }
 
   @override
   String get vaultKeyMissing =>
-      'The vault key is missing. Import a backup to restore it';
+      'Kasa anahtarı eksik. Geri getirmek için bir yedek içe aktarın';
 
   @override
   String get vaultUnreadableRestore =>
-      'The vault file could not be read. Import a backup to restore it.';
+      'Kasa dosyası okunamadı. Geri getirmek için bir yedek içe aktarın.';
 
   @override
-  String get backupErrorFolderMissing => 'The backup folder is missing';
+  String get backupErrorFolderMissing => 'Yedek klasörü eksik';
 
   @override
   String get backupErrorPermission =>
-      'The app lost permission to write in the backup folder';
+      'Uygulama yedek klasörüne yazma iznini yitirdi';
 
   @override
-  String get backupErrorVerify =>
-      'The backup could not be verified after writing';
+  String get backupErrorVerify => 'Yedek yazıldıktan sonra doğrulanamadı';
 
   @override
-  String get backupErrorWrite => 'The backup could not be written';
+  String get backupErrorWrite => 'Yedek yazılamadı';
 
   @override
-  String get importTooMany => 'That file has too many accounts';
+  String get importTooMany => 'O dosyada çok fazla hesap var';
 
   @override
-  String get importUnreadable => 'That file could not be read';
+  String get importUnreadable => 'O dosya okunamadı';
 
   @override
-  String get importFileTooLarge => 'That file is too large';
+  String get importFileTooLarge => 'O dosya çok büyük';
 
   @override
   String get importNeedsHardwareKey =>
-      'That backup needs the hardware key it was written with';
+      'O yedek, yazıldığı donanım anahtarını ister';
 
   @override
-  String get importWrongPassword => 'That password did not open the backup';
+  String get importWrongPassword => 'O parola yedeği açmadı';
 
   @override
-  String get importFileEmpty => 'That file is empty';
+  String get importFileEmpty => 'O dosya boş';
 
   @override
-  String get importImageTooLarge => 'That image is too large';
+  String get importImageTooLarge => 'O görsel çok büyük';
 
   @override
-  String get importNoQr => 'No QR code was found in that image';
+  String get importNoQr => 'O görselde QR kodu bulunamadı';
 
   @override
-  String get importQrNotAccount => 'That QR code is not an account link';
+  String get importQrNotAccount => 'O QR kodu bir hesap bağlantısı değil';
 
   @override
-  String get importBackupNoAccounts => 'Backup has no accounts';
+  String get importBackupNoAccounts => 'Yedekte hesap yok';
 
   @override
-  String get importFormatUnsupported => 'That file format is not supported';
+  String get importFormatUnsupported => 'O dosya biçimi desteklenmiyor';
 
   @override
-  String get importNoLinks => 'No account links were found';
+  String get importNoLinks => 'Hesap bağlantısı bulunamadı';
 
   @override
-  String get importNoAccounts => 'No accounts were found';
+  String get importNoAccounts => 'Hesap bulunamadı';
 
   @override
-  String get importMigrationNoData => 'Migration link had no data';
+  String get importMigrationNoData => 'Taşıma bağlantısında veri yoktu';
 
   @override
-  String get importNotOtpauth => 'Link is not an otpauth link';
+  String get importNotOtpauth => 'Bağlantı bir otpauth bağlantısı değil';
 
   @override
-  String get importNoSecret => 'Link has no secret';
+  String get importNoSecret => 'Bağlantıda giz yok';
 
   @override
-  String get importMigrationNoAccounts => 'Migration link had no accounts';
+  String get importMigrationNoAccounts => 'Taşıma bağlantısında hesap yoktu';
 
   @override
-  String get importMigrationNoSecret => 'Migration entry had no secret';
+  String get importMigrationNoSecret => 'Taşıma kaydında giz yoktu';
 
   @override
-  String get importAegisIncomplete => 'That Aegis file is incomplete';
+  String get importAegisIncomplete => 'O Aegis dosyası eksik';
 
   @override
-  String get importAegisNoSlot => 'That Aegis file has no password slot';
+  String get importAegisNoSlot => 'O Aegis dosyasında parola yuvası yok';
 
   @override
   String get importAegisUnsupported =>
-      'That Aegis file uses unsupported parameters';
+      'O Aegis dosyası desteklenmeyen parametreler kullanıyor';
 
   @override
-  String get importAegisNoAccounts => 'That Aegis file has no accounts';
+  String get importAegisNoAccounts => 'O Aegis dosyasında hesap yok';
 
   @override
-  String get importTwofasIncomplete => 'That 2FAS file is incomplete';
+  String get importTwofasIncomplete => 'O 2FAS dosyası eksik';
 
   @override
-  String get importTwofasNoAccounts => 'That 2FAS file has no accounts';
+  String get importTwofasNoAccounts => 'O 2FAS dosyasında hesap yok';
 
   @override
   String get importBitwardenLocked =>
-      'This Bitwarden export is locked to its account. Export a password protected file instead';
+      'Bu Bitwarden dışa aktarması kendi hesabına bağlı. Onun yerine parola korumalı bir dosya dışa aktarın';
 
   @override
   String get importBitwardenUnsupported =>
-      'That Bitwarden file uses unsupported parameters';
+      'O Bitwarden dosyası desteklenmeyen parametreler kullanıyor';
 
   @override
   String get importBitwardenUnknownKdf =>
-      'That Bitwarden file uses an unknown key derivation';
+      'O Bitwarden dosyası bilinmeyen bir anahtar türetme kullanıyor';
 
   @override
-  String get importBitwardenIncomplete => 'That Bitwarden file is incomplete';
+  String get importBitwardenIncomplete => 'O Bitwarden dosyası eksik';
 
   @override
-  String get importBitwardenNoCodes =>
-      'That Bitwarden file has no accounts with codes';
+  String get importBitwardenNoCodes => 'O Bitwarden dosyasında kodlu hesap yok';
 
   @override
   String get importBitwardenEncType =>
-      'That Bitwarden file uses an unsupported encryption type';
+      'O Bitwarden dosyası desteklenmeyen bir şifreleme türü kullanıyor';
 
   @override
-  String get importTruncated => 'That file is truncated';
+  String get importTruncated => 'O dosya kesilmiş';
 
   @override
-  String get importProtonNoAccounts => 'That Proton backup has no accounts';
+  String get importProtonNoAccounts => 'O Proton yedeğinde hesap yok';
 
   @override
-  String get importProtonIncomplete => 'That Proton backup is incomplete';
+  String get importProtonIncomplete => 'O Proton yedeği eksik';
 
   @override
-  String get importProtonVersion =>
-      'That Proton backup version is not supported';
+  String get importProtonVersion => 'O Proton yedek sürümü desteklenmiyor';
 
   @override
-  String get importLinkSkipped => 'Skipped a link that could not be read';
+  String get importLinkSkipped => 'Okunamayan bir bağlantı atlandı';
 
   @override
-  String get importFmtSigilbox => 'Sigilbox backups and seed files';
+  String get importFmtSigilbox => 'Sigilbox yedekleri ve tohum dosyaları';
 
   @override
-  String get importFmtAegis => 'Aegis, plain and encrypted';
+  String get importFmtAegis => 'Aegis, düz ve şifreli';
 
   @override
-  String get importFmtAndotp => 'andOTP, plain and encrypted';
+  String get importFmtAndotp => 'andOTP, düz ve şifreli';
 
   @override
-  String get importFmtTwofas => '2FAS, plain and encrypted';
+  String get importFmtTwofas => '2FAS, düz ve şifreli';
 
   @override
-  String get importFmtStratum =>
-      'Stratum (Authenticator Pro), plain and encrypted';
+  String get importFmtStratum => 'Stratum (Authenticator Pro), düz ve şifreli';
 
   @override
-  String get importFmtProton => 'Proton Authenticator, plain and encrypted';
+  String get importFmtProton => 'Proton Authenticator, düz ve şifreli';
 
   @override
-  String get importFmtBitwarden =>
-      'Bitwarden JSON, plain and password protected';
+  String get importFmtBitwarden => 'Bitwarden JSON, düz ve parola korumalı';
 
   @override
   String get importFmtFreeotp => 'FreeOTP+ JSON';
@@ -1444,446 +1442,446 @@ class AppLocalizationsTr extends AppLocalizations {
   String get importFmtRaivo => 'Raivo JSON';
 
   @override
-  String get importFmtGoogle => 'Google Authenticator migration links';
+  String get importFmtGoogle => 'Google Authenticator taşıma bağlantıları';
 
   @override
   String get importFmtSteam => 'Steam maFiles';
 
   @override
   String get importFmtOtpauth =>
-      'otpauth links and plain text lists (ente Auth, WinAuth and others)';
+      'otpauth bağlantıları ve düz metin listeleri (ente Auth, WinAuth ve diğerleri)';
 
   @override
   String get importFmtQr =>
-      'QR code images (screenshots and photos of setup codes)';
+      'QR kodu görselleri (kurulum kodlarının ekran görüntüleri ve fotoğrafları)';
 
   @override
   String get stfIfSteamAskedYouTo =>
-      'If Steam asked you to approve this sign-in, accept it in the Steam app. Sigilbox waits here until Steam answers.';
+      'Steam bu girişi onaylamanızı istediyse Steam uygulamasında onaylayın. Sigilbox, Steam yanıt verene dek burada bekler.';
 
   @override
   String get stfSteamGuardNowLivesIn =>
-      'Steam Guard now lives in Sigilbox. The previous authenticator will stop making codes. Keep the revocation code somewhere else.';
+      'Steam Guard artık Sigilbox\'ta. Önceki doğrulayıcı kod üretmeyi bırakacak. İptal kodunu başka bir yerde saklayın.';
 
   @override
-  String get stfRevocationCode => 'Revocation code';
+  String get stfRevocationCode => 'İptal kodu';
 
   @override
-  String get stfRevocationCodeCopied => 'Revocation code copied';
+  String get stfRevocationCodeCopied => 'İptal kodu kopyalandı';
 
   @override
-  String get stcConfirmations => 'Confirmations';
+  String get stcConfirmations => 'Onaylar';
 
   @override
   String get stcSteamStillNeedsTheSms =>
-      'Steam still needs the SMS code before this authenticator is finished. The revocation code is on the setup screen.';
+      'Steam bu doğrulayıcıyı bitirmeden önce hâlâ SMS kodunu istiyor. İptal kodu kurulum ekranında.';
 
   @override
-  String get stcFinishSetup => 'Finish setup';
+  String get stcFinishSetup => 'Kurulumu bitir';
 
   @override
-  String get stcSetUpSteamGuard => 'Set up Steam Guard';
+  String get stcSetUpSteamGuard => 'Steam Guard kur';
 
   @override
-  String get stcSignIn => 'Sign in';
+  String get stcSignIn => 'Giriş yap';
 
   @override
-  String get stcSignInAgain => 'Sign in again';
+  String get stcSignInAgain => 'Yeniden giriş yap';
 
   @override
-  String get stcAllow => 'Allow';
+  String get stcAllow => 'İzin ver';
 
   @override
-  String get stcDeny => 'Deny';
+  String get stcDeny => 'Reddet';
 
   @override
-  String get stcThatAccountIsNoLonger =>
-      'That account is no longer in the vault';
+  String get stcThatAccountIsNoLonger => 'O hesap artık kasada değil';
 
   @override
   String get stcTheBrowserCannotCallSteam =>
-      'The browser cannot call Steam. Open Sigilbox on a phone or desktop to allow or deny confirmations. Codes still work here.';
+      'Tarayıcı Steam\'e ulaşamıyor. Onaylara izin vermek ya da reddetmek için Sigilbox\'u telefon ya da masaüstünde açın. Kodlar burada çalışmaya devam eder.';
 
   @override
-  String get stcNothingIsWaiting => 'Nothing is waiting.';
+  String get stcNothingIsWaiting => 'Bekleyen bir şey yok.';
 
   @override
-  String get stcRefresh => 'Refresh';
+  String get stcRefresh => 'Yenile';
 
   @override
-  String get stqApproveASignIn => 'Approve a sign-in';
+  String get stqApproveASignIn => 'Giriş onayla';
 
   @override
-  String get stqScanQr => 'Scan QR';
+  String get stqScanQr => 'QR tara';
 
   @override
-  String get stqLookUpSignIn => 'Look up sign-in';
+  String get stqLookUpSignIn => 'Giriş ara';
 
   @override
-  String get stqApproveAnother => 'Approve another';
+  String get stqApproveAnother => 'Bir başkasını onayla';
 
   @override
   String get stqTheBrowserCannotCallSteam =>
-      'The browser cannot call Steam. Open Sigilbox on a phone or desktop to approve a QR sign-in. Codes still work here.';
+      'Tarayıcı Steam\'e ulaşamıyor. QR ile girişi onaylamak için Sigilbox\'u telefon ya da masaüstünde açın. Kodlar burada çalışmaya devam eder.';
 
   @override
-  String get stqThisNetworkHasSignedIn => 'This network has signed in before.';
+  String get stqThisNetworkHasSignedIn => 'Bu ağ daha önce giriş yaptı.';
 
   @override
   String stcAllowOrDenyFor(String account) {
-    return 'Allow or deny what Steam is waiting on for $account.';
+    return 'Steam\'in $account için beklediğine izin verin ya da reddedin.';
   }
 
   @override
   String stqScanQrHint(String account) {
-    return 'Scan the QR code Steam shows on the other device. This signs $account in there. Check the place before you allow it.';
+    return 'Steam\'in diğer aygıtta gösterdiği QR kodunu tarayın. Bu, $account hesabının orada giriş yapmasını sağlar. İzin vermeden önce yeri kontrol edin.';
   }
 
   @override
   String stqSignInOnceHint(String account) {
-    return 'Sign in once so Sigilbox can approve a QR sign-in for $account. The password is sent to Steam and is not stored.';
+    return 'Sigilbox\'un $account için QR ile girişi onaylayabilmesi adına bir kez giriş yapın. Parola Steam\'e gönderilir ve saklanmaz.';
   }
 
   @override
-  String get synScanTheQrCode => 'Scan the QR code';
+  String get synScanTheQrCode => 'QR kodunu tarayın';
 
   @override
-  String get synPair => 'Pair';
+  String get synPair => 'Eşleştir';
 
   @override
-  String get synSyncNow => 'Sync now';
+  String get synSyncNow => 'Şimdi eşitle';
 
   @override
-  String get synNameForExampleHome => 'Name, for example Home';
+  String get synNameForExampleHome => 'Ad, örneğin Ev';
 
   @override
-  String get synPairedTheFirstSyncIs => 'Paired. The first sync is running.';
+  String get synPairedTheFirstSyncIs => 'Eşleşti. İlk eşitleme sürüyor.';
 
   @override
-  String get synApply => 'Apply';
+  String get synApply => 'Uygula';
 
   @override
-  String get synNoPairedDevicesYet => 'No paired devices yet';
+  String get synNoPairedDevicesYet => 'Henüz eşleşmiş aygıt yok';
 
   @override
   String get synTurnsOffSyncAndRemoves =>
-      'Turns off sync and removes every pairing';
+      'Eşitlemeyi kapatır ve tüm eşleşmeleri kaldırır';
 
   @override
-  String get synNumbersMatch => 'Numbers match';
+  String get synNumbersMatch => 'Numaralar eşleşiyor';
 
   @override
-  String get synShownToDevicesYouPair => 'Shown to devices you pair with';
+  String get synShownToDevicesYouPair => 'Eşleştirdiğiniz aygıtlara gösterilir';
 
   @override
   String get synItWillNeedToPair =>
-      'It will need to pair again before it can sync.';
+      'Eşitleyebilmesi için yeniden eşleştirilmesi gerekir.';
 
   @override
-  String get synForgetDevice => 'Forget device?';
+  String get synForgetDevice => 'Aygıt unutulsun mu?';
 
   @override
   String get synSyncCopiesYourWholeVault =>
-      'Sync copies your whole vault, including Steam login tokens, to devices you pair. It is encrypted end to end over your local network. There are no servers and no cloud. Sync only runs while the app is open and the vault is unlocked.';
+      'Eşitleme, Steam giriş jetonları dahil tüm kasanızı eşleştirdiğiniz aygıtlara kopyalar. Yerel ağınızda uçtan uca şifrelidir. Sunucu yok, bulut yok. Yalnızca uygulama açık ve kasanın kilidi açıkken çalışır.';
 
   @override
-  String get synAutoSync => 'Auto sync';
+  String get synAutoSync => 'Otomatik eşitleme';
 
   @override
   String get synYourWholeVaultIncludingSteam =>
-      'Your whole vault, including Steam login tokens, will go to devices you pair. Encrypted end to end over your local network. No servers, no cloud.';
+      'Steam giriş jetonları dahil tüm kasanız eşleştirdiğiniz aygıtlara gider. Yerel ağınızda uçtan uca şifreli. Sunucu yok, bulut yok.';
 
   @override
   String get synSyncIsNotAvailableIn =>
-      'Sync is not available in the browser. Use the Android, Linux or desktop app.';
+      'Eşitleme tarayıcıda kullanılamaz. Android, Linux ya da masaüstü uygulamasını kullanın.';
 
   @override
   String get synDoesThisNumberMatchOn =>
-      'Does this number match on both devices?';
+      'Bu numara iki aygıtta da eşleşiyor mu?';
 
   @override
-  String get synSync => 'Sync';
+  String get synSync => 'Eşitleme';
 
   @override
-  String get synWhileAPairedDeviceIs => 'While a paired device is reachable';
+  String get synWhileAPairedDeviceIs => 'Eşleşmiş bir aygıt ulaşılabilirken';
 
   @override
-  String get synRemove => 'Remove';
+  String get synRemove => 'Kaldır';
 
   @override
-  String get synShowCodeOnThisDevice => 'Show code on this device';
+  String get synShowCodeOnThisDevice => 'Bu aygıtta kod göster';
 
   @override
-  String get synTurnOnSync => 'Turn on sync?';
+  String get synTurnOnSync => 'Eşitleme açılsın mı?';
 
   @override
-  String get synIgnore => 'Ignore';
+  String get synIgnore => 'Yoksay';
 
   @override
-  String get synConnectByAddress => 'Connect by address';
+  String get synConnectByAddress => 'Adresle bağlan';
 
   @override
-  String get synTurnOffSync => 'Turn off sync';
+  String get synTurnOffSync => 'Eşitlemeyi kapat';
 
   @override
-  String get synShowACodeOrEnter => 'Show a code or enter one';
+  String get synShowACodeOrEnter => 'Bir kod gösterin ya da girin';
 
   @override
-  String get synTrustThisNetwork => 'Trust this network';
+  String get synTrustThisNetwork => 'Bu ağa güven';
 
   @override
-  String get synForgetAllDevices => 'Forget all devices';
+  String get synForgetAllDevices => 'Tüm aygıtları unut';
 
   @override
-  String get synApplyDeletions => 'Apply deletions?';
+  String get synApplyDeletions => 'Silmeler uygulansın mı?';
 
   @override
-  String get synNameOrLeaveEmptyTo => 'Name, or leave empty to skip';
+  String get synNameOrLeaveEmptyTo => 'Ad, ya da atlamak için boş bırakın';
 
   @override
-  String get synEnterACode => 'Enter a code';
+  String get synEnterACode => 'Bir kod girin';
 
   @override
-  String get synForget => 'Forget';
+  String get synForget => 'Unut';
 
   @override
-  String get synTurnOn => 'Turn on';
+  String get synTurnOn => 'Aç';
 
   @override
-  String get synPairADevice => 'Pair a device';
+  String get synPairADevice => 'Aygıt eşleştir';
 
   @override
-  String get synPairedDevicesAreKept => 'Paired devices are kept';
+  String get synPairedDevicesAreKept => 'Eşleşmiş aygıtlar saklanır';
 
   @override
-  String get brsForget => 'Forget';
+  String get brsForget => 'Unut';
 
   @override
-  String get brsDoesThisNumberMatchIn =>
-      'Does this number match in the extension?';
+  String get brsDoesThisNumberMatchIn => 'Bu numara uzantıda eşleşiyor mu?';
 
   @override
   String get brsPairedTheBrowserCanNow =>
-      'Paired. The browser can now ask for codes.';
+      'Eşleşti. Tarayıcı artık kod isteyebilir.';
 
   @override
-  String get brsSixWordsOrAQr => 'Six words or a QR code, works once';
+  String get brsSixWordsOrAQr =>
+      'Altı kelime ya da bir QR kodu, bir kez geçerli';
 
   @override
-  String get brsRelayAddress => 'Relay address';
+  String get brsRelayAddress => 'Relay adresi';
 
   @override
   String get brsBrowsersOnThisDeviceReach =>
-      'Browsers on this device reach the app at 127.0.0.1';
+      'Bu aygıttaki tarayıcılar uygulamaya 127.0.0.1 üzerinden ulaşır';
 
   @override
   String get brsOnlyTheCurrentCodeIs =>
-      'Only the current code is sent, inside the encrypted channel. The secret never leaves the vault.';
+      'Yalnızca geçerli kod, şifreli kanalın içinde gönderilir. Giz kasadan asla çıkmaz.';
 
   @override
-  String get brsPort => 'Port';
+  String get brsPort => 'Bağlantı noktası';
 
   @override
   String get brsThisHostNameIsShown =>
-      'This host name is shown as punycode because it contains characters that can imitate other letters. Check it carefully.';
+      'Bu alan adı, başka harfleri taklit edebilen karakterler içerdiği için punycode olarak gösteriliyor. Dikkatle kontrol edin.';
 
   @override
   String get brsTheBrowserBridgeNeedsA =>
-      'The browser bridge needs a local server, which the web build cannot run. Use the desktop or mobile app.';
+      'Tarayıcı köprüsü, web sürümünün çalıştıramadığı bir yerel sunucu ister. Masaüstü ya da mobil uygulamayı kullanın.';
 
   @override
   String get brsNothingYetRequestsShowHere =>
-      'Nothing yet. Requests show here while the app runs.';
+      'Henüz bir şey yok. Uygulama çalışırken istekler burada görünür.';
 
   @override
-  String get brsBrowserBridge => 'Browser bridge';
+  String get brsBrowserBridge => 'Tarayıcı köprüsü';
 
   @override
-  String get brsLocal => 'Local';
+  String get brsLocal => 'Yerel';
 
   @override
-  String get brsNoBrowsersPairedYet => 'No browsers paired yet';
+  String get brsNoBrowsersPairedYet => 'Henüz eşleşmiş tarayıcı yok';
 
   @override
-  String get brsDecline => 'Decline';
+  String get brsDecline => 'Reddet';
 
   @override
   String get brsRelay => 'Relay';
 
   @override
-  String get brsPairingDidNotFinishTry => 'Pairing did not finish. Try again.';
+  String get brsPairingDidNotFinishTry =>
+      'Eşleştirme bitmedi. Yeniden deneyin.';
 
   @override
-  String get brsBrowserExtension => 'Browser extension';
+  String get brsBrowserExtension => 'Tarayıcı uzantısı';
 
   @override
   String get brsBrowsersOnYourTrustedSync =>
-      'Browsers on your trusted sync networks can reach the app. Never on cellular or VPN';
+      'Güvenilir eşitleme ağlarınızdaki tarayıcılar uygulamaya ulaşabilir. Asla mobil veri ya da VPN üzerinden değil';
 
   @override
-  String get brsPairABrowser => 'Pair a browser';
+  String get brsPairABrowser => 'Tarayıcı eşleştir';
 
   @override
-  String get brsTrustedNetworks => 'Trusted networks';
+  String get brsTrustedNetworks => 'Güvenilir ağlar';
 
   @override
-  String get synTurnOnSyncAction => 'Turn on sync';
+  String get synTurnOnSyncAction => 'Eşitlemeyi aç';
 
   @override
-  String get steamAccountInvalid => 'Account name is not valid';
+  String get steamAccountInvalid => 'Hesap adı geçerli değil';
 
   @override
-  String get steamPasswordInvalid => 'Password is not valid';
+  String get steamPasswordInvalid => 'Parola geçerli değil';
 
   @override
-  String get steamGuardCodeInvalid => 'Steam Guard code is not valid';
+  String get steamGuardCodeInvalid => 'Steam Guard kodu geçerli değil';
 
   @override
-  String get steamDeviceIdInvalid => 'Device id is not valid';
+  String get steamDeviceIdInvalid => 'Aygıt kimliği geçerli değil';
 
   @override
-  String get steamSmsCodeInvalid => 'SMS code is not valid';
+  String get steamSmsCodeInvalid => 'SMS kodu geçerli değil';
 
   @override
-  String get steamSmsRejected => 'That SMS code was not accepted';
+  String get steamSmsRejected => 'O SMS kodu kabul edilmedi';
 
   @override
-  String get steamActivateFailed => 'Steam did not activate the authenticator';
+  String get steamActivateFailed => 'Steam doğrulayıcıyı etkinleştirmedi';
 
   @override
-  String get steamTimeMissing => 'Steam did not return the time';
+  String get steamTimeMissing => 'Steam saati döndürmedi';
 
   @override
-  String get steamQrNotSignin => 'That QR code is not a Steam sign-in.';
+  String get steamQrNotSignin => 'O QR kodu bir Steam girişi değil.';
 
   @override
-  String get steamSigninRejected => 'Steam did not accept that sign-in.';
+  String get steamSigninRejected => 'Steam o girişi kabul etmedi.';
 
   @override
-  String get steamConfirmationInvalid => 'Confirmation is not valid';
+  String get steamConfirmationInvalid => 'Onay geçerli değil';
 
   @override
-  String get steamSigninNotStarted => 'Sign-in has not started';
+  String get steamSigninNotStarted => 'Giriş başlamadı';
 
   @override
-  String get steamSharedSecretMissing => 'Shared secret is missing';
+  String get steamSharedSecretMissing => 'Paylaşılan giz eksik';
 
   @override
-  String get steamIdInvalid => 'Steam ID is not valid';
+  String get steamIdInvalid => 'Steam ID geçerli değil';
 
   @override
-  String get steamIdentitySecretMissing => 'Identity secret is missing';
+  String get steamIdentitySecretMissing => 'Kimlik gizi eksik';
 
   @override
-  String get steamTimeInvalid => 'Time is not valid';
+  String get steamTimeInvalid => 'Saat geçerli değil';
 
   @override
-  String get steamSessionMissing => 'Steam session is missing';
+  String get steamSessionMissing => 'Steam oturumu eksik';
 
   @override
-  String get steamKeyRejected => 'Steam rejected the sign-in key';
+  String get steamKeyRejected => 'Steam giriş anahtarını reddetti';
 
   @override
-  String get steamPasswordTooLong => 'Password is too long';
+  String get steamPasswordTooLong => 'Parola çok uzun';
 
   @override
-  String get steamEncryptionFailed => 'Password encryption failed';
+  String get steamEncryptionFailed => 'Parola şifrelemesi başarısız oldu';
 
   @override
-  String get steamRefreshFailed => 'Steam did not refresh the session';
+  String get steamRefreshFailed => 'Steam oturumu yenilemedi';
 
   @override
-  String get steamQrRejected => 'Steam rejected that sign-in QR.';
+  String get steamQrRejected => 'Steam o giriş QR\'ını reddetti.';
 
   @override
-  String get steamResponseRejected => 'Steam response was rejected';
+  String get steamResponseRejected => 'Steam\'in yanıtı reddedildi';
 
   @override
   String get steamAuthResponseRejected =>
-      'Steam authenticator response was rejected';
+      'Steam doğrulayıcısının yanıtı reddedildi';
 
   @override
-  String get steamSigninAgain => 'Sign in again to load confirmations.';
+  String get steamSigninAgain => 'Onayları yüklemek için yeniden giriş yapın.';
 
   @override
-  String get steamSigninUnfinished => 'Steam did not finish the sign-in';
+  String get steamSigninUnfinished => 'Steam girişi bitirmedi';
 
   @override
-  String get steamUnreachable => 'Steam could not be reached';
+  String get steamUnreachable => 'Steam\'e ulaşılamadı';
 
   @override
   String steamRequestRejected(String detail) {
-    return 'Steam rejected the request ($detail)';
+    return 'Steam isteği reddetti ($detail)';
   }
 
   @override
   String get steamAlreadyHasAuth =>
-      'Steam already has an authenticator on this account. Remove it, or finish its SMS code, then try again.';
+      'Bu hesapta zaten bir Steam doğrulayıcısı var. Onu kaldırın ya da SMS kodunu bitirip yeniden deneyin.';
 
   @override
   String get steamAskedAgain =>
-      'Steam asked for another authenticator code. Try the SMS code again.';
+      'Steam başka bir doğrulayıcı kodu istedi. SMS kodunu yeniden deneyin.';
 
   @override
   String get steamDidNotAdd =>
-      'Steam did not add the authenticator. Remove the old one, or finish its SMS code, then try again.';
+      'Steam doğrulayıcıyı eklemedi. Eski olanı kaldırın ya da SMS kodunu bitirip yeniden deneyin.';
 
   @override
   String get steamSigninUnfinishedApprove =>
-      'Steam did not finish the sign-in. Approve it in the Steam app, or try again.';
+      'Steam girişi bitirmedi. Steam uygulamasında onaylayın ya da yeniden deneyin.';
 
   @override
   String get steamNoConfirmations =>
-      'Steam did not return confirmations. Sign in again.';
+      'Steam onay döndürmedi. Yeniden giriş yapın.';
 
   @override
   String get steamRateLimitSetup =>
-      'Steam is rate limiting authenticator setup. Wait and try again.';
+      'Steam doğrulayıcı kurulumunu sınırlıyor. Bekleyin ve yeniden deneyin.';
 
   @override
   String get steamRateLimitApproval =>
-      'Steam is rate limiting sign-in approval. Wait and try again.';
+      'Steam giriş onaylarını sınırlıyor. Bekleyin ve yeniden deneyin.';
 
   @override
   String get steamQrExpired =>
-      'That sign-in QR expired. Refresh it on the other device and scan again.';
+      'O giriş QR\'ının süresi doldu. Diğer aygıtta yenileyin ve yeniden tarayın.';
 
   @override
   String get steamSessionExpiredSms =>
-      'The Steam session expired. Sign in again, then finish the SMS code.';
+      'Steam oturumunun süresi doldu. Yeniden giriş yapın, ardından SMS kodunu bitirin.';
 
   @override
   String get steamSessionExpiredQr =>
-      'The Steam session expired. Sign in again, then scan the QR code.';
+      'Steam oturumunun süresi doldu. Yeniden giriş yapın, ardından QR kodunu tarayın.';
 
   @override
-  String get steamRequestUnfinished => 'Steam could not finish that request';
+  String get steamRequestUnfinished => 'Steam o isteği bitiremedi';
 
   @override
-  String get steamAuthRejected => 'Steam rejected the authenticator request';
+  String get steamAuthRejected => 'Steam doğrulayıcı isteğini reddetti';
 
   @override
   String get steamCodeMismatch =>
-      'The authenticator code did not match. Try again.';
+      'Doğrulayıcı kodu eşleşmedi. Yeniden deneyin.';
 
   @override
-  String get steamAllowFailed => 'Steam did not allow the confirmation';
+  String get steamAllowFailed => 'Steam onaya izin vermedi';
 
   @override
-  String get steamDenyFailed => 'Steam did not deny the confirmation';
+  String get steamDenyFailed => 'Steam onayı reddedemedi';
 
   @override
-  String get steamSigninRejectedGeneric => 'Steam rejected the sign-in';
+  String get steamSigninRejectedGeneric => 'Steam girişi reddetti';
 
   @override
-  String get steamAddressRejected => 'Steam address was rejected';
+  String get steamAddressRejected => 'Steam adresi reddedildi';
 
   @override
-  String get steamRedirectRejected => 'Steam redirected away from the request';
+  String get steamRedirectRejected => 'Steam isteğin dışına yönlendirdi';
 
   @override
   String get steamNativeOnly =>
-      'Steam enrollment, confirmations, and QR sign-in run in the phone and desktop apps';
+      'Steam kaydı, onaylar ve QR ile giriş telefon ve masaüstü uygulamalarında çalışır';
 
   @override
   String steamServerMessage(String detail) {
@@ -1891,153 +1889,152 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get steamResponseTooLarge => 'Steam response was too large';
+  String get steamResponseTooLarge => 'Steam\'in yanıtı çok büyüktü';
 
   @override
-  String get steamUnreachableGeneric => 'Steam could not be reached';
+  String get steamUnreachableGeneric => 'Steam\'e ulaşılamadı';
 
   @override
-  String get steamAccountGone => 'That Steam account is no longer in the vault';
+  String get steamAccountGone => 'O Steam hesabı artık kasada değil';
 
   @override
-  String get syncErrNotEnabled => 'Sync is turned off';
+  String get syncErrNotEnabled => 'Eşitleme kapalı';
 
   @override
-  String get syncErrLocked => 'Unlock the vault to sync';
+  String get syncErrLocked => 'Eşitlemek için kasanın kilidini açın';
 
   @override
-  String get syncErrNoNetwork => 'No network is available';
+  String get syncErrNoNetwork => 'Ağ yok';
 
   @override
-  String get syncErrNetworkNotAllowed => 'This network is not trusted for sync';
+  String get syncErrNetworkNotAllowed => 'Bu ağa eşitleme için güvenilmiyor';
 
   @override
-  String get syncErrPeerNotFound => 'The other device was not found';
+  String get syncErrPeerNotFound => 'Diğer aygıt bulunamadı';
 
   @override
-  String get syncErrPeerUnreachable => 'The other device could not be reached';
+  String get syncErrPeerUnreachable => 'Diğer aygıta ulaşılamadı';
 
   @override
-  String get syncErrAuthFailed => 'The other device could not be verified';
+  String get syncErrAuthFailed => 'Diğer aygıt doğrulanamadı';
 
   @override
   String get syncErrVersionMismatch =>
-      'The other device runs an incompatible version';
+      'Diğer aygıt uyumsuz bir sürüm çalıştırıyor';
 
   @override
-  String get syncErrTimeout => 'The sync timed out';
+  String get syncErrTimeout => 'Eşitleme zaman aşımına uğradı';
 
   @override
-  String get syncErrTooLarge => 'The sync data was too large';
+  String get syncErrTooLarge => 'Eşitleme verisi çok büyüktü';
 
   @override
   String get syncErrMergeNeedsConfirm =>
-      'The sync wants to delete many accounts';
+      'Eşitleme çok sayıda hesabı silmek istiyor';
 
   @override
-  String get syncErrPairingExpired => 'The pairing code expired';
+  String get syncErrPairingExpired => 'Eşleştirme kodunun süresi doldu';
 
   @override
-  String get syncErrPairingFailed => 'The pairing code did not match';
+  String get syncErrPairingFailed => 'Eşleştirme kodu eşleşmiyor';
 
   @override
-  String get syncErrCancelled => 'The sync was cancelled';
+  String get syncErrCancelled => 'Eşitleme iptal edildi';
 
   @override
-  String get syncErrInternal => 'The sync failed';
+  String get syncErrInternal => 'Eşitleme başarısız oldu';
 
   @override
   String get syncHintNetworkNotAllowed =>
-      'Trust this network below, or connect to a trusted one';
+      'Aşağıda bu ağa güvenin ya da güvenilir bir ağa bağlanın';
 
   @override
-  String get syncHintNoNetwork => 'Join a wifi or ethernet network';
+  String get syncHintNoNetwork => 'Bir wifi ya da ethernet ağına bağlanın';
 
   @override
-  String get syncPaused => 'Paused';
+  String get syncPaused => 'Duraklatıldı';
 
   @override
-  String get syncFailed => 'Sync failed';
+  String get syncFailed => 'Eşitleme başarısız oldu';
 
   @override
   String syncLastSync(String time) {
-    return 'Last sync: $time';
+    return 'Son eşitleme: $time';
   }
 
   @override
-  String get syncNoSyncYet => 'No sync yet';
+  String get syncNoSyncYet => 'Henüz eşitlenmedi';
 
   @override
-  String get comfortAsk => 'Ask every time';
+  String get comfortAsk => 'Her seferinde sor';
 
   @override
-  String get comfortActive => 'Only while Sigilbox is open and active';
+  String get comfortActive => 'Yalnızca Sigilbox açık ve etkinken';
 
   @override
-  String get comfortUnlocked => 'Whenever the vault is unlocked';
+  String get comfortUnlocked => 'Kasanın kilidi açıkken';
 
   @override
-  String get comfortAskSub =>
-      'Every code request shows an approval prompt here';
+  String get comfortAskSub => 'Her kod isteği burada bir onay uyarısı gösterir';
 
   @override
   String get comfortActiveSub =>
-      'Linked sites are answered automatically while the app is in front';
+      'Uygulama öndeyken bağlı sitelere otomatik yanıt verilir';
 
   @override
   String get comfortUnlockedSub =>
-      'Linked sites are answered even in the background. Only use this for a browser you fully trust';
+      'Bağlı sitelere arka planda bile yanıt verilir. Bunu yalnızca tamamen güvendiğiniz bir tarayıcı için kullanın';
 
   @override
-  String get brAuditCodeServed => 'code served';
+  String get brAuditCodeServed => 'kod verildi';
 
   @override
-  String get brAuditLinkDenied => 'link denied';
+  String get brAuditLinkDenied => 'bağlantı reddedildi';
 
   @override
-  String get brAuditLinked => 'linked';
+  String get brAuditLinked => 'bağlandı';
 
   @override
-  String get brAuditDeniedLocked => 'denied, vault locked';
+  String get brAuditDeniedLocked => 'reddedildi, kasa kilitli';
 
   @override
-  String get brAuditDeniedDeclined => 'denied, declined';
+  String get brAuditDeniedDeclined => 'reddedildi, geri çevrildi';
 
   @override
-  String get brAuditDeniedInactive => 'denied, inactive';
+  String get brAuditDeniedInactive => 'reddedildi, etkin değil';
 
   @override
-  String get brAuditDeniedUnlinked => 'denied, site not linked';
+  String get brAuditDeniedUnlinked => 'reddedildi, site bağlı değil';
 
   @override
-  String get brAuditDeniedRate => 'denied, rate limited';
+  String get brAuditDeniedRate => 'reddedildi, hız sınırı';
 
   @override
-  String get brAuditDeniedUnsupported => 'denied, unsupported';
+  String get brAuditDeniedUnsupported => 'reddedildi, desteklenmiyor';
 
   @override
   String wordNumber(int n) {
-    return 'word $n';
+    return '$n. kelime';
   }
 
   @override
   String pairingWith(String name) {
-    return 'with $name';
+    return '$name ile';
   }
 
   @override
   String promptAccount(String label) {
-    return 'Account: $label';
+    return 'Hesap: $label';
   }
 
   @override
   String brWantsLink(String browser) {
-    return '$browser wants to link this account to:';
+    return '$browser bu hesabı şuraya bağlamak istiyor:';
   }
 
   @override
   String brAsksCode(String browser) {
-    return '$browser asks for the current code for use on:';
+    return '$browser şurada kullanılacak geçerli kodu istiyor:';
   }
 
   @override
@@ -2052,39 +2049,39 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String brPortUnavailable(int port) {
-    return 'Port $port is not available on this device';
+    return '$port bağlantı noktası bu aygıtta kullanılamıyor';
   }
 
   @override
-  String get brLanBindFailed =>
-      'The LAN listener could not bind on this network';
+  String get brLanBindFailed => 'LAN dinleyicisi bu ağa bağlanamadı';
 
   @override
-  String get disguiseSearchEvents => 'Search events';
+  String get disguiseSearchEvents => 'Etkinlik ara';
 
   @override
-  String get stfAccountNameLabel => 'Account name';
+  String get stfAccountNameLabel => 'Hesap adı';
 
   @override
-  String get synDeviceName => 'Device name';
+  String get synDeviceName => 'Aygıt adı';
 
   @override
-  String get synTrustNetworkAutoSync => 'Trust this network for auto sync?';
+  String get synTrustNetworkAutoSync =>
+      'Otomatik eşitleme için bu ağa güvenilsin mi?';
 
   @override
-  String get brTurnOnBridge => 'Turn on the browser bridge?';
+  String get brTurnOnBridge => 'Tarayıcı köprüsü açılsın mı?';
 
   @override
-  String get brRelayAddress => 'Relay address';
+  String get brRelayAddress => 'Relay adresi';
 
   @override
-  String get brPairedBrowsers => 'Paired browsers';
+  String get brPairedBrowsers => 'Eşleşmiş tarayıcılar';
 
   @override
-  String get brRecentRequests => 'Recent requests';
+  String get brRecentRequests => 'Son istekler';
 
   @override
   String syncLastSyncFull(String time, String details) {
-    return 'Last sync: $time$details';
+    return 'Son eşitleme: $time$details';
   }
 }

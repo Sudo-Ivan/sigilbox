@@ -13,6 +13,9 @@ import 'package:sigilbox/l10n/gen/app_localizations_de.dart';
 import 'package:sigilbox/l10n/gen/app_localizations_en.dart';
 import 'package:sigilbox/l10n/gen/app_localizations_es.dart';
 import 'package:sigilbox/l10n/gen/app_localizations_fr.dart';
+import 'package:sigilbox/l10n/gen/app_localizations_it.dart';
+import 'package:sigilbox/l10n/gen/app_localizations_pt.dart';
+import 'package:sigilbox/l10n/gen/app_localizations_tr.dart';
 import 'package:sigilbox/l10n/l10n.dart';
 import 'package:sigilbox/services/secure_keys.dart';
 import 'package:sigilbox/services/vault_backend.dart';
@@ -65,7 +68,7 @@ void main() {
       File('lib/l10n/app_en.arb').readAsStringSync(),
     ) as Map<String, dynamic>;
 
-    for (final loc in ['es', 'fr', 'de']) {
+    for (final loc in ['es', 'fr', 'de', 'pt', 'it', 'tr']) {
       test('$loc keys non-empty with matching placeholders', () {
         final data = jsonDecode(
           File('lib/l10n/app_$loc.arb').readAsStringSync(),
@@ -93,10 +96,13 @@ void main() {
       final cases = [0, 1, 2, 5, 21];
       final es = AppLocalizationsEs();
       final fr = AppLocalizationsFr();
+      final pt = AppLocalizationsPt();
+      final it = AppLocalizationsIt();
+      final tr = AppLocalizationsTr();
       final de = AppLocalizationsDe();
       final en = AppLocalizationsEn();
       for (final count in cases) {
-        for (final l10n in [en, es, fr, de]) {
+        for (final l10n in [en, es, fr, de, pt, it, tr]) {
           expect(l10n.accountsCount(count), isNotEmpty);
           expect(l10n.importSummary(count), isNotEmpty);
           expect(l10n.importSkipped(count), isNotEmpty);
@@ -125,7 +131,7 @@ void main() {
       return controller!;
     }
 
-    for (final loc in ['es', 'fr', 'de']) {
+    for (final loc in ['es', 'fr', 'de', 'pt', 'it', 'tr']) {
       testWidgets('lock screen renders in $loc at 360x640', (tester) async {
         tester.view.physicalSize = const Size(360, 640);
         tester.view.devicePixelRatio = 1.0;

@@ -946,6 +946,27 @@ class _BridgeSession {
       await deny(BridgeDenyReason.unlinked, hostName);
       return;
     }
+    final freshDecision = decide(
+      BridgeRequest(
+        host: origin.host,
+        scheme: origin.scheme,
+        linked: fresh.domains.any((d) => hostMatches(d, origin.host)),
+        isHotp: fresh.kind == OtpKind.hotp,
+      ),
+      BridgeState(
+        comfort: current.comfort,
+        vaultUnlocked: host.isUnlocked,
+        appActive: host.appActive,
+        rateLimited: false,
+      ),
+    );
+    if (freshDecision.verdict == BridgeVerdict.deny) {
+      await deny(
+        freshDecision.reason ?? BridgeDenyReason.unsupported,
+        hostName,
+      );
+      return;
+    }
     final code = host.bridgeCodeFor(id);
     if (code == null) {
       await deny(BridgeDenyReason.unsupported, hostName);

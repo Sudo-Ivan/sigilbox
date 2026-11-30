@@ -502,6 +502,25 @@ void main() {
     await client.close();
   });
 
+  test('unlinking during approval denies the pending code', () async {
+    final account = mkAccount('a1', domains: ['github.com']);
+    final client = await pairedClient(accounts: [account]);
+    unawaited(
+      client.sendMsg({'t': 'code', 'id': 'a1', 'origin': 'https://github.com'}),
+    );
+    final deadline = DateTime.now().add(const Duration(seconds: 3));
+    while (service.pendingPrompt == null && DateTime.now().isBefore(deadline)) {
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    }
+    expect(service.pendingPrompt, isNotNull);
+    host.accounts = [mkAccount('a1')];
+    service.pendingPrompt!.approve();
+    final reply = await client.next();
+    expect(reply['t'], 'denied');
+    expect(reply['reason'], 'unlinked');
+    await client.close();
+  });
+
   test('declined prompt denies', () async {
     final account = mkAccount('a1', domains: ['github.com']);
     final client = await pairedClient(accounts: [account]);

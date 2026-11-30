@@ -942,5 +942,192 @@
   "brsSave": "Save",
   "brsPairABrowser": "Pair a browser",
   "brsTrustedNetworks": "Trusted networks",
-  "synTurnOnSyncAction": "Turn on sync"
+  "synTurnOnSyncAction": "Turn on sync",
+  "steamAccountInvalid": "Account name is not valid",
+  "steamPasswordInvalid": "Password is not valid",
+  "steamGuardCodeInvalid": "Steam Guard code is not valid",
+  "steamDeviceIdInvalid": "Device id is not valid",
+  "steamSmsCodeInvalid": "SMS code is not valid",
+  "steamSmsRejected": "That SMS code was not accepted",
+  "steamActivateFailed": "Steam did not activate the authenticator",
+  "steamTimeMissing": "Steam did not return the time",
+  "steamQrNotSignin": "That QR code is not a Steam sign-in.",
+  "steamSigninRejected": "Steam did not accept that sign-in.",
+  "steamConfirmationInvalid": "Confirmation is not valid",
+  "steamSigninNotStarted": "Sign-in has not started",
+  "steamSharedSecretMissing": "Shared secret is missing",
+  "steamIdInvalid": "Steam ID is not valid",
+  "steamIdentitySecretMissing": "Identity secret is missing",
+  "steamTimeInvalid": "Time is not valid",
+  "steamSessionMissing": "Steam session is missing",
+  "steamKeyRejected": "Steam rejected the sign-in key",
+  "steamPasswordTooLong": "Password is too long",
+  "steamEncryptionFailed": "Password encryption failed",
+  "steamRefreshFailed": "Steam did not refresh the session",
+  "steamQrRejected": "Steam rejected that sign-in QR.",
+  "steamResponseRejected": "Steam response was rejected",
+  "steamAuthResponseRejected": "Steam authenticator response was rejected",
+  "steamSigninAgain": "Sign in again to load confirmations.",
+  "steamSigninUnfinished": "Steam did not finish the sign-in",
+  "steamUnreachable": "Steam could not be reached",
+  "steamRequestRejected": "Steam rejected the request ({detail})",
+  "@steamRequestRejected": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "steamAlreadyHasAuth": "Steam already has an authenticator on this account. Remove it, or finish its SMS code, then try again.",
+  "steamAskedAgain": "Steam asked for another authenticator code. Try the SMS code again.",
+  "steamDidNotAdd": "Steam did not add the authenticator. Remove the old one, or finish its SMS code, then try again.",
+  "steamSigninUnfinishedApprove": "Steam did not finish the sign-in. Approve it in the Steam app, or try again.",
+  "steamNoConfirmations": "Steam did not return confirmations. Sign in again.",
+  "steamRateLimitSetup": "Steam is rate limiting authenticator setup. Wait and try again.",
+  "steamRateLimitApproval": "Steam is rate limiting sign-in approval. Wait and try again.",
+  "steamQrExpired": "That sign-in QR expired. Refresh it on the other device and scan again.",
+  "steamSessionExpiredSms": "The Steam session expired. Sign in again, then finish the SMS code.",
+  "steamSessionExpiredQr": "The Steam session expired. Sign in again, then scan the QR code.",
+  "steamRequestUnfinished": "Steam could not finish that request",
+  "steamAuthRejected": "Steam rejected the authenticator request",
+  "steamCodeMismatch": "The authenticator code did not match. Try again.",
+  "steamAllowFailed": "Steam did not allow the confirmation",
+  "steamDenyFailed": "Steam did not deny the confirmation",
+  "steamSigninRejectedGeneric": "Steam rejected the sign-in",
+  "steamAddressRejected": "Steam address was rejected",
+  "steamRedirectRejected": "Steam redirected away from the request",
+  "steamNativeOnly": "Steam enrollment, confirmations, and QR sign-in run in the phone and desktop apps",
+  "steamServerMessage": "{detail}",
+  "@steamServerMessage": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "steamResponseTooLarge": "Steam response was too large",
+  "steamUnreachableGeneric": "Steam could not be reached",
+  "steamAccountGone": "That Steam account is no longer in the vault",
+  "syncErrNotEnabled": "Sync is turned off",
+  "syncErrLocked": "Unlock the vault to sync",
+  "syncErrNoNetwork": "No network is available",
+  "syncErrNetworkNotAllowed": "This network is not trusted for sync",
+  "syncErrPeerNotFound": "The other device was not found",
+  "syncErrPeerUnreachable": "The other device could not be reached",
+  "syncErrAuthFailed": "The other device could not be verified",
+  "syncErrVersionMismatch": "The other device runs an incompatible version",
+  "syncErrTimeout": "The sync timed out",
+  "syncErrTooLarge": "The sync data was too large",
+  "syncErrMergeNeedsConfirm": "The sync wants to delete many accounts",
+  "syncErrPairingExpired": "The pairing code expired",
+  "syncErrPairingFailed": "The pairing code did not match",
+  "syncErrCancelled": "The sync was cancelled",
+  "syncErrInternal": "The sync failed",
+  "syncHintNetworkNotAllowed": "Trust this network below, or connect to a trusted one",
+  "syncHintNoNetwork": "Join a wifi or ethernet network",
+  "syncPaused": "Paused",
+  "syncFailed": "Sync failed",
+  "syncLastSync": "Last sync: {time}",
+  "@syncLastSync": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncNoSyncYet": "No sync yet",
+  "comfortAsk": "Ask every time",
+  "comfortActive": "Only while Sigilbox is open and active",
+  "comfortUnlocked": "Whenever the vault is unlocked",
+  "comfortAskSub": "Every code request shows an approval prompt here",
+  "comfortActiveSub": "Linked sites are answered automatically while the app is in front",
+  "comfortUnlockedSub": "Linked sites are answered even in the background. Only use this for a browser you fully trust",
+  "brAuditCodeServed": "code served",
+  "brAuditLinkDenied": "link denied",
+  "brAuditLinked": "linked",
+  "brAuditDeniedLocked": "denied, vault locked",
+  "brAuditDeniedDeclined": "denied, declined",
+  "brAuditDeniedInactive": "denied, inactive",
+  "brAuditDeniedUnlinked": "denied, site not linked",
+  "brAuditDeniedRate": "denied, rate limited",
+  "brAuditDeniedUnsupported": "denied, unsupported",
+  "wordNumber": "word {n}",
+  "@wordNumber": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pairingWith": "with {name}",
+  "@pairingWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "promptAccount": "Account: {label}",
+  "@promptAccount": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "brWantsLink": "{browser} wants to link this account to:",
+  "@brWantsLink": {
+    "placeholders": {
+      "browser": {
+        "type": "String"
+      }
+    }
+  },
+  "brAsksCode": "{browser} asks for the current code for use on:",
+  "@brAsksCode": {
+    "placeholders": {
+      "browser": {
+        "type": "String"
+      }
+    }
+  },
+  "brAuditLine": "{host} · {result}",
+  "@brAuditLine": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "brAuditSub": "{browser} · {time}",
+  "@brAuditSub": {
+    "placeholders": {
+      "browser": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "brPortUnavailable": "Port {port} is not available on this device",
+  "@brPortUnavailable": {
+    "placeholders": {
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "brLanBindFailed": "The LAN listener could not bind on this network",
+  "disguiseSearchEvents": "Search events",
+  "stfAccountNameLabel": "Account name",
+  "synDeviceName": "Device name",
+  "synTrustNetworkAutoSync": "Trust this network for auto sync?",
+  "brTurnOnBridge": "Turn on the browser bridge?",
+  "brRelayAddress": "Relay address",
+  "brPairedBrowsers": "Paired browsers",
+  "brRecentRequests": "Recent requests"
 }

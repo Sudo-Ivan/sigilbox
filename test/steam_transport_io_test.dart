@@ -86,9 +86,9 @@ void main() {
         send(first, path: '/a', headers: {'cookie': 'secret'}),
         throwsA(
           isA<SteamException>().having(
-            (e) => e.message,
-            'message',
-            'Steam redirected away from the request',
+            (e) => e.message.code,
+            'code',
+            'steamRedirectRejected',
           ),
         ),
       );
@@ -115,9 +115,9 @@ void main() {
       send(server, path: '/1'),
       throwsA(
         isA<SteamException>().having(
-          (e) => e.message,
-          'message',
-          'Steam redirected away from the request',
+          (e) => e.message.code,
+          'code',
+          'steamRedirectRejected',
         ),
       ),
     );
@@ -191,9 +191,9 @@ void main() {
       send(server),
       throwsA(
         isA<SteamException>().having(
-          (e) => e.message,
-          'message',
-          'Steam response was too large',
+          (e) => e.message.code,
+          'code',
+          'steamResponseTooLarge',
         ),
       ),
     );
@@ -207,9 +207,9 @@ void main() {
       send(server, timeout: const Duration(milliseconds: 300)),
       throwsA(
         isA<SteamException>().having(
-          (e) => e.message,
-          'message',
-          'Steam could not be reached',
+          (e) => e.message.code,
+          'code',
+          'steamUnreachableGeneric',
         ),
       ),
     );

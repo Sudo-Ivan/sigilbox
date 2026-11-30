@@ -1,3 +1,5 @@
+import 'package:sigilbox/l10n/ui_message.dart';
+
 import 'dart:typed_data';
 
 import 'package:sigilbox/steam/steam_types.dart';
@@ -9,7 +11,5 @@ Future<SteamResponse> steamSend({
   Uint8List? body,
   String userAgent = 'Sigilbox',
 }) {
-  throw SteamException(
-    'Steam enrollment, confirmations, and QR sign-in run in the phone and desktop apps',
-  );
+  throw const SteamException(UiMessage('steamNativeOnly'));
 }

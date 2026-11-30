@@ -13,27 +13,53 @@ import 'package:sigilbox/ui/widgets/app_dialog.dart';
 import 'package:sigilbox/ui/widgets/pick_option.dart';
 import 'package:sigilbox/ui/widgets/section_card.dart';
 import 'package:sigilbox/l10n/l10n.dart';
+import 'package:sigilbox/l10n/ui_message.dart';
 
-String comfortLabel(Comfort comfort) {
+String comfortLabel(AppLocalizations l10n, Comfort comfort) {
   switch (comfort) {
     case Comfort.ask:
-      return 'Ask every time';
+      return l10n.comfortAsk;
     case Comfort.active:
-      return 'Only while Sigilbox is open and active';
+      return l10n.comfortActive;
     case Comfort.unlocked:
-      return 'Whenever the vault is unlocked';
+      return l10n.comfortUnlocked;
   }
 }
 
-String comfortSubtitle(Comfort comfort) {
+String comfortSubtitle(AppLocalizations l10n, Comfort comfort) {
   switch (comfort) {
     case Comfort.ask:
-      return 'Every code request shows an approval prompt here';
+      return l10n.comfortAskSub;
     case Comfort.active:
-      return 'Linked sites are answered automatically while the app is in front';
+      return l10n.comfortActiveSub;
     case Comfort.unlocked:
-      return 'Linked sites are answered even in the background. Only use this for a browser you fully trust';
+      return l10n.comfortUnlockedSub;
   }
+}
+
+/// Maps an audit result code to its localized display text.
+String bridgeAuditText(AppLocalizations l10n, String code) {
+  switch (code) {
+    case 'codeServed':
+      return l10n.brAuditCodeServed;
+    case 'linkDenied':
+      return l10n.brAuditLinkDenied;
+    case 'linked':
+      return l10n.brAuditLinked;
+    case 'denied.locked':
+      return l10n.brAuditDeniedLocked;
+    case 'denied.declined':
+      return l10n.brAuditDeniedDeclined;
+    case 'denied.inactive':
+      return l10n.brAuditDeniedInactive;
+    case 'denied.unlinked':
+      return l10n.brAuditDeniedUnlinked;
+    case 'denied.rate':
+      return l10n.brAuditDeniedRate;
+    case 'denied.unsupported':
+      return l10n.brAuditDeniedUnsupported;
+  }
+  return code;
 }
 
 class BridgeScreen extends StatelessWidget {
@@ -75,7 +101,7 @@ class _BridgeBody extends StatelessWidget {
     if (value) {
       final sure = await confirmDialog(
         context,
-        title: 'Turn on the browser bridge?',
+        title: context.l10n.brTurnOnBridge,
         body: 'A paired browser extension can then ask this app for codes of accounts you link to a website. Only a code for a linked site ever leaves the app, to a browser you paired, inside an encrypted channel. Nothing else is shared.',
         confirm: 'Turn on',
       );
@@ -134,7 +160,7 @@ class _BridgeBody extends StatelessWidget {
       maxWidth: 440,
       child: StatefulBuilder(
         builder: (context, setState) => AppDialogFrame(
-          title: 'Relay address',
+          title: context.l10n.brRelayAddress,
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
@@ -185,8 +211,8 @@ class _BridgeBody extends StatelessWidget {
       title: 'When may ${browser.name} get codes?',
       values: Comfort.values,
       current: browser.comfort,
-      label: comfortLabel,
-      subtitle: comfortSubtitle,
+      label: (c) => comfortLabel(context.l10n, c),
+      subtitle: (c) => comfortSubtitle(context.l10n, c),
     );
     if (picked == null) return;
     await service.setComfort(browser.id, picked);
@@ -214,7 +240,7 @@ class _BridgeBody extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
           children: [
             SectionCard(
-              title: 'Browser extension',
+              title: context.l10n.brsBrowserExtension,
               icon: Icons.extension_outlined,
               children: [
                 Padding(
@@ -280,11 +306,11 @@ class _BridgeBody extends StatelessWidget {
                     subtitle: Text('${config.port}'),
                     onTap: () => _editPort(context),
                   ),
-                  if (service.lastError.isNotEmpty)
+                  if (service.lastError != null)
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
                       child: Text(
-                        service.lastError,
+                        service.lastError!.resolve(context.l10n),
                         style: TextStyle(color: palette.danger),
                       ),
                     ),
@@ -292,7 +318,7 @@ class _BridgeBody extends StatelessWidget {
               ),
               const SizedBox(height: 14),
               SectionCard(
-                title: 'Paired browsers',
+                title: context.l10n.brPairedBrowsers,
                 icon: Icons.phonelink_outlined,
                 children: [
                   ListTile(
@@ -313,7 +339,9 @@ class _BridgeBody extends StatelessWidget {
                       title: Text(
                         browser.name.isEmpty ? 'Browser' : browser.name,
                       ),
-                      subtitle: Text(comfortLabel(browser.comfort)),
+                      subtitle: Text(
+                        comfortLabel(context.l10n, browser.comfort),
+                      ),
                       trailing: IconButton(
                         icon: const Icon(Icons.delete_outline),
                         tooltip: context.l10n.brsForget,
@@ -333,7 +361,7 @@ class _BridgeBody extends StatelessWidget {
               ),
               const SizedBox(height: 14),
               SectionCard(
-                title: 'Recent requests',
+                title: context.l10n.brRecentRequests,
                 icon: Icons.history,
                 children: [
                   if (service.audit.isEmpty)
@@ -347,9 +375,17 @@ class _BridgeBody extends StatelessWidget {
                   for (final entry in service.audit)
                     ListTile(
                       dense: true,
-                      title: Text('${entry.host} · ${entry.result}'),
+                      title: Text(
+                        context.l10n.brAuditLine(
+                          entry.host,
+                          bridgeAuditText(context.l10n, entry.result),
+                        ),
+                      ),
                       subtitle: Text(
-                        '${entry.browserName} · ${_auditTime(entry.time)}',
+                        context.l10n.brAuditSub(
+                          entry.browserName,
+                          _auditTime(entry.time),
+                        ),
                       ),
                     ),
                 ],
@@ -479,7 +515,7 @@ class _BridgePairingScreenState extends State<BridgePairingScreen> {
                   children: [
                     for (var i = 0; i < handle.words.length; i++)
                       Semantics(
-                        label: 'word ${i + 1}',
+                        label: context.l10n.wordNumber(i + 1),
                         child: Chip(label: Text(handle.words[i])),
                       ),
                   ],
@@ -509,7 +545,11 @@ class _BridgePairingScreenState extends State<BridgePairingScreen> {
                   ),
                 ),
                 if ((handle?.peerName ?? '').isNotEmpty)
-                  Center(child: Text('with ${handle!.peerName}')),
+                  Center(
+                    child: Text(
+                      context.l10n.pairingWith(handle!.peerName ?? ''),
+                    ),
+                  ),
                 const SizedBox(height: 24),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -661,8 +701,8 @@ class _PromptDialogState extends State<_PromptDialog> {
           children: [
             Text(
               link
-                  ? '${prompt.browserName} wants to link this account to:'
-                  : '${prompt.browserName} asks for the current code for use on:',
+                  ? context.l10n.brWantsLink(prompt.browserName)
+                  : context.l10n.brAsksCode(prompt.browserName),
               style: TextStyle(color: palette.mist),
             ),
             const SizedBox(height: 10),
@@ -707,7 +747,7 @@ class _PromptDialogState extends State<_PromptDialog> {
                 },
               )
             else
-              Text('Account: ${prompt.accountLabel}'),
+              Text(context.l10n.promptAccount(prompt.accountLabel)),
             if (!link) ...[
               const SizedBox(height: 8),
               Text(

@@ -8,6 +8,7 @@ import 'package:sigilbox/steam/steam_proto.dart';
 import 'package:sigilbox/steam/steam_transport.dart'
     if (dart.library.io) 'package:sigilbox/steam/steam_transport_io.dart';
 import 'package:sigilbox/steam/steam_types.dart';
+import 'package:sigilbox/l10n/ui_message.dart';
 
 typedef SteamSend = Future<SteamResponse> Function({
   required String method,
@@ -34,10 +35,10 @@ class SteamApi {
     if (name.isEmpty ||
         name.length > 64 ||
         name.contains(RegExp(r'[\s\x00-\x1f\x7f]'))) {
-      throw const SteamException('Account name is not valid');
+      throw const SteamException(UiMessage('steamAccountInvalid'));
     }
     if (password.isEmpty || password.length > 128) {
-      throw const SteamException('Password is not valid');
+      throw const SteamException(UiMessage('steamPasswordInvalid'));
     }
     final key = await _rsa(name);
     final encrypted = _encrypt(key.$1, key.$2, utf8.encode(password));
@@ -63,7 +64,7 @@ class SteamApi {
     final trimmed = code.trim();
     final type = guardCode(kind);
     if (type == 0 || !RegExp(r'^[A-Za-z0-9]{5}$').hasMatch(trimmed)) {
-      throw const SteamException('Steam Guard code is not valid');
+      throw const SteamException(UiMessage('steamGuardCodeInvalid'));
     }
     await _postProto(
       '/IAuthenticationService/UpdateAuthSessionWithSteamGuardCode/v1/',
@@ -96,7 +97,7 @@ class SteamApi {
   }) async {
     final id = deviceId ?? newSteamDeviceId();
     if (!RegExp(r'^[A-Za-z0-9:._-]{1,80}$').hasMatch(id)) {
-      throw const SteamException('Device id is not valid');
+      throw const SteamException(UiMessage('steamDeviceIdInvalid'));
     }
     final sent = await _postService(
       '/ITwoFactorService/AddAuthenticator/v1/',
@@ -128,7 +129,7 @@ class SteamApi {
   }) async {
     final code = sms.trim();
     if (!RegExp(r'^[0-9]{5,8}$').hasMatch(code)) {
-      throw const SteamException('SMS code is not valid');
+      throw const SteamException(UiMessage('steamSmsCodeInvalid'));
     }
     var token = accessToken;
     var when = unixSeconds ?? await _clock();
@@ -147,22 +148,18 @@ class SteamApi {
       if (sent.eresult == 27 || sent.eresult == 21) {
         final refresh = refreshToken?.trim() ?? '';
         if (refresh.isEmpty || token != accessToken) {
-          throw const SteamException(
-            'The Steam session expired. Sign in again, then finish the SMS code.',
-          );
+          throw const SteamException(UiMessage('steamSessionExpiredSms'));
         }
         token = await refreshAccess(refreshToken: refresh, steamId: steamId);
         continue;
       }
       if (sent.eresult == 89) {
-        throw const SteamException('That SMS code was not accepted');
+        throw const SteamException(UiMessage('steamSmsRejected'));
       }
       final result = _parseFinalize(sent.body);
       if (result.wantMore || sent.eresult == 88) {
         when = result.serverTime > when ? result.serverTime : when + 30;
-        last = const SteamException(
-          'Steam asked for another authenticator code. Try the SMS code again.',
-        );
+        last = const SteamException(UiMessage('steamAskedAgain'));
         continue;
       }
       if (sent.eresult != null && sent.eresult != 1) {
@@ -171,10 +168,10 @@ class SteamApi {
       if (sent.eresult == 1 || result.success || result.status == 1) {
         return token;
       }
-      throw const SteamException('Steam did not activate the authenticator');
+      throw const SteamException(UiMessage('steamActivateFailed'));
     }
     if (last is SteamException) throw last;
-    throw const SteamException('Steam did not activate the authenticator');
+    throw const SteamException(UiMessage('steamActivateFailed'));
   }
 
   Future<int> serverTime() async {
@@ -186,7 +183,7 @@ class SteamApi {
     );
     final value = _responseMap(raw)['server_time'];
     final time = value is num ? value.toInt() : int.tryParse('$value') ?? 0;
-    if (time <= 0) throw const SteamException('Steam did not return the time');
+    if (time <= 0) throw const SteamException(UiMessage('steamTimeMissing'));
     return time;
   }
 
@@ -206,9 +203,7 @@ class SteamApi {
       refreshToken: refreshToken,
     );
     if (sent.eresult == 2) {
-      throw const SteamException(
-        'That sign-in QR expired. Refresh it on the other device and scan again.',
-      );
+      throw const SteamException(UiMessage('steamQrExpired'));
     }
     _throwQr(sent.eresult);
     return SteamQrLogin(
@@ -231,10 +226,10 @@ class SteamApi {
   }) async {
     final id = _steamId(steamId);
     if (version < 1 || version > 8) {
-      throw const SteamException('That QR code is not a Steam sign-in.');
+      throw const SteamException(UiMessage('steamQrNotSignin'));
     }
     if (clientId <= BigInt.zero || clientId.bitLength > 64) {
-      throw const SteamException('That QR code is not a Steam sign-in.');
+      throw const SteamException(UiMessage('steamQrNotSignin'));
     }
     final keep = persistence == 0 ? 0 : 1;
     final signature = steamLoginSignature(
@@ -258,7 +253,7 @@ class SteamApi {
       refreshToken: refreshToken,
     );
     if (sent.eresult == 2) {
-      throw const SteamException('Steam did not accept that sign-in.');
+      throw const SteamException(UiMessage('steamSigninRejected'));
     }
     _throwQr(sent.eresult);
     return sent.token;
@@ -318,7 +313,7 @@ class SteamApi {
         nonce.length > 64 ||
         id.contains(RegExp(r'[\r\n;]')) ||
         nonce.contains(RegExp(r'[\r\n;]'))) {
-      throw const SteamException('Confirmation is not valid');
+      throw const SteamException(UiMessage('steamConfirmationInvalid'));
     }
     final now = unixSeconds ?? await _clock();
     final query = steamConfirmationQuery(
@@ -346,8 +341,8 @@ class SteamApi {
     if (doc is! Map || doc['success'] != true) {
       throw SteamException(
         allow
-            ? 'Steam did not allow the confirmation'
-            : 'Steam did not deny the confirmation',
+            ? const UiMessage('steamAllowFailed')
+            : const UiMessage('steamDenyFailed'),
       );
     }
   }
@@ -371,7 +366,8 @@ class SteamSession {
 
   Future<void> submit(SteamApi api, String code) async {
     final begun = beginResult;
-    if (begun == null) throw const SteamException('Sign-in has not started');
+    if (begun == null)
+      throw const SteamException(UiMessage('steamSigninNotStarted'));
     await api.submitGuard(
       clientId: begun.clientId,
       steamId: begun.steamId,
@@ -382,7 +378,8 @@ class SteamSession {
 
   Future<void> wait(SteamApi api) async {
     final begun = beginResult;
-    if (begun == null) throw const SteamException('Sign-in has not started');
+    if (begun == null)
+      throw const SteamException(UiMessage('steamSigninNotStarted'));
     final attempts = begun.guard == SteamGuardKind.approve ? 30 : 6;
     for (var i = 0; i < attempts; i++) {
       if (i > 0) await Future.delayed(begun.interval);
@@ -396,9 +393,7 @@ class SteamSession {
         return;
       }
     }
-    throw const SteamException(
-      'Steam did not finish the sign-in. Approve it in the Steam app, or try again.',
-    );
+    throw const SteamException(UiMessage('steamSigninUnfinishedApprove'));
   }
 }
 
@@ -423,7 +418,7 @@ SteamQrChallenge parseSteamQr(String raw) {
       client == null ||
       client <= BigInt.zero ||
       client.bitLength > 64) {
-    throw const SteamException('That QR code is not a Steam sign-in.');
+    throw const SteamException(UiMessage('steamQrNotSignin'));
   }
   return SteamQrChallenge(version: version, clientId: client);
 }
@@ -435,16 +430,16 @@ Uint8List steamLoginSignature({
   required BigInt steamId,
 }) {
   if (secret.isEmpty || secret.length > 128) {
-    throw const SteamException('Shared secret is missing');
+    throw const SteamException(UiMessage('steamSharedSecretMissing'));
   }
   if (version < 1 || version > 65535) {
-    throw const SteamException('That QR code is not a Steam sign-in.');
+    throw const SteamException(UiMessage('steamQrNotSignin'));
   }
   if (clientId <= BigInt.zero ||
       clientId.bitLength > 64 ||
       steamId <= BigInt.zero ||
       steamId.bitLength > 64) {
-    throw const SteamException('Steam ID is not valid');
+    throw const SteamException(UiMessage('steamIdInvalid'));
   }
   final data = ByteData(18);
   data.setUint16(0, version, Endian.little);
@@ -464,9 +459,10 @@ void _putUint64(ByteData data, int offset, BigInt value) {
 
 String steamConfirmKey(List<int> secret, int unixSeconds, String tag) {
   if (secret.isEmpty || secret.length > 128) {
-    throw const SteamException('Identity secret is missing');
+    throw const SteamException(UiMessage('steamIdentitySecretMissing'));
   }
-  if (unixSeconds < 0) throw const SteamException('Time is not valid');
+  if (unixSeconds < 0)
+    throw const SteamException(UiMessage('steamTimeInvalid'));
   final tagBytes = utf8.encode(tag);
   final clipped = tagBytes.length > 32 ? tagBytes.sublist(0, 32) : tagBytes;
   final payload = Uint8List(8 + clipped.length);
@@ -519,10 +515,10 @@ Map<String, String> steamConfirmationQuery({
 
 String _cookie(String steamId, String access, String sessionId) {
   if (!RegExp(r'^[0-9]{1,20}$').hasMatch(steamId)) {
-    throw const SteamException('Steam ID is not valid');
+    throw const SteamException(UiMessage('steamIdInvalid'));
   }
   if (access.isEmpty || access.contains(RegExp(r'[\r\n;]'))) {
-    throw const SteamException('Steam session is missing');
+    throw const SteamException(UiMessage('steamSessionMissing'));
   }
   final login =
       'steamLoginSecure=$steamId%7C%7C${Uri.encodeQueryComponent(access)}';
@@ -550,18 +546,18 @@ Future<(BigInt, BigInt, int)> _rsa(String username) async {
   final exp = response['publickey_exp']?.toString() ?? '';
   final stamp = int.tryParse(response['timestamp']?.toString() ?? '');
   if (stamp == null || stamp < 0) {
-    throw const SteamException('Steam rejected the sign-in key');
+    throw const SteamException(UiMessage('steamKeyRejected'));
   }
   return (_hex(mod), _hex(exp), stamp);
 }
 
 String _encrypt(BigInt modulus, BigInt exponent, List<int> password) {
   if (modulus.bitLength < 2048 || exponent <= BigInt.one) {
-    throw const SteamException('Steam rejected the sign-in key');
+    throw const SteamException(UiMessage('steamKeyRejected'));
   }
   final width = (modulus.bitLength + 7) >> 3;
   if (password.length > width - 11) {
-    throw const SteamException('Password is too long');
+    throw const SteamException(UiMessage('steamPasswordTooLong'));
   }
   final encoded = Uint8List(width);
   encoded[1] = 2;
@@ -584,7 +580,7 @@ String _encrypt(BigInt modulus, BigInt exponent, List<int> password) {
       int.parse(hex.substring(i, i + 2), radix: 16),
   ]);
   if (raw.length > width) {
-    throw const SteamException('Password encryption failed');
+    throw const SteamException(UiMessage('steamEncryptionFailed'));
   }
   if (raw.length == width) return base64Encode(raw);
   final padded = Uint8List(width);
@@ -596,7 +592,7 @@ BigInt _hex(String value) {
   if (value.isEmpty ||
       value.length > 1024 ||
       !RegExp(r'^[0-9a-fA-F]+$').hasMatch(value)) {
-    throw const SteamException('Steam rejected the sign-in key');
+    throw const SteamException(UiMessage('steamKeyRejected'));
   }
   return BigInt.parse(value, radix: 16);
 }
@@ -615,7 +611,7 @@ Future<String> _refreshAccess({
   );
   final token = _responseMap(raw)['access_token']?.toString().trim() ?? '';
   if (token.isEmpty || token.contains(RegExp(r'[\r\n;]'))) {
-    throw const SteamException('Steam did not refresh the session');
+    throw const SteamException(UiMessage('steamRefreshFailed'));
   }
   return token;
 }
@@ -640,9 +636,7 @@ Future<({int? eresult, Uint8List body, String token})> _postQr(
     if (!dead) return (eresult: sent.eresult, body: sent.body, token: token);
     final refresh = refreshToken?.trim() ?? '';
     if (refreshed || refresh.isEmpty) {
-      throw const SteamException(
-        'The Steam session expired. Sign in again, then scan the QR code.',
-      );
+      throw const SteamException(UiMessage('steamSessionExpiredQr'));
     }
     token = await _refreshAccess(refreshToken: refresh, steamId: steamId);
     refreshed = true;
@@ -652,12 +646,10 @@ Future<({int? eresult, Uint8List body, String token})> _postQr(
 void _throwQr(int? eresult) {
   if (eresult == null || eresult == 1) return;
   if (eresult == 8) {
-    throw const SteamException('Steam rejected that sign-in QR.');
+    throw const SteamException(UiMessage('steamQrRejected'));
   }
   if (eresult == 84 || eresult == 25) {
-    throw const SteamException(
-      'Steam is rate limiting sign-in approval. Wait and try again.',
-    );
+    throw const SteamException(UiMessage('steamRateLimitApproval'));
   }
   throw SteamException(_eresultMessage(eresult));
 }
@@ -669,7 +661,7 @@ String _steamId(String steamId) {
       value == null ||
       value <= BigInt.zero ||
       value.bitLength > 64) {
-    throw const SteamException('Steam ID is not valid');
+    throw const SteamException(UiMessage('steamIdInvalid'));
   }
   return id;
 }
@@ -695,12 +687,12 @@ Future<({int? eresult, Uint8List body})> _postService(
     if (expiredAsResult) {
       return (eresult: 21, body: Uint8List(0));
     }
-    throw const SteamException(
-      'The Steam session expired. Sign in again, then finish the SMS code.',
-    );
+    throw const SteamException(UiMessage('steamSessionExpiredSms'));
   }
   if (response.status != 200) {
-    throw SteamException('Steam rejected the request (${response.status})');
+    throw SteamException(
+      UiMessage('steamRequestRejected', {'detail': '${response.status}'}),
+    );
   }
   final header = response.headers['x-eresult'];
   return (
@@ -712,25 +704,21 @@ Future<({int? eresult, Uint8List body})> _postService(
 void _throwLinkError(int? eresult) {
   if (eresult == null || eresult == 1) return;
   if (eresult == 29) {
-    throw const SteamException(
-      'Steam already has an authenticator on this account. Remove it, or finish its SMS code, then try again.',
-    );
+    throw const SteamException(UiMessage('steamAlreadyHasAuth'));
   }
   if (eresult == 84 || eresult == 25) {
-    throw const SteamException(
-      'Steam is rate limiting authenticator setup. Wait and try again.',
-    );
+    throw const SteamException(UiMessage('steamRateLimitSetup'));
   }
   throw SteamException(_eresultMessage(eresult));
 }
 
-String _eresultMessage(int eresult) {
+UiMessage _eresultMessage(int eresult) {
   return switch (eresult) {
-    2 => 'Steam could not finish that request',
-    8 => 'Steam rejected the authenticator request',
-    88 => 'The authenticator code did not match. Try again.',
-    89 => 'That SMS code was not accepted',
-    _ => 'Steam rejected the request ($eresult)',
+    2 => const UiMessage('steamRequestUnfinished'),
+    8 => const UiMessage('steamAuthRejected'),
+    88 => const UiMessage('steamCodeMismatch'),
+    89 => const UiMessage('steamSmsRejected'),
+    _ => UiMessage('steamRequestRejected', {'detail': '$eresult'}),
   };
 }
 
@@ -759,10 +747,14 @@ Future<Uint8List> _send({
   );
   final result = response.headers['x-eresult'];
   if (result != null && result.isNotEmpty && result != '1') {
-    throw SteamException('Steam rejected the request ($result)');
+    throw SteamException(
+      UiMessage('steamRequestRejected', {'detail': '$result'}),
+    );
   }
   if (response.status != 200) {
-    throw SteamException('Steam rejected the request (${response.status})');
+    throw SteamException(
+      UiMessage('steamRequestRejected', {'detail': '${response.status}'}),
+    );
   }
   return response.body;
 }
@@ -772,10 +764,10 @@ Map<String, Object?> _responseMap(Uint8List raw) {
   try {
     doc = jsonDecode(utf8.decode(raw));
   } on FormatException {
-    throw const SteamException('Steam response was rejected');
+    throw const SteamException(UiMessage('steamResponseRejected'));
   }
   if (doc is! Map || doc['response'] is! Map) {
-    throw const SteamException('Steam response was rejected');
+    throw const SteamException(UiMessage('steamResponseRejected'));
   }
   return Map<String, Object?>.from(doc['response'] as Map);
 }
@@ -786,14 +778,12 @@ SteamAdded _parseAdded(Uint8List raw) {
     final status = response['status'];
     final code = status is num ? status.toInt() : int.tryParse('$status') ?? 0;
     if (code != 0 && code != 1) {
-      throw const SteamException(
-        'Steam did not add the authenticator. Remove the old one, or finish its SMS code, then try again.',
-      );
+      throw const SteamException(UiMessage('steamDidNotAdd'));
     }
     final shared = _b64(response['shared_secret']);
     final identity = _b64(response['identity_secret']);
     if (shared == null || identity == null) {
-      throw const SteamException('Steam authenticator response was rejected');
+      throw const SteamException(UiMessage('steamAuthResponseRejected'));
     }
     return SteamAdded(
       sharedSecret: shared,
@@ -807,9 +797,7 @@ SteamAdded _parseAdded(Uint8List raw) {
   }
   final added = parseAddedAuthenticator(raw);
   if (added.status != 0 && added.status != 1) {
-    throw const SteamException(
-      'Steam did not add the authenticator. Remove the old one, or finish its SMS code, then try again.',
-    );
+    throw const SteamException(UiMessage('steamDidNotAdd'));
   }
   return added;
 }
@@ -841,20 +829,18 @@ SteamFinalizeResult _parseFinalize(Uint8List raw) {
 List<SteamConfirmation> _parseList(Uint8List raw) {
   final doc = jsonDecode(utf8.decode(raw));
   if (doc is! Map) {
-    throw const SteamException(
-      'Steam did not return confirmations. Sign in again.',
-    );
+    throw const SteamException(UiMessage('steamNoConfirmations'));
   }
   if (doc['needauth'] == true) {
-    throw const SteamException('Sign in again to load confirmations.');
+    throw const SteamException(UiMessage('steamSigninAgain'));
   }
   if (doc['success'] != true) {
     final message =
         doc['message']?.toString().replaceAll('\n', ' ').trim() ?? '';
     throw SteamException(
       message.isEmpty || message.length > 160
-          ? 'Steam did not return confirmations. Sign in again.'
-          : message,
+          ? const UiMessage('steamNoConfirmations')
+          : UiMessage('steamServerMessage', {'detail': message}),
     );
   }
   final items = doc['conf'];

@@ -13,6 +13,7 @@ import 'package:sigilbox/sync/pairing_code.dart';
 import 'package:sigilbox/sync/sync_channel.dart';
 import 'package:sigilbox/sync/sync_service.dart';
 import 'package:sigilbox/sync/sync_transport.dart';
+import 'package:sigilbox/l10n/ui_message.dart';
 
 const bridgeChannelLabel = 'sigilbox-bridge-v1';
 const maxBridgeMessage = 64 * 1024;
@@ -192,7 +193,7 @@ class BridgeService extends ChangeNotifier {
   final _rateLimiter = BridgeRateLimiter();
   NetworkState network = const NetworkState();
   String networkFingerprint = '';
-  String lastError = '';
+  UiMessage? lastError;
 
   bool get running => _localListener != null || _lanListener != null;
   int? get localPort => _localListener?.port;
@@ -272,9 +273,9 @@ class BridgeService extends ChangeNotifier {
         _localSub = _localListener!.inbound.listen(
           (conn) => unawaited(_onInbound(conn)),
         );
-        lastError = '';
+        lastError = null;
       } catch (_) {
-        lastError = 'Port ${config.port} is not available on this device';
+        lastError = UiMessage('brPortUnavailable', {'port': '${config.port}'});
       }
     }
     if (!config.local && _localListener != null) {
@@ -291,7 +292,7 @@ class BridgeService extends ChangeNotifier {
           (conn) => unawaited(_onInbound(conn)),
         );
       } catch (_) {
-        lastError = 'The LAN listener could not bind on this network';
+        lastError = const UiMessage('brLanBindFailed');
       }
     }
     if ((!config.lan || !lanOk) && _lanListener != null) {
@@ -843,7 +844,7 @@ class _BridgeSession {
     final id = decoded['id']?.toString() ?? '';
     Future<void> deny(BridgeDenyReason reason, String hostName) async {
       await send({'t': 'denied', 'reason': reason.wire});
-      service.addAudit(browserName, hostName, 'denied ${reason.wire}');
+      service.addAudit(browserName, hostName, 'denied.${reason.wire}');
     }
 
     final hostName = origin?.host ?? '';
@@ -907,7 +908,7 @@ class _BridgeSession {
       'code': code,
       'validFor': host.bridgeValidFor(id),
     });
-    service.addAudit(browserName, origin.host, 'code served');
+    service.addAudit(browserName, origin.host, 'codeServed');
     if (fresh.kind == OtpKind.hotp) {
       await host.advanceBridgeHotp(id);
     }
@@ -927,7 +928,7 @@ class _BridgeSession {
     final origin = parseOrigin(decoded['origin']?.toString() ?? '');
     Future<void> deny(BridgeDenyReason reason) async {
       await send({'t': 'denied', 'reason': reason.wire});
-      service.addAudit(browserName, origin?.host ?? '', 'link denied');
+      service.addAudit(browserName, origin?.host ?? '', 'linkDenied');
     }
 
     if (origin == null) {

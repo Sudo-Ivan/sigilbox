@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sigilbox/steam/steam_api.dart';
 import 'package:sigilbox/steam/steam_types.dart';
+import 'package:sigilbox/l10n/ui_message.dart';
 
 void main() {
   final originalSender = steamSender;
@@ -65,9 +66,9 @@ void main() {
       SteamApi().serverTime(),
       throwsA(
         isA<SteamException>().having(
-          (e) => e.message,
-          'message',
-          'Steam rejected the request (2)',
+          (e) => e.message.code,
+          'code',
+          'steamRequestRejected',
         ),
       ),
     );
@@ -94,9 +95,9 @@ void main() {
       SteamApi().serverTime(),
       throwsA(
         isA<SteamException>().having(
-          (e) => e.message,
-          'message',
-          'Steam rejected the request (500)',
+          (e) => e.message.code,
+          'code',
+          'steamRequestRejected',
         ),
       ),
     );
@@ -118,9 +119,9 @@ void main() {
       SteamApi().serverTime(),
       throwsA(
         isA<SteamException>().having(
-          (e) => e.message,
-          'message',
-          'Steam response was rejected',
+          (e) => e.message.code,
+          'code',
+          'steamResponseRejected',
         ),
       ),
     );
@@ -142,9 +143,9 @@ void main() {
       SteamApi().serverTime(),
       throwsA(
         isA<SteamException>().having(
-          (e) => e.message,
-          'message',
-          'Steam did not return the time',
+          (e) => e.message.code,
+          'code',
+          'steamTimeMissing',
         ),
       ),
     );
@@ -155,9 +156,9 @@ void main() {
       SteamApi().begin(username: '', password: 'x'),
       throwsA(
         isA<SteamException>().having(
-          (e) => e.message,
-          'message',
-          'Account name is not valid',
+          (e) => e.message.code,
+          'code',
+          'steamAccountInvalid',
         ),
       ),
     );
@@ -169,9 +170,9 @@ void main() {
       SteamApi().begin(username: 'ivan', password: ''),
       throwsA(
         isA<SteamException>().having(
-          (e) => e.message,
-          'message',
-          'Password is not valid',
+          (e) => e.message.code,
+          'code',
+          'steamPasswordInvalid',
         ),
       ),
     );
@@ -237,14 +238,14 @@ void main() {
       Map<String, String>? headers,
       Uint8List? body,
       String userAgent = 'Sigilbox',
-    }) => throw const SteamException('Steam could not be reached');
+    }) => throw const SteamException(UiMessage('steamUnreachableGeneric'));
     await expectLater(
       SteamApi().serverTime(),
       throwsA(
         isA<SteamException>().having(
-          (e) => e.message,
-          'message',
-          'Steam could not be reached',
+          (e) => e.message.code,
+          'code',
+          'steamUnreachableGeneric',
         ),
       ),
     );

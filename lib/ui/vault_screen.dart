@@ -355,7 +355,7 @@ class _VaultScreenState extends State<VaultScreen> {
                           icon: Icons.sync,
                           label: context.l10n.sync,
                           labelTrailing: Padding(
-                            padding: EdgeInsets.only(left: 8),
+                            padding: EdgeInsetsDirectional.only(start: 8),
                             child: _SyncDot(controller: controller),
                           ),
                           trailing: Text(
@@ -830,7 +830,9 @@ class _AccountTileState extends State<AccountTile> {
                                   ),
                                   if (account.favorite)
                                     Padding(
-                                      padding: EdgeInsets.only(left: 4),
+                                      padding: EdgeInsetsDirectional.only(
+                                        start: 4,
+                                      ),
                                       child: Icon(
                                         Icons.star,
                                         size: 13,
@@ -1208,7 +1210,9 @@ class BackupFailedBanner extends StatelessWidget {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  context.l10n.backupFailing(backup.describeError(context.l10n)),
+                  context.l10n.backupFailing(
+                    backup.describeError(context.l10n),
+                  ),
                   style: const TextStyle(fontSize: 13),
                 ),
               ),

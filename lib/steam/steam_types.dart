@@ -1,12 +1,14 @@
+import 'package:sigilbox/l10n/ui_message.dart';
+
 import 'dart:typed_data';
 
 class SteamException implements Exception {
   const SteamException(this.message);
 
-  final String message;
+  final UiMessage message;
 
   @override
-  String toString() => message;
+  String toString() => 'SteamException(${message.code})';
 }
 
 class SteamResponse {

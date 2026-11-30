@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:sigilbox/ui/frame.dart';
+import 'package:sigilbox/l10n/l10n.dart';
+import 'package:intl/intl.dart';
+import 'package:characters/characters.dart';
 
 class CalculatorView extends StatefulWidget {
   const CalculatorView({super.key, required this.acceptSecret, this.onSecret});
@@ -294,6 +297,17 @@ class CalendarView extends StatefulWidget {
   State<CalendarView> createState() => _CalendarViewState();
 }
 
+String _tag(BuildContext context) =>
+    Localizations.localeOf(context).toLanguageTag();
+
+List<String> _weekdayLabels(BuildContext context) {
+  final fmt = DateFormat.E(_tag(context));
+  return [
+    for (var i = 0; i < 7; i++)
+      fmt.format(DateTime(2024, 1, 7 + i)).characters.first,
+  ];
+}
+
 class _CalendarViewState extends State<CalendarView> {
   late DateTime _month;
   DateTime? _selected;
@@ -354,7 +368,7 @@ class _CalendarViewState extends State<CalendarView> {
         appBar: AppBar(
           backgroundColor: const Color(0xFF314155),
           foregroundColor: Colors.white,
-          title: Text('${_months[_month.month - 1]} ${_month.year}'),
+          title: Text(DateFormat.yMMMM(_tag(context)).format(_month)),
           actions: [
             IconButton(
               tooltip: 'Search',
@@ -376,8 +390,8 @@ class _CalendarViewState extends State<CalendarView> {
                     obscureText: true,
                     enableSuggestions: false,
                     autocorrect: false,
-                    decoration: const InputDecoration(
-                      hintText: 'Search events',
+                    decoration: InputDecoration(
+                      hintText: context.l10n.disguiseSearchEvents,
                       filled: true,
                       fillColor: Colors.white,
                       border: OutlineInputBorder(),
@@ -389,15 +403,7 @@ class _CalendarViewState extends State<CalendarView> {
                 padding: const EdgeInsets.fromLTRB(8, 12, 8, 4),
                 child: Row(
                   children: [
-                    for (final label in const [
-                      'S',
-                      'M',
-                      'T',
-                      'W',
-                      'T',
-                      'F',
-                      'S',
-                    ])
+                    for (final label in _weekdayLabels(context))
                       Expanded(
                         child: Center(
                           child: Text(
@@ -460,7 +466,7 @@ class _CalendarViewState extends State<CalendarView> {
               Padding(
                 padding: const EdgeInsets.all(20),
                 child: Align(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   child: Text(
                     _note,
                     style: const TextStyle(

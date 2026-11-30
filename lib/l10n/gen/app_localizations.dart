@@ -3243,6 +3243,630 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Turn on sync'**
   String get synTurnOnSyncAction;
+
+  /// No description provided for @steamAccountInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Account name is not valid'**
+  String get steamAccountInvalid;
+
+  /// No description provided for @steamPasswordInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Password is not valid'**
+  String get steamPasswordInvalid;
+
+  /// No description provided for @steamGuardCodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam Guard code is not valid'**
+  String get steamGuardCodeInvalid;
+
+  /// No description provided for @steamDeviceIdInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Device id is not valid'**
+  String get steamDeviceIdInvalid;
+
+  /// No description provided for @steamSmsCodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'SMS code is not valid'**
+  String get steamSmsCodeInvalid;
+
+  /// No description provided for @steamSmsRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'That SMS code was not accepted'**
+  String get steamSmsRejected;
+
+  /// No description provided for @steamActivateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam did not activate the authenticator'**
+  String get steamActivateFailed;
+
+  /// No description provided for @steamTimeMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam did not return the time'**
+  String get steamTimeMissing;
+
+  /// No description provided for @steamQrNotSignin.
+  ///
+  /// In en, this message translates to:
+  /// **'That QR code is not a Steam sign-in.'**
+  String get steamQrNotSignin;
+
+  /// No description provided for @steamSigninRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam did not accept that sign-in.'**
+  String get steamSigninRejected;
+
+  /// No description provided for @steamConfirmationInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmation is not valid'**
+  String get steamConfirmationInvalid;
+
+  /// No description provided for @steamSigninNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in has not started'**
+  String get steamSigninNotStarted;
+
+  /// No description provided for @steamSharedSecretMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared secret is missing'**
+  String get steamSharedSecretMissing;
+
+  /// No description provided for @steamIdInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam ID is not valid'**
+  String get steamIdInvalid;
+
+  /// No description provided for @steamIdentitySecretMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity secret is missing'**
+  String get steamIdentitySecretMissing;
+
+  /// No description provided for @steamTimeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Time is not valid'**
+  String get steamTimeInvalid;
+
+  /// No description provided for @steamSessionMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam session is missing'**
+  String get steamSessionMissing;
+
+  /// No description provided for @steamKeyRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam rejected the sign-in key'**
+  String get steamKeyRejected;
+
+  /// No description provided for @steamPasswordTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Password is too long'**
+  String get steamPasswordTooLong;
+
+  /// No description provided for @steamEncryptionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Password encryption failed'**
+  String get steamEncryptionFailed;
+
+  /// No description provided for @steamRefreshFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam did not refresh the session'**
+  String get steamRefreshFailed;
+
+  /// No description provided for @steamQrRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam rejected that sign-in QR.'**
+  String get steamQrRejected;
+
+  /// No description provided for @steamResponseRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam response was rejected'**
+  String get steamResponseRejected;
+
+  /// No description provided for @steamAuthResponseRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam authenticator response was rejected'**
+  String get steamAuthResponseRejected;
+
+  /// No description provided for @steamSigninAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again to load confirmations.'**
+  String get steamSigninAgain;
+
+  /// No description provided for @steamSigninUnfinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam did not finish the sign-in'**
+  String get steamSigninUnfinished;
+
+  /// No description provided for @steamUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam could not be reached'**
+  String get steamUnreachable;
+
+  /// No description provided for @steamRequestRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam rejected the request ({detail})'**
+  String steamRequestRejected(String detail);
+
+  /// No description provided for @steamAlreadyHasAuth.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam already has an authenticator on this account. Remove it, or finish its SMS code, then try again.'**
+  String get steamAlreadyHasAuth;
+
+  /// No description provided for @steamAskedAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam asked for another authenticator code. Try the SMS code again.'**
+  String get steamAskedAgain;
+
+  /// No description provided for @steamDidNotAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam did not add the authenticator. Remove the old one, or finish its SMS code, then try again.'**
+  String get steamDidNotAdd;
+
+  /// No description provided for @steamSigninUnfinishedApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam did not finish the sign-in. Approve it in the Steam app, or try again.'**
+  String get steamSigninUnfinishedApprove;
+
+  /// No description provided for @steamNoConfirmations.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam did not return confirmations. Sign in again.'**
+  String get steamNoConfirmations;
+
+  /// No description provided for @steamRateLimitSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam is rate limiting authenticator setup. Wait and try again.'**
+  String get steamRateLimitSetup;
+
+  /// No description provided for @steamRateLimitApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam is rate limiting sign-in approval. Wait and try again.'**
+  String get steamRateLimitApproval;
+
+  /// No description provided for @steamQrExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'That sign-in QR expired. Refresh it on the other device and scan again.'**
+  String get steamQrExpired;
+
+  /// No description provided for @steamSessionExpiredSms.
+  ///
+  /// In en, this message translates to:
+  /// **'The Steam session expired. Sign in again, then finish the SMS code.'**
+  String get steamSessionExpiredSms;
+
+  /// No description provided for @steamSessionExpiredQr.
+  ///
+  /// In en, this message translates to:
+  /// **'The Steam session expired. Sign in again, then scan the QR code.'**
+  String get steamSessionExpiredQr;
+
+  /// No description provided for @steamRequestUnfinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam could not finish that request'**
+  String get steamRequestUnfinished;
+
+  /// No description provided for @steamAuthRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam rejected the authenticator request'**
+  String get steamAuthRejected;
+
+  /// No description provided for @steamCodeMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The authenticator code did not match. Try again.'**
+  String get steamCodeMismatch;
+
+  /// No description provided for @steamAllowFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam did not allow the confirmation'**
+  String get steamAllowFailed;
+
+  /// No description provided for @steamDenyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam did not deny the confirmation'**
+  String get steamDenyFailed;
+
+  /// No description provided for @steamSigninRejectedGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam rejected the sign-in'**
+  String get steamSigninRejectedGeneric;
+
+  /// No description provided for @steamAddressRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam address was rejected'**
+  String get steamAddressRejected;
+
+  /// No description provided for @steamRedirectRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam redirected away from the request'**
+  String get steamRedirectRejected;
+
+  /// No description provided for @steamNativeOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam enrollment, confirmations, and QR sign-in run in the phone and desktop apps'**
+  String get steamNativeOnly;
+
+  /// No description provided for @steamServerMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{detail}'**
+  String steamServerMessage(String detail);
+
+  /// No description provided for @steamResponseTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam response was too large'**
+  String get steamResponseTooLarge;
+
+  /// No description provided for @steamUnreachableGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam could not be reached'**
+  String get steamUnreachableGeneric;
+
+  /// No description provided for @steamAccountGone.
+  ///
+  /// In en, this message translates to:
+  /// **'That Steam account is no longer in the vault'**
+  String get steamAccountGone;
+
+  /// No description provided for @syncErrNotEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync is turned off'**
+  String get syncErrNotEnabled;
+
+  /// No description provided for @syncErrLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock the vault to sync'**
+  String get syncErrLocked;
+
+  /// No description provided for @syncErrNoNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No network is available'**
+  String get syncErrNoNetwork;
+
+  /// No description provided for @syncErrNetworkNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'This network is not trusted for sync'**
+  String get syncErrNetworkNotAllowed;
+
+  /// No description provided for @syncErrPeerNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'The other device was not found'**
+  String get syncErrPeerNotFound;
+
+  /// No description provided for @syncErrPeerUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'The other device could not be reached'**
+  String get syncErrPeerUnreachable;
+
+  /// No description provided for @syncErrAuthFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The other device could not be verified'**
+  String get syncErrAuthFailed;
+
+  /// No description provided for @syncErrVersionMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The other device runs an incompatible version'**
+  String get syncErrVersionMismatch;
+
+  /// No description provided for @syncErrTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The sync timed out'**
+  String get syncErrTimeout;
+
+  /// No description provided for @syncErrTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The sync data was too large'**
+  String get syncErrTooLarge;
+
+  /// No description provided for @syncErrMergeNeedsConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'The sync wants to delete many accounts'**
+  String get syncErrMergeNeedsConfirm;
+
+  /// No description provided for @syncErrPairingExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'The pairing code expired'**
+  String get syncErrPairingExpired;
+
+  /// No description provided for @syncErrPairingFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The pairing code did not match'**
+  String get syncErrPairingFailed;
+
+  /// No description provided for @syncErrCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The sync was cancelled'**
+  String get syncErrCancelled;
+
+  /// No description provided for @syncErrInternal.
+  ///
+  /// In en, this message translates to:
+  /// **'The sync failed'**
+  String get syncErrInternal;
+
+  /// No description provided for @syncHintNetworkNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Trust this network below, or connect to a trusted one'**
+  String get syncHintNetworkNotAllowed;
+
+  /// No description provided for @syncHintNoNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a wifi or ethernet network'**
+  String get syncHintNoNetwork;
+
+  /// No description provided for @syncPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get syncPaused;
+
+  /// No description provided for @syncFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync failed'**
+  String get syncFailed;
+
+  /// No description provided for @syncLastSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Last sync: {time}'**
+  String syncLastSync(String time);
+
+  /// No description provided for @syncNoSyncYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No sync yet'**
+  String get syncNoSyncYet;
+
+  /// No description provided for @comfortAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask every time'**
+  String get comfortAsk;
+
+  /// No description provided for @comfortActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Only while Sigilbox is open and active'**
+  String get comfortActive;
+
+  /// No description provided for @comfortUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Whenever the vault is unlocked'**
+  String get comfortUnlocked;
+
+  /// No description provided for @comfortAskSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Every code request shows an approval prompt here'**
+  String get comfortAskSub;
+
+  /// No description provided for @comfortActiveSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked sites are answered automatically while the app is in front'**
+  String get comfortActiveSub;
+
+  /// No description provided for @comfortUnlockedSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked sites are answered even in the background. Only use this for a browser you fully trust'**
+  String get comfortUnlockedSub;
+
+  /// No description provided for @brAuditCodeServed.
+  ///
+  /// In en, this message translates to:
+  /// **'code served'**
+  String get brAuditCodeServed;
+
+  /// No description provided for @brAuditLinkDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'link denied'**
+  String get brAuditLinkDenied;
+
+  /// No description provided for @brAuditLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'linked'**
+  String get brAuditLinked;
+
+  /// No description provided for @brAuditDeniedLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'denied, vault locked'**
+  String get brAuditDeniedLocked;
+
+  /// No description provided for @brAuditDeniedDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'denied, declined'**
+  String get brAuditDeniedDeclined;
+
+  /// No description provided for @brAuditDeniedInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'denied, inactive'**
+  String get brAuditDeniedInactive;
+
+  /// No description provided for @brAuditDeniedUnlinked.
+  ///
+  /// In en, this message translates to:
+  /// **'denied, site not linked'**
+  String get brAuditDeniedUnlinked;
+
+  /// No description provided for @brAuditDeniedRate.
+  ///
+  /// In en, this message translates to:
+  /// **'denied, rate limited'**
+  String get brAuditDeniedRate;
+
+  /// No description provided for @brAuditDeniedUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'denied, unsupported'**
+  String get brAuditDeniedUnsupported;
+
+  /// No description provided for @wordNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'word {n}'**
+  String wordNumber(int n);
+
+  /// No description provided for @pairingWith.
+  ///
+  /// In en, this message translates to:
+  /// **'with {name}'**
+  String pairingWith(String name);
+
+  /// No description provided for @promptAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account: {label}'**
+  String promptAccount(String label);
+
+  /// No description provided for @brWantsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'{browser} wants to link this account to:'**
+  String brWantsLink(String browser);
+
+  /// No description provided for @brAsksCode.
+  ///
+  /// In en, this message translates to:
+  /// **'{browser} asks for the current code for use on:'**
+  String brAsksCode(String browser);
+
+  /// No description provided for @brAuditLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{host} · {result}'**
+  String brAuditLine(String host, String result);
+
+  /// No description provided for @brAuditSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{browser} · {time}'**
+  String brAuditSub(String browser, String time);
+
+  /// No description provided for @brPortUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Port {port} is not available on this device'**
+  String brPortUnavailable(int port);
+
+  /// No description provided for @brLanBindFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The LAN listener could not bind on this network'**
+  String get brLanBindFailed;
+
+  /// No description provided for @disguiseSearchEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Search events'**
+  String get disguiseSearchEvents;
+
+  /// No description provided for @stfAccountNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Account name'**
+  String get stfAccountNameLabel;
+
+  /// No description provided for @synDeviceName.
+  ///
+  /// In en, this message translates to:
+  /// **'Device name'**
+  String get synDeviceName;
+
+  /// No description provided for @synTrustNetworkAutoSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Trust this network for auto sync?'**
+  String get synTrustNetworkAutoSync;
+
+  /// No description provided for @brTurnOnBridge.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on the browser bridge?'**
+  String get brTurnOnBridge;
+
+  /// No description provided for @brRelayAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Relay address'**
+  String get brRelayAddress;
+
+  /// No description provided for @brPairedBrowsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Paired browsers'**
+  String get brPairedBrowsers;
+
+  /// No description provided for @brRecentRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent requests'**
+  String get brRecentRequests;
 }
 
 class _AppLocalizationsDelegate

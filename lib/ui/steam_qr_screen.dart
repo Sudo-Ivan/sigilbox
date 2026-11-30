@@ -11,6 +11,7 @@ import 'package:sigilbox/ui/frame.dart';
 import 'package:sigilbox/ui/scan_screen.dart';
 import 'package:sigilbox/ui/steam_flow_screen.dart';
 import 'package:sigilbox/l10n/l10n.dart';
+import 'package:sigilbox/l10n/ui_message.dart';
 
 class SteamQrScreen extends StatefulWidget {
   const SteamQrScreen({super.key, required this.accountId});
@@ -76,10 +77,10 @@ class _SteamQrScreenState extends State<SteamQrScreen> {
       setState(() => _login = login);
     } on SteamException catch (error) {
       if (!mounted) return;
-      setState(() => _error = error.message);
+      setState(() => _error = error.message.resolve(context.l10n));
     } catch (_) {
       if (!mounted) return;
-      setState(() => _error = 'Steam could not be reached');
+      setState(() => _error = context.l10n.steamUnreachable);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -113,13 +114,13 @@ class _SteamQrScreenState extends State<SteamQrScreen> {
       });
     } on SteamException catch (error) {
       if (!mounted) return;
-      setState(() => _error = error.message);
+      setState(() => _error = error.message.resolve(context.l10n));
     } on FormatException {
       if (!mounted) return;
       setState(() => _error = 'Shared secret is missing');
     } catch (_) {
       if (!mounted) return;
-      setState(() => _error = 'Steam could not be reached');
+      setState(() => _error = context.l10n.steamUnreachable);
     } finally {
       if (mounted) setState(() => _busy = false);
     }

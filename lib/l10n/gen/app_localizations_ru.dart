@@ -1768,4 +1768,358 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get synTurnOnSyncAction => 'Turn on sync';
+
+  @override
+  String get steamAccountInvalid => 'Account name is not valid';
+
+  @override
+  String get steamPasswordInvalid => 'Password is not valid';
+
+  @override
+  String get steamGuardCodeInvalid => 'Steam Guard code is not valid';
+
+  @override
+  String get steamDeviceIdInvalid => 'Device id is not valid';
+
+  @override
+  String get steamSmsCodeInvalid => 'SMS code is not valid';
+
+  @override
+  String get steamSmsRejected => 'That SMS code was not accepted';
+
+  @override
+  String get steamActivateFailed => 'Steam did not activate the authenticator';
+
+  @override
+  String get steamTimeMissing => 'Steam did not return the time';
+
+  @override
+  String get steamQrNotSignin => 'That QR code is not a Steam sign-in.';
+
+  @override
+  String get steamSigninRejected => 'Steam did not accept that sign-in.';
+
+  @override
+  String get steamConfirmationInvalid => 'Confirmation is not valid';
+
+  @override
+  String get steamSigninNotStarted => 'Sign-in has not started';
+
+  @override
+  String get steamSharedSecretMissing => 'Shared secret is missing';
+
+  @override
+  String get steamIdInvalid => 'Steam ID is not valid';
+
+  @override
+  String get steamIdentitySecretMissing => 'Identity secret is missing';
+
+  @override
+  String get steamTimeInvalid => 'Time is not valid';
+
+  @override
+  String get steamSessionMissing => 'Steam session is missing';
+
+  @override
+  String get steamKeyRejected => 'Steam rejected the sign-in key';
+
+  @override
+  String get steamPasswordTooLong => 'Password is too long';
+
+  @override
+  String get steamEncryptionFailed => 'Password encryption failed';
+
+  @override
+  String get steamRefreshFailed => 'Steam did not refresh the session';
+
+  @override
+  String get steamQrRejected => 'Steam rejected that sign-in QR.';
+
+  @override
+  String get steamResponseRejected => 'Steam response was rejected';
+
+  @override
+  String get steamAuthResponseRejected =>
+      'Steam authenticator response was rejected';
+
+  @override
+  String get steamSigninAgain => 'Sign in again to load confirmations.';
+
+  @override
+  String get steamSigninUnfinished => 'Steam did not finish the sign-in';
+
+  @override
+  String get steamUnreachable => 'Steam could not be reached';
+
+  @override
+  String steamRequestRejected(String detail) {
+    return 'Steam rejected the request ($detail)';
+  }
+
+  @override
+  String get steamAlreadyHasAuth =>
+      'Steam already has an authenticator on this account. Remove it, or finish its SMS code, then try again.';
+
+  @override
+  String get steamAskedAgain =>
+      'Steam asked for another authenticator code. Try the SMS code again.';
+
+  @override
+  String get steamDidNotAdd =>
+      'Steam did not add the authenticator. Remove the old one, or finish its SMS code, then try again.';
+
+  @override
+  String get steamSigninUnfinishedApprove =>
+      'Steam did not finish the sign-in. Approve it in the Steam app, or try again.';
+
+  @override
+  String get steamNoConfirmations =>
+      'Steam did not return confirmations. Sign in again.';
+
+  @override
+  String get steamRateLimitSetup =>
+      'Steam is rate limiting authenticator setup. Wait and try again.';
+
+  @override
+  String get steamRateLimitApproval =>
+      'Steam is rate limiting sign-in approval. Wait and try again.';
+
+  @override
+  String get steamQrExpired =>
+      'That sign-in QR expired. Refresh it on the other device and scan again.';
+
+  @override
+  String get steamSessionExpiredSms =>
+      'The Steam session expired. Sign in again, then finish the SMS code.';
+
+  @override
+  String get steamSessionExpiredQr =>
+      'The Steam session expired. Sign in again, then scan the QR code.';
+
+  @override
+  String get steamRequestUnfinished => 'Steam could not finish that request';
+
+  @override
+  String get steamAuthRejected => 'Steam rejected the authenticator request';
+
+  @override
+  String get steamCodeMismatch =>
+      'The authenticator code did not match. Try again.';
+
+  @override
+  String get steamAllowFailed => 'Steam did not allow the confirmation';
+
+  @override
+  String get steamDenyFailed => 'Steam did not deny the confirmation';
+
+  @override
+  String get steamSigninRejectedGeneric => 'Steam rejected the sign-in';
+
+  @override
+  String get steamAddressRejected => 'Steam address was rejected';
+
+  @override
+  String get steamRedirectRejected => 'Steam redirected away from the request';
+
+  @override
+  String get steamNativeOnly =>
+      'Steam enrollment, confirmations, and QR sign-in run in the phone and desktop apps';
+
+  @override
+  String steamServerMessage(String detail) {
+    return '$detail';
+  }
+
+  @override
+  String get steamResponseTooLarge => 'Steam response was too large';
+
+  @override
+  String get steamUnreachableGeneric => 'Steam could not be reached';
+
+  @override
+  String get steamAccountGone => 'That Steam account is no longer in the vault';
+
+  @override
+  String get syncErrNotEnabled => 'Sync is turned off';
+
+  @override
+  String get syncErrLocked => 'Unlock the vault to sync';
+
+  @override
+  String get syncErrNoNetwork => 'No network is available';
+
+  @override
+  String get syncErrNetworkNotAllowed => 'This network is not trusted for sync';
+
+  @override
+  String get syncErrPeerNotFound => 'The other device was not found';
+
+  @override
+  String get syncErrPeerUnreachable => 'The other device could not be reached';
+
+  @override
+  String get syncErrAuthFailed => 'The other device could not be verified';
+
+  @override
+  String get syncErrVersionMismatch =>
+      'The other device runs an incompatible version';
+
+  @override
+  String get syncErrTimeout => 'The sync timed out';
+
+  @override
+  String get syncErrTooLarge => 'The sync data was too large';
+
+  @override
+  String get syncErrMergeNeedsConfirm =>
+      'The sync wants to delete many accounts';
+
+  @override
+  String get syncErrPairingExpired => 'The pairing code expired';
+
+  @override
+  String get syncErrPairingFailed => 'The pairing code did not match';
+
+  @override
+  String get syncErrCancelled => 'The sync was cancelled';
+
+  @override
+  String get syncErrInternal => 'The sync failed';
+
+  @override
+  String get syncHintNetworkNotAllowed =>
+      'Trust this network below, or connect to a trusted one';
+
+  @override
+  String get syncHintNoNetwork => 'Join a wifi or ethernet network';
+
+  @override
+  String get syncPaused => 'Paused';
+
+  @override
+  String get syncFailed => 'Sync failed';
+
+  @override
+  String syncLastSync(String time) {
+    return 'Last sync: $time';
+  }
+
+  @override
+  String get syncNoSyncYet => 'No sync yet';
+
+  @override
+  String get comfortAsk => 'Ask every time';
+
+  @override
+  String get comfortActive => 'Only while Sigilbox is open and active';
+
+  @override
+  String get comfortUnlocked => 'Whenever the vault is unlocked';
+
+  @override
+  String get comfortAskSub =>
+      'Every code request shows an approval prompt here';
+
+  @override
+  String get comfortActiveSub =>
+      'Linked sites are answered automatically while the app is in front';
+
+  @override
+  String get comfortUnlockedSub =>
+      'Linked sites are answered even in the background. Only use this for a browser you fully trust';
+
+  @override
+  String get brAuditCodeServed => 'code served';
+
+  @override
+  String get brAuditLinkDenied => 'link denied';
+
+  @override
+  String get brAuditLinked => 'linked';
+
+  @override
+  String get brAuditDeniedLocked => 'denied, vault locked';
+
+  @override
+  String get brAuditDeniedDeclined => 'denied, declined';
+
+  @override
+  String get brAuditDeniedInactive => 'denied, inactive';
+
+  @override
+  String get brAuditDeniedUnlinked => 'denied, site not linked';
+
+  @override
+  String get brAuditDeniedRate => 'denied, rate limited';
+
+  @override
+  String get brAuditDeniedUnsupported => 'denied, unsupported';
+
+  @override
+  String wordNumber(int n) {
+    return 'word $n';
+  }
+
+  @override
+  String pairingWith(String name) {
+    return 'with $name';
+  }
+
+  @override
+  String promptAccount(String label) {
+    return 'Account: $label';
+  }
+
+  @override
+  String brWantsLink(String browser) {
+    return '$browser wants to link this account to:';
+  }
+
+  @override
+  String brAsksCode(String browser) {
+    return '$browser asks for the current code for use on:';
+  }
+
+  @override
+  String brAuditLine(String host, String result) {
+    return '$host · $result';
+  }
+
+  @override
+  String brAuditSub(String browser, String time) {
+    return '$browser · $time';
+  }
+
+  @override
+  String brPortUnavailable(int port) {
+    return 'Port $port is not available on this device';
+  }
+
+  @override
+  String get brLanBindFailed =>
+      'The LAN listener could not bind on this network';
+
+  @override
+  String get disguiseSearchEvents => 'Search events';
+
+  @override
+  String get stfAccountNameLabel => 'Account name';
+
+  @override
+  String get synDeviceName => 'Device name';
+
+  @override
+  String get synTrustNetworkAutoSync => 'Trust this network for auto sync?';
+
+  @override
+  String get brTurnOnBridge => 'Turn on the browser bridge?';
+
+  @override
+  String get brRelayAddress => 'Relay address';
+
+  @override
+  String get brPairedBrowsers => 'Paired browsers';
+
+  @override
+  String get brRecentRequests => 'Recent requests';
 }

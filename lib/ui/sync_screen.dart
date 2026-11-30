@@ -151,7 +151,7 @@ class _SyncScreenState extends State<SyncScreen> {
   ) async {
     final name = await promptText(
       context: context,
-      title: 'Device name',
+      title: context.l10n.synDeviceName,
       label: context.l10n.synShownToDevicesYouPair,
       obscure: false,
     );
@@ -230,9 +230,13 @@ class _SyncScreenState extends State<SyncScreen> {
               ),
               title: Text(peer.name.isEmpty ? peer.id : peer.name),
               subtitle: Text(
-                'Last sync: ${_timeLine(peer.lastSync)}'
-                '${result?.error != null ? '. ${result!.error!.message}' : ''}'
-                '${result?.report != null ? '. ${_mergeSummary(result!.report!)}' : ''}',
+                context.l10n.syncLastSync(_timeLine(peer.lastSync)) +
+                    (result?.error != null
+                        ? '. ' + syncErrorMessage(context.l10n, result!.error!)
+                        : '') +
+                    (result?.report != null
+                        ? '. ' + _mergeSummary(result!.report!)
+                        : ''),
               ),
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -317,20 +321,24 @@ class _SyncScreenState extends State<SyncScreen> {
       case SyncStatusKind.syncing:
         return 'Syncing';
       case SyncStatusKind.paused:
-        return sync.status.reason?.message ?? 'Paused';
+        return sync.status.reason != null
+            ? syncErrorMessage(context.l10n, sync.status.reason!)
+            : context.l10n.syncPaused;
       case SyncStatusKind.error:
-        return sync.status.reason?.message ?? 'Sync failed';
+        return sync.status.reason != null
+            ? syncErrorMessage(context.l10n, sync.status.reason!)
+            : context.l10n.syncFailed;
       case SyncStatusKind.off:
-        return 'Off';
+        return context.l10n.syncOff;
     }
   }
 
   String _statusHint(SyncService sync) {
     switch (sync.status.reason) {
       case SyncError.networkNotAllowed:
-        return 'Trust this network below, or connect to a trusted one';
+        return context.l10n.syncHintNetworkNotAllowed;
       case SyncError.noNetwork:
-        return 'Join a wifi or ethernet network';
+        return context.l10n.syncHintNoNetwork;
       default:
         if (sync.status.kind == SyncStatusKind.idle) {
           return sync.networkAllowed
@@ -342,7 +350,7 @@ class _SyncScreenState extends State<SyncScreen> {
   }
 
   String _lastLine(SyncService sync) {
-    if (sync.lastResults.isEmpty) return 'No sync yet';
+    if (sync.lastResults.isEmpty) return context.l10n.syncNoSyncYet;
     var best = 0;
     for (final result in sync.lastResults.values) {
       if (result.time > best) best = result.time;
@@ -353,7 +361,7 @@ class _SyncScreenState extends State<SyncScreen> {
   Future<void> _trustNetwork(BuildContext context, SyncService sync) async {
     final label = await promptText(
       context: context,
-      title: 'Trust this network',
+      title: context.l10n.synTrustThisNetwork,
       label: context.l10n.synNameForExampleHome,
       obscure: false,
     );
@@ -550,7 +558,7 @@ class _PairingScreenState extends State<PairingScreen> {
       if (mounted) {
         setState(() {
           _stage = 'error';
-          _error = SyncError.noNetwork.message;
+          _error = syncErrorMessage(context.l10n, SyncError.noNetwork);
         });
       }
     }
@@ -580,7 +588,10 @@ class _PairingScreenState extends State<PairingScreen> {
       }
     } catch (_) {
       if (mounted) {
-        setState(() => _error = SyncError.pairingFailed.message);
+        setState(
+          () =>
+              _error = syncErrorMessage(context.l10n, SyncError.pairingFailed),
+        );
       }
     }
   }
@@ -599,7 +610,9 @@ class _PairingScreenState extends State<PairingScreen> {
           unawaited(_secureOff());
           setState(() {
             _stage = 'error';
-            _error = event.error?.message ?? SyncError.pairingFailed.message;
+            _error = event.error != null
+                ? syncErrorMessage(context.l10n, event.error!)
+                : syncErrorMessage(context.l10n, SyncError.pairingFailed);
           });
       }
     });
@@ -617,7 +630,7 @@ class _PairingScreenState extends State<PairingScreen> {
       if (!mounted) return;
       final label = await promptText(
         context: context,
-        title: 'Trust this network for auto sync?',
+        title: context.l10n.synTrustNetworkAutoSync,
         label: context.l10n.synNameOrLeaveEmptyTo,
         obscure: false,
         minLength: 1,
@@ -753,7 +766,7 @@ class _PairingScreenState extends State<PairingScreen> {
               children: [
                 for (var i = 0; i < handle.words.length; i++)
                   Semantics(
-                    label: 'word ${i + 1}',
+                    label: context.l10n.wordNumber(i + 1),
                     child: Chip(label: Text(handle.words[i])),
                   ),
               ],
@@ -784,7 +797,9 @@ class _PairingScreenState extends State<PairingScreen> {
             ),
           ),
           if ((handle?.peerName ?? '').isNotEmpty)
-            Center(child: Text('with ${handle!.peerName}')),
+            Center(
+              child: Text(context.l10n.pairingWith(handle!.peerName ?? '')),
+            ),
           const SizedBox(height: 24),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,

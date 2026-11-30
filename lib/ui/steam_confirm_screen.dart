@@ -9,6 +9,7 @@ import 'package:sigilbox/ui/palette.dart';
 import 'package:sigilbox/ui/frame.dart';
 import 'package:sigilbox/ui/steam_flow_screen.dart';
 import 'package:sigilbox/l10n/l10n.dart';
+import 'package:sigilbox/l10n/ui_message.dart';
 
 class SteamConfirmScreen extends StatefulWidget {
   const SteamConfirmScreen({super.key, required this.accountId});
@@ -60,7 +61,7 @@ class _SteamConfirmScreenState extends State<SteamConfirmScreen> {
       final refreshed = await _refresh(current);
       if (!mounted) return;
       if (refreshed == null) {
-        setState(() => _error = error.message);
+        setState(() => _error = error.message.resolve(context.l10n));
       } else {
         try {
           final items = await _fetch(refreshed);
@@ -68,12 +69,12 @@ class _SteamConfirmScreenState extends State<SteamConfirmScreen> {
           setState(() => _items = items);
         } on SteamException catch (again) {
           if (!mounted) return;
-          setState(() => _error = again.message);
+          setState(() => _error = again.message.resolve(context.l10n));
         }
       }
     } catch (_) {
       if (!mounted) return;
-      setState(() => _error = 'Steam could not be reached');
+      setState(() => _error = context.l10n.steamUnreachable);
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -130,10 +131,10 @@ class _SteamConfirmScreenState extends State<SteamConfirmScreen> {
       });
     } on SteamException catch (error) {
       if (!mounted) return;
-      setState(() => _error = error.message);
+      setState(() => _error = error.message.resolve(context.l10n));
     } catch (_) {
       if (!mounted) return;
-      setState(() => _error = 'Steam could not be reached');
+      setState(() => _error = context.l10n.steamUnreachable);
     } finally {
       if (mounted) setState(() => _busyId = null);
     }

@@ -495,7 +495,7 @@ void main() {
     expect(reply['t'], 'code');
     expect(reply['code'], '123456');
     expect(reply['validFor'], 17);
-    expect(service.audit.first.result, 'code served');
+    expect(service.audit.first.result, 'codeServed');
     await client.close();
   });
 

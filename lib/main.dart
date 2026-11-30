@@ -3,7 +3,10 @@ import 'dart:ui';
 
 import 'package:cryptography_flutter/cryptography_flutter.dart';
 import 'package:flutter/foundation.dart';
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
 import 'package:material_ui/material_ui.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:sigilbox/app_info.dart';
@@ -22,6 +25,7 @@ void main() {
   runZonedGuarded(
     () {
       WidgetsFlutterBinding.ensureInitialized();
+      unawaited(initializeDateFormatting());
       FlutterError.onError = (details) {
         ErrorSink.record(details.exception, code: 'flutter');
         FlutterError.presentError(details);
@@ -157,6 +161,7 @@ class _SigilboxAppState extends State<SigilboxApp> with WidgetsBindingObserver {
             localizationsDelegates: [
               AppLocalizations.delegate,
               GlobalMaterialLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
             ],
             builder: (context, child) {
               _controller.l10nProvider = () => AppLocalizations.of(context);
@@ -173,7 +178,16 @@ class _SigilboxAppState extends State<SigilboxApp> with WidgetsBindingObserver {
                     MotionOverride.system => query.disableAnimations,
                   },
                 ),
-                child: child ?? const SizedBox.shrink(),
+                child: Directionality(
+                  textDirection:
+                      (localeFromTag(appearance.language) ??
+                                  View.of(context).platformDispatcher.locale)
+                              .languageCode ==
+                          'ar'
+                      ? TextDirection.rtl
+                      : TextDirection.ltr,
+                  child: child ?? const SizedBox.shrink(),
+                ),
               );
             },
             home: Builder(

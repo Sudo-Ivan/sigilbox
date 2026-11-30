@@ -45,3 +45,41 @@ Locale? localeFromTag(String? tag) {
   if (tag == null) return null;
   return Locale(tag);
 }
+
+/// Maps a sync error enum to its localized message.
+String syncErrorMessage(AppLocalizations l10n, Object error) {
+  final name = error.toString().split('.').last;
+  switch (name) {
+    case 'notEnabled':
+      return l10n.syncErrNotEnabled;
+    case 'locked':
+      return l10n.syncErrLocked;
+    case 'noNetwork':
+      return l10n.syncErrNoNetwork;
+    case 'networkNotAllowed':
+      return l10n.syncErrNetworkNotAllowed;
+    case 'peerNotFound':
+      return l10n.syncErrPeerNotFound;
+    case 'peerUnreachable':
+      return l10n.syncErrPeerUnreachable;
+    case 'authFailed':
+      return l10n.syncErrAuthFailed;
+    case 'versionMismatch':
+      return l10n.syncErrVersionMismatch;
+    case 'timeout':
+      return l10n.syncErrTimeout;
+    case 'tooLarge':
+      return l10n.syncErrTooLarge;
+    case 'mergeNeedsConfirm':
+      return l10n.syncErrMergeNeedsConfirm;
+    case 'pairingExpired':
+      return l10n.syncErrPairingExpired;
+    case 'pairingFailed':
+      return l10n.syncErrPairingFailed;
+    case 'cancelled':
+      return l10n.syncErrCancelled;
+    case 'internal':
+      return l10n.syncErrInternal;
+  }
+  return l10n.syncErrInternal;
+}

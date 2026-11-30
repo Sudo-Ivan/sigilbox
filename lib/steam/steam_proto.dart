@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:sigilbox/steam/steam_types.dart';
+import 'package:sigilbox/l10n/ui_message.dart';
 
 Uint8List protoBegin({
   required String deviceName,
@@ -91,7 +92,9 @@ SteamBegin parseBegin(Uint8List body) {
   }
   if (clientId == BigInt.zero || requestId.isEmpty || steamId == BigInt.zero) {
     throw SteamException(
-      message.isEmpty ? 'Steam rejected the sign-in' : message,
+      message.isEmpty
+          ? const UiMessage('steamSigninRejectedGeneric')
+          : UiMessage('steamServerMessage', {'detail': message}),
     );
   }
   return SteamBegin(
@@ -198,7 +201,7 @@ SteamAdded parseAddedAuthenticator(Uint8List body) {
       shared.isEmpty ||
       identity == null ||
       identity.isEmpty) {
-    throw const SteamException('Steam authenticator response was rejected');
+    throw const SteamException(UiMessage('steamAuthResponseRejected'));
   }
   return SteamAdded(
     sharedSecret: shared,
@@ -426,7 +429,8 @@ List<_Field> _read(Uint8List data) {
     offset = key.$2;
     final number = (key.$1 >> 3).toInt();
     final wire = (key.$1 & BigInt.from(7)).toInt();
-    if (number <= 0) throw const SteamException('Steam response was rejected');
+    if (number <= 0)
+      throw const SteamException(UiMessage('steamResponseRejected'));
     switch (wire) {
       case 0:
         final value = _uvarint(data, offset);
@@ -434,7 +438,7 @@ List<_Field> _read(Uint8List data) {
         out.add(_Field(number, wire, value.$1, Uint8List(0)));
       case 1:
         if (offset + 8 > data.length) {
-          throw const SteamException('Steam response was rejected');
+          throw const SteamException(UiMessage('steamResponseRejected'));
         }
         final low = view.getUint32(offset, Endian.little);
         final high = view.getUint32(offset + 4, Endian.little);
@@ -446,20 +450,20 @@ List<_Field> _read(Uint8List data) {
         offset = encoded.$2;
         final length = encoded.$1.toInt();
         if (length > data.length - offset || length > (1 << 20)) {
-          throw const SteamException('Steam response was rejected');
+          throw const SteamException(UiMessage('steamResponseRejected'));
         }
         final raw = Uint8List.fromList(data.sublist(offset, offset + length));
         offset += length;
         out.add(_Field(number, wire, BigInt.zero, raw));
       case 5:
         if (offset + 4 > data.length) {
-          throw const SteamException('Steam response was rejected');
+          throw const SteamException(UiMessage('steamResponseRejected'));
         }
         final value = view.getUint32(offset, Endian.little);
         offset += 4;
         out.add(_Field(number, wire, BigInt.from(value), Uint8List(0)));
       default:
-        throw const SteamException('Steam response was rejected');
+        throw const SteamException(UiMessage('steamResponseRejected'));
     }
   }
   return out;
@@ -476,7 +480,7 @@ List<_Field> _read(Uint8List data) {
     if (byte & 0x80 == 0) return (value, cursor);
     shift += 7;
   }
-  throw const SteamException('Steam response was rejected');
+  throw const SteamException(UiMessage('steamResponseRejected'));
 }
 
 double _float32(int bits) {

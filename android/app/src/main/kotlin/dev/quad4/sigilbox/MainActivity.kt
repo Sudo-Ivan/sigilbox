@@ -261,7 +261,7 @@ class MainActivity : FlutterFragmentActivity() {
             manager.createNotificationChannel(
                 NotificationChannel(
                     "confirmations",
-                    "Steam confirmations",
+                    getString(R.string.channel_confirmations),
                     NotificationManager.IMPORTANCE_DEFAULT,
                 ),
             )

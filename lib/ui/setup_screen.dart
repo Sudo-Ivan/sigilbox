@@ -197,7 +197,7 @@ class _SetupScreenState extends State<SetupScreen> {
       children: [
         if (_step > 0)
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: TextButton(
               onPressed: () => _go(_step - 1),
               child: Text(context.l10n.back),
@@ -239,7 +239,7 @@ class _SetupScreenState extends State<SetupScreen> {
       children: [
         if (!widget.restore)
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: TextButton(
               onPressed: controller.busy ? null : () => _go(_introCount - 1),
               child: Text(context.l10n.back),

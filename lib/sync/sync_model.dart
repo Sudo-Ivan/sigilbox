@@ -1,22 +1,19 @@
 enum SyncError {
-  notEnabled('Sync is turned off'),
-  locked('Unlock the vault to sync'),
-  noNetwork('No network is available'),
-  networkNotAllowed('This network is not trusted for sync'),
-  peerNotFound('The other device was not found'),
-  peerUnreachable('The other device could not be reached'),
-  authFailed('The other device could not be verified'),
-  versionMismatch('The other device runs an incompatible version'),
-  timeout('The sync timed out'),
-  tooLarge('The sync data was too large'),
-  mergeNeedsConfirm('The sync wants to delete many accounts'),
-  pairingExpired('The pairing code expired'),
-  pairingFailed('The pairing code did not match'),
-  cancelled('The sync was cancelled'),
-  internal('The sync failed');
-
-  const SyncError(this.message);
-  final String message;
+  notEnabled,
+  locked,
+  noNetwork,
+  networkNotAllowed,
+  peerNotFound,
+  peerUnreachable,
+  authFailed,
+  versionMismatch,
+  timeout,
+  tooLarge,
+  mergeNeedsConfirm,
+  pairingExpired,
+  pairingFailed,
+  cancelled,
+  internal,
 }
 
 class SyncPeer {

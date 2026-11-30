@@ -5,18 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// Scans lib/ui and lib/state for plain English string literals in
 /// user-facing positions. New violations fail the test. Files that are
 /// not extracted yet are listed here and G2 must empty this list.
-const notYetExtracted = {
-  'lib/ui/sync_screen.dart',
-  'lib/ui/bridge_screen.dart',
-  'lib/ui/bridge_prompts.dart',
-  'lib/ui/bridge_prompt.dart',
-  'lib/ui/steam_flow_screen.dart',
-  'lib/ui/steam_confirm_screen.dart',
-  'lib/ui/steam_qr_screen.dart',
-  'lib/ui/disguise.dart',
-  // group 4 (non-UI strings) is not done yet
-  'lib/state/vault_controller.dart',
-};
+const notYetExtracted = <String>{};
 
 /// Brand names, technical tokens, and strings never shown to users.
 const allowlist = {

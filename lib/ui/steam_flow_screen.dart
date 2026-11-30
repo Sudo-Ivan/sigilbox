@@ -10,6 +10,7 @@ import 'package:sigilbox/steam/steam_types.dart';
 import 'package:sigilbox/ui/palette.dart';
 import 'package:sigilbox/ui/frame.dart';
 import 'package:sigilbox/l10n/l10n.dart';
+import 'package:sigilbox/l10n/ui_message.dart';
 
 class SteamFlowScreen extends StatefulWidget {
   const SteamFlowScreen({super.key, this.accountId, this.finish = false});
@@ -92,7 +93,7 @@ class _SteamFlowScreenState extends State<SteamFlowScreen> {
     await _session.wait(_api);
     final tokens = _session.tokens;
     if (tokens == null) {
-      throw const SteamException('Steam did not finish the sign-in');
+      throw const SteamException(UiMessage('steamSigninUnfinished'));
     }
     if (!_enroll) {
       await _storeSession(tokens);
@@ -101,7 +102,7 @@ class _SteamFlowScreenState extends State<SteamFlowScreen> {
     }
     final begun = _session.beginResult;
     if (begun == null) {
-      throw const SteamException('Steam did not finish the sign-in');
+      throw const SteamException(UiMessage('steamSigninUnfinished'));
     }
     final material = await _api.addAuthenticator(
       accessToken: tokens.access,
@@ -172,9 +173,7 @@ class _SteamFlowScreenState extends State<SteamFlowScreen> {
     final controller = context.read<VaultController>();
     final account = controller.accountById(widget.accountId!);
     if (account == null) {
-      throw const SteamException(
-        'That Steam account is no longer in the vault',
-      );
+      throw const SteamException(UiMessage('steamAccountGone'));
     }
     final begun = _session.beginResult;
     await controller.saveAccount(
@@ -238,8 +237,8 @@ class _SteamFlowScreenState extends State<SteamFlowScreen> {
       if (!mounted || ticket != _ticket) return;
       setState(() {
         _error = error is SteamException
-            ? error.message
-            : 'Steam could not be reached';
+            ? error.message.resolve(context.l10n)
+            : context.l10n.steamUnreachable;
       });
     } finally {
       if (mounted && ticket == _ticket) setState(() => _busy = false);
@@ -295,7 +294,9 @@ class _SteamFlowScreenState extends State<SteamFlowScreen> {
           autocorrect: false,
           enableSuggestions: false,
           textInputAction: TextInputAction.next,
-          decoration: const InputDecoration(labelText: 'Account name'),
+          decoration: InputDecoration(
+            labelText: context.l10n.stfAccountNameLabel,
+          ),
         ),
         const SizedBox(height: 12),
         TextField(
@@ -413,7 +414,7 @@ class _SteamFlowScreenState extends State<SteamFlowScreen> {
           ),
           if (code.isNotEmpty)
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: TextButton(
                 onPressed: () async {
                   await context.read<VaultController>().copyText(code);

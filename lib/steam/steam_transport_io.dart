@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:sigilbox/steam/steam_types.dart';
+import 'package:sigilbox/l10n/ui_message.dart';
 
 Future<SteamResponse> steamSend({
   required String method,
@@ -17,10 +18,10 @@ Future<SteamResponse> steamSend({
   Duration timeout = const Duration(seconds: 20),
 }) async {
   if (uri.scheme != allowedScheme) {
-    throw const SteamException('Steam address was rejected');
+    throw const SteamException(UiMessage('steamAddressRejected'));
   }
   if (!allowedHosts.contains(uri.host)) {
-    throw const SteamException('Steam address was rejected');
+    throw const SteamException(UiMessage('steamAddressRejected'));
   }
   final client = HttpClient();
   try {
@@ -52,12 +53,12 @@ Future<SteamResponse> steamSend({
       }
       await closed.drain<void>();
       if (follows >= 2) {
-        throw const SteamException('Steam redirected away from the request');
+        throw const SteamException(UiMessage('steamRedirectRejected'));
       }
       follows += 1;
       final next = target.resolve(location);
       if (next.scheme != allowedScheme || next.host != uri.host) {
-        throw const SteamException('Steam redirected away from the request');
+        throw const SteamException(UiMessage('steamRedirectRejected'));
       }
       if (status != 307 && status != 308) {
         verb = 'GET';
@@ -68,7 +69,7 @@ Future<SteamResponse> steamSend({
     final builder = BytesBuilder(copy: false);
     await for (final chunk in response.timeout(timeout)) {
       if (builder.length + chunk.length > (1 << 20)) {
-        throw const SteamException('Steam response was too large');
+        throw const SteamException(UiMessage('steamResponseTooLarge'));
       }
       builder.add(chunk);
     }
@@ -80,7 +81,7 @@ Future<SteamResponse> steamSend({
   } on SteamException {
     rethrow;
   } catch (_) {
-    throw const SteamException('Steam could not be reached');
+    throw const SteamException(UiMessage('steamUnreachableGeneric'));
   } finally {
     client.close(force: true);
   }

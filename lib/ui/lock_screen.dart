@@ -8,6 +8,7 @@ import 'package:sigilbox/theme.dart';
 import 'package:sigilbox/ui/frame.dart';
 import 'package:sigilbox/ui/pin_pad.dart';
 import 'package:sigilbox/ui/root_screen.dart';
+import 'package:sigilbox/ui/widgets/sigil_art.dart';
 
 class LockScreen extends StatefulWidget {
   const LockScreen({super.key});
@@ -19,6 +20,7 @@ class LockScreen extends StatefulWidget {
 class _LockScreenState extends State<LockScreen> {
   final _password = TextEditingController();
   String _pin = '';
+  int _shakeTick = 0;
   String? _error;
   String? _status;
   Timer? _ticker;
@@ -78,6 +80,7 @@ class _LockScreenState extends State<LockScreen> {
       _pin = '';
       _password.clear();
       _status = null;
+      _shakeTick++;
       _error = switch (result) {
         UnlockResult.throttled =>
           'Try again in ${controller.lockoutSeconds} seconds',
@@ -105,97 +108,111 @@ class _LockScreenState extends State<LockScreen> {
     return Scaffold(
       body: SafeArea(
         child: PageFrame(
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(24, 48, 24, 24),
+          child: Stack(
             children: [
-              const Center(child: BrandMark()),
-              const SizedBox(height: 8),
-              const Text(
-                'Sigilbox',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
+              const Positioned(
+                top: -60,
+                left: 0,
+                right: 0,
+                child: Center(child: HeroGlow(size: 340)),
               ),
-              const SizedBox(height: 8),
-              Text(
-                _status ?? prompt,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: _status == null ? AppColors.mist : AppColors.copper,
-                ),
+              ListView(
+                padding: const EdgeInsets.fromLTRB(24, 48, 24, 24),
+                children: [
+                  const Center(child: BrandMark()),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Sigilbox',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    _status ?? prompt,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: _status == null
+                          ? AppColors.mist
+                          : AppColors.copper,
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  if (biometricOnly)
+                    const SizedBox.shrink()
+                  else if (pinMode) ...[
+                    PinDots(length: _pin.length, shakeTick: _shakeTick),
+                    const SizedBox(height: 16),
+                    PinPad(
+                      enabled: !controller.busy && !lockedOut,
+                      onDigit: (digit) {
+                        if (_pin.length >= 12) return;
+                        setState(() => _pin += digit);
+                      },
+                      onBackspace: () {
+                        if (_pin.isEmpty) return;
+                        setState(
+                          () => _pin = _pin.substring(0, _pin.length - 1),
+                        );
+                      },
+                      onSubmit: _submit,
+                    ),
+                  ] else ...[
+                    TextField(
+                      controller: _password,
+                      obscureText: true,
+                      enableSuggestions: false,
+                      autocorrect: false,
+                      autofocus: true,
+                      decoration: const InputDecoration(labelText: 'Password'),
+                      onSubmitted: (_) => _submit(),
+                    ),
+                    const SizedBox(height: 16),
+                    FilledButton(
+                      onPressed: controller.busy || lockedOut ? null : _submit,
+                      child: controller.busy
+                          ? const SizedBox(
+                              width: 22,
+                              height: 22,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Text('Unlock'),
+                    ),
+                  ],
+                  if (_error != null) ...[
+                    const SizedBox(height: 12),
+                    Text(
+                      _error!,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: AppColors.danger),
+                    ),
+                  ],
+                  if (controller.hasHardware) ...[
+                    const SizedBox(height: 18),
+                    const Icon(Icons.key_outlined, color: AppColors.copper),
+                    const SizedBox(height: 6),
+                    const Text(
+                      'Hardware key required',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      PlatformGuard.supportsHardwareKey
+                          ? 'USB on Linux and Android. NFC on Android and iOS.'
+                          : 'Plug the key into a Linux or Android device, or hold it to an Android or iOS phone.',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: AppColors.mist),
+                    ),
+                  ],
+                  if (controller.settings.biometric &&
+                      controller.biometricAvailable &&
+                      !controller.hasHardware)
+                    TextButton(
+                      onPressed: controller.busy ? null : _tryBiometric,
+                      child: const Text('Use biometrics'),
+                    ),
+                ],
               ),
-              const SizedBox(height: 24),
-              if (biometricOnly)
-                const SizedBox.shrink()
-              else if (pinMode) ...[
-                PinDots(length: _pin.length),
-                const SizedBox(height: 16),
-                PinPad(
-                  enabled: !controller.busy && !lockedOut,
-                  onDigit: (digit) {
-                    if (_pin.length >= 12) return;
-                    setState(() => _pin += digit);
-                  },
-                  onBackspace: () {
-                    if (_pin.isEmpty) return;
-                    setState(() => _pin = _pin.substring(0, _pin.length - 1));
-                  },
-                  onSubmit: _submit,
-                ),
-              ] else ...[
-                TextField(
-                  controller: _password,
-                  obscureText: true,
-                  enableSuggestions: false,
-                  autocorrect: false,
-                  autofocus: true,
-                  decoration: const InputDecoration(labelText: 'Password'),
-                  onSubmitted: (_) => _submit(),
-                ),
-                const SizedBox(height: 16),
-                FilledButton(
-                  onPressed: controller.busy || lockedOut ? null : _submit,
-                  child: controller.busy
-                      ? const SizedBox(
-                          width: 22,
-                          height: 22,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Text('Unlock'),
-                ),
-              ],
-              if (_error != null) ...[
-                const SizedBox(height: 12),
-                Text(
-                  _error!,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: AppColors.danger),
-                ),
-              ],
-              if (controller.hasHardware) ...[
-                const SizedBox(height: 18),
-                const Icon(Icons.key_outlined, color: AppColors.copper),
-                const SizedBox(height: 6),
-                const Text(
-                  'Hardware key required',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontWeight: FontWeight.w600),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  PlatformGuard.supportsHardwareKey
-                      ? 'USB on Linux and Android. NFC on Android and iOS.'
-                      : 'Plug the key into a Linux or Android device, or hold it to an Android or iOS phone.',
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: AppColors.mist),
-                ),
-              ],
-              if (controller.settings.biometric &&
-                  controller.biometricAvailable &&
-                  !controller.hasHardware)
-                TextButton(
-                  onPressed: controller.busy ? null : _tryBiometric,
-                  child: const Text('Use biometrics'),
-                ),
             ],
           ),
         ),

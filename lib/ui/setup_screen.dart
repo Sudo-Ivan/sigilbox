@@ -7,6 +7,7 @@ import 'package:sigilbox/ui/dialogs.dart';
 import 'package:sigilbox/ui/frame.dart';
 import 'package:sigilbox/ui/pin_pad.dart';
 import 'package:sigilbox/ui/root_screen.dart';
+import 'package:sigilbox/ui/widgets/sigil_art.dart';
 
 class _IntroPage {
   const _IntroPage({
@@ -145,7 +146,19 @@ class _SetupScreenState extends State<SetupScreen> {
             padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
             child: Column(
               children: [
-                Expanded(child: _locking ? _lock(controller) : _story()),
+                Expanded(
+                  child: Stack(
+                    children: [
+                      const Positioned(
+                        top: -40,
+                        left: 0,
+                        right: 0,
+                        child: Center(child: HeroGlow(size: 360)),
+                      ),
+                      _locking ? _lock(controller) : _story(),
+                    ],
+                  ),
+                ),
                 if (!widget.restore) ...[
                   const SizedBox(height: 12),
                   _Dots(
@@ -190,9 +203,20 @@ class _SetupScreenState extends State<SetupScreen> {
         else
           const SizedBox(height: 48),
         const SizedBox(height: 12),
-        const Center(child: BrandMark()),
-        const SizedBox(height: 28),
-        Icon(page.icon, size: 36, color: AppColors.copper),
+        const SizedBox(height: 20),
+        Center(
+          child: SizedBox(
+            width: 96,
+            height: 96,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                const SigilArt(size: 96, glow: false),
+                Icon(page.icon, size: 34, color: AppColors.copper),
+              ],
+            ),
+          ),
+        ),
         const SizedBox(height: 16),
         Text(
           page.title,
@@ -231,7 +255,7 @@ class _SetupScreenState extends State<SetupScreen> {
         Text(
           widget.restore
               ? 'Import a backup or a seed file, then choose a new lock. This device no longer has a readable vault.'
-              : 'A PIN is 4 to 12 digits. A password is at least 8 characters. You can skip this on a phone or desktop. A browser vault always needs a passphrase.',
+              : 'A PIN is 6 to 12 digits. A password is at least 8 characters. You can skip this on a phone or desktop. A browser vault always needs a passphrase.',
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 24),

@@ -9,16 +9,22 @@ Future<SteamResponse> steamSend({
   Map<String, String>? headers,
   Uint8List? body,
   String userAgent = 'Sigilbox',
+  String allowedScheme = 'https',
+  Set<String> allowedHosts = const {
+    'api.steampowered.com',
+    'steamcommunity.com',
+  },
+  Duration timeout = const Duration(seconds: 20),
 }) async {
-  if (uri.scheme != 'https') {
+  if (uri.scheme != allowedScheme) {
     throw const SteamException('Steam address was rejected');
   }
-  if (uri.host != 'api.steampowered.com' && uri.host != 'steamcommunity.com') {
+  if (!allowedHosts.contains(uri.host)) {
     throw const SteamException('Steam address was rejected');
   }
   final client = HttpClient();
   try {
-    client.connectionTimeout = const Duration(seconds: 20);
+    client.connectionTimeout = timeout;
     client.userAgent = userAgent;
     var target = uri;
     var verb = method;
@@ -26,13 +32,11 @@ Future<SteamResponse> steamSend({
     HttpClientResponse? response;
     var follows = 0;
     while (response == null) {
-      final request = await client
-          .openUrl(verb, target)
-          .timeout(const Duration(seconds: 20));
+      final request = await client.openUrl(verb, target).timeout(timeout);
       request.followRedirects = false;
       headers?.forEach(request.headers.set);
       if (payload != null) request.add(payload);
-      final closed = await request.close().timeout(const Duration(seconds: 20));
+      final closed = await request.close().timeout(timeout);
       final status = closed.statusCode;
       final location = closed.headers.value('location');
       final redirect =
@@ -52,7 +56,7 @@ Future<SteamResponse> steamSend({
       }
       follows += 1;
       final next = target.resolve(location);
-      if (next.scheme != 'https' || next.host != uri.host) {
+      if (next.scheme != allowedScheme || next.host != uri.host) {
         throw const SteamException('Steam redirected away from the request');
       }
       if (status != 307 && status != 308) {
@@ -62,7 +66,7 @@ Future<SteamResponse> steamSend({
       target = next;
     }
     final builder = BytesBuilder(copy: false);
-    await for (final chunk in response.timeout(const Duration(seconds: 20))) {
+    await for (final chunk in response.timeout(timeout)) {
       if (builder.length + chunk.length > (1 << 20)) {
         throw const SteamException('Steam response was too large');
       }

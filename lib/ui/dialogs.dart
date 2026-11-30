@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:sigilbox/import/importers.dart';
 import 'package:sigilbox/state/vault_controller.dart';
+import 'package:sigilbox/theme.dart';
+import 'package:sigilbox/ui/widgets/app_dialog.dart';
 
 Future<String?> promptText({
   required BuildContext context,
@@ -15,9 +17,9 @@ Future<String?> promptText({
   int minLength = 1,
   String? note,
 }) {
-  return showDialog<String>(
+  return showAppDialog<String>(
     context: context,
-    builder: (context) => _PromptDialog(
+    child: _PromptDialog(
       title: title,
       label: label,
       obscure: obscure,
@@ -65,27 +67,8 @@ class _PromptDialogState extends State<_PromptDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
-      title: Text(widget.title),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          TextField(
-            controller: _controller,
-            autofocus: true,
-            obscureText: widget.obscure,
-            enableSuggestions: false,
-            autocorrect: false,
-            decoration: InputDecoration(labelText: widget.label),
-            onSubmitted: (_) => _submit(),
-          ),
-          if (widget.note != null) ...[
-            const SizedBox(height: 12),
-            Text(widget.note!, style: const TextStyle(fontSize: 12)),
-          ],
-        ],
-      ),
+    return AppDialogFrame(
+      title: widget.title,
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
@@ -93,6 +76,31 @@ class _PromptDialogState extends State<_PromptDialog> {
         ),
         TextButton(onPressed: _submit, child: Text(widget.confirmLabel)),
       ],
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TextField(
+              controller: _controller,
+              autofocus: true,
+              obscureText: widget.obscure,
+              enableSuggestions: false,
+              autocorrect: false,
+              decoration: InputDecoration(labelText: widget.label),
+              onSubmitted: (_) => _submit(),
+            ),
+            if (widget.note != null) ...[
+              const SizedBox(height: 12),
+              Text(
+                widget.note!,
+                style: const TextStyle(fontSize: 12, color: AppColors.mist),
+              ),
+            ],
+          ],
+        ),
+      ),
     );
   }
 }
@@ -102,7 +110,13 @@ Future<ImportBatch?> pickImport(
   VaultController controller,
 ) async {
   final bytes = await controller.pickFile();
-  if (bytes == null || !context.mounted) return null;
+  if (bytes == null) {
+    final error = controller.fileError;
+    controller.fileError = null;
+    if (error != null && context.mounted) _toast(context, error);
+    return null;
+  }
+  if (!context.mounted) return null;
   return _parse(context, controller, bytes);
 }
 
@@ -146,6 +160,9 @@ Future<ImportBatch?> _parse(
   } on FormatException {
     if (context.mounted) _toast(context, 'That file could not be read');
     return null;
+  } catch (_) {
+    if (context.mounted) _toast(context, 'That file could not be read');
+    return null;
   }
 }
 
@@ -154,13 +171,10 @@ Future<void> commitImport(
   VaultController controller,
   ImportBatch batch,
 ) async {
-  final replace = await showDialog<bool>(
+  final replace = await showAppDialog<bool>(
     context: context,
-    builder: (context) => AlertDialog(
-      title: Text('${batch.accounts.length} accounts'),
-      content: const Text(
-        'Add them to the vault, or replace every account already stored.',
-      ),
+    child: AppDialogFrame(
+      title: '${batch.accounts.length} accounts',
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
@@ -175,13 +189,26 @@ Future<void> commitImport(
           child: const Text('Replace'),
         ),
       ],
+      child: const Padding(
+        padding: EdgeInsets.fromLTRB(20, 4, 20, 12),
+        child: Text(
+          'Add them to the vault, or replace every account already stored.',
+          style: TextStyle(color: AppColors.mist),
+        ),
+      ),
     ),
   );
   if (replace == null || !context.mounted) return;
   await controller.commitImport(batch.accounts, replace: replace);
   if (!context.mounted) return;
-  final extra = batch.notes.isEmpty ? '' : ' ${batch.notes.first}';
-  _toast(context, 'Import finished.$extra');
+  if (batch.notes.isEmpty) {
+    _toast(context, 'Import finished.');
+  } else {
+    _toast(
+      context,
+      'Import finished. ${batch.notes.length} entries were skipped.',
+    );
+  }
 }
 
 void _toast(BuildContext context, String message) {

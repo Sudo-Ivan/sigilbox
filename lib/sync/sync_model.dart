@@ -196,7 +196,6 @@ class SyncConfig {
 }
 
 int _int(Object? value) {
-  if (value is int) return value < 0 ? 0 : value;
   if (value is num && value.isFinite) {
     return value.toInt() < 0 ? 0 : value.toInt();
   }

@@ -34,7 +34,8 @@ It handles the usual code types (TOTP and HOTP) and Steam Guard, including appro
 
 ## Screenshots
 
-<p align="center"><img src="assets/screenshots/accounts.webp" width="280" alt="Account list with service logos and live one-time codes"> <img src="assets/screenshots/icons.webp" width="280" alt="Icon picker showing the built-in pack of service logos"></p>
+<p align="center"><img src="assets/screenshots/accounts.webp" width="260" alt="Account list on a phone with service logos, countdown rings, and live codes"> <img src="assets/screenshots/add.webp" width="260" alt="Add account page with scan, paste, manual, import, and Steam options"></p>
+<p align="center"><img src="assets/screenshots/desktop.webp" width="640" alt="Desktop layout with the sidebar and the account grid"></p>
 
 ## Install
 
@@ -71,6 +72,7 @@ Write down your PIN or password and make an encrypted backup. If you forget the 
 - A duress PIN that opens a fake calculator or calendar, and can wipe the vault
 - On Android, the launcher icon and name can change to a calculator or calendar
 - On Linux and Windows, a tray icon. Closing the window hides the app. Use the tray menu to show it, lock it, or quit
+- On desktop, a sidebar and card grid with keyboard shortcuts for search, add, and lock
 - Optional sync between your own devices over your home network
 
 ## Sync
@@ -100,7 +102,7 @@ A browser vault always needs a passphrase. Browsers do not offer a hardware keys
 
 When a hardware key is enrolled, the PIN or password is not enough on its own. Unlock also needs a fresh HMAC-SHA1 from slot 2, over USB or NFC. That response is mixed into the wrap key and is not stored. Biometric unlock is turned off while a hardware key is enrolled, because a stored data key would skip the key. The duress PIN still uses only the passphrase, so it works without the key. macOS, Windows, and the browser do not read the key.
 
-Android turns on `FLAG_SECURE` by default, refuses auto backup, and ships the release build through R8. The release manifest requests the camera, biometric, vibration, NFC, internet, notification, and network state permissions. Internet is used for Steam enrollment, confirmations, QR sign-in, confirmation alerts, and sync. The camera permission is used only while a QR scan is open. Alerts and sync run only while the vault is unlocked.
+Android turns on `FLAG_SECURE` by default, refuses auto backup, drops taps while another window sits on top, hides overlay windows, keeps itself out of autofill and the recents screenshot, and ships the release build through R8 with obfuscation and stripped log calls. The release manifest requests the camera, biometric, vibration, NFC, internet, notification, and network state permissions. Internet is used for Steam enrollment, confirmations, QR sign-in, confirmation alerts, and sync. The camera permission is used only while a QR scan is open. Alerts and sync run only while the vault is unlocked.
 
 A duress PIN does not unlock the vault. If wipe is on, that PIN deletes the local vault and leaves the disguise in place. Restore from an encrypted backup afterward. The disguise is for a casual look at the home screen. Android settings can still show the Sigilbox package name.
 
@@ -109,6 +111,10 @@ Steam enrollment asks for the account password, then an email code, a current au
 Steam maFiles import the shared secret, identity secret, account name, Steam ID, device id, and revocation code. Session cookies are dropped.
 
 There is no forgotten-passphrase recovery. This project has not had an independent security review.
+
+### Linux hardening
+
+On Linux the process locks itself down before the interface starts. It sets no_new_privs, marks itself non-dumpable so other processes with the same user cannot read its memory, and turns off core dumps. When the kernel supports Landlock, the process then loses filesystem access outside a small allow list. It can still reach its own bundle, system libraries, device nodes, its data directory, the runtime sockets the desktop needs, and the user directories picked for import and export. Everything else in the home directory, including SSH keys, browser profiles, and other applications' data, is unreadable even if a vulnerability compromises the app. Network access is not restricted because Landlock cannot express what sync needs. Set SIGILBOX_NO_SANDBOX=1 in the environment to turn off only the Landlock part. Inside Flatpak the step is skipped because Flatpak already confines the app, and the Flatpak uses the file chooser portal for import and export instead of direct filesystem access. The Flatpak asks for network access for Steam and sync, secret service and notification access, and device access so the YubiKey hidraw nodes can be opened.
 
 ### Sync protocol
 
@@ -137,8 +143,8 @@ Each GitHub release lists file SHA-256 sums and the Android signing certificate 
 The container serves the web app and does not store vaults. Codes stay in the browser that opens the page.
 
 ```bash
-podman build -t sigilbox:0.2.1 .
-podman run --rm --read-only --cap-drop=ALL --security-opt=no-new-privileges --user 65532:65532 --tmpfs /tmp:rw,nosuid,nodev,noexec,size=32m -p 127.0.0.1:8080:8080 sigilbox:0.2.1
+podman build -t sigilbox:0.3.0 .
+podman run --rm --read-only --cap-drop=ALL --security-opt=no-new-privileges --user 65532:65532 --tmpfs /tmp:rw,nosuid,nodev,noexec,size=32m -p 127.0.0.1:8080:8080 sigilbox:0.3.0
 ```
 
 `podman compose up --build` uses the same limits. The process listens on port 8080 as user 65532, with every capability dropped and a read only root filesystem. Put TLS in front of it before you publish it past localhost.

@@ -637,7 +637,6 @@ Uint8List _b64(Object? value) {
 }
 
 int _asInt(Object? value, int fallback) {
-  if (value is int) return value;
   if (value is num && value.isFinite) return value.toInt();
   return fallback;
 }

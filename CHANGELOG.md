@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.3.0
+
+- The app has a new look. Phones get a single column with a floating add button and a full screen add page. Desktops get a sidebar, a card grid, and an add menu anchored to its button
+- Every bottom sheet is gone. Pickers and menus are dialogs or popup menus now
+- Each card shows a countdown ring around the service logo. The arc shrinks as the code ages and turns red near the end of the period
+- Copying a code confirms inline on the card instead of a snackbar
+- Keyboard shortcuts on desktop: Ctrl+N adds an account, Ctrl+F searches, Escape closes menus. Buttons show their shortcut in the tooltip
+- Settings, the lock screen, the setup flow, the sync screen, and the scan screen share the same restyled cards and spacing. The PIN pad uses round ring keys and shakes on a wrong PIN
+- Desktop windows open at 1100 by 720 and can shrink to 800 by 560
+- If saving the vault fails, a banner stays at the top of the list with a retry action. Changes are kept in memory and the write is retried on the next edit and after the next unlock
+- A vault that cannot be read at boot lands on a recovery screen with import backup and an explicit start fresh option, instead of a dead end
+- Unexpected errors in release builds show a calm error card rather than the red framework box. Hardware key reads time out after 45 seconds and biometric prompts after 60, so a stuck device cannot freeze the app
+- Import failures spell out what happened: wrong backup password, file too large, unsupported format, or how many entries were skipped
+- Steam answers that are not valid JSON no longer surface a raw parser error, and numbers in vault or import data that are infinite or not a number fall back to safe defaults on every platform. Both were real bugs the web build would have hit
+- Android hardening: taps are dropped when another window obscures the app, overlay windows are hidden on Android 12 and newer, autofill is disabled, recent tasks no longer keep a screenshot, and release builds strip log calls and ship obfuscated with separate debug symbols
+- Linux hardening: the process runs inside a Landlock sandbox. It cannot read your home directory, SSH keys, or other applications' data. The process is also non-dumpable and refuses new privileges. Settings shows the sandbox status, and SIGILBOX_NO_SANDBOX=1 turns Landlock off if it ever gets in the way
+- The Flatpak now has network access for Steam and sync, plus device access for hardware keys
+- The favorites filter in the sidebar actually shows favorites. It never matched anything before
+- Many new tests, including the first ones that run in a browser so web-only bugs get caught
+
 ## 0.2.1
 
 - The browser build shows live codes again. A 64 bit counter operation that web builds cannot run made every code fall back to dashes

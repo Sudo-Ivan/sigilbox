@@ -134,10 +134,90 @@ class AppTheme {
       ),
       dialogTheme: DialogThemeData(
         backgroundColor: AppColors.raised,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        color: AppColors.raised,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+          side: const BorderSide(color: AppColors.line),
+        ),
+        labelTextStyle: WidgetStateProperty.all(
+          const TextStyle(
+            fontFamily: 'Inter',
+            color: AppColors.paper,
+            fontSize: 14,
+          ),
+        ),
+      ),
+      chipTheme: base.chipTheme.copyWith(
+        backgroundColor: AppColors.raised,
+        selectedColor: AppColors.copper.withValues(alpha: 0.16),
+        side: const BorderSide(color: AppColors.line),
+        labelStyle: const TextStyle(
+          fontFamily: 'Inter',
+          color: AppColors.paper,
+        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      ),
+      tooltipTheme: TooltipThemeData(
+        decoration: BoxDecoration(
+          color: AppColors.hover,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: AppColors.line),
+        ),
+        textStyle: const TextStyle(
+          fontFamily: 'Inter',
+          color: AppColors.paper,
+          fontSize: 12,
+        ),
+      ),
+      scrollbarTheme: ScrollbarThemeData(
+        thumbColor: WidgetStateProperty.all(AppColors.line),
+        radius: const Radius.circular(8),
+        thickness: WidgetStateProperty.all(6),
+      ),
+      focusColor: AppColors.copper.withValues(alpha: 0.14),
+      hoverColor: AppColors.hover,
+      splashFactory: InkSparkle.splashFactory,
+      highlightColor: Colors.transparent,
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: FadeThroughTransitionsBuilder(),
+          TargetPlatform.iOS: FadeThroughTransitionsBuilder(),
+          TargetPlatform.linux: FadeThroughTransitionsBuilder(),
+          TargetPlatform.macOS: FadeThroughTransitionsBuilder(),
+          TargetPlatform.windows: FadeThroughTransitionsBuilder(),
+        },
       ),
     );
   }
+}
+
+class FadeThroughTransitionsBuilder extends PageTransitionsBuilder {
+  const FadeThroughTransitionsBuilder();
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    if (MediaQuery.maybeOf(context)?.disableAnimations ?? false) return child;
+    return FadeTransition(
+      opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut),
+      child: child,
+    );
+  }
+}
+
+class AppTokens {
+  static const double cardRadius = 18;
+  static const double controlRadius = 14;
+  static const double spacing = 14;
+  static const Duration fast = Duration(milliseconds: 180);
 }
 
 Color issuerColor(String seed) {

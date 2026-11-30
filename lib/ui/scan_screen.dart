@@ -40,23 +40,72 @@ class _ScanScreenState extends State<ScanScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Scan QR')),
-      body: MobileScanner(
-        controller: _scanner,
-        onDetect: _found,
-        errorBuilder: (context, error) {
-          return Center(
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Text(
-                'Camera is unavailable. Paste the link instead.',
-                style: Theme.of(context).textTheme.bodyLarge
-                    ?.copyWith(color: AppColors.mist),
-                textAlign: TextAlign.center,
-              ),
-            ),
-          );
-        },
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          MobileScanner(
+            controller: _scanner,
+            onDetect: _found,
+            errorBuilder: (context, error) {
+              return Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Text(
+                    'Camera is unavailable. Paste the link instead.',
+                    style: Theme.of(context).textTheme.bodyLarge
+                        ?.copyWith(color: AppColors.mist),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              );
+            },
+          ),
+          const Center(
+            child: SizedBox(width: 240, height: 240, child: _Corners()),
+          ),
+        ],
       ),
     );
   }
+}
+
+class _Corners extends StatelessWidget {
+  const _Corners();
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(painter: _CornerPainter());
+  }
+}
+
+class _CornerPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3
+      ..strokeCap = StrokeCap.round
+      ..color = AppColors.copper;
+    const arm = 26.0;
+    const inset = 1.5;
+    final w = size.width - inset * 2;
+    final h = size.height - inset * 2;
+    final path = Path()
+      ..moveTo(inset, inset + arm)
+      ..lineTo(inset, inset)
+      ..lineTo(inset + arm, inset)
+      ..moveTo(inset + w - arm, inset)
+      ..lineTo(inset + w, inset)
+      ..lineTo(inset + w, inset + arm)
+      ..moveTo(inset + w, inset + h - arm)
+      ..lineTo(inset + w, inset + h)
+      ..lineTo(inset + w - arm, inset + h)
+      ..moveTo(inset + arm, inset + h)
+      ..lineTo(inset, inset + h)
+      ..lineTo(inset, inset + h - arm);
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(_CornerPainter old) => false;
 }

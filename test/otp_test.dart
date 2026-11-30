@@ -105,4 +105,193 @@ void main() {
     expect(encoded.contains('identity_secret'), isFalse);
     expect(account.kind, OtpKind.steam);
   });
+
+  test('totp matches rfc 6238 sha256 vectors', () {
+    final key = utf8.encode('12345678901234567890123456789012');
+    expect(
+      generateTotp(
+        secret: key,
+        unixSeconds: 59,
+        digits: 8,
+        algorithm: OtpAlgorithm.sha256,
+      ),
+      '46119246',
+    );
+    expect(
+      generateTotp(
+        secret: key,
+        unixSeconds: 1111111109,
+        digits: 8,
+        algorithm: OtpAlgorithm.sha256,
+      ),
+      '68084774',
+    );
+    expect(
+      generateTotp(
+        secret: key,
+        unixSeconds: 1111111111,
+        digits: 8,
+        algorithm: OtpAlgorithm.sha256,
+      ),
+      '67062674',
+    );
+    expect(
+      generateTotp(
+        secret: key,
+        unixSeconds: 1234567890,
+        digits: 8,
+        algorithm: OtpAlgorithm.sha256,
+      ),
+      '91819424',
+    );
+    expect(
+      generateTotp(
+        secret: key,
+        unixSeconds: 2000000000,
+        digits: 8,
+        algorithm: OtpAlgorithm.sha256,
+      ),
+      '90698825',
+    );
+    expect(
+      generateTotp(
+        secret: key,
+        unixSeconds: 20000000000,
+        digits: 8,
+        algorithm: OtpAlgorithm.sha256,
+      ),
+      '77737706',
+    );
+  });
+
+  test('totp matches rfc 6238 sha512 vectors', () {
+    final key = utf8.encode(
+      '1234567890123456789012345678901234567890123456789012345678901234',
+    );
+    expect(
+      generateTotp(
+        secret: key,
+        unixSeconds: 59,
+        digits: 8,
+        algorithm: OtpAlgorithm.sha512,
+      ),
+      '90693936',
+    );
+    expect(
+      generateTotp(
+        secret: key,
+        unixSeconds: 1111111109,
+        digits: 8,
+        algorithm: OtpAlgorithm.sha512,
+      ),
+      '25091201',
+    );
+    expect(
+      generateTotp(
+        secret: key,
+        unixSeconds: 1111111111,
+        digits: 8,
+        algorithm: OtpAlgorithm.sha512,
+      ),
+      '99943326',
+    );
+    expect(
+      generateTotp(
+        secret: key,
+        unixSeconds: 1234567890,
+        digits: 8,
+        algorithm: OtpAlgorithm.sha512,
+      ),
+      '93441116',
+    );
+    expect(
+      generateTotp(
+        secret: key,
+        unixSeconds: 2000000000,
+        digits: 8,
+        algorithm: OtpAlgorithm.sha512,
+      ),
+      '38618901',
+    );
+    expect(
+      generateTotp(
+        secret: key,
+        unixSeconds: 20000000000,
+        digits: 8,
+        algorithm: OtpAlgorithm.sha512,
+      ),
+      '47863826',
+    );
+  });
+
+  test('hotp counters above thirty two bits split correctly', () {
+    // reference values computed with python hmac, independent of this code
+    expect(generateHotp(secret: secret, counter: 4294967296), '999456');
+    expect(generateHotp(secret: secret, counter: 4294967301), '250721');
+    expect(generateHotp(secret: secret, counter: 1099511640121), '856491');
+  });
+
+  test('hotp counter near the exact double bound stays correct', () {
+    // 2^53 - 1 is the largest exactly representable integer in dart2js.
+    // Counters we accept must still produce the reference code.
+    expect(generateHotp(secret: secret, counter: 9007199254740991), '891307');
+  });
+
+  test('totp with a time step counter above thirty two bits', () {
+    // unixSeconds 128849021880 gives counter 4294967396, above 2^32.
+    expect(generateTotp(secret: secret, unixSeconds: 128849021880), '639184');
+  });
+
+  test('input validation rejects bad secrets counters and digits', () {
+    expect(
+      () => generateHotp(secret: const [], counter: 0),
+      throwsArgumentError,
+    );
+    expect(
+      () => generateHotp(secret: secret, counter: -1),
+      throwsArgumentError,
+    );
+    expect(
+      () => generateHotp(secret: secret, counter: 0, digits: 5),
+      throwsArgumentError,
+    );
+    expect(
+      () => generateHotp(secret: secret, counter: 0, digits: 9),
+      throwsArgumentError,
+    );
+    expect(
+      () => generateTotp(secret: secret, unixSeconds: 10, period: 0),
+      throwsArgumentError,
+    );
+    expect(
+      () => generateTotp(secret: secret, unixSeconds: -1),
+      throwsArgumentError,
+    );
+  });
+
+  test('hotp seven and eight digit lengths work', () {
+    expect(generateHotp(secret: secret, counter: 0, digits: 7), '4755224');
+    expect(generateHotp(secret: secret, counter: 0, digits: 8), '84755224');
+  });
+
+  test('format code groups six seven and eight digit codes', () {
+    expect(formatCode('123456'), '123 456');
+    expect(formatCode('1234567'), '123 4567');
+    expect(formatCode('12345678'), '1234 5678');
+    expect(formatCode('ABCDE'), 'ABCDE');
+  });
+
+  test('base32 rejects bad input and handles padding', () {
+    expect(() => decodeBase32(''), throwsFormatException);
+    expect(() => decodeBase32('GEZ!'), throwsFormatException);
+    expect(decodeBase32('GEZDGNBVGY3TQOJQ===='), utf8.encode('1234567890'));
+    expect(decodeBase32('gezdgnbvgy3tqojq'), utf8.encode('1234567890'));
+  });
+
+  test('base64 loose decoding tolerates missing padding', () {
+    expect(decodeBase64Loose('aGVsbG8'), utf8.encode('hello'));
+    expect(decodeBase64Loose('aGVsbG8='), utf8.encode('hello'));
+    expect(() => decodeBase64Loose(''), throwsFormatException);
+    expect(() => decodeBase64Loose('!!@@##'), throwsFormatException);
+  });
 }

@@ -9,6 +9,17 @@ import 'package:sigilbox/steam/steam_transport.dart'
     if (dart.library.io) 'package:sigilbox/steam/steam_transport_io.dart';
 import 'package:sigilbox/steam/steam_types.dart';
 
+typedef SteamSend = Future<SteamResponse> Function({
+  required String method,
+  required Uri uri,
+  Map<String, String>? headers,
+  Uint8List? body,
+  String userAgent,
+});
+
+// Transport seam: tests replace this with a fake and restore it after.
+SteamSend steamSender = steamSend;
+
 const _api = 'https://api.steampowered.com';
 const _community = 'https://steamcommunity.com';
 const _confirmAgent =
@@ -669,7 +680,7 @@ Future<({int? eresult, Uint8List body})> _postService(
   required String accessToken,
   bool expiredAsResult = false,
 }) async {
-  final response = await steamSend(
+  final response = await steamSender(
     method: 'POST',
     uri: Uri.parse('$_api$path')
         .replace(queryParameters: {'access_token': accessToken}),
@@ -739,7 +750,7 @@ Future<Uint8List> _send({
   List<int>? body,
   String userAgent = 'Sigilbox',
 }) async {
-  final response = await steamSend(
+  final response = await steamSender(
     method: method,
     uri: uri,
     headers: headers,
@@ -757,7 +768,12 @@ Future<Uint8List> _send({
 }
 
 Map<String, Object?> _responseMap(Uint8List raw) {
-  final doc = jsonDecode(utf8.decode(raw));
+  final Object? doc;
+  try {
+    doc = jsonDecode(utf8.decode(raw));
+  } on FormatException {
+    throw const SteamException('Steam response was rejected');
+  }
   if (doc is! Map || doc['response'] is! Map) {
     throw const SteamException('Steam response was rejected');
   }

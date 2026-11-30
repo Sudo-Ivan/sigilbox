@@ -14,6 +14,7 @@ import 'package:sigilbox/theme.dart';
 import 'package:sigilbox/ui/dialogs.dart';
 import 'package:sigilbox/ui/frame.dart';
 import 'package:sigilbox/ui/scan_screen.dart';
+import 'package:sigilbox/ui/widgets/app_card.dart';
 
 String _mergeSummary(MergeReport report) {
   final parts = <String>[];
@@ -224,30 +225,36 @@ class _SyncScreenState extends State<SyncScreen> {
       final result = sync.lastResults[peer.id];
       final visible = sync.visiblePeers.containsKey(peer.id);
       tiles.add(
-        ListTile(
-          leading: Icon(
-            Icons.circle,
-            size: 10,
-            color: visible ? AppColors.copper : AppColors.line,
-          ),
-          title: Text(peer.name.isEmpty ? peer.id : peer.name),
-          subtitle: Text(
-            'Last sync: ${_timeLine(peer.lastSync)}'
-            '${result?.error != null ? '. ${result!.error!.message}' : ''}'
-            '${result?.report != null ? '. ${_mergeSummary(result!.report!)}' : ''}',
-          ),
-          trailing: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextButton(
-                onPressed: () => sync.syncNow(peerId: peer.id),
-                child: const Text('Sync now'),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+          child: AppCard(
+            padding: EdgeInsets.zero,
+            child: ListTile(
+              leading: Icon(
+                Icons.circle,
+                size: 10,
+                color: visible ? AppColors.copper : AppColors.line,
               ),
-              TextButton(
-                onPressed: () => _forgetPeer(context, controller, peer.id),
-                child: const Text('Forget'),
+              title: Text(peer.name.isEmpty ? peer.id : peer.name),
+              subtitle: Text(
+                'Last sync: ${_timeLine(peer.lastSync)}'
+                '${result?.error != null ? '. ${result!.error!.message}' : ''}'
+                '${result?.report != null ? '. ${_mergeSummary(result!.report!)}' : ''}',
               ),
-            ],
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  TextButton(
+                    onPressed: () => sync.syncNow(peerId: peer.id),
+                    child: const Text('Sync now'),
+                  ),
+                  TextButton(
+                    onPressed: () => _forgetPeer(context, controller, peer.id),
+                    child: const Text('Forget'),
+                  ),
+                ],
+              ),
+            ),
           ),
         ),
       );
@@ -735,9 +742,16 @@ class _PairingScreenState extends State<PairingScreen> {
           if (widget.hostMode && handle != null) ...[
             Center(
               child: Container(
-                color: AppColors.paper,
-                padding: const EdgeInsets.all(12),
-                child: QrImageView(data: handle.qrPayload, size: 220),
+                decoration: BoxDecoration(
+                  color: AppColors.paper,
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: AppColors.line),
+                ),
+                padding: const EdgeInsets.all(14),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: QrImageView(data: handle.qrPayload, size: 220),
+                ),
               ),
             ),
             const SizedBox(height: 16),

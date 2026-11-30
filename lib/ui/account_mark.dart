@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:sigilbox/models/account.dart';
 import 'package:sigilbox/models/service_icons.dart';
 import 'package:sigilbox/theme.dart';
+import 'package:sigilbox/ui/layout.dart';
+import 'package:sigilbox/ui/widgets/app_dialog.dart';
 
 class AccountMark extends StatelessWidget {
   const AccountMark({
@@ -35,7 +37,7 @@ class AccountMark extends StatelessWidget {
       radius: radius,
       backgroundColor: color,
       child: service?.glyph != null
-          ? Icon(service!.glyph, color: _ink(color), size: radius * 1.05)
+          ? Icon(service!.glyph, color: _ink(color), size: radius * 1.1)
           : Text(
               mark,
               style: TextStyle(
@@ -49,25 +51,40 @@ class AccountMark extends StatelessWidget {
 }
 
 Future<String?> pickServiceIcon(BuildContext context, String? current) {
-  return showModalBottomSheet<String>(
-    context: context,
-    backgroundColor: AppColors.raised,
-    isScrollControlled: true,
-    constraints: const BoxConstraints(maxWidth: 480),
-    builder: (context) => _IconSheet(current: current),
+  if (isWide(context)) {
+    return showAppDialog<String>(
+      context: context,
+      maxWidth: 560,
+      maxHeight: 640,
+      child: SizedBox(
+        width: 560,
+        height: 640,
+        child: IconPickerContent(current: current, columns: 6),
+      ),
+    );
+  }
+  return Navigator.push<String>(
+    context,
+    MaterialPageRoute(
+      builder: (context) => Scaffold(
+        appBar: AppBar(title: const Text('Choose an icon')),
+        body: SafeArea(child: IconPickerContent(current: current, columns: 4)),
+      ),
+    ),
   );
 }
 
-class _IconSheet extends StatefulWidget {
-  const _IconSheet({required this.current});
+class IconPickerContent extends StatefulWidget {
+  const IconPickerContent({super.key, required this.current, this.columns = 4});
 
   final String? current;
+  final int columns;
 
   @override
-  State<_IconSheet> createState() => _IconSheetState();
+  State<IconPickerContent> createState() => _IconPickerContentState();
 }
 
-class _IconSheetState extends State<_IconSheet> {
+class _IconPickerContentState extends State<IconPickerContent> {
   final _query = TextEditingController();
 
   @override
@@ -89,67 +106,52 @@ class _IconSheetState extends State<_IconSheet> {
       for (final icon in icons)
         if (seen.add(icon.id)) icon,
     ];
-    return SafeArea(
-      child: Padding(
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.viewInsetsOf(context).bottom,
-        ),
-        child: SizedBox(
-          height: 460,
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-                child: TextField(
-                  controller: _query,
-                  autofocus: true,
-                  decoration: const InputDecoration(
-                    hintText: 'Search icons',
-                    prefixIcon: Icon(Icons.search),
-                    isDense: true,
-                  ),
-                  onChanged: (_) => setState(() {}),
-                ),
-              ),
-              Expanded(
-                child: GridView.builder(
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 4,
-                    childAspectRatio: 0.78,
-                  ),
-                  padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
-                  itemCount: unique.length + 2,
-                  itemBuilder: (context, i) {
-                    if (i == 0) {
-                      return _choice(
-                        context,
-                        null,
-                        'Auto',
-                        widget.current == null,
-                      );
-                    }
-                    if (i == 1) {
-                      return _choice(
-                        context,
-                        'generic',
-                        'Letter',
-                        widget.current == 'generic',
-                      );
-                    }
-                    final icon = unique[i - 2];
-                    return _choice(
-                      context,
-                      icon.id,
-                      icon.label,
-                      widget.current == icon.id,
-                    );
-                  },
-                ),
-              ),
-            ],
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+          child: TextField(
+            controller: _query,
+            autofocus: true,
+            decoration: const InputDecoration(
+              hintText: 'Search icons',
+              prefixIcon: Icon(Icons.search),
+              isDense: true,
+            ),
+            onChanged: (_) => setState(() {}),
           ),
         ),
-      ),
+        Expanded(
+          child: GridView.builder(
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: widget.columns,
+              childAspectRatio: 0.78,
+            ),
+            padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
+            itemCount: unique.length + 2,
+            itemBuilder: (context, i) {
+              if (i == 0) {
+                return _choice(context, null, 'Auto', widget.current == null);
+              }
+              if (i == 1) {
+                return _choice(
+                  context,
+                  'generic',
+                  'Letter',
+                  widget.current == 'generic',
+                );
+              }
+              final icon = unique[i - 2];
+              return _choice(
+                context,
+                icon.id,
+                icon.label,
+                widget.current == icon.id,
+              );
+            },
+          ),
+        ),
+      ],
     );
   }
 
@@ -160,6 +162,7 @@ class _IconSheetState extends State<_IconSheet> {
     bool selected,
   ) {
     return InkWell(
+      borderRadius: BorderRadius.circular(12),
       onTap: () => Navigator.pop(context, id ?? 'auto'),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,

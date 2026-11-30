@@ -56,7 +56,7 @@ Future<ImportBatch> _parseImport(Uint8List bytes, {String? password}) async {
     }
     final opened = await openWithPassphrase(bytes, password);
     if (opened is! OpenOk) {
-      throw const ImportException('Could not open that backup');
+      throw const ImportException('That password did not open the backup');
     }
     try {
       return _accountsFromPayload(opened.payload);
@@ -91,7 +91,7 @@ ImportBatch _fromText(String text) {
     caseSensitive: false,
   ).allMatches(text);
   if (matches.isEmpty) {
-    throw const ImportException('No account links were found');
+    throw const ImportException('That file format is not supported');
   }
   for (final match in matches) {
     try {
@@ -494,8 +494,10 @@ OtpAlgorithm _algo(Object? value) {
 }
 
 int _asInt(Object? value, int fallback) {
-  if (value is int) return value;
-  if (value is num) return value.toInt();
+  if (value is num) {
+    if (!value.isFinite) return fallback;
+    return value.toInt();
+  }
   if (value is String) return int.tryParse(value) ?? fallback;
   return fallback;
 }

@@ -41,6 +41,8 @@ class VaultController extends ChangeNotifier implements SyncHost {
     SecureKeys? keys,
     ClipboardGuard? clipboard,
     LocalAuthentication? auth,
+    this.hardwareTimeout = const Duration(seconds: 45),
+    this.authTimeout = const Duration(seconds: 60),
   }) : _file = file ?? openVaultFile(),
        _keys = keys ?? SecureKeys(),
        _clipboard = clipboard ?? ClipboardGuard(),
@@ -50,6 +52,8 @@ class VaultController extends ChangeNotifier implements SyncHost {
   final SecureKeys _keys;
   final ClipboardGuard _clipboard;
   final LocalAuthentication _auth;
+  final Duration hardwareTimeout;
+  final Duration authTimeout;
 
   SharedPreferences? _prefs;
   Uint8List? _dek;
@@ -71,7 +75,10 @@ class VaultController extends ChangeNotifier implements SyncHost {
   AppSettings settings = AppSettings.defaults;
   bool busy = false;
   bool biometricAvailable = false;
+  bool saveFailed = false;
   String? lastError;
+  String? fileError;
+  Uint8List? _pendingWrite;
   String query = '';
   String groupFilter = '';
   String? revealedId;
@@ -107,7 +114,11 @@ class VaultController extends ChangeNotifier implements SyncHost {
   List<Account> get visible {
     final needle = query.trim().toLowerCase();
     final list = _accounts.where((account) {
-      if (groupFilter.isNotEmpty && account.group != groupFilter) return false;
+      if (groupFilter == '\u0000fav') {
+        if (!account.favorite) return false;
+      } else if (groupFilter.isNotEmpty && account.group != groupFilter) {
+        return false;
+      }
       if (needle.isEmpty) return true;
       return account.issuer.toLowerCase().contains(needle) ||
           account.name.toLowerCase().contains(needle) ||
@@ -202,8 +213,26 @@ class VaultController extends ChangeNotifier implements SyncHost {
       }
     } on FormatException {
       session = Session.recover;
-      lastError = 'The vault file could not be read';
+      lastError =
+          'The vault file could not be read. Import a backup to restore it.';
+    } catch (_) {
+      session = Session.recover;
+      lastError =
+          'The vault file could not be read. Import a backup to restore it.';
     }
+    _notify();
+  }
+
+  Future<void> startFresh() async {
+    try {
+      await _file.delete();
+    } catch (_) {}
+    try {
+      await _keys.deleteAll();
+    } catch (_) {}
+    _header = null;
+    lastError = null;
+    session = Session.setup;
     _notify();
   }
 
@@ -276,7 +305,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
           mac = await PlatformGuard.hardwareHmac(
             hardware.challenge,
             slot: hardware.slot,
-          );
+          ).timeout(hardwareTimeout);
         } catch (_) {
           return UnlockResult.hardwareUnread;
         }
@@ -367,9 +396,10 @@ class VaultController extends ChangeNotifier implements SyncHost {
     if (DateTime.now().difference(paused) >= duration) lock();
   }
 
-  void lock() {
+  Future<void> lock() async {
     if (session != Session.unlocked) return;
     if (!hasPassphrase && !settings.biometric) return;
+    if (saveFailed) await retrySave();
     _stopClock();
     _stopConfirms();
     _clearMemory();
@@ -485,18 +515,28 @@ class VaultController extends ChangeNotifier implements SyncHost {
   }
 
   Future<Uint8List?> pickFile() async {
-    final files = await FilePicker.pickFiles(type: FileType.any);
-    if (files.isEmpty) return null;
-    return files.single.readAsBytes();
+    try {
+      final files = await FilePicker.pickFiles(type: FileType.any);
+      if (files.isEmpty) return null;
+      return await files.single.readAsBytes();
+    } catch (_) {
+      fileError = 'That file could not be opened';
+      return null;
+    }
   }
 
   Future<bool> saveFile(String fileName, Uint8List bytes) async {
-    final uri = await FilePicker.saveFile(
-      dialogTitle: fileName,
-      fileName: fileName,
-      bytes: bytes,
-    );
-    return uri != null;
+    try {
+      final uri = await FilePicker.saveFile(
+        dialogTitle: fileName,
+        fileName: fileName,
+        bytes: bytes,
+      );
+      return uri != null;
+    } catch (_) {
+      fileError = 'The file could not be saved';
+      return false;
+    }
   }
 
   Future<Uint8List> buildBackup(String password) async {
@@ -905,6 +945,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
     _startClock();
     _startConfirms();
     unawaited(_startSync());
+    if (_pendingWrite != null) unawaited(retrySave());
   }
 
   @override
@@ -1007,19 +1048,90 @@ class VaultController extends ChangeNotifier implements SyncHost {
     }
   }
 
-  Future<void> _persist() async {
+  static const saveFailedMessage =
+      'Could not save your changes. They are kept in memory until the vault can be written. Try again or export a backup.';
+
+  Future<bool> _persist() async {
     final dek = _dek;
-    final bytes = await _file.read();
-    if (dek == null || bytes == null) return;
+    final Uint8List? bytes;
+    try {
+      bytes = await _file.read();
+    } catch (_) {
+      return _markSaveFailed();
+    }
+    if (dek == null || bytes == null) return true;
     final cutoff =
         DateTime.now().millisecondsSinceEpoch -
         const Duration(days: 90).inMilliseconds;
     _tombstones.removeWhere((_, deletedAt) => deletedAt < cutoff);
     final payload = _encodeVault(_accounts, _tombstones, _syncConfig);
+    final Uint8List sealed;
     try {
-      await _file.write(await resealPayload(bytes, dek, payload));
+      sealed = await resealPayload(bytes, dek, payload);
+    } catch (_) {
+      wipeBytes(payload);
+      return true;
     } finally {
       wipeBytes(payload);
+    }
+    try {
+      await _file.write(sealed);
+      _pendingWrite = null;
+      if (saveFailed) {
+        saveFailed = false;
+      }
+      return true;
+    } catch (_) {
+      _pendingWrite = sealed;
+      return _markSaveFailed();
+    }
+  }
+
+  bool _markSaveFailed() {
+    if (!saveFailed) saveFailed = true;
+    _notify();
+    return false;
+  }
+
+  Future<bool> retrySave() async {
+    final pending = _pendingWrite;
+    if (pending == null) {
+      if (saveFailed && session == Session.unlocked) return _persist();
+      if (saveFailed) {
+        saveFailed = false;
+        _notify();
+      }
+      return true;
+    }
+    try {
+      await _file.write(pending);
+    } catch (_) {
+      saveFailed = true;
+      _notify();
+      return false;
+    }
+    _pendingWrite = null;
+    saveFailed = false;
+    if (session == Session.unlocked) await _reloadFromFile();
+    _notify();
+    return true;
+  }
+
+  Future<void> _reloadFromFile() async {
+    final dek = _dek;
+    if (dek == null) return;
+    try {
+      final bytes = await _file.read();
+      if (bytes == null) return;
+      final payload = await openWithDek(bytes, dek);
+      final decoded = _decodeVault(payload);
+      _accounts = decoded.accounts;
+      _tombstones = decoded.tombstones;
+      _syncConfig = decoded.sync;
+      _recompute(force: true);
+    } catch (_) {
+      // a failed reload keeps the in-memory state, which retrySave will
+      // write again on the next attempt
     }
   }
 
@@ -1304,14 +1416,18 @@ class VaultController extends ChangeNotifier implements SyncHost {
 
   Future<bool> _authenticate() async {
     try {
-      return await _auth.authenticate(
-        localizedReason: 'Unlock Sigilbox',
-        options: const AuthenticationOptions(
-          biometricOnly: true,
-          stickyAuth: true,
-        ),
-      );
+      return await _auth
+          .authenticate(
+            localizedReason: 'Unlock Sigilbox',
+            options: const AuthenticationOptions(
+              biometricOnly: true,
+              stickyAuth: true,
+            ),
+          )
+          .timeout(authTimeout);
     } on PlatformException {
+      return false;
+    } on TimeoutException {
       return false;
     }
   }

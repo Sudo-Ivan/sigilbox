@@ -25,5 +25,3 @@ class PageFrame extends StatelessWidget {
     );
   }
 }
-
-const sheetConstraints = BoxConstraints(maxWidth: 480);

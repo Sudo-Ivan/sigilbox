@@ -422,8 +422,9 @@ String? _sessionId(String? value) {
 }
 
 int _int(Object? value, int fallback) {
-  if (value is int) return value;
   if (value is num) {
+    // on the web every number is a double, so the finite check must
+    // come before any int conversion regardless of the static type
     if (!value.isFinite) return fallback;
     return value.toInt();
   }

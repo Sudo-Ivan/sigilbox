@@ -774,5 +774,115 @@ void main() {
       }
       expect(m.service.bannedSourceIps, contains('192.168.1.99'));
     });
+
+    test('the ip ban expires after a minute of the clock', () async {
+      final net = _Net();
+      final fp = await fpOf(wifiState);
+      final clock = _Clock();
+      final peer = SyncPeer(
+        id: 'bb',
+        name: 'o',
+        pub: base64Encode(List.filled(32, 1)),
+        addedAt: 1,
+        beaconKey: base64Encode(List.filled(32, 2)),
+      );
+      final m = await _mkService(
+        net,
+        address: '192.168.1.50',
+        deviceId: 'aa',
+        peers: [peer],
+        networks: [SyncNetwork(label: 'home', fp: fp)],
+        clock: clock,
+      );
+      await m.service.start();
+      final listener = net.listeners.values.firstWhere(
+        (l) => l.address == '192.168.1.50',
+      );
+      Future<_Pipe> connect() async {
+        final a = _Pipe();
+        final b = _Pipe();
+        a.peer = b;
+        b.peer = a;
+        listener._inbound.add(InboundConnection(b, '192.168.1.99'));
+        a.add(Uint8List.fromList(List.filled(300, 9)));
+        unawaited(() async {
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+          await a.close();
+        }());
+        await Future<void>.delayed(const Duration(milliseconds: 60));
+        return a;
+      }
+
+      for (var i = 0; i < 6; i++) {
+        await connect();
+      }
+      expect(m.service.bannedSourceIps, contains('192.168.1.99'));
+
+      // while banned a fresh connection is closed immediately
+      final banned = _Pipe();
+      final bannedOther = _Pipe();
+      banned.peer = bannedOther;
+      bannedOther.peer = banned;
+      listener._inbound.add(InboundConnection(bannedOther, '192.168.1.99'));
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+      expect(bannedOther.closed, isTrue);
+
+      // after the ban window passes the source is welcome again
+      clock.advance(61000);
+      final later = _Pipe();
+      final laterOther = _Pipe();
+      later.peer = laterOther;
+      laterOther.peer = later;
+      listener._inbound.add(InboundConnection(laterOther, '192.168.1.99'));
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+      expect(laterOther.closed, isFalse);
+      await later.close();
+    });
+
+    test('the listener caps simultaneous half open handshakes', () async {
+      final net = _Net();
+      final fp = await fpOf(wifiState);
+      final peer = SyncPeer(
+        id: 'bb',
+        name: 'o',
+        pub: base64Encode(List.filled(32, 1)),
+        addedAt: 1,
+        beaconKey: base64Encode(List.filled(32, 2)),
+      );
+      final m = await _mkService(
+        net,
+        address: '192.168.1.50',
+        deviceId: 'aa',
+        peers: [peer],
+        networks: [SyncNetwork(label: 'home', fp: fp)],
+      );
+      await m.service.start();
+      final listener = net.listeners.values.firstWhere(
+        (l) => l.address == '192.168.1.50',
+      );
+      // four connections that never answer: they hold the handshake slots
+      final hanging = <_Pipe>[];
+      for (var i = 0; i < 4; i++) {
+        final a = _Pipe();
+        final b = _Pipe();
+        a.peer = b;
+        b.peer = a;
+        listener._inbound.add(InboundConnection(b, '192.168.1.9$i'));
+        hanging.add(b);
+        await Future<void>.delayed(const Duration(milliseconds: 40));
+      }
+      // the fifth connection from a fresh address is refused at once
+      final extra = _Pipe();
+      final extraOther = _Pipe();
+      extra.peer = extraOther;
+      extraOther.peer = extra;
+      listener._inbound.add(InboundConnection(extraOther, '192.168.1.95'));
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+      expect(extraOther.closed, isTrue);
+      expect(hanging.where((p) => p.closed).length, lessThan(4));
+      for (final pipe in hanging) {
+        await pipe.close();
+      }
+    });
   });
 }

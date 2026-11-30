@@ -1,262 +1,726 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart' show KeyDownEvent, LogicalKeyboardKey;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:sigilbox/crypto/otp.dart';
 import 'package:sigilbox/models/account.dart';
 import 'package:sigilbox/models/settings.dart';
-import 'package:sigilbox/services/platform_guard.dart';
 import 'package:sigilbox/state/vault_controller.dart';
 import 'package:sigilbox/theme.dart';
 import 'package:sigilbox/ui/account_form_screen.dart';
 import 'package:sigilbox/ui/account_mark.dart';
-import 'package:sigilbox/ui/dialogs.dart';
-import 'package:sigilbox/ui/frame.dart';
+import 'package:sigilbox/ui/add_flow.dart';
+import 'package:sigilbox/ui/layout.dart';
 import 'package:sigilbox/ui/root_screen.dart';
-import 'package:sigilbox/ui/scan_screen.dart';
 import 'package:sigilbox/ui/settings_screen.dart';
 import 'package:sigilbox/ui/steam_confirm_screen.dart';
 import 'package:sigilbox/ui/steam_flow_screen.dart';
 import 'package:sigilbox/ui/steam_qr_screen.dart';
+import 'package:sigilbox/ui/sync_screen.dart';
+import 'package:sigilbox/ui/widgets/app_card.dart';
+import 'package:sigilbox/ui/widgets/app_dialog.dart';
+import 'package:sigilbox/ui/widgets/code_text.dart';
+import 'package:sigilbox/ui/widgets/countdown_ring.dart';
+import 'package:sigilbox/ui/widgets/popup.dart';
+import 'package:sigilbox/ui/widgets/sigil_art.dart';
 
-class VaultScreen extends StatelessWidget {
+class VaultScreen extends StatefulWidget {
   const VaultScreen({super.key});
+
+  @override
+  State<VaultScreen> createState() => _VaultScreenState();
+}
+
+class _VaultScreenState extends State<VaultScreen> {
+  final TextEditingController _search = TextEditingController();
+  final FocusNode _searchFocus = FocusNode();
+  final FocusNode _keys = FocusNode();
+
+  @override
+  void dispose() {
+    _search.dispose();
+    _searchFocus.dispose();
+    _keys.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final controller = context.watch<VaultController>();
+    final wide = isWide(context);
+    final shortcuts = <ShortcutActivator, VoidCallback>{
+      const SingleActivator(LogicalKeyboardKey.keyF, control: true): () =>
+          _searchFocus.requestFocus(),
+      const SingleActivator(LogicalKeyboardKey.keyF, meta: true): () =>
+          _searchFocus.requestFocus(),
+      const SingleActivator(LogicalKeyboardKey.keyN, control: true): () =>
+          _addFromKeys(),
+      const SingleActivator(LogicalKeyboardKey.keyN, meta: true): () =>
+          _addFromKeys(),
+      const SingleActivator(LogicalKeyboardKey.keyL, control: true): () {
+        if (controller.canLock) controller.lock();
+      },
+      const SingleActivator(LogicalKeyboardKey.keyL, meta: true): () {
+        if (controller.canLock) controller.lock();
+      },
+    };
+    return CallbackShortcuts(
+      bindings: shortcuts,
+      child: Focus(
+        focusNode: _keys,
+        autofocus: true,
+        onKeyEvent: (node, event) {
+          if (event is KeyDownEvent &&
+              event.logicalKey == LogicalKeyboardKey.escape) {
+            return _escape() ? KeyEventResult.handled : KeyEventResult.ignored;
+          }
+          return KeyEventResult.ignored;
+        },
+        child: wide
+            ? _desktop(context, controller)
+            : _mobile(context, controller),
+      ),
+    );
+  }
+
+  bool _escape() {
+    final controller = context.read<VaultController>();
+    if (_search.text.isNotEmpty) {
+      _search.clear();
+      controller.setQuery('');
+      return true;
+    }
+    if (_searchFocus.hasFocus) {
+      _searchFocus.unfocus();
+      return true;
+    }
+    final navigator = Navigator.of(context);
+    if (navigator.canPop()) {
+      navigator.pop();
+      return true;
+    }
+    return false;
+  }
+
+  void _addFromKeys() {
+    openAddFlow(context);
+  }
+
+  Widget _searchField(VaultController controller) {
+    return TextField(
+      controller: _search,
+      focusNode: _searchFocus,
+      onChanged: controller.setQuery,
+      decoration: InputDecoration(
+        hintText: isWide(context) ? 'Search (Ctrl+F)' : 'Search',
+        prefixIcon: const Icon(Icons.search),
+        isDense: true,
+        suffixIcon: _search.text.isEmpty
+            ? null
+            : IconButton(
+                tooltip: 'Clear search',
+                icon: const Icon(Icons.close, size: 18),
+                onPressed: () {
+                  _search.clear();
+                  controller.setQuery('');
+                },
+              ),
+      ),
+    );
+  }
+
+  Widget _mobile(BuildContext context, VaultController controller) {
     final items = controller.visible;
-    final canReorder =
+    return Scaffold(
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+      floatingActionButton: Padding(
+        padding: const EdgeInsets.only(bottom: 4),
+        child: FloatingActionButton.extended(
+          tooltip: 'Add account',
+          heroTag: 'add-account',
+          backgroundColor: AppColors.copper,
+          foregroundColor: AppColors.copperDeep,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(30),
+          ),
+          onPressed: () => openAddFlow(context),
+          icon: const Icon(Icons.add),
+          label: const Text(
+            'Add account',
+            style: TextStyle(fontWeight: FontWeight.w600),
+          ),
+        ),
+      ),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 8, 4),
+              child: Row(
+                children: [
+                  const BrandMark(size: 30),
+                  const SizedBox(width: 10),
+                  const Expanded(
+                    child: Text(
+                      'Sigilbox',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: controller.canLock
+                        ? 'Lock'
+                        : 'Lock is available after a PIN is set',
+                    onPressed: controller.canLock ? controller.lock : null,
+                    icon: const Icon(Icons.lock_outline),
+                  ),
+                  IconButton(
+                    tooltip: 'Settings',
+                    onPressed: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const SettingsScreen()),
+                    ),
+                    icon: const Icon(Icons.settings_outlined),
+                  ),
+                ],
+              ),
+            ),
+            if (controller.saveFailed) const SaveFailedBanner(),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+              child: _searchField(controller),
+            ),
+            if (controller.groups.isNotEmpty) _chips(controller),
+            Expanded(
+              child: items.isEmpty
+                  ? EmptyVault(onAdd: () => openAddFlow(context))
+                  : ListView.builder(
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 110),
+                      itemCount: items.length,
+                      itemBuilder: (context, index) => Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: AppearOnce(
+                          index: index,
+                          child: AccountTile(
+                            key: ValueKey(items[index].id),
+                            account: items[index],
+                            index: index,
+                          ),
+                        ),
+                      ),
+                    ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _chips(VaultController controller) {
+    return SizedBox(
+      height: 44,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: ChoiceChip(
+              label: const Text('All'),
+              selected: controller.groupFilter.isEmpty,
+              onSelected: (_) => controller.setGroup(''),
+            ),
+          ),
+          for (final group in controller.groups)
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: ChoiceChip(
+                label: Text(group),
+                selected: controller.groupFilter == group,
+                onSelected: (_) => controller.setGroup(group),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _desktop(BuildContext context, VaultController controller) {
+    final items = controller.visible;
+    final favorites = items.where((a) => a.favorite).length;
+    final manual =
         controller.settings.sort == SortMode.manual &&
         controller.query.isEmpty &&
         controller.groupFilter.isEmpty;
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Sigilbox'),
-        leading: const Padding(
-          padding: EdgeInsets.all(10),
-          child: BrandMark(size: 32),
-        ),
-        actions: [
-          IconButton(
-            tooltip: controller.canLock
-                ? 'Lock'
-                : 'Lock is available after a PIN is set',
-            onPressed: controller.canLock ? controller.lock : null,
-            icon: const Icon(Icons.lock_outline),
-          ),
-          IconButton(
-            tooltip: 'Settings',
-            onPressed: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => const SettingsScreen()),
+      body: Row(
+        children: [
+          Container(
+            width: 264,
+            decoration: const BoxDecoration(
+              color: AppColors.raised,
+              border: Border(right: BorderSide(color: AppColors.line)),
             ),
-            icon: const Icon(Icons.settings_outlined),
+            child: SafeArea(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Padding(
+                    padding: EdgeInsets.fromLTRB(18, 16, 18, 12),
+                    child: Row(
+                      children: [
+                        BrandMark(size: 30),
+                        SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            'Sigilbox',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 17,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(14, 0, 14, 10),
+                    child: _searchField(controller),
+                  ),
+                  Expanded(
+                    child: ListView(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      children: [
+                        _navItem(
+                          controller,
+                          icon: Icons.apps,
+                          label: 'All',
+                          count: items.length,
+                          selected: controller.groupFilter.isEmpty,
+                          onTap: () => controller.setGroup(''),
+                        ),
+                        _navItem(
+                          controller,
+                          icon: Icons.star_outline,
+                          label: 'Favorites',
+                          count: favorites,
+                          selected: controller.groupFilter == '\u0000fav',
+                          onTap: () => controller.setGroup('\u0000fav'),
+                          dimmed: true,
+                        ),
+                        if (controller.groups.isNotEmpty) ...[
+                          const Padding(
+                            padding: EdgeInsets.fromLTRB(12, 14, 12, 6),
+                            child: Text(
+                              'Groups',
+                              style: TextStyle(
+                                color: AppColors.mist,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                          for (final group in controller.groups)
+                            _navItem(
+                              controller,
+                              icon: Icons.label_outline,
+                              label: group,
+                              count: items
+                                  .where((a) => a.group == group)
+                                  .length,
+                              selected: controller.groupFilter == group,
+                              onTap: () => controller.setGroup(group),
+                            ),
+                        ],
+                        const SizedBox(height: 10),
+                        const Divider(indent: 8, endIndent: 8),
+                        _navItem(
+                          controller,
+                          icon: Icons.sync,
+                          label: 'Sync',
+                          labelTrailing: Padding(
+                            padding: const EdgeInsets.only(left: 8),
+                            child: _SyncDot(controller: controller),
+                          ),
+                          trailing: Text(
+                            controller.syncConfig.enabled ? 'On' : 'Off',
+                            style: const TextStyle(
+                              color: AppColors.mist,
+                              fontSize: 12,
+                            ),
+                          ),
+                          selected: false,
+                          onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const SyncScreen(),
+                            ),
+                          ),
+                        ),
+                        _navItem(
+                          controller,
+                          icon: Icons.settings_outlined,
+                          label: 'Settings',
+                          selected: false,
+                          onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const SettingsScreen(),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: Tooltip(
+                      message: 'Lock (Ctrl+L)',
+                      child: _navItem(
+                        controller,
+                        icon: Icons.lock_outline,
+                        label: 'Lock',
+                        selected: false,
+                        onTap: controller.canLock ? controller.lock : null,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Expanded(
+            child: SafeArea(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 16, 16, 4),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            _sectionTitle(controller),
+                            style: const TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                        Builder(
+                          builder: (buttonContext) => Tooltip(
+                            message: 'Add account (Ctrl+N)',
+                            child: FilledButton.icon(
+                              style: FilledButton.styleFrom(
+                                minimumSize: const Size(0, 44),
+                              ),
+                              onPressed: () => openAddFlow(buttonContext),
+                              icon: const Icon(Icons.add, size: 20),
+                              label: const Text('Add account'),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (controller.saveFailed) const SaveFailedBanner(),
+                  Expanded(
+                    child: items.isEmpty
+                        ? EmptyVault(onAdd: () => openAddFlow(context))
+                        : GridView.builder(
+                            padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
+                            gridDelegate:
+                                SliverGridDelegateWithMaxCrossAxisExtent(
+                                  maxCrossAxisExtent: 380,
+                                  childAspectRatio:
+                                      2.6 / clampScale(context, 1.0),
+                                  crossAxisSpacing: 14,
+                                  mainAxisSpacing: 14,
+                                ),
+                            itemCount: items.length,
+                            itemBuilder: (context, index) => AppearOnce(
+                              index: index,
+                              child: AccountTile(
+                                key: ValueKey(items[index].id),
+                                account: items[index],
+                                index: index,
+                                reorderable: manual,
+                              ),
+                            ),
+                          ),
+                  ),
+                ],
+              ),
+            ),
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton(
-        tooltip: 'Add account',
-        backgroundColor: AppColors.copper,
-        foregroundColor: AppColors.copperDeep,
-        onPressed: () => _add(context),
-        child: const Icon(Icons.add),
-      ),
-      body: PageFrame(
-        maxWidth: 840,
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-              child: TextField(
-                onChanged: controller.setQuery,
-                decoration: const InputDecoration(
-                  hintText: 'Search',
-                  prefixIcon: Icon(Icons.search),
-                  isDense: true,
-                ),
-              ),
-            ),
-            if (controller.groups.isNotEmpty)
-              SizedBox(
-                height: 42,
-                child: ListView(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(right: 8),
-                      child: ChoiceChip(
-                        label: const Text('All'),
-                        selected: controller.groupFilter.isEmpty,
-                        onSelected: (_) => controller.setGroup(''),
-                      ),
-                    ),
-                    for (final group in controller.groups)
-                      Padding(
-                        padding: const EdgeInsets.only(right: 8),
-                        child: ChoiceChip(
-                          label: Text(group),
-                          selected: controller.groupFilter == group,
-                          onSelected: (_) => controller.setGroup(group),
+    );
+  }
+
+  String _sectionTitle(VaultController controller) {
+    if (controller.groupFilter.isEmpty) return 'All accounts';
+    if (controller.groupFilter == '\u0000fav') return 'Favorites';
+    return controller.groupFilter;
+  }
+
+  Widget _navItem(
+    VaultController controller, {
+    required IconData icon,
+    required String label,
+    int? count,
+    bool selected = false,
+    VoidCallback? onTap,
+    Widget? trailing,
+    Widget? labelTrailing,
+    bool dimmed = false,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 2),
+      child: Material(
+        color: selected ? AppColors.hover : Colors.transparent,
+        borderRadius: BorderRadius.circular(10),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(10),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+            child: Row(
+              children: [
+                Icon(icon, size: 19, color: AppColors.mist),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: dimmed ? AppColors.mist : AppColors.paper,
+                            fontWeight: selected
+                                ? FontWeight.w600
+                                : FontWeight.w400,
+                          ),
                         ),
                       ),
-                  ],
+                      ?labelTrailing,
+                    ],
+                  ),
                 ),
-              ),
-            Expanded(
-              child: items.isEmpty
-                  ? const _Empty()
-                  : canReorder
-                  ? ReorderableListView.builder(
-                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
-                      itemCount: items.length,
-                      onReorderItem: controller.reorder,
-                      itemBuilder: (context, index) =>
-                          _tile(context, controller, items[index]),
-                    )
-                  : ListView.builder(
-                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
-                      itemCount: items.length,
-                      itemBuilder: (context, index) =>
-                          _tile(context, controller, items[index]),
-                    ),
+                ?trailing,
+                if (count != null)
+                  Text(
+                    '$count',
+                    style: const TextStyle(color: AppColors.mist, fontSize: 12),
+                  ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
-  }
-
-  Widget _tile(
-    BuildContext context,
-    VaultController controller,
-    Account account,
-  ) {
-    return Padding(
-      key: ValueKey(account.id),
-      padding: const EdgeInsets.only(bottom: 10),
-      child: AccountTile(account: account),
-    );
-  }
-
-  Future<void> _add(BuildContext context) async {
-    final controller = context.read<VaultController>();
-    final choice = await showModalBottomSheet<String>(
-      context: context,
-      backgroundColor: AppColors.raised,
-      constraints: sheetConstraints,
-      builder: (context) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (PlatformGuard.supportsCamera)
-              ListTile(
-                leading: const Icon(Icons.qr_code_scanner),
-                title: const Text('Scan QR'),
-                onTap: () => Navigator.pop(context, 'scan'),
-              ),
-            ListTile(
-              leading: const Icon(Icons.edit_outlined),
-              title: const Text('Enter a key'),
-              onTap: () => Navigator.pop(context, 'manual'),
-            ),
-            ListTile(
-              leading: const Icon(Icons.content_paste),
-              title: const Text('Paste a link'),
-              onTap: () => Navigator.pop(context, 'paste'),
-            ),
-            ListTile(
-              leading: const Icon(Icons.file_open_outlined),
-              title: const Text('Import a file'),
-              onTap: () => Navigator.pop(context, 'file'),
-            ),
-            ListTile(
-              leading: const Icon(Icons.shield_outlined),
-              title: const Text('Set up Steam Guard'),
-              onTap: () => Navigator.pop(context, 'steam'),
-            ),
-          ],
-        ),
-      ),
-    );
-    if (choice == null || !context.mounted) return;
-    if (choice == 'steam') {
-      await Navigator.push(
-        context,
-        MaterialPageRoute(builder: (_) => const SteamFlowScreen()),
-      );
-      return;
-    }
-    if (choice == 'manual') {
-      await Navigator.push(
-        context,
-        MaterialPageRoute(builder: (_) => const AccountFormScreen()),
-      );
-      return;
-    }
-    if (choice == 'scan') {
-      final raw = await Navigator.push<String>(
-        context,
-        MaterialPageRoute(builder: (_) => const ScanScreen()),
-      );
-      if (raw == null || !context.mounted) return;
-      final batch = await parsePasted(context, controller, raw);
-      if (batch == null || !context.mounted) return;
-      await commitImport(context, controller, batch);
-      return;
-    }
-    if (choice == 'paste') {
-      final text = await promptText(
-        context: context,
-        title: 'Paste a link',
-        label: 'otpauth link',
-        obscure: false,
-      );
-      if (text == null || !context.mounted) return;
-      final batch = await parsePasted(context, controller, text);
-      if (batch == null || !context.mounted) return;
-      await commitImport(context, controller, batch);
-      return;
-    }
-    final batch = await pickImport(context, controller);
-    if (batch == null || !context.mounted) return;
-    await commitImport(context, controller, batch);
   }
 }
 
-class _Empty extends StatelessWidget {
-  const _Empty();
+class _SyncDot extends StatelessWidget {
+  const _SyncDot({required this.controller});
+
+  final VaultController controller;
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
-      child: Padding(
-        padding: EdgeInsets.all(32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            BrandMark(size: 84),
-            SizedBox(height: 16),
-            Text(
-              'No accounts yet',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-            ),
-            SizedBox(height: 6),
-            Text(
-              'Add a TOTP, HOTP, or Steam Guard account.',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: AppColors.mist),
-            ),
-          ],
+    final service = controller.syncServiceOrNull;
+    final on = controller.syncConfig.enabled;
+    final color = !on
+        ? AppColors.mist
+        : service == null
+        ? AppColors.mist
+        : AppColors.copper;
+    return Container(
+      width: 8,
+      height: 8,
+      decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+    );
+  }
+}
+
+class AppearOnce extends StatefulWidget {
+  const AppearOnce({super.key, required this.index, required this.child});
+
+  final int index;
+  final Widget child;
+
+  @override
+  State<AppearOnce> createState() => _AppearOnceState();
+}
+
+class _AppearOnceState extends State<AppearOnce>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 240),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    final reduced =
+        WidgetsBinding
+            .instance
+            .platformDispatcher
+            .accessibilityFeatures
+            .disableAnimations ||
+        widget.index >= 8;
+    if (reduced) {
+      _controller.value = 1;
+    } else {
+      Future.delayed(Duration(milliseconds: 20 * widget.index), () {
+        if (mounted) _controller.forward();
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (MediaQuery.maybeOf(context)?.disableAnimations ?? false) {
+      return widget.child;
+    }
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, child) => Opacity(
+        opacity: _controller.value,
+        child: Transform.translate(
+          offset: Offset(0, (1 - _controller.value) * 8),
+          child: child,
+        ),
+      ),
+      child: widget.child,
+    );
+  }
+}
+
+class EmptyVault extends StatelessWidget {
+  const EmptyVault({super.key, required this.onAdd});
+
+  final VoidCallback onAdd;
+
+  @override
+  Widget build(BuildContext context) {
+    final controller = context.read<VaultController>();
+    final filtered =
+        controller.query.isNotEmpty || controller.groupFilter.isNotEmpty;
+    return Center(
+      child: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(32),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const SigilArt(size: 150),
+              const SizedBox(height: 18),
+              Text(
+                filtered ? 'Nothing matches' : 'No accounts yet',
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                filtered
+                    ? 'Try a different search or group.'
+                    : 'Add a TOTP, HOTP, or Steam Guard account.',
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: AppColors.mist),
+              ),
+              if (!filtered) ...[
+                const SizedBox(height: 20),
+                SizedBox(
+                  width: 220,
+                  child: FilledButton.icon(
+                    onPressed: onAdd,
+                    icon: const Icon(Icons.add, size: 20),
+                    label: const Text('Add account'),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                SizedBox(
+                  width: 220,
+                  child: OutlinedButton.icon(
+                    onPressed: () => openAddFlow(context),
+                    icon: const Icon(Icons.file_open_outlined, size: 20),
+                    label: const Text('Import'),
+                  ),
+                ),
+              ],
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-class AccountTile extends StatelessWidget {
-  const AccountTile({super.key, required this.account});
+class AccountTile extends StatefulWidget {
+  const AccountTile({
+    super.key,
+    required this.account,
+    required this.index,
+    this.reorderable = false,
+  });
 
   final Account account;
+  final int index;
+  final bool reorderable;
+
+  @override
+  State<AccountTile> createState() => _AccountTileState();
+}
+
+class _AccountTileState extends State<AccountTile> {
+  bool _copied = false;
+  Timer? _copiedTimer;
+  bool _hover = false;
+
+  Account get account => widget.account;
+
+  @override
+  void dispose() {
+    _copiedTimer?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _copy(VaultController controller) async {
+    final hidden =
+        controller.settings.hideCodes && controller.revealedId != account.id;
+    if (hidden) {
+      controller.reveal(account.id);
+      return;
+    }
+    await controller.copyCode(account.id);
+    if (!mounted) return;
+    _copiedTimer?.cancel();
+    setState(() => _copied = true);
+    _copiedTimer = Timer(const Duration(milliseconds: 1200), () {
+      if (mounted) setState(() => _copied = false);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -266,98 +730,200 @@ class AccountTile extends StatelessWidget {
         controller.settings.hideCodes && controller.revealedId != account.id;
     final left = controller.secondsLeft(account);
     final progress = account.kind == OtpKind.hotp ? 1.0 : left / account.period;
-    return RepaintBoundary(
-      child: Material(
-        color: AppColors.raised,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: AppColors.line),
-        ),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(16),
-          onTap: () async {
-            if (hidden) {
-              controller.reveal(account.id);
-              return;
-            }
-            await controller.copyCode(account.id);
-            if (!context.mounted) return;
-            final clear = controller.settings.clipboardDuration;
-            final detail = clear == null
-                ? 'Copied'
-                : 'Copied. Clipboard clears in ${clear.inSeconds} seconds';
-            ScaffoldMessenger.of(context)
-                .showSnackBar(SnackBar(content: Text(detail)));
-          },
-          onLongPress: () => _menu(context),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-            child: Row(
-              children: [
-                AccountMark(
-                  issuer: account.issuer,
-                  name: account.name,
-                  kind: account.kind,
-                  icon: account.icon,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        account.issuer.isEmpty ? account.name : account.issuer,
-                        style: const TextStyle(fontWeight: FontWeight.w600),
-                      ),
-                      if (account.name.isNotEmpty && account.issuer.isNotEmpty)
-                        Text(
-                          account.name,
-                          style: const TextStyle(
-                            color: AppColors.mist,
-                            fontSize: 13,
+    final isHotp = account.kind == OtpKind.hotp;
+    final shown = hidden ? '' : formatCode(code);
+    final tile = MouseRegion(
+      onEnter: (_) => setState(() => _hover = true),
+      onExit: (_) => setState(() => _hover = false),
+      child: GestureDetector(
+        onSecondaryTapDown: (details) => _menu(context),
+        child: AppCard(
+          copperEdge: account.favorite,
+          padding: EdgeInsets.zero,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(18),
+            onTap: () => _copy(controller),
+            onLongPress: () => _menu(context),
+            child: Focus(
+              onKeyEvent: (node, event) {
+                if (event is KeyDownEvent &&
+                    (event.logicalKey == LogicalKeyboardKey.enter ||
+                        event.logicalKey == LogicalKeyboardKey.space)) {
+                  _copy(controller);
+                  return KeyEventResult.handled;
+                }
+                if (event is KeyDownEvent) {
+                  final direction = {
+                    LogicalKeyboardKey.arrowRight: TraversalDirection.right,
+                    LogicalKeyboardKey.arrowLeft: TraversalDirection.left,
+                    LogicalKeyboardKey.arrowDown: TraversalDirection.down,
+                    LogicalKeyboardKey.arrowUp: TraversalDirection.up,
+                  }[event.logicalKey];
+                  if (direction != null) {
+                    FocusScope.of(context).focusInDirection(direction);
+                    return KeyEventResult.handled;
+                  }
+                }
+                return KeyEventResult.ignored;
+              },
+              child: LayoutBuilder(
+                builder: (focusContext, constraints) {
+                  final narrow = constraints.maxWidth < 340;
+                  final focused = Focus.of(focusContext).hasFocus;
+                  return Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(18),
+                      border: focused
+                          ? Border.all(color: AppColors.copper, width: 1.5)
+                          : null,
+                    ),
+                    padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
+                    child: Row(
+                      children: [
+                        CountdownRing(
+                          progress: progress,
+                          urgent: !isHotp && left <= 5,
+                          static: isHotp,
+                          epoch: shown.hashCode,
+                          child: AccountMark(
+                            issuer: account.issuer,
+                            name: account.name,
+                            kind: account.kind,
+                            icon: account.icon,
+                            radius: 19,
                           ),
                         ),
-                      const SizedBox(height: 6),
-                      Text(
-                        hidden ? '••••••' : formatCode(code),
-                        style: const TextStyle(
-                          fontSize: 28,
-                          fontWeight: FontWeight.w600,
-                          letterSpacing: 1.2,
-                          fontFeatures: [FontFeature.tabularFigures()],
-                        ),
-                      ),
-                      if (!hidden && account.kind != OtpKind.hotp && left <= 5)
-                        Text(
-                          'Next ${formatCode(codeForAccount(account, unixSeconds: DateTime.now().millisecondsSinceEpoch ~/ 1000 + account.period))}',
-                          style: const TextStyle(
-                            color: AppColors.mist,
-                            fontSize: 13,
+                        const SizedBox(width: 11),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Row(
+                                children: [
+                                  Flexible(
+                                    child: Text(
+                                      account.issuer.isEmpty
+                                          ? account.name
+                                          : account.issuer,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14,
+                                      ),
+                                    ),
+                                  ),
+                                  if (account.favorite)
+                                    const Padding(
+                                      padding: EdgeInsets.only(left: 4),
+                                      child: Icon(
+                                        Icons.star,
+                                        size: 13,
+                                        color: AppColors.copper,
+                                      ),
+                                    ),
+                                ],
+                              ),
+                              if (account.name.isNotEmpty &&
+                                  account.issuer.isNotEmpty)
+                                Text(
+                                  account.name,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    color: AppColors.mist,
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              const SizedBox(height: 3),
+                              _copied
+                                  ? const Text(
+                                      'Copied',
+                                      style: TextStyle(
+                                        fontSize: 20,
+                                        fontWeight: FontWeight.w600,
+                                        letterSpacing: 1,
+                                        color: AppColors.copper,
+                                      ),
+                                    )
+                                  : CodeText(shown, hidden: hidden, size: 22),
+                            ],
                           ),
                         ),
-                    ],
-                  ),
-                ),
-                if (account.kind == OtpKind.steam) _steamActions(context),
-                if (account.kind == OtpKind.hotp)
-                  IconButton(
-                    tooltip: 'Next code',
-                    onPressed: () => controller.advanceHotp(account.id),
-                    icon: const Icon(Icons.skip_next),
-                  )
-                else
-                  _Ring(progress: progress, urgent: left <= 5),
-              ],
+                        if (account.kind == OtpKind.steam)
+                          _steamActions(context, narrow),
+                        if (isHotp)
+                          IconButton(
+                            tooltip: 'Next code',
+                            visualDensity: VisualDensity.compact,
+                            onPressed: () => controller.advanceHotp(account.id),
+                            icon: const Icon(Icons.skip_next, size: 22),
+                          ),
+                        if (widget.reorderable && (_hover || !isWide(context)))
+                          Draggable<int>(
+                            data: widget.index,
+                            feedback: const Icon(
+                              Icons.drag_indicator,
+                              color: AppColors.copper,
+                            ),
+                            child: const Padding(
+                              padding: EdgeInsets.all(6),
+                              child: Icon(
+                                Icons.drag_indicator,
+                                size: 18,
+                                color: AppColors.mist,
+                              ),
+                            ),
+                          ),
+                        IconButton(
+                          tooltip: 'More actions',
+                          visualDensity: VisualDensity.compact,
+                          onPressed: () => _menu(context),
+                          icon: const Icon(Icons.more_vert, size: 20),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
             ),
           ),
         ),
       ),
     );
+    if (!widget.reorderable) return tile;
+    return DragTarget<int>(
+      onAcceptWithDetails: (details) {
+        final target = widget.index;
+        final from = details.data;
+        if (from == target) return;
+        final to = from < target ? target : target;
+        context.read<VaultController>().reorder(from, to);
+      },
+      builder: (context, candidates, rejected) => tile,
+    );
   }
 
-  Widget _steamActions(BuildContext context) {
+  Widget _steamActions(BuildContext context, bool narrow) {
     final waiting =
         context.watch<VaultController>().confirmCounts[account.id] ?? 0;
+    final confirmations = Badge(
+      isLabelVisible: waiting > 0,
+      label: Text(waiting > 9 ? '9+' : '$waiting'),
+      child: IconButton(
+        tooltip: 'Confirmations',
+        visualDensity: VisualDensity.compact,
+        onPressed: () => Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => SteamConfirmScreen(accountId: account.id),
+          ),
+        ),
+        icon: const Icon(Icons.verified_user_outlined, size: 20),
+      ),
+    );
+    if (narrow) return confirmations;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -371,7 +937,7 @@ class AccountTile extends StatelessWidget {
                 builder: (_) => SteamQrScreen(accountId: account.id),
               ),
             ),
-            icon: const Icon(Icons.qr_code_2),
+            icon: const Icon(Icons.qr_code_2, size: 20),
           )
         else
           IconButton(
@@ -384,78 +950,64 @@ class AccountTile extends StatelessWidget {
                     SteamFlowScreen(accountId: account.id, finish: true),
               ),
             ),
-            icon: const Icon(Icons.sms_outlined),
+            icon: const Icon(Icons.sms_outlined, size: 20),
           ),
-        Badge(
-          isLabelVisible: waiting > 0,
-          label: Text(waiting > 9 ? '9+' : '$waiting'),
-          child: IconButton(
-            tooltip: 'Confirmations',
-            visualDensity: VisualDensity.compact,
-            onPressed: () => Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (_) => SteamConfirmScreen(accountId: account.id),
-              ),
-            ),
-            icon: const Icon(Icons.verified_user_outlined),
-          ),
-        ),
+        confirmations,
       ],
     );
   }
 
   Future<void> _menu(BuildContext context) async {
     final controller = context.read<VaultController>();
-    final choice = await showModalBottomSheet<String>(
-      context: context,
-      backgroundColor: AppColors.raised,
-      constraints: sheetConstraints,
-      builder: (context) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(
-              leading: const Icon(Icons.push_pin_outlined),
-              title: Text(account.favorite ? 'Unpin' : 'Pin to top'),
-              onTap: () => Navigator.pop(context, 'pin'),
-            ),
-            if (account.activationPending)
-              ListTile(
-                leading: const Icon(Icons.sms_outlined),
-                title: const Text('Finish Steam setup'),
-                onTap: () => Navigator.pop(context, 'finish'),
-              ),
-            if (account.kind == OtpKind.steam && !account.activationPending)
-              ListTile(
-                leading: const Icon(Icons.qr_code_scanner),
-                title: const Text('Approve a sign-in'),
-                onTap: () => Navigator.pop(context, 'qr'),
-              ),
-            if (account.kind == OtpKind.steam)
-              ListTile(
-                leading: const Icon(Icons.verified_user_outlined),
-                title: const Text('Confirmations'),
-                onTap: () => Navigator.pop(context, 'confirm'),
-              ),
-            ListTile(
-              leading: const Icon(Icons.edit_outlined),
-              title: const Text('Edit'),
-              onTap: () => Navigator.pop(context, 'edit'),
-            ),
-            ListTile(
-              leading: const Icon(
-                Icons.delete_outline,
-                color: AppColors.danger,
-              ),
-              title: const Text('Delete'),
-              onTap: () => Navigator.pop(context, 'delete'),
-            ),
-          ],
+    final entries = <PopupEntry>[
+      const PopupEntry(value: 'copy', label: 'Copy', icon: Icons.copy_outlined),
+      if (account.kind == OtpKind.hotp)
+        const PopupEntry(
+          value: 'next',
+          label: 'Next code',
+          icon: Icons.skip_next,
         ),
+      PopupEntry(
+        value: 'pin',
+        label: account.favorite ? 'Unpin' : 'Pin to top',
+        icon: Icons.push_pin_outlined,
       ),
-    );
+      const PopupEntry(value: 'edit', label: 'Edit', icon: Icons.edit_outlined),
+      if (account.activationPending)
+        const PopupEntry(
+          value: 'finish',
+          label: 'Finish Steam setup',
+          icon: Icons.sms_outlined,
+        ),
+      if (account.kind == OtpKind.steam && !account.activationPending)
+        const PopupEntry(
+          value: 'qr',
+          label: 'Approve a sign-in',
+          icon: Icons.qr_code_scanner,
+        ),
+      if (account.kind == OtpKind.steam)
+        const PopupEntry(
+          value: 'confirm',
+          label: 'Confirmations',
+          icon: Icons.verified_user_outlined,
+        ),
+      const PopupEntry(
+        value: 'delete',
+        label: 'Delete',
+        icon: Icons.delete_outline,
+        danger: true,
+      ),
+    ];
+    final choice = await showAnchoredPopup<String>(context, entries);
     if (choice == null || !context.mounted) return;
+    if (choice == 'copy') {
+      await _copy(controller);
+      return;
+    }
+    if (choice == 'next') {
+      await controller.advanceHotp(account.id);
+      return;
+    }
     if (choice == 'pin') {
       await controller.saveAccount(
         account.copyWith(favorite: !account.favorite),
@@ -496,48 +1048,54 @@ class AccountTile extends StatelessWidget {
       );
       return;
     }
-    final yes = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Delete account'),
-        content: const Text('This removes the secret from the vault.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete'),
-          ),
-        ],
-      ),
+    final yes = await confirmDialog(
+      context,
+      title: 'Delete account',
+      body: 'This removes the secret from the vault.',
     );
     if (yes == true) await controller.deleteAccount(account.id);
   }
 }
 
-class _Ring extends StatelessWidget {
-  const _Ring({required this.progress, required this.urgent});
+extension on VaultController {
+  bool get canLock => hasPassphrase || settings.biometric;
+}
 
-  final double progress;
-  final bool urgent;
+class SaveFailedBanner extends StatelessWidget {
+  const SaveFailedBanner({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: 28,
-      height: 28,
-      child: CircularProgressIndicator(
-        value: progress.clamp(0, 1),
-        strokeWidth: 3,
-        backgroundColor: AppColors.line,
-        color: urgent ? AppColors.danger : AppColors.copper,
+    final controller = context.read<VaultController>();
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      decoration: BoxDecoration(
+        color: AppColors.raised,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.copper.withValues(alpha: 0.4)),
+      ),
+      child: Row(
+        children: [
+          const Icon(
+            Icons.warning_amber_outlined,
+            size: 18,
+            color: AppColors.copper,
+          ),
+          const SizedBox(width: 10),
+          const Expanded(
+            child: Text(
+              VaultController.saveFailedMessage,
+              style: TextStyle(fontSize: 13),
+            ),
+          ),
+          const SizedBox(width: 8),
+          TextButton(
+            onPressed: controller.retrySave,
+            child: const Text('Retry'),
+          ),
+        ],
       ),
     );
   }
-}
-
-extension on VaultController {
-  bool get canLock => hasPassphrase || settings.biometric;
 }

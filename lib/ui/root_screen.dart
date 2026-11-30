@@ -67,12 +67,43 @@ class RootScreen extends StatelessWidget {
                     ),
                     child: const Text('Start over from a backup'),
                   ),
+                  const SizedBox(height: 8),
+                  TextButton(
+                    onPressed: () => _startFresh(context, controller),
+                    child: const Text('Start fresh'),
+                  ),
                 ],
               ),
             ),
           ),
         );
     }
+  }
+
+  Future<void> _startFresh(
+    BuildContext context,
+    VaultController controller,
+  ) async {
+    final sure = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Start fresh?'),
+        content: const Text(
+          'The broken vault file is deleted for good. Anything only stored in it cannot be recovered.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Delete and start fresh'),
+          ),
+        ],
+      ),
+    );
+    if (sure == true) await controller.startFresh();
   }
 
   Future<bool> _secret(VaultController controller, String secret) async {

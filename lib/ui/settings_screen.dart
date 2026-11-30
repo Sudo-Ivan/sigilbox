@@ -3,12 +3,17 @@ import 'package:provider/provider.dart';
 import 'package:sigilbox/app_info.dart';
 import 'package:sigilbox/models/settings.dart';
 import 'package:sigilbox/services/platform_guard.dart';
+import 'package:sigilbox/services/sandbox_status.dart';
 import 'package:sigilbox/state/vault_controller.dart';
 import 'package:sigilbox/theme.dart';
 import 'package:sigilbox/ui/dialogs.dart';
 import 'package:sigilbox/ui/frame.dart';
 import 'package:sigilbox/ui/sync_screen.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:sigilbox/ui/widgets/app_dialog.dart';
+import 'package:sigilbox/ui/widgets/pick_option.dart';
+import 'package:sigilbox/ui/widgets/section_card.dart';
+import 'package:flutter/foundation.dart'
+    show defaultTargetPlatform, kIsWeb, TargetPlatform;
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -20,244 +25,307 @@ class SettingsScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Settings')),
       body: PageFrame(
-        maxWidth: 640,
+        maxWidth: 720,
         child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
           children: [
-            const _Header('Lock'),
-            ListTile(
-              title: const Text('Change passphrase'),
-              subtitle: Text(
-                controller.factor == 'none'
-                    ? 'None set'
-                    : controller.factor == 'pin'
-                    ? 'PIN'
-                    : 'Password',
-              ),
-              onTap: () => _changePassphrase(context),
-            ),
-            if (!controller.webNeedsPassphrase && controller.hasPassphrase)
-              ListTile(
-                title: const Text('Remove passphrase'),
-                onTap: () => _removePassphrase(context),
-              ),
-            SwitchListTile(
-              title: const Text('Biometric unlock'),
-              subtitle: Text(
-                controller.hasHardware
-                    ? 'Turn the hardware key off before using biometrics'
-                    : controller.biometricAvailable
-                    ? 'Stores a vault key in secure storage'
-                    : 'No biometrics on this device',
-              ),
-              value: settings.biometric && !controller.hasHardware,
-              onChanged:
-                  controller.biometricAvailable && !controller.hasHardware
-                  ? (value) => controller.updateSettings(
-                      settings.copyWith(biometric: value),
-                    )
-                  : null,
-            ),
-            ListTile(
-              title: const Text('Auto lock'),
-              subtitle: Text(autoLockLabel(settings.autoLock)),
-              onTap: () => _pick<AutoLock>(
-                context,
-                'Auto lock',
-                AutoLock.values,
-                settings.autoLock,
-                autoLockLabel,
-                (value) => controller.updateSettings(
-                  settings.copyWith(autoLock: value),
+            SectionCard(
+              title: 'Lock',
+              icon: Icons.lock_outline,
+              children: [
+                ListTile(
+                  title: const Text('Change passphrase'),
+                  subtitle: Text(
+                    controller.factor == 'none'
+                        ? 'None set'
+                        : controller.factor == 'pin'
+                        ? 'PIN'
+                        : 'Password',
+                  ),
+                  onTap: () => _changePassphrase(context),
                 ),
-              ),
-            ),
-            const _Header('Privacy'),
-            SwitchListTile(
-              title: const Text('Block screenshots'),
-              subtitle: Text(
-                PlatformGuard.supportsSecureFlag
-                    ? 'Android blocks screenshots and screen recording'
-                    : 'Android only. Other platforms cover codes in the app switcher',
-              ),
-              value: settings.blockScreenshots,
-              onChanged: (value) => controller.updateSettings(
-                settings.copyWith(blockScreenshots: value),
-              ),
-            ),
-            ListTile(
-              title: const Text('Clear clipboard'),
-              subtitle: Text(clipboardLabel(settings.clipboard)),
-              onTap: () => _pick<ClipboardPolicy>(
-                context,
-                'Clear clipboard',
-                ClipboardPolicy.values,
-                settings.clipboard,
-                clipboardLabel,
-                (value) => controller.updateSettings(
-                  settings.copyWith(clipboard: value),
+                if (!controller.webNeedsPassphrase && controller.hasPassphrase)
+                  ListTile(
+                    title: const Text('Remove passphrase'),
+                    onTap: () => _removePassphrase(context),
+                  ),
+                SwitchListTile(
+                  title: const Text('Biometric unlock'),
+                  subtitle: Text(
+                    controller.hasHardware
+                        ? 'Turn the hardware key off before using biometrics'
+                        : controller.biometricAvailable
+                        ? 'Stores a vault key in secure storage'
+                        : 'No biometrics on this device',
+                  ),
+                  value: settings.biometric && !controller.hasHardware,
+                  onChanged:
+                      controller.biometricAvailable && !controller.hasHardware
+                      ? (value) => controller.updateSettings(
+                          settings.copyWith(biometric: value),
+                        )
+                      : null,
                 ),
-              ),
-            ),
-            SwitchListTile(
-              title: const Text('Hide codes until tap'),
-              value: settings.hideCodes,
-              onChanged: (value) => controller.updateSettings(
-                settings.copyWith(hideCodes: value),
-              ),
-            ),
-            SwitchListTile(
-              title: const Text('Steam confirmation alerts'),
-              subtitle: const Text(
-                'Notifies while the vault is unlocked. Checks stop when it locks.',
-              ),
-              value: settings.confirmAlerts,
-              onChanged: (value) => controller.updateSettings(
-                settings.copyWith(confirmAlerts: value),
-              ),
-            ),
-            SwitchListTile(
-              title: const Text('Keep the screen awake'),
-              subtitle: const Text('While Sigilbox is open'),
-              value: settings.keepAwake,
-              onChanged: (value) => controller.updateSettings(
-                settings.copyWith(keepAwake: value),
-              ),
-            ),
-            const _Header('Hardware key'),
-            ListTile(
-              title: Text(
-                controller.hasHardware
-                    ? 'Replace hardware key'
-                    : 'Enroll a hardware key',
-              ),
-              subtitle: Text(
-                PlatformGuard.supportsHardwareKey
-                    ? 'YubiKey HMAC-SHA1 on slot 2, over USB or NFC, in addition to the PIN or password'
-                    : 'USB on Linux and Android. NFC on Android and iOS',
-              ),
-              onTap: PlatformGuard.supportsHardwareKey
-                  ? () => _hardware(context, enroll: true)
-                  : null,
-            ),
-            if (controller.hasHardware)
-              ListTile(
-                title: const Text('Remove hardware key'),
-                onTap: () => _hardware(context, enroll: false),
-              ),
-            const _Header('Disguise'),
-            ListTile(
-              title: const Text('Launcher icon'),
-              subtitle: Text(
-                '${launcherLabel(settings.launcher)}. Home screen updates can take a moment',
-              ),
-              onTap: () => _launcher(context),
-            ),
-            ListTile(
-              title: const Text('Duress screen'),
-              subtitle: Text(launcherLabel(settings.duressScreen)),
-              onTap: () => _pick<LauncherStyle>(
-                context,
-                'Duress screen',
-                const [LauncherStyle.calculator, LauncherStyle.calendar],
-                settings.duressScreen,
-                launcherLabel,
-                (value) => controller.updateSettings(
-                  settings.copyWith(duressScreen: value),
-                ),
-              ),
-            ),
-            ListTile(
-              title: Text(
-                controller.hasDuress ? 'Change duress PIN' : 'Set duress PIN',
-              ),
-              subtitle: const Text(
-                'Opens the disguise and does not show codes',
-              ),
-              onTap: () => _duress(context),
-            ),
-            if (controller.hasDuress)
-              SwitchListTile(
-                title: const Text('Duress PIN wipes the vault'),
-                subtitle: const Text(
-                  'The disguise stays. Restore only from a backup',
-                ),
-                value: settings.duressWipe,
-                onChanged: (value) => _wipeToggle(context, value),
-              ),
-            if (controller.hasDuress)
-              ListTile(
-                title: const Text('Remove duress PIN'),
-                onTap: () => controller.clearDuress(),
-              ),
-            const _Header('Sync'),
-            ListTile(
-              title: const Text('Sync'),
-              subtitle: Text(
-                kIsWeb
-                    ? 'Not available in the browser'
-                    : !controller.syncConfig.enabled
-                    ? 'Off. Pair devices over your local network'
-                    : (controller.syncServiceOrNull?.pending != null
-                          ? 'Needs your attention'
-                          : 'On. Devices pair over your local network'),
-              ),
-              onTap: kIsWeb
-                  ? null
-                  : () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (context) => const SyncScreen(),
-                      ),
+                ListTile(
+                  title: const Text('Auto lock'),
+                  subtitle: Text(autoLockLabel(settings.autoLock)),
+                  onTap: () => _pick<AutoLock>(
+                    context,
+                    'Auto lock',
+                    AutoLock.values,
+                    settings.autoLock,
+                    autoLockLabel,
+                    (value) => controller.updateSettings(
+                      settings.copyWith(autoLock: value),
                     ),
+                  ),
+                ),
+                ListTile(
+                  title: Text(
+                    controller.hasHardware
+                        ? 'Replace hardware key'
+                        : 'Enroll a hardware key',
+                  ),
+                  subtitle: Text(
+                    PlatformGuard.supportsHardwareKey
+                        ? 'YubiKey HMAC-SHA1 on slot 2, over USB or NFC, in addition to the PIN or password'
+                        : 'USB on Linux and Android. NFC on Android and iOS',
+                  ),
+                  onTap: PlatformGuard.supportsHardwareKey
+                      ? () => _hardware(context, enroll: true)
+                      : null,
+                ),
+                if (controller.hasHardware)
+                  ListTile(
+                    title: const Text('Remove hardware key'),
+                    onTap: () => _hardware(context, enroll: false),
+                  ),
+              ],
             ),
-            const _Header('Backup'),
-            ListTile(
-              title: const Text('Export encrypted backup'),
-              onTap: () => _exportBackup(context),
+            const SizedBox(height: 14),
+            SectionCard(
+              title: 'Display',
+              icon: Icons.visibility_outlined,
+              children: [
+                SwitchListTile(
+                  title: const Text('Hide codes until tap'),
+                  value: settings.hideCodes,
+                  onChanged: (value) => controller.updateSettings(
+                    settings.copyWith(hideCodes: value),
+                  ),
+                ),
+                ListTile(
+                  title: const Text('Sort'),
+                  subtitle: Text(sortLabel(settings.sort)),
+                  onTap: () => _pick<SortMode>(
+                    context,
+                    'Sort',
+                    SortMode.values,
+                    settings.sort,
+                    sortLabel,
+                    (value) => controller.updateSettings(
+                      settings.copyWith(sort: value),
+                    ),
+                  ),
+                ),
+                SwitchListTile(
+                  title: const Text('Keep the screen awake'),
+                  subtitle: const Text('While Sigilbox is open'),
+                  value: settings.keepAwake,
+                  onChanged: (value) => controller.updateSettings(
+                    settings.copyWith(keepAwake: value),
+                  ),
+                ),
+              ],
             ),
-            ListTile(
-              title: const Text('Export seed file'),
-              subtitle: const Text('Not encrypted. Confirm before saving'),
-              onTap: () => _exportSeeds(context),
+            const SizedBox(height: 14),
+            SectionCard(
+              title: 'Clipboard',
+              icon: Icons.content_paste_outlined,
+              children: [
+                ListTile(
+                  title: const Text('Clear clipboard'),
+                  subtitle: Text(clipboardLabel(settings.clipboard)),
+                  onTap: () => _pick<ClipboardPolicy>(
+                    context,
+                    'Clear clipboard',
+                    ClipboardPolicy.values,
+                    settings.clipboard,
+                    clipboardLabel,
+                    (value) => controller.updateSettings(
+                      settings.copyWith(clipboard: value),
+                    ),
+                  ),
+                ),
+              ],
             ),
-            ListTile(
-              title: const Text('Import'),
-              onTap: () async {
-                final batch = await pickImport(context, controller);
-                if (batch == null || !context.mounted) return;
-                await commitImport(context, controller, batch);
-              },
+            const SizedBox(height: 14),
+            SectionCard(
+              title: 'Backup and import',
+              icon: Icons.file_open_outlined,
+              children: [
+                ListTile(
+                  title: const Text('Export encrypted backup'),
+                  onTap: () => _exportBackup(context),
+                ),
+                ListTile(
+                  title: const Text('Export seed file'),
+                  subtitle: const Text('Not encrypted. Confirm before saving'),
+                  onTap: () => _exportSeeds(context),
+                ),
+                ListTile(
+                  title: const Text('Import'),
+                  onTap: () async {
+                    final batch = await pickImport(context, controller);
+                    if (batch == null || !context.mounted) return;
+                    await commitImport(context, controller, batch);
+                  },
+                ),
+              ],
             ),
-            const _Header('List'),
-            ListTile(
-              title: const Text('Sort'),
-              subtitle: Text(sortLabel(settings.sort)),
-              onTap: () => _pick<SortMode>(
-                context,
-                'Sort',
-                SortMode.values,
-                settings.sort,
-                sortLabel,
-                (value) =>
-                    controller.updateSettings(settings.copyWith(sort: value)),
+            const SizedBox(height: 14),
+            SectionCard(
+              title: 'Sync',
+              icon: Icons.sync,
+              children: [
+                ListTile(
+                  title: const Text('Sync'),
+                  subtitle: Text(
+                    kIsWeb
+                        ? 'Not available in the browser'
+                        : !controller.syncConfig.enabled
+                        ? 'Off. Pair devices over your local network'
+                        : (controller.syncServiceOrNull?.pending != null
+                              ? 'Needs your attention'
+                              : 'On. Devices pair over your local network'),
+                  ),
+                  onTap: kIsWeb
+                      ? null
+                      : () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (context) => const SyncScreen(),
+                          ),
+                        ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            SectionCard(
+              title: 'Disguise',
+              icon: Icons.theater_comedy_outlined,
+              children: [
+                ListTile(
+                  title: const Text('Launcher icon'),
+                  subtitle: Text(
+                    '${launcherLabel(settings.launcher)}. Home screen updates can take a moment',
+                  ),
+                  onTap: () => _launcher(context),
+                ),
+                ListTile(
+                  title: const Text('Duress screen'),
+                  subtitle: Text(launcherLabel(settings.duressScreen)),
+                  onTap: () => _pick<LauncherStyle>(
+                    context,
+                    'Duress screen',
+                    const [LauncherStyle.calculator, LauncherStyle.calendar],
+                    settings.duressScreen,
+                    launcherLabel,
+                    (value) => controller.updateSettings(
+                      settings.copyWith(duressScreen: value),
+                    ),
+                  ),
+                ),
+                ListTile(
+                  title: Text(
+                    controller.hasDuress
+                        ? 'Change duress PIN'
+                        : 'Set duress PIN',
+                  ),
+                  subtitle: const Text(
+                    'Opens the disguise and does not show codes',
+                  ),
+                  onTap: () => _duress(context),
+                ),
+                if (controller.hasDuress)
+                  SwitchListTile(
+                    title: const Text('Duress PIN wipes the vault'),
+                    subtitle: const Text(
+                      'The disguise stays. Restore only from a backup',
+                    ),
+                    value: settings.duressWipe,
+                    onChanged: (value) => _wipeToggle(context, value),
+                  ),
+                if (controller.hasDuress)
+                  ListTile(
+                    title: const Text('Remove duress PIN'),
+                    onTap: () => controller.clearDuress(),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            SectionCard(
+              title: 'Security',
+              icon: Icons.shield_outlined,
+              children: [
+                SwitchListTile(
+                  title: const Text('Block screenshots'),
+                  subtitle: Text(
+                    PlatformGuard.supportsSecureFlag
+                        ? 'Android blocks screenshots and screen recording'
+                        : 'Android only. Other platforms cover codes in the app switcher',
+                  ),
+                  value: settings.blockScreenshots,
+                  onChanged: (value) => controller.updateSettings(
+                    settings.copyWith(blockScreenshots: value),
+                  ),
+                ),
+                SwitchListTile(
+                  title: const Text('Steam confirmation alerts'),
+                  subtitle: const Text(
+                    'Notifies while the vault is unlocked. Checks stop when it locks.',
+                  ),
+                  value: settings.confirmAlerts,
+                  onChanged: (value) => controller.updateSettings(
+                    settings.copyWith(confirmAlerts: value),
+                  ),
+                ),
+                if (!kIsWeb && defaultTargetPlatform == TargetPlatform.linux)
+                  const _SandboxTile(),
+              ],
+            ),
+            const SizedBox(height: 14),
+            const SectionCard(
+              title: 'About',
+              icon: Icons.info_outline,
+              children: [
+                ListTile(
+                  title: Text(appName),
+                  subtitle: Text(
+                    'Version $appVersion. Apache License 2.0. Codes are generated on device.',
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            Material(
+              color: AppColors.danger.withValues(alpha: 0.07),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(18),
+                side: BorderSide(
+                  color: AppColors.danger.withValues(alpha: 0.35),
+                ),
               ),
-            ),
-            const _Header('About'),
-            const ListTile(
-              title: Text(appName),
-              subtitle: Text(
-                'Version $appVersion. Apache License 2.0. Codes are generated on device.',
+              clipBehavior: Clip.antiAlias,
+              child: ListTile(
+                title: const Text(
+                  'Erase vault',
+                  style: TextStyle(color: AppColors.danger),
+                ),
+                subtitle: const Text(
+                  'Deletes every account and shows setup again',
+                ),
+                onTap: () => _erase(context),
               ),
-            ),
-            const _Header('Vault'),
-            ListTile(
-              title: const Text(
-                'Erase vault',
-                style: TextStyle(color: AppColors.danger),
-              ),
-              subtitle: const Text(
-                'Deletes every account and shows setup again',
-              ),
-              onTap: () => _erase(context),
             ),
           ],
         ),
@@ -273,50 +341,24 @@ class SettingsScreen extends StatelessWidget {
     String Function(T) label,
     Future<void> Function(T) onPick,
   ) async {
-    final choice = await showModalBottomSheet<T>(
+    final choice = await pickOption<T>(
       context: context,
-      backgroundColor: AppColors.raised,
-      constraints: sheetConstraints,
-      builder: (context) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final value in values)
-              ListTile(
-                title: Text(label(value)),
-                trailing: value == current
-                    ? const Icon(Icons.check, color: AppColors.copper)
-                    : null,
-                onTap: () => Navigator.pop(context, value),
-              ),
-          ],
-        ),
-      ),
+      title: title,
+      values: values,
+      current: current,
+      label: label,
     );
     if (choice != null) await onPick(choice);
   }
 
   Future<void> _changePassphrase(BuildContext context) async {
     final controller = context.read<VaultController>();
-    final factor = await showModalBottomSheet<String>(
+    final factor = await pickOption<String>(
       context: context,
-      backgroundColor: AppColors.raised,
-      constraints: sheetConstraints,
-      builder: (context) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(
-              title: const Text('PIN'),
-              onTap: () => Navigator.pop(context, 'pin'),
-            ),
-            ListTile(
-              title: const Text('Password'),
-              onTap: () => Navigator.pop(context, 'password'),
-            ),
-          ],
-        ),
-      ),
+      title: 'Passphrase type',
+      values: const ['pin', 'password'],
+      current: controller.factor == 'password' ? 'password' : 'pin',
+      label: (value) => value == 'pin' ? 'PIN' : 'Password',
     );
     if (factor == null || !context.mounted) return;
     String? current;
@@ -369,22 +411,12 @@ class SettingsScreen extends StatelessWidget {
 
   Future<void> _launcher(BuildContext context) async {
     final controller = context.read<VaultController>();
-    final choice = await showModalBottomSheet<LauncherStyle>(
+    final choice = await pickOption<LauncherStyle>(
       context: context,
-      backgroundColor: AppColors.raised,
-      constraints: sheetConstraints,
-      builder: (context) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final style in LauncherStyle.values)
-              ListTile(
-                title: Text(launcherLabel(style)),
-                onTap: () => Navigator.pop(context, style),
-              ),
-          ],
-        ),
-      ),
+      title: 'Launcher icon',
+      values: LauncherStyle.values,
+      current: controller.settings.launcher,
+      label: launcherLabel,
     );
     if (choice == null || !context.mounted) return;
     final error = await controller.setLauncher(choice);
@@ -504,27 +536,11 @@ class SettingsScreen extends StatelessWidget {
 
   Future<void> _erase(BuildContext context) async {
     final controller = context.read<VaultController>();
-    final yes = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Erase vault'),
-        content: const Text(
-          'This deletes every account on this device. Backups you already saved are not deleted. There is no undo.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text(
-              'Erase',
-              style: TextStyle(color: AppColors.danger),
-            ),
-          ),
-        ],
-      ),
+    final yes = await confirmDialog(
+      context,
+      title: 'Erase vault',
+      body: 'This deletes every account on this device. Backups you already saved are not deleted. There is no undo.',
+      confirm: 'Erase',
     );
     if (yes != true || !context.mounted) return;
     final typed = await promptText(
@@ -550,22 +566,30 @@ class SettingsScreen extends StatelessWidget {
   }
 }
 
-class _Header extends StatelessWidget {
-  const _Header(this.text);
+class _SandboxTile extends StatefulWidget {
+  const _SandboxTile();
 
-  final String text;
+  @override
+  State<_SandboxTile> createState() => _SandboxTileState();
+}
+
+class _SandboxTileState extends State<_SandboxTile> {
+  SandboxStatus? _status;
+
+  @override
+  void initState() {
+    super.initState();
+    readSandboxStatus().then((status) {
+      if (mounted) setState(() => _status = status);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 18, 16, 6),
-      child: Text(
-        text,
-        style: const TextStyle(
-          color: AppColors.copper,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
+    final status = _status;
+    return ListTile(
+      title: const Text('Process sandbox'),
+      subtitle: Text(status == null ? 'Checking' : status.describe()),
     );
   }
 }

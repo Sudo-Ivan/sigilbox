@@ -27,8 +27,6 @@ export function pipeFromWebSocket(socket: WebSocketLike): Pipe {
     if (data instanceof ArrayBuffer) bytes = new Uint8Array(data);
     else if (ArrayBuffer.isView(data)) bytes = new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
     else if (data instanceof Uint8Array) bytes = data;
-    const proc = (globalThis as { process?: { env?: Record<string,string>, stderr?: { write(s:string): void } } }).process;
-    if (proc?.env?.WS_DEBUG) proc.stderr?.write(`in ${bytes?.length ?? 0}\n`);
     if (!bytes || bytes.length > maxFrameBytes + 4) {
       socket.close();
       return;
@@ -44,8 +42,6 @@ export function pipeFromWebSocket(socket: WebSocketLike): Pipe {
   socket.addEventListener('error', finish as never);
   return {
     send(body: Uint8Array) {
-      const proc2 = (globalThis as { process?: { env?: Record<string,string>, stderr?: { write(s:string): void } } }).process;
-      if (proc2?.env?.WS_DEBUG) proc2.stderr?.write(`out ${body.length}\n`);
       if (!closed) socket.send(body);
     },
     recv(): Promise<Uint8Array | null> {

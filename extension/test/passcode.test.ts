@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { encryptKey, decryptKey, makeVerifier, checkVerifier, newSalt } from '../src/passcode';
+import { encryptKey, decryptKey, newSalt } from '../src/passcode';
 import { randomBytes, hex } from '../src/crypto/primitives';
 import { lockState } from '../src/lockout';
 
@@ -24,12 +24,6 @@ describe('passcode crypto', () => {
     bytes[20]! ^= 1;
     const tampered = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
     expect(await decryptKey('passcode', salt, tampered)).toBeNull();
-  });
-  it('verifier accepts the right passcode only', async () => {
-    const salt = newSalt();
-    const verifier = await makeVerifier('the passcode', salt);
-    expect(await checkVerifier('the passcode', salt, verifier)).toBe(true);
-    expect(await checkVerifier('not it at all', salt, verifier)).toBe(false);
   });
   it('identity survives protect and unprotect without changing', async () => {
     const salt = newSalt();

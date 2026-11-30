@@ -3,7 +3,7 @@
 // survives both directions.
 import { pbkdf2 } from '@noble/hashes/pbkdf2';
 import { sha256 } from '@noble/hashes/sha256';
-import { randomBytes, utf8, hex, unhex, equal } from './crypto/primitives';
+import { randomBytes, utf8, hex, unhex } from './crypto/primitives';
 
 const ITERATIONS = 600000;
 
@@ -35,17 +35,6 @@ export async function decryptKey(passcode: string, saltHex: string, blobHex: str
   } catch {
     return null;
   }
-}
-
-// Verification token: encrypting a constant proves the passcode without
-// storing a hash of it.
-export async function makeVerifier(passcode: string, saltHex: string): Promise<string> {
-  return encryptKey(passcode, saltHex, utf8('sigilbox-passcode-check'));
-}
-
-export async function checkVerifier(passcode: string, saltHex: string, verifierHex: string): Promise<boolean> {
-  const plain = await decryptKey(passcode, saltHex, verifierHex);
-  return plain !== null && equal(plain, utf8('sigilbox-passcode-check'));
 }
 
 export function newSalt(): string {

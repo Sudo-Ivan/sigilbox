@@ -171,6 +171,11 @@ class SyncService extends ChangeNotifier {
     _setStatus(const SyncStatus(SyncStatusKind.off));
   }
 
+  void setBackground(bool background) {
+    final current = probe;
+    if (current is BackgroundAwareProbe) current.setBackground(background);
+  }
+
   Future<void> pause() async {
     _paused = true;
     await _teardown();

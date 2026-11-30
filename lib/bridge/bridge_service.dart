@@ -149,6 +149,11 @@ class BridgeService extends ChangeNotifier {
     _changed();
   }
 
+  void setBackground(bool background) {
+    final current = _probe;
+    if (current is BackgroundAwareProbe) current.setBackground(background);
+  }
+
   Future<void> reload() => _evaluate();
 
   late final _evaluator = CoalescingRunner(_evaluateNow);

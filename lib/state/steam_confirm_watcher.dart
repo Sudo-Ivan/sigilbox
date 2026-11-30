@@ -7,6 +7,9 @@ import 'package:sigilbox/services/alerts.dart';
 import 'package:sigilbox/steam/steam_api.dart';
 import 'package:sigilbox/steam/steam_types.dart';
 
+const _visiblePeriod = Duration(seconds: 30);
+const _hiddenPeriod = Duration(minutes: 2);
+
 /// Polls Steam for waiting confirmations while the vault is unlocked, keeps
 /// per-account counts for the UI, and raises a system notification when new
 /// confirmations appear. All network use is off the UI path and every step
@@ -31,6 +34,7 @@ class SteamConfirmWatcher {
   final VoidCallback notify;
 
   Timer? _confirmTimer;
+  Duration _period = _visiblePeriod;
   bool _confirmBusy = false;
   bool _alertsAsked = false;
   bool _alertsGranted = false;
@@ -51,9 +55,26 @@ class SteamConfirmWatcher {
       return;
     }
     _pollConfirms();
-    _confirmTimer = Timer.periodic(const Duration(seconds: 30), (_) {
+    _confirmTimer = Timer.periodic(_period, (_) {
       _pollConfirms();
     });
+  }
+
+  @visibleForTesting
+  Duration get period => _period;
+
+  /// Polls less often while the app is hidden. Alerts still arrive, a little
+  /// later, and the radio wakes far less.
+  void setVisible(bool visible) {
+    final next = visible ? _visiblePeriod : _hiddenPeriod;
+    if (next == _period) return;
+    _period = next;
+    if (_confirmTimer == null) return;
+    _confirmTimer!.cancel();
+    _confirmTimer = Timer.periodic(_period, (_) {
+      _pollConfirms();
+    });
+    if (visible) _pollConfirms();
   }
 
   void stop() {

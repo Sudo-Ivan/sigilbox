@@ -216,14 +216,32 @@ String? _linuxDefaultGateway() {
 
 /// Linux / generic dart:io probe. Android probing lives in
 /// [PlatformNetworkProbe] over the guard channel.
-class IoNetworkProbe implements NetworkProbe {
+class IoNetworkProbe implements BackgroundAwareProbe {
   final _changes = StreamController<NetworkState>.broadcast();
   NetworkState? _last;
   Timer? _poll;
+  Duration _interval = foregroundProbeInterval;
 
   IoNetworkProbe() {
-    _poll = Timer.periodic(const Duration(seconds: 5), (_) => _tick());
+    _schedule();
     unawaited(_tick());
+  }
+
+  void _schedule() {
+    _poll?.cancel();
+    _poll = Timer.periodic(_interval, (_) => _tick());
+  }
+
+  @visibleForTesting
+  Duration get pollInterval => _interval;
+
+  @override
+  void setBackground(bool background) {
+    final next = background ? backgroundProbeInterval : foregroundProbeInterval;
+    if (next == _interval) return;
+    _interval = next;
+    _schedule();
+    if (!background) unawaited(_tick());
   }
 
   Future<void> _tick() async {
@@ -279,15 +297,33 @@ NetworkProbe createNetworkProbe() {
 
 /// Android probe backed by the guard channel's networkInfo method.
 /// Polls because the platform channel is request/response only.
-class ChannelNetworkProbe implements NetworkProbe {
+class ChannelNetworkProbe implements BackgroundAwareProbe {
   static const _channel = MethodChannel('dev.quad4.sigilbox/guard');
   final _changes = StreamController<NetworkState>.broadcast();
   NetworkState? _last;
   Timer? _poll;
+  Duration _interval = foregroundProbeInterval;
 
   ChannelNetworkProbe() {
-    _poll = Timer.periodic(const Duration(seconds: 5), (_) => _tick());
+    _schedule();
     unawaited(_tick());
+  }
+
+  void _schedule() {
+    _poll?.cancel();
+    _poll = Timer.periodic(_interval, (_) => _tick());
+  }
+
+  @visibleForTesting
+  Duration get pollInterval => _interval;
+
+  @override
+  void setBackground(bool background) {
+    final next = background ? backgroundProbeInterval : foregroundProbeInterval;
+    if (next == _interval) return;
+    _interval = next;
+    _schedule();
+    if (!background) unawaited(_tick());
   }
 
   Future<void> _tick() async {

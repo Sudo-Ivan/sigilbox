@@ -122,6 +122,9 @@ class _SigilboxAppState extends State<SigilboxApp> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    _controller.setVisible(
+      state == AppLifecycleState.resumed || state == AppLifecycleState.inactive,
+    );
     final background =
         state == AppLifecycleState.inactive ||
         state == AppLifecycleState.paused ||

@@ -1,3 +1,4 @@
+import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sigilbox/models/account.dart';
 import 'package:sigilbox/state/code_ticker.dart';
@@ -61,5 +62,55 @@ void main() {
     expect(ticker.codeFor(list.single.id), isNotNull);
     ticker.clear();
     expect(ticker.codeFor(list.single.id), isNull);
+  });
+
+  group('visibility', () {
+    test('the clock ticks once a second and stops while hidden', () {
+      fakeAsync((async) {
+        var ticks = 0;
+        final list = [draft('one')];
+        final ticker = CodeTicker(accounts: () => list, onTick: () => ticks++);
+        ticker.start();
+        async.elapse(const Duration(seconds: 3));
+        expect(ticks, 3);
+        ticker.setVisible(false);
+        expect(ticker.ticking, isFalse);
+        async.elapse(const Duration(seconds: 10));
+        expect(ticks, 3);
+        ticker.setVisible(true);
+        expect(ticks, 4);
+        expect(ticker.ticking, isTrue);
+        async.elapse(const Duration(seconds: 2));
+        expect(ticks, 6);
+        ticker.stop();
+      });
+    });
+
+    test('starting while hidden waits for the app to be shown', () {
+      fakeAsync((async) {
+        var ticks = 0;
+        final list = [draft('one')];
+        final ticker = CodeTicker(accounts: () => list, onTick: () => ticks++);
+        ticker.setVisible(false);
+        ticker.start();
+        async.elapse(const Duration(seconds: 5));
+        expect(ticks, 0);
+        expect(ticker.codeFor(list.single.id), isNotNull);
+        ticker.setVisible(true);
+        expect(ticker.ticking, isTrue);
+        ticker.stop();
+      });
+    });
+
+    test('showing the app after stop does not restart the clock', () {
+      fakeAsync((async) {
+        final ticker = CodeTicker(accounts: () => [], onTick: () {});
+        ticker.start();
+        ticker.stop();
+        ticker.setVisible(false);
+        ticker.setVisible(true);
+        expect(ticker.ticking, isFalse);
+      });
+    });
   });
 }

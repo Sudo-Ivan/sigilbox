@@ -66,6 +66,15 @@ abstract class NetworkProbe {
   void dispose() {}
 }
 
+/// Implemented by probes that poll, so they can slow down while the app is
+/// hidden and save battery.
+abstract interface class BackgroundAwareProbe implements NetworkProbe {
+  void setBackground(bool background);
+}
+
+const foregroundProbeInterval = Duration(seconds: 5);
+const backgroundProbeInterval = Duration(seconds: 30);
+
 abstract class SyncTimer {
   void cancel();
 }

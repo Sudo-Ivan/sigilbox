@@ -17,19 +17,46 @@ class CodeTicker {
   final Map<String, String> _codes = {};
   final Map<String, int> _codeStep = {};
   Timer? _clock;
+  bool _wanted = false;
+  bool _visible = true;
+
+  bool get ticking => _clock != null;
 
   void start() {
+    _wanted = true;
     _clock?.cancel();
+    _clock = null;
     recompute();
+    if (_visible) _startTimer();
+  }
+
+  void stop() {
+    _wanted = false;
+    _clock?.cancel();
+    _clock = null;
+  }
+
+  /// Pauses the one second clock while the app is hidden and resumes it when
+  /// the app is visible again.
+  void setVisible(bool visible) {
+    if (visible == _visible) return;
+    _visible = visible;
+    if (!_wanted) return;
+    if (visible) {
+      recompute();
+      _startTimer();
+      onTick();
+    } else {
+      _clock?.cancel();
+      _clock = null;
+    }
+  }
+
+  void _startTimer() {
     _clock = Timer.periodic(const Duration(seconds: 1), (_) {
       recompute();
       onTick();
     });
-  }
-
-  void stop() {
-    _clock?.cancel();
-    _clock = null;
   }
 
   void clear() {

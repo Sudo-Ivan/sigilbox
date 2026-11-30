@@ -429,6 +429,18 @@ class VaultController extends ChangeNotifier implements SyncHost {
         (_header?.hasPassphrase == true ? null : await _keys.readDek());
   }
 
+  bool _visible = true;
+
+  /// Slows the clock, Steam polling and network probes while the app is
+  /// hidden, and speeds them up again when it is shown.
+  void setVisible(bool visible) {
+    _visible = visible;
+    _ticker.setVisible(visible);
+    _watcher.setVisible(visible);
+    _sync?.setBackground(!visible);
+    _bridgeBacking?.setBackground(!visible);
+  }
+
   void onBackground() {
     _appActive = false;
     _pausedAt = DateTime.now();
@@ -632,6 +644,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
     if (session != Session.unlocked) return;
     if (!_syncConfig.enabled) return;
     await syncService.start();
+    if (!_visible) syncService.setBackground(true);
   }
 
   @override
@@ -713,6 +726,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
     if (session != Session.unlocked) return;
     if (!_bridgeConfig.enabled) return;
     await bridgeService.start();
+    if (!_visible) bridgeService.setBackground(true);
   }
 
   Future<void> _stopBridge() async {

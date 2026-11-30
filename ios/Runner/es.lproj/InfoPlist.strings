@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Sigilbox usa la cámara para leer códigos QR de cuentas.";
+"NSFaceIDUsageDescription" = "Sigilbox usa Face ID para desbloquear tu bóveda.";
+"NFCReaderUsageDescription" = "Sigilbox usa NFC para leer una llave de hardware al desbloquear la bóveda.";
+"NSLocalNetworkUsageDescription" = "Sigilbox usa la red local para sincronizar tu bóveda con tus dispositivos emparejados.";

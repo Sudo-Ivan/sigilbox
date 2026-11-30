@@ -6,7 +6,7 @@
     "message": "Onayınızla Sigilbox'taki tek kullanımlık kodları sayfaya doldurur."
   },
   "commandFill": {
-    "message": "Fill the one-time code"
+    "message": "Tek kullanımlık kodu doldur"
   },
   "statusUnpaired": {
     "message": "Eşleşmedi"
@@ -33,64 +33,64 @@
     "message": "Kopyalandı"
   },
   "copyNote": {
-    "message": "The code goes to the clipboard and stays there until you copy something else."
+    "message": "Kod panoya kopyalanır ve başka bir şey kopyalayana kadar orada kalır."
   },
   "linkSite": {
     "message": "Bu siteyi bağla"
   },
   "linkExplain": {
-    "message": "Sigilbox will ask you which account to link."
+    "message": "Sigilbox hangi hesabın bağlanacağını soracak."
   },
   "noAccounts": {
     "message": "Bu siteyle eşleşen hesap yok."
   },
   "noField": {
-    "message": "No code field was found on this page."
+    "message": "Bu sayfada kod alanı bulunamadı."
   },
   "noOrigin": {
-    "message": "This page cannot receive codes."
+    "message": "Bu sayfa kod alamaz."
   },
   "pairFirst": {
-    "message": "Pair this browser with Sigilbox first. Open the settings page."
+    "message": "Önce bu tarayıcıyı Sigilbox ile eşleştirin. Ayarlar sayfasını açın."
   },
   "settings": {
     "message": "Ayarlar"
   },
   "fillFailed": {
-    "message": "The code could not be filled."
+    "message": "Kod doldurulamadı."
   },
   "errorConnect": {
-    "message": "Cannot reach Sigilbox. Is it running and unlocked?"
+    "message": "Sigilbox ulaşılamıyor. Çalışıyor ve kilidi açık mı?"
   },
   "errorInternal": {
-    "message": "Something went wrong."
+    "message": "Bir şeyler ters gitti."
   },
   "deniedLocked": {
-    "message": "Sigilbox is locked."
+    "message": "Sigilbox kilitli."
   },
   "deniedNoMatch": {
-    "message": "No account matches this site."
+    "message": "Bu siteyle eşleşen hesap yok."
   },
   "deniedNotLinked": {
-    "message": "This account is not linked to this site."
+    "message": "Bu hesap bu siteye bağlı değil."
   },
   "deniedRateLimited": {
-    "message": "Too many requests. Wait a moment."
+    "message": "Çok fazla istek. Biraz bekleyin."
   },
   "deniedRejected": {
-    "message": "The request was declined in Sigilbox."
+    "message": "İstek Sigilbox içinde reddedildi."
   },
   "deniedUnknownAccount": {
-    "message": "That account no longer exists."
+    "message": "Bu hesap artık mevcut değil."
   },
   "deniedBadRequest": {
-    "message": "The request was not understood."
+    "message": "İstek anlaşılamadı."
   },
   "bridgeUrlTitle": {
-    "message": "Sigilbox address"
+    "message": "Sigilbox adresi"
   },
   "bridgeUrlLabel": {
-    "message": "Bridge address"
+    "message": "Köprü adresi"
   },
   "urlSaved": {
     "message": "Saved."
@@ -99,37 +99,37 @@
     "message": "Eşleştirme"
   },
   "pairExplain": {
-    "message": "In Sigilbox, open the browser extension settings and start pairing. Type the six words it shows."
+    "message": "Sigilbox içinde tarayıcı uzantısı ayarlarını açın ve eşleştirmeyi başlatın. Gösterilen altı kelimeyi yazın."
   },
   "pairPaste": {
-    "message": "Or paste the pairing link"
+    "message": "Ya da eşleştirme bağlantısını yapıştırın"
   },
   "pairQrHint": {
-    "message": "The QR code in Sigilbox contains a link you can paste here as text."
+    "message": "Sigilbox içindeki QR kodu, buraya metin olarak yapıştırabileceğiniz bir bağlantı içerir."
   },
   "pairStart": {
     "message": "Eşleştir"
   },
   "pairWaiting": {
-    "message": "Pairing, look at Sigilbox."
+    "message": "Eşleştiriliyor, Sigilbox bakın."
   },
   "pairDone": {
-    "message": "Paired. Compare the number with the one in Sigilbox."
+    "message": "Eşleştirildi. Numarayı Sigilbox içindekiyle karşılaştırın."
   },
   "pairConfirmExplain": {
-    "message": "Confirm in Sigilbox that this number matches:"
+    "message": "Bu numaranın eşleştiğini Sigilbox içinde onaylayın:"
   },
   "pairingFailed": {
-    "message": "Pairing failed. Check the words and try again."
+    "message": "Eşleştirme başarısız. Kelimeleri kontrol edip tekrar deneyin."
   },
   "badWords": {
-    "message": "One of the words is not in the list."
+    "message": "Kelimelerden biri listede yok."
   },
   "pairedYes": {
-    "message": "This browser is paired."
+    "message": "Bu tarayıcı eşleştirilmiş."
   },
   "pairedNo": {
-    "message": "This browser is not paired."
+    "message": "Bu tarayıcı eşleştirilmemiş."
   },
   "forget": {
     "message": "Eşleşmeyi unut"
@@ -138,13 +138,13 @@
     "message": "Options"
   },
   "suggestLabel": {
-    "message": "Show a fill button near code fields on pages"
+    "message": "Sayfalardaki kod alanlarının yanında doldurma düğmesi göster"
   },
   "suggestButton": {
     "message": "Fill code"
   },
   "languageNote": {
-    "message": "The extension follows the browser language."
+    "message": "Uzantı tarayıcı dilini takip eder."
   },
   "passcodeTitle": {
     "message": "Parola"

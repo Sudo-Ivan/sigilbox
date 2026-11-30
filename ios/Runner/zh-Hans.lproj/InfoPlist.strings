@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Sigilbox 使用相机读取账户二维码。";
+"NSFaceIDUsageDescription" = "Sigilbox 使用面容 ID 解锁您的保险库。";
+"NFCReaderUsageDescription" = "Sigilbox 使用 NFC 在解锁保险库时读取硬件密钥。";
+"NSLocalNetworkUsageDescription" = "Sigilbox 使用本地网络与您的配对设备同步保险库。";

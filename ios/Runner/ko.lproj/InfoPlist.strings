@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Sigilbox는 카메라를 사용하여 계정 QR 코드를 읽습니다.";
+"NSFaceIDUsageDescription" = "Sigilbox는 Face ID를 사용하여 금고를 잠금 해제합니다.";
+"NFCReaderUsageDescription" = "Sigilbox는 금고를 잠금 해제할 때 NFC로 하드웨어 키를 읽습니다.";
+"NSLocalNetworkUsageDescription" = "Sigilbox는 로컬 네트워크를 사용하여 금고를 페어링된 기기와 동기화합니다.";

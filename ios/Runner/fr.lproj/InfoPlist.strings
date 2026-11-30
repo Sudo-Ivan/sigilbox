@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Sigilbox utilise la caméra pour lire les codes QR des comptes.";
+"NSFaceIDUsageDescription" = "Sigilbox utilise Face ID pour déverrouiller votre coffre.";
+"NFCReaderUsageDescription" = "Sigilbox utilise NFC pour lire une clé matérielle lors du déverrouillage du coffre.";
+"NSLocalNetworkUsageDescription" = "Sigilbox utilise le réseau local pour synchroniser votre coffre avec vos appareils associés.";

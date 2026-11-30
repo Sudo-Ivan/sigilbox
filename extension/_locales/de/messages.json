@@ -6,7 +6,7 @@
     "message": "Füllt Einmalcodes aus Sigilbox in die Seite ein, mit Ihrer Zustimmung."
   },
   "commandFill": {
-    "message": "Fill the one-time code"
+    "message": "Einmalcode ausfüllen"
   },
   "statusUnpaired": {
     "message": "Nicht gekoppelt"
@@ -33,64 +33,64 @@
     "message": "Kopiert"
   },
   "copyNote": {
-    "message": "The code goes to the clipboard and stays there until you copy something else."
+    "message": "Der Code wird in die Zwischenablage kopiert und bleibt dort, bis Sie etwas anderes kopieren."
   },
   "linkSite": {
     "message": "Diese Seite verknüpfen"
   },
   "linkExplain": {
-    "message": "Sigilbox will ask you which account to link."
+    "message": "Sigilbox fragt Sie, welches Konto verknüpft werden soll."
   },
   "noAccounts": {
     "message": "Kein Konto passt zu dieser Seite."
   },
   "noField": {
-    "message": "No code field was found on this page."
+    "message": "Auf dieser Seite wurde kein Code-Feld gefunden."
   },
   "noOrigin": {
-    "message": "This page cannot receive codes."
+    "message": "Diese Seite kann keine Codes empfangen."
   },
   "pairFirst": {
-    "message": "Pair this browser with Sigilbox first. Open the settings page."
+    "message": "Koppeln Sie diesen Browser zuerst mit Sigilbox. Öffnen Sie die Einstellungsseite."
   },
   "settings": {
     "message": "Einstellungen"
   },
   "fillFailed": {
-    "message": "The code could not be filled."
+    "message": "Der Code konnte nicht ausgefüllt werden."
   },
   "errorConnect": {
-    "message": "Cannot reach Sigilbox. Is it running and unlocked?"
+    "message": "Sigilbox ist nicht erreichbar. Läuft es und ist es entsperrt?"
   },
   "errorInternal": {
-    "message": "Something went wrong."
+    "message": "Etwas ist schiefgelaufen."
   },
   "deniedLocked": {
-    "message": "Sigilbox is locked."
+    "message": "Sigilbox ist gesperrt."
   },
   "deniedNoMatch": {
-    "message": "No account matches this site."
+    "message": "Kein Konto passt zu dieser Seite."
   },
   "deniedNotLinked": {
-    "message": "This account is not linked to this site."
+    "message": "Dieses Konto ist nicht mit dieser Seite verknüpft."
   },
   "deniedRateLimited": {
-    "message": "Too many requests. Wait a moment."
+    "message": "Zu viele Anfragen. Bitte warten Sie einen Moment."
   },
   "deniedRejected": {
-    "message": "The request was declined in Sigilbox."
+    "message": "Die Anfrage wurde in Sigilbox abgelehnt."
   },
   "deniedUnknownAccount": {
-    "message": "That account no longer exists."
+    "message": "Dieses Konto existiert nicht mehr."
   },
   "deniedBadRequest": {
-    "message": "The request was not understood."
+    "message": "Die Anfrage wurde nicht verstanden."
   },
   "bridgeUrlTitle": {
-    "message": "Sigilbox address"
+    "message": "Sigilbox-Adresse"
   },
   "bridgeUrlLabel": {
-    "message": "Bridge address"
+    "message": "Bridge-Adresse"
   },
   "urlSaved": {
     "message": "Saved."
@@ -99,37 +99,37 @@
     "message": "Kopplung"
   },
   "pairExplain": {
-    "message": "In Sigilbox, open the browser extension settings and start pairing. Type the six words it shows."
+    "message": "Öffnen Sie in Sigilbox die Einstellungen der Browser-Erweiterung und starten Sie die Kopplung. Geben Sie die sechs angezeigten Wörter ein."
   },
   "pairPaste": {
-    "message": "Or paste the pairing link"
+    "message": "Oder fügen Sie den Kopplungslink ein"
   },
   "pairQrHint": {
-    "message": "The QR code in Sigilbox contains a link you can paste here as text."
+    "message": "Der QR-Code in Sigilbox enthält einen Link, den Sie hier als Text einfügen können."
   },
   "pairStart": {
     "message": "Koppeln"
   },
   "pairWaiting": {
-    "message": "Pairing, look at Sigilbox."
+    "message": "Kopplung läuft, schauen Sie auf Sigilbox."
   },
   "pairDone": {
-    "message": "Paired. Compare the number with the one in Sigilbox."
+    "message": "Gekoppelt. Vergleichen Sie die Zahl mit der in Sigilbox."
   },
   "pairConfirmExplain": {
-    "message": "Confirm in Sigilbox that this number matches:"
+    "message": "Bestätigen Sie in Sigilbox, dass diese Zahl übereinstimmt:"
   },
   "pairingFailed": {
-    "message": "Pairing failed. Check the words and try again."
+    "message": "Die Kopplung ist fehlgeschlagen. Prüfen Sie die Wörter und versuchen Sie es erneut."
   },
   "badWords": {
-    "message": "One of the words is not in the list."
+    "message": "Eines der Wörter steht nicht in der Liste."
   },
   "pairedYes": {
-    "message": "This browser is paired."
+    "message": "Dieser Browser ist gekoppelt."
   },
   "pairedNo": {
-    "message": "This browser is not paired."
+    "message": "Dieser Browser ist nicht gekoppelt."
   },
   "forget": {
     "message": "Kopplung vergessen"
@@ -138,13 +138,13 @@
     "message": "Options"
   },
   "suggestLabel": {
-    "message": "Show a fill button near code fields on pages"
+    "message": "Ausfüllen-Schaltfläche neben Code-Feldern auf Seiten anzeigen"
   },
   "suggestButton": {
     "message": "Fill code"
   },
   "languageNote": {
-    "message": "The extension follows the browser language."
+    "message": "Die Erweiterung folgt der Browsersprache."
   },
   "passcodeTitle": {
     "message": "Passcode"

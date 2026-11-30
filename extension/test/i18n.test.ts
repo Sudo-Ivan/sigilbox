@@ -19,4 +19,19 @@ describe('locales', () => {
       }
     });
   }
+  // Messages that may stay identical to English (brand and proper names).
+  const identicalAllowlist = new Set(['extName']);
+  for (const lang of readdirSync(new URL('../_locales', import.meta.url))) {
+    if (lang === 'en') continue;
+    it(`${lang} has no untranslated messages identical to English`, () => {
+      const data = JSON.parse(readFileSync(new URL(`../_locales/${lang}/messages.json`, import.meta.url), 'utf8'));
+      for (const [key, value] of Object.entries(data) as [string, { message: string }][]) {
+        if (identicalAllowlist.has(key)) continue;
+        const enMessage = (en as Record<string, { message: string }>)[key]?.message;
+        if (enMessage && enMessage.length > 12) {
+          expect(value.message, `${lang}/${key}`).not.toBe(enMessage);
+        }
+      }
+    });
+  }
 });

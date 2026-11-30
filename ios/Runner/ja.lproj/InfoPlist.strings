@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Sigilbox はカメラを使用してアカウントの QR コードを読み取ります。";
+"NSFaceIDUsageDescription" = "Sigilbox は Face ID を使用して vault のロックを解除します。";
+"NFCReaderUsageDescription" = "Sigilbox は vault のロック解除時に NFC でハードウェアキーを読み取ります。";
+"NSLocalNetworkUsageDescription" = "Sigilbox はローカルネットワークを使用して vault をペアリング済みデバイスと同期します。";

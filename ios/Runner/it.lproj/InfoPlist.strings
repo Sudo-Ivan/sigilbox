@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Sigilbox usa la fotocamera per leggere i codici QR degli account.";
+"NSFaceIDUsageDescription" = "Sigilbox usa Face ID per sbloccare la tua cassaforte.";
+"NFCReaderUsageDescription" = "Sigilbox usa NFC per leggere una chiave hardware quando sblocchi la cassaforte.";
+"NSLocalNetworkUsageDescription" = "Sigilbox usa la rete locale per sincronizzare la tua cassaforte con i tuoi dispositivi abbinati.";

@@ -10,7 +10,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sigilbox/l10n/gen/app_localizations_de.dart';
-import 'package:sigilbox/l10n/gen/app_localizations_en.dart';
 import 'package:sigilbox/l10n/gen/app_localizations_es.dart';
 import 'package:sigilbox/l10n/gen/app_localizations_fr.dart';
 import 'package:sigilbox/l10n/gen/app_localizations_it.dart';

@@ -1,4 +1,3 @@
-import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
 
@@ -10,7 +9,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sigilbox/l10n/l10n.dart';
-import 'package:sigilbox/models/account.dart';
 import 'package:sigilbox/services/secure_keys.dart';
 import 'package:sigilbox/services/vault_backend.dart';
 import 'package:sigilbox/state/vault_controller.dart';

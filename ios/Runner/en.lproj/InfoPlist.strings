@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Sigilbox uses the camera to read account QR codes.";
+"NSFaceIDUsageDescription" = "Sigilbox uses Face ID to unlock your vault.";
+"NFCReaderUsageDescription" = "Sigilbox uses NFC to read a hardware key when you unlock the vault.";
+"NSLocalNetworkUsageDescription" = "Sigilbox uses the local network to sync your vault with your paired devices.";

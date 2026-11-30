@@ -6,7 +6,7 @@
     "message": "Коды из Sigilbox на странице с вашего разрешения."
   },
   "commandFill": {
-    "message": "Fill the one-time code"
+    "message": "Заполнить одноразовый код"
   },
   "statusUnpaired": {
     "message": "Не сопряжено"
@@ -33,64 +33,64 @@
     "message": "Скопировано"
   },
   "copyNote": {
-    "message": "The code goes to the clipboard and stays there until you copy something else."
+    "message": "Код помещается в буфер обмена и хранится там, пока вы не скопируете что-то другое."
   },
   "linkSite": {
     "message": "Связать сайт"
   },
   "linkExplain": {
-    "message": "Sigilbox will ask you which account to link."
+    "message": "Sigilbox спросит, какую учётную запись привязать."
   },
   "noAccounts": {
     "message": "Нет подходящих аккаунтов."
   },
   "noField": {
-    "message": "No code field was found on this page."
+    "message": "На этой странице не найдено поле для кода."
   },
   "noOrigin": {
-    "message": "This page cannot receive codes."
+    "message": "Эта страница не может получать коды."
   },
   "pairFirst": {
-    "message": "Pair this browser with Sigilbox first. Open the settings page."
+    "message": "Сначала сопрягите этот браузер с Sigilbox. Откройте страницу настроек."
   },
   "settings": {
     "message": "Настройки"
   },
   "fillFailed": {
-    "message": "The code could not be filled."
+    "message": "Не удалось заполнить код."
   },
   "errorConnect": {
-    "message": "Cannot reach Sigilbox. Is it running and unlocked?"
+    "message": "Не удаётся связаться с Sigilbox. Запущен ли он и разблокирован?"
   },
   "errorInternal": {
-    "message": "Something went wrong."
+    "message": "Что-то пошло не так."
   },
   "deniedLocked": {
-    "message": "Sigilbox is locked."
+    "message": "Sigilbox заблокирован."
   },
   "deniedNoMatch": {
-    "message": "No account matches this site."
+    "message": "Ни одна учётная запись не подходит этому сайту."
   },
   "deniedNotLinked": {
-    "message": "This account is not linked to this site."
+    "message": "Эта учётная запись не привязана к этому сайту."
   },
   "deniedRateLimited": {
-    "message": "Too many requests. Wait a moment."
+    "message": "Слишком много запросов. Подождите немного."
   },
   "deniedRejected": {
-    "message": "The request was declined in Sigilbox."
+    "message": "Запрос отклонён в Sigilbox."
   },
   "deniedUnknownAccount": {
-    "message": "That account no longer exists."
+    "message": "Этой учётной записи больше не существует."
   },
   "deniedBadRequest": {
-    "message": "The request was not understood."
+    "message": "Запрос не был понят."
   },
   "bridgeUrlTitle": {
-    "message": "Sigilbox address"
+    "message": "Адрес Sigilbox"
   },
   "bridgeUrlLabel": {
-    "message": "Bridge address"
+    "message": "Адрес моста"
   },
   "urlSaved": {
     "message": "Saved."
@@ -99,37 +99,37 @@
     "message": "Сопряжение"
   },
   "pairExplain": {
-    "message": "In Sigilbox, open the browser extension settings and start pairing. Type the six words it shows."
+    "message": "В Sigilbox откройте настройки расширения браузера и начните сопряжение. Введите шесть показанных слов."
   },
   "pairPaste": {
-    "message": "Or paste the pairing link"
+    "message": "Или вставьте ссылку сопряжения"
   },
   "pairQrHint": {
-    "message": "The QR code in Sigilbox contains a link you can paste here as text."
+    "message": "QR-код в Sigilbox содержит ссылку, которую можно вставить здесь как текст."
   },
   "pairStart": {
     "message": "Сопрячь"
   },
   "pairWaiting": {
-    "message": "Pairing, look at Sigilbox."
+    "message": "Идёт сопряжение, посмотрите в Sigilbox."
   },
   "pairDone": {
-    "message": "Paired. Compare the number with the one in Sigilbox."
+    "message": "Сопряжено. Сравните число с показанным в Sigilbox."
   },
   "pairConfirmExplain": {
-    "message": "Confirm in Sigilbox that this number matches:"
+    "message": "Подтвердите в Sigilbox, что это число совпадает:"
   },
   "pairingFailed": {
-    "message": "Pairing failed. Check the words and try again."
+    "message": "Сопряжение не удалось. Проверьте слова и попробуйте снова."
   },
   "badWords": {
-    "message": "One of the words is not in the list."
+    "message": "Одно из слов отсутствует в списке."
   },
   "pairedYes": {
-    "message": "This browser is paired."
+    "message": "Этот браузер сопряжён."
   },
   "pairedNo": {
-    "message": "This browser is not paired."
+    "message": "Этот браузер не сопряжён."
   },
   "forget": {
     "message": "Забыть"
@@ -138,13 +138,13 @@
     "message": "Options"
   },
   "suggestLabel": {
-    "message": "Show a fill button near code fields on pages"
+    "message": "Показывать кнопку заполнения рядом с полями кода на страницах"
   },
   "suggestButton": {
     "message": "Fill code"
   },
   "languageNote": {
-    "message": "The extension follows the browser language."
+    "message": "Расширение следует языку браузера."
   },
   "passcodeTitle": {
     "message": "\\u041f\\u0430\\u0440\\u043e\\u043b\\u044c"

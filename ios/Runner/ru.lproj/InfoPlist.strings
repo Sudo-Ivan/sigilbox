@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Sigilbox использует камеру для считывания QR-кодов учётных записей.";
+"NSFaceIDUsageDescription" = "Sigilbox использует Face ID для разблокировки вашего хранилища.";
+"NFCReaderUsageDescription" = "Sigilbox использует NFC для считывания аппаратного ключа при разблокировке хранилища.";
+"NSLocalNetworkUsageDescription" = "Sigilbox использует локальную сеть для синхронизации вашего хранилища с сопряжёнными устройствами.";

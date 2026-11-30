@@ -6,7 +6,7 @@
     "message": "Compila i codici monouso da Sigilbox nella pagina, con la tua approvazione."
   },
   "commandFill": {
-    "message": "Fill the one-time code"
+    "message": "Compila il codice monouso"
   },
   "statusUnpaired": {
     "message": "Non abbinato"
@@ -33,64 +33,64 @@
     "message": "Copiato"
   },
   "copyNote": {
-    "message": "The code goes to the clipboard and stays there until you copy something else."
+    "message": "Il codice va negli appunti e ci resta finché non copi qualcos'altro."
   },
   "linkSite": {
     "message": "Collega questo sito"
   },
   "linkExplain": {
-    "message": "Sigilbox will ask you which account to link."
+    "message": "Sigilbox ti chiederà quale account collegare."
   },
   "noAccounts": {
     "message": "Nessun account corrisponde a questo sito."
   },
   "noField": {
-    "message": "No code field was found on this page."
+    "message": "Nessun campo per il codice trovato in questa pagina."
   },
   "noOrigin": {
-    "message": "This page cannot receive codes."
+    "message": "Questa pagina non può ricevere codici."
   },
   "pairFirst": {
-    "message": "Pair this browser with Sigilbox first. Open the settings page."
+    "message": "Prima abbina questo browser a Sigilbox. Apri la pagina delle impostazioni."
   },
   "settings": {
     "message": "Impostazioni"
   },
   "fillFailed": {
-    "message": "The code could not be filled."
+    "message": "Impossibile compilare il codice."
   },
   "errorConnect": {
-    "message": "Cannot reach Sigilbox. Is it running and unlocked?"
+    "message": "Impossibile raggiungere Sigilbox. È in esecuzione e sbloccato?"
   },
   "errorInternal": {
-    "message": "Something went wrong."
+    "message": "Qualcosa è andato storto."
   },
   "deniedLocked": {
-    "message": "Sigilbox is locked."
+    "message": "Sigilbox è bloccato."
   },
   "deniedNoMatch": {
-    "message": "No account matches this site."
+    "message": "Nessun account corrisponde a questo sito."
   },
   "deniedNotLinked": {
-    "message": "This account is not linked to this site."
+    "message": "Questo account non è collegato a questo sito."
   },
   "deniedRateLimited": {
-    "message": "Too many requests. Wait a moment."
+    "message": "Troppe richieste. Aspetta un momento."
   },
   "deniedRejected": {
-    "message": "The request was declined in Sigilbox."
+    "message": "La richiesta è stata rifiutata in Sigilbox."
   },
   "deniedUnknownAccount": {
-    "message": "That account no longer exists."
+    "message": "Quell’account non esiste più."
   },
   "deniedBadRequest": {
-    "message": "The request was not understood."
+    "message": "La richiesta non è stata capita."
   },
   "bridgeUrlTitle": {
-    "message": "Sigilbox address"
+    "message": "Indirizzo di Sigilbox"
   },
   "bridgeUrlLabel": {
-    "message": "Bridge address"
+    "message": "Indirizzo del bridge"
   },
   "urlSaved": {
     "message": "Saved."
@@ -99,37 +99,37 @@
     "message": "Abbinamento"
   },
   "pairExplain": {
-    "message": "In Sigilbox, open the browser extension settings and start pairing. Type the six words it shows."
+    "message": "In Sigilbox, apri le impostazioni dell'estensione del browser e avvia l'abbinamento. Digita le sei parole mostrate."
   },
   "pairPaste": {
-    "message": "Or paste the pairing link"
+    "message": "Oppure incolla il link di abbinamento"
   },
   "pairQrHint": {
-    "message": "The QR code in Sigilbox contains a link you can paste here as text."
+    "message": "Il codice QR in Sigilbox contiene un link che puoi incollare qui come testo."
   },
   "pairStart": {
     "message": "Abbina"
   },
   "pairWaiting": {
-    "message": "Pairing, look at Sigilbox."
+    "message": "Abbinamento in corso, guarda Sigilbox."
   },
   "pairDone": {
-    "message": "Paired. Compare the number with the one in Sigilbox."
+    "message": "Abbinato. Confronta il numero con quello in Sigilbox."
   },
   "pairConfirmExplain": {
-    "message": "Confirm in Sigilbox that this number matches:"
+    "message": "Conferma in Sigilbox che questo numero corrisponde:"
   },
   "pairingFailed": {
-    "message": "Pairing failed. Check the words and try again."
+    "message": "Abbinamento fallito. Controlla le parole e riprova."
   },
   "badWords": {
-    "message": "One of the words is not in the list."
+    "message": "Una delle parole non è nella lista."
   },
   "pairedYes": {
-    "message": "This browser is paired."
+    "message": "Questo browser è abbinato."
   },
   "pairedNo": {
-    "message": "This browser is not paired."
+    "message": "Questo browser non è abbinato."
   },
   "forget": {
     "message": "Dimentica abbinamento"
@@ -138,13 +138,13 @@
     "message": "Options"
   },
   "suggestLabel": {
-    "message": "Show a fill button near code fields on pages"
+    "message": "Mostra un pulsante di compilazione vicino ai campi dei codici nelle pagine"
   },
   "suggestButton": {
     "message": "Fill code"
   },
   "languageNote": {
-    "message": "The extension follows the browser language."
+    "message": "L'estensione segue la lingua del browser."
   },
   "passcodeTitle": {
     "message": "Passcode"

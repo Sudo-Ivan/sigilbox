@@ -6,7 +6,7 @@
     "message": "Rellena códigos de un solo uso desde Sigilbox en la página, con tu aprobación."
   },
   "commandFill": {
-    "message": "Fill the one-time code"
+    "message": "Rellenar el código de un solo uso"
   },
   "statusUnpaired": {
     "message": "Sin emparejar"
@@ -33,64 +33,64 @@
     "message": "Copiado"
   },
   "copyNote": {
-    "message": "The code goes to the clipboard and stays there until you copy something else."
+    "message": "El código va al portapapeles y permanece ahí hasta que copies otra cosa."
   },
   "linkSite": {
     "message": "Vincular este sitio"
   },
   "linkExplain": {
-    "message": "Sigilbox will ask you which account to link."
+    "message": "Sigilbox te preguntará qué cuenta vincular."
   },
   "noAccounts": {
     "message": "Ninguna cuenta coincide con este sitio."
   },
   "noField": {
-    "message": "No code field was found on this page."
+    "message": "No se encontró un campo de código en esta página."
   },
   "noOrigin": {
-    "message": "This page cannot receive codes."
+    "message": "Esta página no puede recibir códigos."
   },
   "pairFirst": {
-    "message": "Pair this browser with Sigilbox first. Open the settings page."
+    "message": "Primero empareja este navegador con Sigilbox. Abre la página de ajustes."
   },
   "settings": {
     "message": "Ajustes"
   },
   "fillFailed": {
-    "message": "The code could not be filled."
+    "message": "No se pudo rellenar el código."
   },
   "errorConnect": {
-    "message": "Cannot reach Sigilbox. Is it running and unlocked?"
+    "message": "No se puede conectar con Sigilbox. ¿Está abierto y desbloqueado?"
   },
   "errorInternal": {
-    "message": "Something went wrong."
+    "message": "Algo salió mal."
   },
   "deniedLocked": {
-    "message": "Sigilbox is locked."
+    "message": "Sigilbox está bloqueado."
   },
   "deniedNoMatch": {
-    "message": "No account matches this site."
+    "message": "Ninguna cuenta coincide con este sitio."
   },
   "deniedNotLinked": {
-    "message": "This account is not linked to this site."
+    "message": "Esta cuenta no está vinculada a este sitio."
   },
   "deniedRateLimited": {
-    "message": "Too many requests. Wait a moment."
+    "message": "Demasiadas solicitudes. Espera un momento."
   },
   "deniedRejected": {
-    "message": "The request was declined in Sigilbox."
+    "message": "La solicitud fue rechazada en Sigilbox."
   },
   "deniedUnknownAccount": {
-    "message": "That account no longer exists."
+    "message": "Esa cuenta ya no existe."
   },
   "deniedBadRequest": {
-    "message": "The request was not understood."
+    "message": "No se entendió la solicitud."
   },
   "bridgeUrlTitle": {
-    "message": "Sigilbox address"
+    "message": "Dirección de Sigilbox"
   },
   "bridgeUrlLabel": {
-    "message": "Bridge address"
+    "message": "Dirección del bridge"
   },
   "urlSaved": {
     "message": "Saved."
@@ -99,37 +99,37 @@
     "message": "Emparejamiento"
   },
   "pairExplain": {
-    "message": "In Sigilbox, open the browser extension settings and start pairing. Type the six words it shows."
+    "message": "En Sigilbox, abre los ajustes de la extensión del navegador e inicia el emparejamiento. Escribe las seis palabras que muestra."
   },
   "pairPaste": {
-    "message": "Or paste the pairing link"
+    "message": "O pega el enlace de emparejamiento"
   },
   "pairQrHint": {
-    "message": "The QR code in Sigilbox contains a link you can paste here as text."
+    "message": "El código QR de Sigilbox contiene un enlace que puedes pegar aquí como texto."
   },
   "pairStart": {
     "message": "Emparejar"
   },
   "pairWaiting": {
-    "message": "Pairing, look at Sigilbox."
+    "message": "Emparejando, mira Sigilbox."
   },
   "pairDone": {
-    "message": "Paired. Compare the number with the one in Sigilbox."
+    "message": "Emparejado. Compara el número con el de Sigilbox."
   },
   "pairConfirmExplain": {
-    "message": "Confirm in Sigilbox that this number matches:"
+    "message": "Confirma en Sigilbox que este número coincide:"
   },
   "pairingFailed": {
-    "message": "Pairing failed. Check the words and try again."
+    "message": "El emparejamiento falló. Revisa las palabras e inténtalo de nuevo."
   },
   "badWords": {
-    "message": "One of the words is not in the list."
+    "message": "Una de las palabras no está en la lista."
   },
   "pairedYes": {
-    "message": "This browser is paired."
+    "message": "Este navegador está emparejado."
   },
   "pairedNo": {
-    "message": "This browser is not paired."
+    "message": "Este navegador no está emparejado."
   },
   "forget": {
     "message": "Olvidar emparejamiento"
@@ -138,13 +138,13 @@
     "message": "Options"
   },
   "suggestLabel": {
-    "message": "Show a fill button near code fields on pages"
+    "message": "Mostrar un botón de relleno junto a los campos de código en las páginas"
   },
   "suggestButton": {
     "message": "Fill code"
   },
   "languageNote": {
-    "message": "The extension follows the browser language."
+    "message": "La extensión sigue el idioma del navegador."
   },
   "passcodeTitle": {
     "message": "Contraseña"

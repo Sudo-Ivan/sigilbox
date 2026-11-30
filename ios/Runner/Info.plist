@@ -8,18 +8,27 @@
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
 	<string>Sigilbox</string>
-	<key>NSCameraUsageDescription</key>
-	<string>Sigilbox uses the camera to read account QR codes.</string>
-	<key>NSFaceIDUsageDescription</key>
-	<string>Sigilbox uses Face ID to unlock your vault.</string>
-	<key>NFCReaderUsageDescription</key>
-	<string>Sigilbox uses NFC to read a hardware key when you unlock the vault.</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>es</string>
+		<string>fr</string>
+		<string>de</string>
+		<string>pt</string>
+		<string>it</string>
+		<string>ru</string>
+		<string>zh-Hans</string>
+		<string>ja</string>
+		<string>ko</string>
+		<string>ar</string>
+		<string>tr</string>
+	</array>
 	<key>CFBundleName</key>
 	<string>sigilbox</string>
 	<key>CFBundlePackageType</key>
@@ -32,6 +41,14 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NFCReaderUsageDescription</key>
+	<string>Sigilbox uses NFC to read a hardware key when you unlock the vault.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Sigilbox uses the camera to read account QR codes.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Sigilbox uses Face ID to unlock your vault.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Sigilbox uses the local network to sync your vault with your paired devices.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
@@ -49,16 +66,10 @@
 					<string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
 					<key>UISceneStoryboardFile</key>
 					<string>Main</string>
-					<key>NSLocalNetworkUsageDescription</key>
-	<string>Sigilbox uses the local network to sync your vault with your paired devices.</string>
-</dict>
+				</dict>
 			</array>
-			<key>NSLocalNetworkUsageDescription</key>
-	<string>Sigilbox uses the local network to sync your vault with your paired devices.</string>
-</dict>
-		<key>NSLocalNetworkUsageDescription</key>
-	<string>Sigilbox uses the local network to sync your vault with your paired devices.</string>
-</dict>
+		</dict>
+	</dict>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>
@@ -78,7 +89,5 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
-	<key>NSLocalNetworkUsageDescription</key>
-	<string>Sigilbox uses the local network to sync your vault with your paired devices.</string>
 </dict>
 </plist>

@@ -122,7 +122,7 @@ class _SetupScreenState extends State<SetupScreen> {
     );
     if (!mounted) return;
     if (error != null) {
-      setState(() => _error = error?.resolve(context.l10n));
+      setState(() => _error = error.resolve(context.l10n));
       return;
     }
     if (Navigator.canPop(context)) Navigator.pop(context);

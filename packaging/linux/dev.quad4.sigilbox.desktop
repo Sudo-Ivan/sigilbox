@@ -1,6 +1,17 @@
 [Desktop Entry]
 Name=Sigilbox
 Comment=Offline authenticator for TOTP, HOTP, and Steam Guard
+Comment[es]=Autenticador sin conexión para TOTP, HOTP y Steam Guard
+Comment[fr]=Authentificateur hors ligne pour TOTP, HOTP et Steam Guard
+Comment[de]=Offline-Authentifikator für TOTP, HOTP und Steam Guard
+Comment[pt_BR]=Autenticador offline para TOTP, HOTP e Steam Guard
+Comment[it]=Autenticatore offline per TOTP, HOTP e Steam Guard
+Comment[ru]=Автономный аутентификатор для TOTP, HOTP и Steam Guard
+Comment[zh_CN]=TOTP、HOTP 和 Steam Guard 的离线身份验证器
+Comment[ja]=TOTP、HOTP、Steam Guard 用のオフライン認証アプリ
+Comment[ko]=TOTP, HOTP, Steam Guard용 오프라인 인증기
+Comment[ar]=أداة مصادقة دون اتصال لـ TOTP وHOTP وSteam Guard
+Comment[tr]=TOTP, HOTP ve Steam Guard için çevrimdışı kimlik doğrulayıcı
 Exec=sigilbox
 Icon=dev.quad4.sigilbox
 Terminal=false

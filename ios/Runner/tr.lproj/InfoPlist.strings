@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Sigilbox, hesap QR kodlarını okumak için kamerayı kullanır.";
+"NSFaceIDUsageDescription" = "Sigilbox, kasanızın kilidini açmak için Face ID kullanır.";
+"NFCReaderUsageDescription" = "Sigilbox, kasanın kilidini açarken bir donanım anahtarını okumak için NFC kullanır.";
+"NSLocalNetworkUsageDescription" = "Sigilbox, kasanızı eşleştirilmiş cihazlarınızla senkronize etmek için yerel ağı kullanır.";

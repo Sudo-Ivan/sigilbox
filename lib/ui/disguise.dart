@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:sigilbox/ui/frame.dart';
 import 'package:sigilbox/l10n/l10n.dart';
 import 'package:intl/intl.dart';
-import 'package:characters/characters.dart';
 
 class CalculatorView extends StatefulWidget {
   const CalculatorView({super.key, required this.acceptSecret, this.onSecret});
@@ -315,20 +314,6 @@ class _CalendarViewState extends State<CalendarView> {
   bool _searching = false;
   final _search = TextEditingController();
 
-  static const _months = [
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'October',
-    'November',
-    'December',
-  ];
 
   @override
   void initState() {

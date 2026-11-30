@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="label_calculator">電卓</string>
+    <string name="label_calendar">カレンダー</string>
+    <string name="channel_confirmations">Steam 確認</string>
+</resources>

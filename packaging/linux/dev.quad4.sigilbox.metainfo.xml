@@ -3,6 +3,17 @@
   <id>dev.quad4.sigilbox</id>
   <name>Sigilbox</name>
   <summary>Offline authenticator for TOTP, HOTP, and Steam Guard codes</summary>
+  <summary xml:lang="es">Autenticador sin conexión para códigos TOTP, HOTP y Steam Guard</summary>
+  <summary xml:lang="fr">Authentificateur hors ligne pour les codes TOTP, HOTP et Steam Guard</summary>
+  <summary xml:lang="de">Offline-Authentifikator für TOTP-, HOTP- und Steam-Guard-Codes</summary>
+  <summary xml:lang="pt-BR">Autenticador offline para códigos TOTP, HOTP e Steam Guard</summary>
+  <summary xml:lang="it">Autenticatore offline per codici TOTP, HOTP e Steam Guard</summary>
+  <summary xml:lang="ru">Автономный аутентификатор для кодов TOTP, HOTP и Steam Guard</summary>
+  <summary xml:lang="zh-CN">用于 TOTP、HOTP 和 Steam Guard 验证码的离线身份验证器</summary>
+  <summary xml:lang="ja">TOTP、HOTP、Steam Guard コード用のオフライン認証アプリ</summary>
+  <summary xml:lang="ko">TOTP, HOTP, Steam Guard 코드용 오프라인 인증기</summary>
+  <summary xml:lang="ar">أداة مصادقة دون اتصال لرموز TOTP وHOTP وSteam Guard</summary>
+  <summary xml:lang="tr">TOTP, HOTP ve Steam Guard kodları için çevrimdışı kimlik doğrulayıcı</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>Apache-2.0</project_license>
   <developer id="dev.quad4">

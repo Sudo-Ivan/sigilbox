@@ -6,7 +6,7 @@
     "message": "用 Sigilbox 的验证码填充页面。"
   },
   "commandFill": {
-    "message": "Fill the one-time code"
+    "message": "填写一次性验证码"
   },
   "statusUnpaired": {
     "message": "未配对"
@@ -33,64 +33,64 @@
     "message": "已复制"
   },
   "copyNote": {
-    "message": "The code goes to the clipboard and stays there until you copy something else."
+    "message": "验证码会进入剪贴板，直到您复制其他内容。"
   },
   "linkSite": {
     "message": "关联此网站"
   },
   "linkExplain": {
-    "message": "Sigilbox will ask you which account to link."
+    "message": "Sigilbox 会询问您要关联哪个账户。"
   },
   "noAccounts": {
     "message": "没有匹配的账户。"
   },
   "noField": {
-    "message": "No code field was found on this page."
+    "message": "此页面上未找到验证码输入框。"
   },
   "noOrigin": {
-    "message": "This page cannot receive codes."
+    "message": "此页面无法接收验证码。"
   },
   "pairFirst": {
-    "message": "Pair this browser with Sigilbox first. Open the settings page."
+    "message": "请先将此浏览器与 Sigilbox 配对。打开设置页面。"
   },
   "settings": {
     "message": "设置"
   },
   "fillFailed": {
-    "message": "The code could not be filled."
+    "message": "无法填写验证码。"
   },
   "errorConnect": {
-    "message": "Cannot reach Sigilbox. Is it running and unlocked?"
+    "message": "无法连接 Sigilbox。它是否正在运行且已解锁？"
   },
   "errorInternal": {
-    "message": "Something went wrong."
+    "message": "出现了问题。"
   },
   "deniedLocked": {
-    "message": "Sigilbox is locked."
+    "message": "Sigilbox 已锁定。"
   },
   "deniedNoMatch": {
-    "message": "No account matches this site."
+    "message": "没有与此网站匹配的账户。"
   },
   "deniedNotLinked": {
-    "message": "This account is not linked to this site."
+    "message": "此账户未与此网站关联。"
   },
   "deniedRateLimited": {
-    "message": "Too many requests. Wait a moment."
+    "message": "请求过多。请稍等片刻。"
   },
   "deniedRejected": {
-    "message": "The request was declined in Sigilbox."
+    "message": "请求已在 Sigilbox 中被拒绝。"
   },
   "deniedUnknownAccount": {
-    "message": "That account no longer exists."
+    "message": "该账户已不存在。"
   },
   "deniedBadRequest": {
-    "message": "The request was not understood."
+    "message": "无法理解该请求。"
   },
   "bridgeUrlTitle": {
-    "message": "Sigilbox address"
+    "message": "Sigilbox 地址"
   },
   "bridgeUrlLabel": {
-    "message": "Bridge address"
+    "message": "桥接地址"
   },
   "urlSaved": {
     "message": "Saved."
@@ -99,37 +99,37 @@
     "message": "配对"
   },
   "pairExplain": {
-    "message": "In Sigilbox, open the browser extension settings and start pairing. Type the six words it shows."
+    "message": "在 Sigilbox 中打开浏览器扩展设置并开始配对。输入显示的六个单词。"
   },
   "pairPaste": {
-    "message": "Or paste the pairing link"
+    "message": "或粘贴配对链接"
   },
   "pairQrHint": {
-    "message": "The QR code in Sigilbox contains a link you can paste here as text."
+    "message": "Sigilbox 中的二维码包含一个链接，您可以将其作为文本粘贴到此处。"
   },
   "pairStart": {
     "message": "配对"
   },
   "pairWaiting": {
-    "message": "Pairing, look at Sigilbox."
+    "message": "正在配对，请查看 Sigilbox。"
   },
   "pairDone": {
-    "message": "Paired. Compare the number with the one in Sigilbox."
+    "message": "已配对。请将此数字与 Sigilbox 中的数字对比。"
   },
   "pairConfirmExplain": {
-    "message": "Confirm in Sigilbox that this number matches:"
+    "message": "请在 Sigilbox 中确认此数字一致："
   },
   "pairingFailed": {
-    "message": "Pairing failed. Check the words and try again."
+    "message": "配对失败。请检查单词后重试。"
   },
   "badWords": {
-    "message": "One of the words is not in the list."
+    "message": "其中一个单词不在列表中。"
   },
   "pairedYes": {
-    "message": "This browser is paired."
+    "message": "此浏览器已配对。"
   },
   "pairedNo": {
-    "message": "This browser is not paired."
+    "message": "此浏览器未配对。"
   },
   "forget": {
     "message": "取消配对"
@@ -138,13 +138,13 @@
     "message": "Options"
   },
   "suggestLabel": {
-    "message": "Show a fill button near code fields on pages"
+    "message": "在页面上的验证码输入框旁显示填写按钮"
   },
   "suggestButton": {
     "message": "Fill code"
   },
   "languageNote": {
-    "message": "The extension follows the browser language."
+    "message": "扩展程序跟随浏览器语言。"
   },
   "passcodeTitle": {
     "message": "\\u5bc6\\u7801"

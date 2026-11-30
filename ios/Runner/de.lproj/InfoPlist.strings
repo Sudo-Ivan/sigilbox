@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Sigilbox verwendet die Kamera, um QR-Codes von Konten zu lesen.";
+"NSFaceIDUsageDescription" = "Sigilbox verwendet Face ID, um Ihren Tresor zu entsperren.";
+"NFCReaderUsageDescription" = "Sigilbox verwendet NFC, um beim Entsperren des Tresors einen Hardware-Schlüssel zu lesen.";
+"NSLocalNetworkUsageDescription" = "Sigilbox verwendet das lokale Netzwerk, um Ihren Tresor mit Ihren gekoppelten Geräten zu synchronisieren.";

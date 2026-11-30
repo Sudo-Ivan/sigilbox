@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "O Sigilbox usa a câmera para ler códigos QR de contas.";
+"NSFaceIDUsageDescription" = "O Sigilbox usa o Face ID para desbloquear o seu cofre.";
+"NFCReaderUsageDescription" = "O Sigilbox usa NFC para ler uma chave de hardware ao desbloquear o cofre.";
+"NSLocalNetworkUsageDescription" = "O Sigilbox usa a rede local para sincronizar o seu cofre com os seus dispositivos pareados.";

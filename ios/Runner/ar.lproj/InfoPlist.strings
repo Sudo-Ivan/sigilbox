@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "يستخدم Sigilbox الكاميرا لقراءة رموز QR للحسابات.";
+"NSFaceIDUsageDescription" = "يستخدم Sigilbox بصمة الوجه Face ID لفتح خزنتك.";
+"NFCReaderUsageDescription" = "يستخدم Sigilbox تقنية NFC لقراءة مفتاح الأجهزة عند فتح الخزنة.";
+"NSLocalNetworkUsageDescription" = "يستخدم Sigilbox الشبكة المحلية لمزامنة خزنتك مع أجهزتك المقترنة.";

@@ -6,7 +6,7 @@
     "message": "Sigilbox のワンタイムコードをページに入力します。"
   },
   "commandFill": {
-    "message": "Fill the one-time code"
+    "message": "ワンタイムコードを入力する"
   },
   "statusUnpaired": {
     "message": "未ペアリング"
@@ -33,64 +33,64 @@
     "message": "コピー済み"
   },
   "copyNote": {
-    "message": "The code goes to the clipboard and stays there until you copy something else."
+    "message": "コードはクリップボードにコピーされ、他のものをコピーするまで残ります。"
   },
   "linkSite": {
     "message": "このサイトをリンク"
   },
   "linkExplain": {
-    "message": "Sigilbox will ask you which account to link."
+    "message": "Sigilbox がリンクするアカウントを尋ねます。"
   },
   "noAccounts": {
     "message": "一致するアカウントがありません。"
   },
   "noField": {
-    "message": "No code field was found on this page."
+    "message": "このページにコード入力欄が見つかりませんでした。"
   },
   "noOrigin": {
-    "message": "This page cannot receive codes."
+    "message": "このページはコードを受け取れません。"
   },
   "pairFirst": {
-    "message": "Pair this browser with Sigilbox first. Open the settings page."
+    "message": "まずこのブラウザを Sigilbox とペアリングしてください。設定ページを開きます。"
   },
   "settings": {
     "message": "設定"
   },
   "fillFailed": {
-    "message": "The code could not be filled."
+    "message": "コードを入力できませんでした。"
   },
   "errorConnect": {
-    "message": "Cannot reach Sigilbox. Is it running and unlocked?"
+    "message": "Sigilbox に接続できません。実行中でロック解除されていますか？"
   },
   "errorInternal": {
-    "message": "Something went wrong."
+    "message": "問題が発生しました。"
   },
   "deniedLocked": {
-    "message": "Sigilbox is locked."
+    "message": "Sigilbox はロックされています。"
   },
   "deniedNoMatch": {
-    "message": "No account matches this site."
+    "message": "このサイトに一致するアカウントがありません。"
   },
   "deniedNotLinked": {
-    "message": "This account is not linked to this site."
+    "message": "このアカウントはこのサイトにリンクされていません。"
   },
   "deniedRateLimited": {
-    "message": "Too many requests. Wait a moment."
+    "message": "リクエストが多すぎます。しばらくお待ちください。"
   },
   "deniedRejected": {
-    "message": "The request was declined in Sigilbox."
+    "message": "Sigilbox でリクエストが拒否されました。"
   },
   "deniedUnknownAccount": {
-    "message": "That account no longer exists."
+    "message": "そのアカウントはもう存在しません。"
   },
   "deniedBadRequest": {
-    "message": "The request was not understood."
+    "message": "リクエストを理解できませんでした。"
   },
   "bridgeUrlTitle": {
-    "message": "Sigilbox address"
+    "message": "Sigilbox アドレス"
   },
   "bridgeUrlLabel": {
-    "message": "Bridge address"
+    "message": "ブリッジアドレス"
   },
   "urlSaved": {
     "message": "Saved."
@@ -99,37 +99,37 @@
     "message": "ペアリング"
   },
   "pairExplain": {
-    "message": "In Sigilbox, open the browser extension settings and start pairing. Type the six words it shows."
+    "message": "Sigilbox でブラウザ拡張機能の設定を開き、ペアリングを開始してください。表示される6つの単語を入力します。"
   },
   "pairPaste": {
-    "message": "Or paste the pairing link"
+    "message": "またはペアリングリンクを貼り付け"
   },
   "pairQrHint": {
-    "message": "The QR code in Sigilbox contains a link you can paste here as text."
+    "message": "Sigilbox の QR コードには、ここにテキストとして貼り付けられるリンクが含まれています。"
   },
   "pairStart": {
     "message": "ペアリング"
   },
   "pairWaiting": {
-    "message": "Pairing, look at Sigilbox."
+    "message": "ペアリング中です。Sigilbox を確認してください。"
   },
   "pairDone": {
-    "message": "Paired. Compare the number with the one in Sigilbox."
+    "message": "ペアリングしました。数字を Sigilbox のものと比較してください。"
   },
   "pairConfirmExplain": {
-    "message": "Confirm in Sigilbox that this number matches:"
+    "message": "この数字が一致することを Sigilbox で確認してください："
   },
   "pairingFailed": {
-    "message": "Pairing failed. Check the words and try again."
+    "message": "ペアリングに失敗しました。単語を確認してもう一度お試しください。"
   },
   "badWords": {
-    "message": "One of the words is not in the list."
+    "message": "単語の1つがリストにありません。"
   },
   "pairedYes": {
-    "message": "This browser is paired."
+    "message": "このブラウザはペアリングされています。"
   },
   "pairedNo": {
-    "message": "This browser is not paired."
+    "message": "このブラウザはペアリングされていません。"
   },
   "forget": {
     "message": "ペアリングを解除"
@@ -138,13 +138,13 @@
     "message": "Options"
   },
   "suggestLabel": {
-    "message": "Show a fill button near code fields on pages"
+    "message": "ページ上のコード入力欄の近くに入力ボタンを表示する"
   },
   "suggestButton": {
     "message": "Fill code"
   },
   "languageNote": {
-    "message": "The extension follows the browser language."
+    "message": "拡張機能はブラウザの言語に従います。"
   },
   "passcodeTitle": {
     "message": "\\u30d1\\u30b9\\u30b3\\u30fc\\u30c9"

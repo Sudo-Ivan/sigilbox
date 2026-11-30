@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="label_calculator">Калькулятор</string>
+    <string name="label_calendar">Календарь</string>
+    <string name="channel_confirmations">Подтверждения Steam</string>
+</resources>

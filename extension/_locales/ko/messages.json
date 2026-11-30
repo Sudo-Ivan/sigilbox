@@ -6,7 +6,7 @@
     "message": "승인 후 Sigilbox의 일회용 코드를 페이지에 채웁니다."
   },
   "commandFill": {
-    "message": "Fill the one-time code"
+    "message": "일회용 코드 채우기"
   },
   "statusUnpaired": {
     "message": "페어링되지 않음"
@@ -33,64 +33,64 @@
     "message": "복사됨"
   },
   "copyNote": {
-    "message": "The code goes to the clipboard and stays there until you copy something else."
+    "message": "코드는 클립보드로 복사되며 다른 것을 복사할 때까지 유지됩니다."
   },
   "linkSite": {
     "message": "이 사이트 연결"
   },
   "linkExplain": {
-    "message": "Sigilbox will ask you which account to link."
+    "message": "Sigilbox가 연결할 계정을 물어봅니다."
   },
   "noAccounts": {
     "message": "이 사이트와 일치하는 계정이 없습니다."
   },
   "noField": {
-    "message": "No code field was found on this page."
+    "message": "이 페이지에서 코드 입력 필드를 찾을 수 없습니다."
   },
   "noOrigin": {
-    "message": "This page cannot receive codes."
+    "message": "이 페이지는 코드를 받을 수 없습니다."
   },
   "pairFirst": {
-    "message": "Pair this browser with Sigilbox first. Open the settings page."
+    "message": "먼저 이 브라우저를 Sigilbox와 페어링하세요. 설정 페이지를 여세요."
   },
   "settings": {
     "message": "설정"
   },
   "fillFailed": {
-    "message": "The code could not be filled."
+    "message": "코드를 채울 수 없습니다."
   },
   "errorConnect": {
-    "message": "Cannot reach Sigilbox. Is it running and unlocked?"
+    "message": "Sigilbox에 연결할 수 없습니다. 실행 중이고 잠금 해제되어 있나요?"
   },
   "errorInternal": {
-    "message": "Something went wrong."
+    "message": "문제가 발생했습니다."
   },
   "deniedLocked": {
-    "message": "Sigilbox is locked."
+    "message": "Sigilbox가 잠겨 있습니다."
   },
   "deniedNoMatch": {
-    "message": "No account matches this site."
+    "message": "이 사이트와 일치하는 계정이 없습니다."
   },
   "deniedNotLinked": {
-    "message": "This account is not linked to this site."
+    "message": "이 계정은 이 사이트에 연결되어 있지 않습니다."
   },
   "deniedRateLimited": {
-    "message": "Too many requests. Wait a moment."
+    "message": "요청이 너무 많습니다. 잠시 기다려 주세요."
   },
   "deniedRejected": {
-    "message": "The request was declined in Sigilbox."
+    "message": "Sigilbox에서 요청이 거부되었습니다."
   },
   "deniedUnknownAccount": {
-    "message": "That account no longer exists."
+    "message": "해당 계정이 더 이상 존재하지 않습니다."
   },
   "deniedBadRequest": {
-    "message": "The request was not understood."
+    "message": "요청을 이해할 수 없습니다."
   },
   "bridgeUrlTitle": {
-    "message": "Sigilbox address"
+    "message": "Sigilbox 주소"
   },
   "bridgeUrlLabel": {
-    "message": "Bridge address"
+    "message": "브리지 주소"
   },
   "urlSaved": {
     "message": "Saved."
@@ -99,37 +99,37 @@
     "message": "페어링"
   },
   "pairExplain": {
-    "message": "In Sigilbox, open the browser extension settings and start pairing. Type the six words it shows."
+    "message": "Sigilbox에서 브라우저 확장 프로그램 설정을 열고 페어링을 시작하세요. 표시된 여섯 단어를 입력하세요."
   },
   "pairPaste": {
-    "message": "Or paste the pairing link"
+    "message": "또는 페어링 링크 붙여넣기"
   },
   "pairQrHint": {
-    "message": "The QR code in Sigilbox contains a link you can paste here as text."
+    "message": "Sigilbox의 QR 코드에는 여기에 텍스트로 붙여넣을 수 있는 링크가 있습니다."
   },
   "pairStart": {
     "message": "페어링"
   },
   "pairWaiting": {
-    "message": "Pairing, look at Sigilbox."
+    "message": "페어링 중입니다. Sigilbox를 확인하세요."
   },
   "pairDone": {
-    "message": "Paired. Compare the number with the one in Sigilbox."
+    "message": "페어링되었습니다. 숫자를 Sigilbox에 표시된 것과 비교하세요."
   },
   "pairConfirmExplain": {
-    "message": "Confirm in Sigilbox that this number matches:"
+    "message": "이 숫자가 일치하는지 Sigilbox에서 확인하세요:"
   },
   "pairingFailed": {
-    "message": "Pairing failed. Check the words and try again."
+    "message": "페어링에 실패했습니다. 단어를 확인하고 다시 시도하세요."
   },
   "badWords": {
-    "message": "One of the words is not in the list."
+    "message": "단어 중 하나가 목록에 없습니다."
   },
   "pairedYes": {
-    "message": "This browser is paired."
+    "message": "이 브라우저는 페어링되어 있습니다."
   },
   "pairedNo": {
-    "message": "This browser is not paired."
+    "message": "이 브라우저는 페어링되어 있지 않습니다."
   },
   "forget": {
     "message": "페어링 해제"
@@ -138,13 +138,13 @@
     "message": "Options"
   },
   "suggestLabel": {
-    "message": "Show a fill button near code fields on pages"
+    "message": "페이지의 코드 입력 필드 근처에 채우기 버튼 표시"
   },
   "suggestButton": {
     "message": "Fill code"
   },
   "languageNote": {
-    "message": "The extension follows the browser language."
+    "message": "확장 프로그램은 브라우저 언어를 따릅니다."
   },
   "passcodeTitle": {
     "message": "암호"

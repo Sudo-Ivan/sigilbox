@@ -38,6 +38,9 @@ All notable changes to Sigilbox are recorded here. Versions follow Semantic Vers
 - Sync and bridge listener setup is serialized, so simultaneous network or settings changes cannot bind duplicate listeners or relay rooms
 - Per-source sync and bridge failure maps are bounded, so hostile networks cannot grow them without limit
 - QR image decoding applies its pixel budget while decoding, before an oversized image can allocate its full bitmap
+- A bridge approval is checked again before the code is sent, so unlinking the site while the prompt is open blocks the fill
+- The extension dependency tree no longer carries vulnerable minimatch versions
+- Relay settings reject room paths, and older saved room URLs are reduced to the relay base before the correct room is derived
 
 ## 0.3.0 - 2026-11-30
 

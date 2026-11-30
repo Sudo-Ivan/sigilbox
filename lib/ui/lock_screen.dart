@@ -132,9 +132,7 @@ class _LockScreenState extends State<LockScreen> {
                     _status ?? prompt,
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      color: _status == null
-                          ? palette.mist
-                          : palette.accent,
+                      color: _status == null ? palette.mist : palette.accent,
                     ),
                   ),
                   const SizedBox(height: 24),
@@ -156,6 +154,7 @@ class _LockScreenState extends State<LockScreen> {
                         );
                       },
                       onSubmit: _submit,
+                      onClear: () => setState(() => _pin = ''),
                     ),
                   ] else ...[
                     TextField(

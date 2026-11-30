@@ -303,6 +303,7 @@ class _SetupScreenState extends State<SetupScreen> {
               setState(() => _pin = _pin.substring(0, _pin.length - 1));
             },
             onSubmit: () => _submit(skip: false),
+            onClear: () => setState(() => _pin = ''),
           ),
         ] else ...[
           TextField(

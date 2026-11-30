@@ -93,9 +93,9 @@ otpauth://hotp/Example:name?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&counter=7&di
       parseImport(Uint8List.fromList(utf8.encode('{broken json'))),
       throwsA(
         isA<ImportException>().having(
-          (error) => error.message,
-          'message',
-          'That file could not be read',
+          (error) => error.message.code,
+          'code',
+          'importUnreadable',
         ),
       ),
     );

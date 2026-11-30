@@ -27,6 +27,7 @@ import 'package:sigilbox/ui/share_qr_screen.dart';
 import 'package:sigilbox/ui/widgets/popup.dart';
 import 'package:sigilbox/ui/widgets/sigil_art.dart';
 import 'package:sigilbox/l10n/l10n.dart';
+import 'package:sigilbox/l10n/ui_message.dart';
 
 class VaultScreen extends StatefulWidget {
   const VaultScreen({super.key});
@@ -1164,10 +1165,10 @@ class SaveFailedBanner extends StatelessWidget {
         children: [
           Icon(Icons.warning_amber_outlined, size: 18, color: palette.accent),
           const SizedBox(width: 10),
-          const Expanded(
+          Expanded(
             child: Text(
-              VaultController.saveFailedMessage,
-              style: TextStyle(fontSize: 13),
+              VaultController.saveFailedMessage.resolve(context.l10n),
+              style: const TextStyle(fontSize: 13),
             ),
           ),
           const SizedBox(width: 8),
@@ -1207,7 +1208,7 @@ class BackupFailedBanner extends StatelessWidget {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  context.l10n.backupFailing(backup.describeError()),
+                  context.l10n.backupFailing(backup.describeError(context.l10n)),
                   style: const TextStyle(fontSize: 13),
                 ),
               ),

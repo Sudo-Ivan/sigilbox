@@ -12,6 +12,7 @@ import 'package:sigilbox/services/error_sink.dart';
 import 'package:sigilbox/services/secure_keys.dart';
 import 'package:sigilbox/services/vault_backend.dart';
 import 'package:sigilbox/state/vault_controller.dart';
+import 'package:sigilbox/l10n/ui_message.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -130,7 +131,7 @@ void main() {
       );
       await controller.boot();
       expect(controller.session, Session.recover);
-      expect(controller.lastError, contains('Import a backup'));
+      expect(controller.lastError, UiMessage('vaultUnreadableRestore'));
     });
 
     test('a corrupt payload lands in recover, not a crash', () async {
@@ -147,7 +148,7 @@ void main() {
       final controller = VaultController(file: file, keys: keys);
       await controller.boot();
       expect(controller.session, Session.recover);
-      expect(controller.lastError, contains('Import a backup'));
+      expect(controller.lastError, UiMessage('vaultUnreadableRestore'));
     });
 
     test('startFresh clears the broken vault and returns to setup', () async {
@@ -193,9 +194,9 @@ void main() {
         () => parseImport(backup, password: 'wrong password'),
         throwsA(
           isA<ImportException>().having(
-            (e) => e.message,
-            'message',
-            contains('password'),
+            (e) => e.message.code,
+            'code',
+            contains('WrongPassword'),
           ),
         ),
       );
@@ -206,9 +207,9 @@ void main() {
         () => parseImport(Uint8List(maxVaultBytes + 1)),
         throwsA(
           isA<ImportException>().having(
-            (e) => e.message,
-            'message',
-            contains('too large'),
+            (e) => e.message.code,
+            'code',
+            contains('TooLarge'),
           ),
         ),
       );

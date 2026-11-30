@@ -308,7 +308,12 @@ void main() {
     final written = sink.files.values.single;
     await expectLater(
       () => parseImport(written, password: 'wrong-password'),
-      throwsA(predicate((e) => e.toString().contains('password'))),
+      throwsA(
+        predicate(
+          (e) =>
+              e is ImportException && e.message.code == 'importWrongPassword',
+        ),
+      ),
     );
     backup.dispose();
   });
@@ -355,7 +360,7 @@ void main() {
       // without the hardware provider the import explains what is missing
       await expectLater(
         () => parseImport(sealed, password: 'orbit-lantern-42'),
-        throwsA(predicate((e) => e.toString().contains('hardware key'))),
+        throwsA(predicate((e) => e.toString().contains('HardwareKey'))),
       );
       // a fake hardware key returning the right mac opens it
       final batch = await parseImport(

@@ -168,7 +168,12 @@ void main() {
       final file = await buildVault(password: 'right');
       await expectLater(
         () => parseImport(file, password: 'wrong'),
-        throwsA(predicate((e) => e.toString().contains('password'))),
+        throwsA(
+          predicate(
+            (e) =>
+                e is ImportException && e.message.code == 'importWrongPassword',
+          ),
+        ),
       );
     });
 
@@ -179,7 +184,13 @@ void main() {
       final file = Uint8List.fromList(utf8.encode(jsonEncode(map)));
       await expectLater(
         () => parseImport(file, password: 'x'),
-        throwsA(predicate((e) => e.toString().contains('unsupported'))),
+        throwsA(
+          predicate(
+            (e) =>
+                e is ImportException &&
+                e.message.code == 'importAegisUnsupported',
+          ),
+        ),
       );
     });
   });
@@ -244,7 +255,12 @@ void main() {
       final file = await buildBackup('right');
       await expectLater(
         () => parseImport(file, password: 'wrong'),
-        throwsA(predicate((e) => e.toString().contains('password'))),
+        throwsA(
+          predicate(
+            (e) =>
+                e is ImportException && e.message.code == 'importWrongPassword',
+          ),
+        ),
       );
     });
   });
@@ -322,7 +338,12 @@ void main() {
       final file = await buildNew('right');
       await expectLater(
         () => parseImport(file, password: 'wrong'),
-        throwsA(predicate((e) => e.toString().contains('password'))),
+        throwsA(
+          predicate(
+            (e) =>
+                e is ImportException && e.message.code == 'importWrongPassword',
+          ),
+        ),
       );
     });
   });
@@ -417,7 +438,12 @@ void main() {
       ]);
       await expectLater(
         () => parseImport(file, password: 'wrong'),
-        throwsA(predicate((e) => e.toString().contains('password'))),
+        throwsA(
+          predicate(
+            (e) =>
+                e is ImportException && e.message.code == 'importWrongPassword',
+          ),
+        ),
       );
     }, timeout: const Timeout(Duration(minutes: 4)));
 
@@ -533,7 +559,12 @@ void main() {
           Uint8List.fromList(utf8.encode(file)),
           password: 'wrong',
         ),
-        throwsA(predicate((e) => e.toString().contains('password'))),
+        throwsA(
+          predicate(
+            (e) =>
+                e is ImportException && e.message.code == 'importWrongPassword',
+          ),
+        ),
       );
     }, timeout: const Timeout(Duration(minutes: 4)));
   });
@@ -627,7 +658,12 @@ void main() {
       final file = await buildExport('right');
       await expectLater(
         () => parseImport(file, password: 'wrong'),
-        throwsA(predicate((e) => e.toString().contains('password'))),
+        throwsA(
+          predicate(
+            (e) =>
+                e is ImportException && e.message.code == 'importWrongPassword',
+          ),
+        ),
       );
     });
 
@@ -638,7 +674,13 @@ void main() {
       final file = Uint8List.fromList(utf8.encode(jsonEncode(map)));
       await expectLater(
         () => parseImport(file, password: 'x'),
-        throwsA(predicate((e) => e.toString().contains('unsupported'))),
+        throwsA(
+          predicate(
+            (e) =>
+                e is ImportException &&
+                e.message.code == 'importBitwardenUnsupported',
+          ),
+        ),
       );
     });
 
@@ -650,7 +692,13 @@ void main() {
       });
       await expectLater(
         () => parseImport(Uint8List.fromList(utf8.encode(file)), password: 'x'),
-        throwsA(predicate((e) => e.toString().contains('password protected'))),
+        throwsA(
+          predicate(
+            (e) =>
+                e is ImportException &&
+                e.message.code == 'importBitwardenLocked',
+          ),
+        ),
       );
     });
   });
@@ -808,7 +856,11 @@ otpauth://totp/GitHub:bob?secret=$sampleSecret&issuer=GitHub&period=60
       ];
       await expectLater(
         () => parseImport(Uint8List.fromList(utf8.encode(jsonEncode(entries)))),
-        throwsA(predicate((e) => e.toString().contains('too many'))),
+        throwsA(
+          predicate(
+            (e) => e is ImportException && e.message.code == 'importTooMany',
+          ),
+        ),
       );
     });
 

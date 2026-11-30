@@ -9,6 +9,7 @@ import 'package:sigilbox/state/vault_controller.dart';
 import 'package:sigilbox/ui/palette.dart';
 import 'package:sigilbox/ui/widgets/app_dialog.dart';
 import 'package:sigilbox/l10n/l10n.dart';
+import 'package:sigilbox/l10n/ui_message.dart';
 
 Future<String?> promptText({
   required BuildContext context,
@@ -143,7 +144,7 @@ Future<bool> _confirmImport(BuildContext context) async {
               tilePadding: EdgeInsets.zero,
               childrenPadding: const EdgeInsets.only(bottom: 8),
               children: [
-                for (final line in supportedImportApps)
+                for (final line in supportedImportApps(context.l10n))
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 2),
                     child: Row(
@@ -180,7 +181,9 @@ Future<ImportBatch?> pickImport(
   if (bytes == null) {
     final error = controller.fileError;
     controller.fileError = null;
-    if (error != null && context.mounted) _toast(context, error);
+    if (error != null && context.mounted) {
+      _toast(context, error.resolve(context.l10n));
+    }
     return null;
   }
   if (!context.mounted) return null;
@@ -220,11 +223,11 @@ Future<ImportBatch?> _parse(
     try {
       return await controller.readImport(bytes, password: password);
     } on ImportException catch (error) {
-      if (context.mounted) _toast(context, error.message);
+      if (context.mounted) _toast(context, error.message.resolve(context.l10n));
       return null;
     }
   } on ImportException catch (error) {
-    if (context.mounted) _toast(context, error.message);
+    if (context.mounted) _toast(context, error.message.resolve(context.l10n));
     return null;
   } on FormatException {
     if (context.mounted) _toast(context, context.l10n.importFileUnreadable);

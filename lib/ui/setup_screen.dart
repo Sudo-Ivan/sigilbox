@@ -9,6 +9,7 @@ import 'package:sigilbox/ui/pin_pad.dart';
 import 'package:sigilbox/ui/root_screen.dart';
 import 'package:sigilbox/ui/widgets/sigil_art.dart';
 import 'package:sigilbox/l10n/l10n.dart';
+import 'package:sigilbox/l10n/ui_message.dart';
 
 class _IntroPage {
   const _IntroPage({
@@ -121,7 +122,7 @@ class _SetupScreenState extends State<SetupScreen> {
     );
     if (!mounted) return;
     if (error != null) {
-      setState(() => _error = error);
+      setState(() => _error = error?.resolve(context.l10n));
       return;
     }
     if (Navigator.canPop(context)) Navigator.pop(context);

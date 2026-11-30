@@ -8,12 +8,13 @@ import 'package:sigilbox/import/external_crypto.dart';
 import 'package:sigilbox/import/qr_image.dart';
 import 'package:sigilbox/import/scrypt.dart';
 import 'package:sigilbox/models/account.dart';
+import 'package:sigilbox/l10n/ui_message.dart';
 
 class ImportException implements Exception {
   const ImportException(this.message);
-  final String message;
+  final UiMessage message;
   @override
-  String toString() => message;
+  String toString() => 'ImportException(${message.code})';
 }
 
 class BackupPasswordRequired implements Exception {
@@ -25,7 +26,7 @@ class BackupPasswordRequired implements Exception {
 class ImportBatch {
   const ImportBatch(this.accounts, this.notes);
   final List<Account> accounts;
-  final List<String> notes;
+  final List<UiMessage> notes;
 }
 
 /// [hardwareMacProvider] is only needed for sigilbox vault or backup files
@@ -44,7 +45,7 @@ Future<ImportBatch> parseImport(
       hardwareMacProvider: hardwareMacProvider,
     );
     if (batch.accounts.length > 2000) {
-      throw const ImportException('That file has too many accounts');
+      throw const ImportException(UiMessage('importTooMany'));
     }
     return batch;
   } on ImportException {
@@ -52,15 +53,15 @@ Future<ImportBatch> parseImport(
   } on BackupPasswordRequired {
     rethrow;
   } on FormatException {
-    throw const ImportException('That file could not be read');
+    throw const ImportException(UiMessage('importUnreadable'));
   } on RangeError {
-    throw const ImportException('That file could not be read');
+    throw const ImportException(UiMessage('importUnreadable'));
   } on TypeError {
-    throw const ImportException('That file could not be read');
+    throw const ImportException(UiMessage('importUnreadable'));
   } on ArgumentError {
-    throw const ImportException('That file could not be read');
+    throw const ImportException(UiMessage('importUnreadable'));
   } on StateError {
-    throw const ImportException('That file could not be read');
+    throw const ImportException(UiMessage('importUnreadable'));
   }
 }
 
@@ -73,7 +74,7 @@ Future<ImportBatch> _parseImport(
   final imageInput = looksLikeImage(bytes);
   if (bytes.length > maxVaultBytes &&
       !(imageInput && bytes.length <= maxImageBytes)) {
-    throw const ImportException('That file is too large');
+    throw const ImportException(UiMessage('importFileTooLarge'));
   }
   if (looksLikeVault(bytes)) {
     if (password == null || password.isEmpty) {
@@ -87,14 +88,12 @@ Future<ImportBatch> _parseImport(
         mac = await hardwareMacProvider(hardware.challenge, hardware.slot);
       }
       if (mac == null) {
-        throw const ImportException(
-          'That backup needs the hardware key it was written with',
-        );
+        throw const ImportException(UiMessage('importNeedsHardwareKey'));
       }
       opened = await openWithPassphrase(bytes, password, hardwareMac: mac);
     }
     if (opened is! OpenOk) {
-      throw const ImportException('That password did not open the backup');
+      throw const ImportException(UiMessage('importWrongPassword'));
     }
     try {
       return _accountsFromPayload(opened.payload);
@@ -117,7 +116,7 @@ Future<ImportBatch> _parseImport(
       .decode(bytes, allowMalformed: true)
       .replaceFirst('\uFEFF', '')
       .trim();
-  if (text.isEmpty) throw const ImportException('That file is empty');
+  if (text.isEmpty) throw const ImportException(UiMessage('importFileEmpty'));
   if (text.startsWith('{') || text.startsWith('[')) {
     final decoded = jsonDecode(text);
     if (decoded is Map) {
@@ -152,14 +151,14 @@ String? _binaryKind(Uint8List bytes) {
 
 Future<ImportBatch> _fromQrImage(Uint8List bytes) async {
   if (bytes.length > maxImageBytes) {
-    throw const ImportException('That image is too large');
+    throw const ImportException(UiMessage('importImageTooLarge'));
   }
   final strings = await decodeQrStrings(bytes);
   if (strings.isEmpty) {
-    throw const ImportException('No QR code was found in that image');
+    throw const ImportException(UiMessage('importNoQr'));
   }
   final accounts = <Account>[];
-  final notes = <String>[];
+  final notes = <UiMessage>[];
   for (final text in strings) {
     final trimmed = text.trim();
     if (!trimmed.startsWith('otpauth')) continue;
@@ -174,7 +173,7 @@ Future<ImportBatch> _fromQrImage(Uint8List bytes) async {
     }
   }
   if (accounts.isEmpty) {
-    throw const ImportException('That QR code is not an account link');
+    throw const ImportException(UiMessage('importQrNotAccount'));
   }
   return ImportBatch(accounts, notes);
 }
@@ -191,16 +190,16 @@ Future<ImportBatch> _decryptBinary(
   };
   final text = utf8.decode(plaintext, allowMalformed: true).trim();
   if (!text.startsWith('[') && !text.startsWith('{')) {
-    throw const ImportException('That password did not open the backup');
+    throw const ImportException(UiMessage('importWrongPassword'));
   }
   final decoded = jsonDecode(text);
   if (kind == 'andOTP') {
     if (decoded is! List) {
-      throw const ImportException('That password did not open the backup');
+      throw const ImportException(UiMessage('importWrongPassword'));
     }
     final accounts = _andotpEntries(decoded);
     if (accounts.isEmpty) {
-      throw const ImportException('That password did not open the backup');
+      throw const ImportException(UiMessage('importWrongPassword'));
     }
     return ImportBatch(accounts, const []);
   }
@@ -209,19 +208,20 @@ Future<ImportBatch> _decryptBinary(
 
 ImportBatch _accountsFromPayload(Uint8List payload) {
   final decoded = jsonDecode(utf8.decode(payload));
-  if (decoded is! Map) throw const ImportException('Backup has no accounts');
+  if (decoded is! Map)
+    throw const ImportException(UiMessage('importBackupNoAccounts'));
   return _fromJson(decoded);
 }
 
 ImportBatch _fromText(String text) {
   final accounts = <Account>[];
-  final notes = <String>[];
+  final notes = <UiMessage>[];
   final matches = RegExp(
     r'otpauth(?:-migration)?://\S+',
     caseSensitive: false,
   ).allMatches(text);
   if (matches.isEmpty) {
-    throw const ImportException('That file format is not supported');
+    throw const ImportException(UiMessage('importFormatUnsupported'));
   }
   for (final match in matches) {
     try {
@@ -229,11 +229,11 @@ ImportBatch _fromText(String text) {
     } on ImportException catch (error) {
       notes.add(error.message);
     } on FormatException {
-      notes.add('Skipped a link that could not be read');
+      notes.add(const UiMessage('importLinkSkipped'));
     }
   }
   if (accounts.isEmpty) {
-    throw const ImportException('No account links were found');
+    throw const ImportException(UiMessage('importNoLinks'));
   }
   return ImportBatch(accounts, notes);
 }
@@ -246,16 +246,18 @@ ImportBatch _fromJson(Object? decoded) {
         accounts.addAll(_fromMap(Map<String, Object?>.from(item)));
       }
     }
-    if (accounts.isEmpty) throw const ImportException('No accounts were found');
+    if (accounts.isEmpty)
+      throw const ImportException(UiMessage('importNoAccounts'));
     return ImportBatch(accounts, const []);
   }
   if (decoded is Map) {
     final map = Map<String, Object?>.from(decoded);
     final accounts = _fromMap(map);
-    if (accounts.isEmpty) throw const ImportException('No accounts were found');
+    if (accounts.isEmpty)
+      throw const ImportException(UiMessage('importNoAccounts'));
     return ImportBatch(accounts, const []);
   }
-  throw const ImportException('No accounts were found');
+  throw const ImportException(UiMessage('importNoAccounts'));
 }
 
 List<Account> _fromMap(Map<String, Object?> map) {
@@ -525,14 +527,15 @@ List<Account> _fromUri(String raw) {
   final uri = Uri.parse(raw.trim());
   if (uri.scheme.toLowerCase() == 'otpauth-migration') {
     final data = uri.queryParameters['data'] ?? '';
-    if (data.isEmpty) throw const ImportException('Migration link had no data');
+    if (data.isEmpty)
+      throw const ImportException(UiMessage('importMigrationNoData'));
     return _migration(decodeBase64Loose(data));
   }
   if (uri.scheme.toLowerCase() != 'otpauth') {
-    throw const ImportException('Link is not an otpauth link');
+    throw const ImportException(UiMessage('importNotOtpauth'));
   }
   final secret = uri.queryParameters['secret'] ?? '';
-  if (secret.isEmpty) throw const ImportException('Link has no secret');
+  if (secret.isEmpty) throw const ImportException(UiMessage('importNoSecret'));
   final host = uri.host.toLowerCase();
   final label = Uri.decodeComponent(
     uri.path.startsWith('/') ? uri.path.substring(1) : uri.path,
@@ -591,7 +594,7 @@ List<Account> _migration(Uint8List data) {
     }
   }
   if (accounts.isEmpty) {
-    throw const ImportException('Migration link had no accounts');
+    throw const ImportException(UiMessage('importMigrationNoAccounts'));
   }
   return accounts;
 }
@@ -632,7 +635,7 @@ Account _otpParameters(Uint8List data) {
     }
   }
   if (secret == null || secret.isEmpty) {
-    throw const ImportException('Migration entry had no secret');
+    throw const ImportException(UiMessage('importMigrationNoSecret'));
   }
   final parts = name.split(':');
   final pathIssuer = parts.length > 1 ? parts.first : '';
@@ -734,7 +737,7 @@ class _Proto {
 // Encrypted backup formats of other apps
 // ---------------------------------------------------------------------------
 
-const _wrongPassword = ImportException('That password did not open the backup');
+const _wrongPassword = ImportException(UiMessage('importWrongPassword'));
 
 // Returns the decrypted batch when [map] is a known encrypted export, or null
 // when it is not one. Throws BackupPasswordRequired when no password was
@@ -755,9 +758,7 @@ Future<ImportBatch?> _encryptedJson(
   } else if (map['encrypted'] == true && map['passwordProtected'] == true) {
     app = 'Bitwarden';
   } else if (map['encrypted'] == true && map['data'] is String) {
-    throw const ImportException(
-      'This Bitwarden export is locked to its account. Export a password protected file instead',
-    );
+    throw const ImportException(UiMessage('importBitwardenLocked'));
   }
   if (app == null) return null;
   if (password == null || password.isEmpty) {
@@ -785,7 +786,7 @@ Future<ImportBatch> _aegisDecrypt(
   final slots = header['slots'];
   final params = header['params'];
   if (slots is! List || params is! Map) {
-    throw const ImportException('That Aegis file is incomplete');
+    throw const ImportException(UiMessage('importAegisIncomplete'));
   }
   Map<String, Object?>? passwordSlot;
   for (final slot in slots) {
@@ -795,7 +796,7 @@ Future<ImportBatch> _aegisDecrypt(
     }
   }
   if (passwordSlot == null) {
-    throw const ImportException('That Aegis file has no password slot');
+    throw const ImportException(UiMessage('importAegisNoSlot'));
   }
   final n = _asInt(passwordSlot['n'], 0);
   final r = _asInt(passwordSlot['r'], 0);
@@ -807,12 +808,12 @@ Future<ImportBatch> _aegisDecrypt(
       r > 16 ||
       p < 1 ||
       p > 16) {
-    throw const ImportException('That Aegis file uses unsupported parameters');
+    throw const ImportException(UiMessage('importAegisUnsupported'));
   }
   final salt = hexDecode(passwordSlot['salt']?.toString() ?? '');
   final keyParams = passwordSlot['key_params'];
   if (keyParams is! Map) {
-    throw const ImportException('That Aegis file is incomplete');
+    throw const ImportException(UiMessage('importAegisIncomplete'));
   }
   final wrapKey = await scryptKey(
     password: password,
@@ -836,7 +837,7 @@ Future<ImportBatch> _aegisDecrypt(
   );
   final decoded = jsonDecode(utf8.decode(content));
   if (decoded is! Map || decoded['entries'] is! List) {
-    throw const ImportException('That Aegis file has no accounts');
+    throw const ImportException(UiMessage('importAegisNoAccounts'));
   }
   return ImportBatch(
     _aegis(decoded['entries'] as List, groups: decoded['groups']),
@@ -853,13 +854,13 @@ Future<ImportBatch> _twofasDecrypt(
 ) async {
   final parts = map['servicesEncrypted'].toString().split(':');
   if (parts.length != 3) {
-    throw const ImportException('That 2FAS file is incomplete');
+    throw const ImportException(UiMessage('importTwofasIncomplete'));
   }
   final combined = base64Decode(parts[0]);
   final salt = base64Decode(parts[1]);
   final iv = base64Decode(parts[2]);
   if (salt.length < 8 || salt.length > 1024 || iv.length != 12) {
-    throw const ImportException('That 2FAS file is incomplete');
+    throw const ImportException(UiMessage('importTwofasIncomplete'));
   }
   final key = await pbkdf2Key(
     password: Uint8List.fromList(utf8.encode(password)),
@@ -874,11 +875,11 @@ Future<ImportBatch> _twofasDecrypt(
   );
   final decoded = jsonDecode(utf8.decode(plain));
   if (decoded is! List) {
-    throw const ImportException('That 2FAS file has no accounts');
+    throw const ImportException(UiMessage('importTwofasNoAccounts'));
   }
   final accounts = _twoFas(decoded, groups: map['groups']);
   if (accounts.isEmpty) {
-    throw const ImportException('That 2FAS file has no accounts');
+    throw const ImportException(UiMessage('importTwofasNoAccounts'));
   }
   return ImportBatch(accounts, const []);
 }
@@ -893,11 +894,11 @@ Future<ImportBatch> _protonDecrypt(
 ) async {
   final version = map['version'];
   if (version != 1 && version != '1' && version != 1.0) {
-    throw const ImportException('That Proton backup version is not supported');
+    throw const ImportException(UiMessage('importProtonVersion'));
   }
   final salt = decodeBase64Loose(map['salt'].toString());
   if (salt.length != 16) {
-    throw const ImportException('That Proton backup is incomplete');
+    throw const ImportException(UiMessage('importProtonIncomplete'));
   }
   final key = await deriveKey(
     password,
@@ -906,7 +907,7 @@ Future<ImportBatch> _protonDecrypt(
   );
   final combined = decodeBase64Loose(map['content'].toString());
   if (combined.length < 28) {
-    throw const ImportException('That Proton backup is incomplete');
+    throw const ImportException(UiMessage('importProtonIncomplete'));
   }
   final plain = await aesGcmOpenCombined(
     key: key,
@@ -916,11 +917,11 @@ Future<ImportBatch> _protonDecrypt(
   );
   final decoded = jsonDecode(utf8.decode(plain));
   if (decoded is! Map) {
-    throw const ImportException('That Proton backup has no accounts');
+    throw const ImportException(UiMessage('importProtonNoAccounts'));
   }
   final accounts = _protonEntries(Map<String, Object?>.from(decoded));
   if (accounts.isEmpty) {
-    throw const ImportException('That Proton backup has no accounts');
+    throw const ImportException(UiMessage('importProtonNoAccounts'));
   }
   return ImportBatch(accounts, const []);
 }
@@ -935,16 +936,14 @@ Future<ImportBatch> _bitwardenDecrypt(
 ) async {
   final saltText = map['salt']?.toString() ?? '';
   if (saltText.isEmpty) {
-    throw const ImportException('That Bitwarden file is incomplete');
+    throw const ImportException(UiMessage('importBitwardenIncomplete'));
   }
   final kdfType = _asInt(map['kdfType'], 0);
   final iterations = _asInt(map['kdfIterations'], 0);
   Uint8List rawKey;
   if (kdfType == 0) {
     if (iterations < 1 || iterations > 5000000) {
-      throw const ImportException(
-        'That Bitwarden file uses unsupported parameters',
-      );
+      throw const ImportException(UiMessage('importBitwardenUnsupported'));
     }
     rawKey = await pbkdf2Key(
       password: Uint8List.fromList(utf8.encode(password)),
@@ -961,9 +960,7 @@ Future<ImportBatch> _bitwardenDecrypt(
         memory > 256 ||
         parallelism < 1 ||
         parallelism > 8) {
-      throw const ImportException(
-        'That Bitwarden file uses unsupported parameters',
-      );
+      throw const ImportException(UiMessage('importBitwardenUnsupported'));
     }
     final saltHash = await sha256Bytes(utf8.encode(saltText));
     rawKey = await deriveKey(
@@ -976,9 +973,7 @@ Future<ImportBatch> _bitwardenDecrypt(
       ),
     );
   } else {
-    throw const ImportException(
-      'That Bitwarden file uses an unknown key derivation',
-    );
+    throw const ImportException(UiMessage('importBitwardenUnknownKdf'));
   }
   final encKey = await hkdfExpandSha256(key: rawKey, info: 'enc');
   final macKey = await hkdfExpandSha256(key: rawKey, info: 'mac');
@@ -1000,9 +995,7 @@ Future<ImportBatch> _bitwardenDecrypt(
     accounts.addAll(_bitwarden(decoded['items'] as List));
   }
   if (accounts.isEmpty) {
-    throw const ImportException(
-      'That Bitwarden file has no accounts with codes',
-    );
+    throw const ImportException(UiMessage('importBitwardenNoCodes'));
   }
   return ImportBatch(accounts, const []);
 }
@@ -1015,19 +1008,17 @@ Future<Uint8List> _bitwardenOpen(
 ) async {
   final dot = encString.indexOf('.');
   if (dot != 1 || !encString.startsWith('2')) {
-    throw const ImportException(
-      'That Bitwarden file uses an unsupported encryption type',
-    );
+    throw const ImportException(UiMessage('importBitwardenEncType'));
   }
   final parts = encString.substring(2).split('|');
   if (parts.length != 3) {
-    throw const ImportException('That Bitwarden file is incomplete');
+    throw const ImportException(UiMessage('importBitwardenIncomplete'));
   }
   final iv = base64Decode(parts[0]);
   final ct = base64Decode(parts[1]);
   final macBytes = base64Decode(parts[2]);
   if (iv.length != 16 || macBytes.length != 32) {
-    throw const ImportException('That Bitwarden file is incomplete');
+    throw const ImportException(UiMessage('importBitwardenIncomplete'));
   }
   final hmac = await Hmac.sha256().calculateMac([
     ...iv,
@@ -1049,7 +1040,7 @@ Future<Uint8List> _stratumStrongDecrypt(
   String password,
 ) async {
   if (bytes.length < 16 + 16 + 12 + 16) {
-    throw const ImportException('That file is truncated');
+    throw const ImportException(UiMessage('importTruncated'));
   }
   final salt = Uint8List.sublistView(bytes, 16, 32);
   final iv = Uint8List.sublistView(bytes, 32, 44);
@@ -1073,7 +1064,7 @@ Future<Uint8List> _stratumLegacyDecrypt(
   String password,
 ) async {
   if (bytes.length < 16 + 20 + 16 + 16) {
-    throw const ImportException('That file is truncated');
+    throw const ImportException(UiMessage('importTruncated'));
   }
   final salt = Uint8List.sublistView(bytes, 16, 36);
   final iv = Uint8List.sublistView(bytes, 36, 52);
@@ -1147,7 +1138,7 @@ Future<Uint8List> _andotpDecrypt(Uint8List bytes, String password) async {
     }
   }
   if (firstError is SecretBoxAuthenticationError) throw _wrongPassword;
-  throw const ImportException('That file could not be read');
+  throw const ImportException(UiMessage('importUnreadable'));
 }
 
 // ---------------------------------------------------------------------------
@@ -1301,7 +1292,7 @@ List<Account> _protonEntries(Map<String, Object?> map) {
   final entries = map['entries'];
   if (entries is! List) return const [];
   final accounts = <Account>[];
-  final notes = <String>[];
+  final notes = <UiMessage>[];
   for (final item in entries) {
     if (item is! Map) continue;
     final content = item['content'];
@@ -1337,7 +1328,7 @@ List<Account> _protonEntries(Map<String, Object?> map) {
     } on ImportException catch (error) {
       notes.add(error.message);
     } on FormatException {
-      notes.add('Skipped a link that could not be read');
+      notes.add(const UiMessage('importLinkSkipped'));
     }
   }
   return accounts;

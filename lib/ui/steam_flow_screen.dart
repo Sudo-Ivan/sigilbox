@@ -9,6 +9,7 @@ import 'package:sigilbox/steam/steam_api.dart';
 import 'package:sigilbox/steam/steam_types.dart';
 import 'package:sigilbox/ui/palette.dart';
 import 'package:sigilbox/ui/frame.dart';
+import 'package:sigilbox/l10n/l10n.dart';
 
 class SteamFlowScreen extends StatefulWidget {
   const SteamFlowScreen({super.key, this.accountId, this.finish = false});
@@ -339,9 +340,7 @@ class _SteamFlowScreenState extends State<SteamFlowScreen> {
         _action('Continue', _submitCode),
       ],
       _Step.wait => [
-        const Text(
-          'If Steam asked you to approve this sign-in, accept it in the Steam app. Sigilbox waits here until Steam answers.',
-        ),
+        Text(context.l10n.stfIfSteamAskedYouTo),
         const SizedBox(height: 24),
         const Center(child: CircularProgressIndicator()),
       ],
@@ -363,15 +362,13 @@ class _SteamFlowScreenState extends State<SteamFlowScreen> {
         _action('Finish setup', _finalize),
       ],
       _Step.done => [
-        const Text(
-          'Steam Guard now lives in Sigilbox. The previous authenticator will stop making codes. Keep the revocation code somewhere else.',
-        ),
+        Text(context.l10n.stfSteamGuardNowLivesIn),
         const SizedBox(height: 16),
         _revocation(_revocationCode()),
         const SizedBox(height: 20),
         FilledButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Done'),
+          child: Text(context.l10n.stfDone),
         ),
       ],
     };
@@ -401,7 +398,10 @@ class _SteamFlowScreenState extends State<SteamFlowScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Revocation code', style: TextStyle(color: palette.mist)),
+          Text(
+            context.l10n.stfRevocationCode,
+            style: TextStyle(color: palette.mist),
+          ),
           const SizedBox(height: 6),
           SelectableText(
             code.isEmpty ? 'Steam did not return a code' : code,
@@ -419,10 +419,12 @@ class _SteamFlowScreenState extends State<SteamFlowScreen> {
                   await context.read<VaultController>().copyText(code);
                   if (!mounted) return;
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Revocation code copied')),
+                    SnackBar(
+                      content: Text(context.l10n.stfRevocationCodeCopied),
+                    ),
                   );
                 },
-                child: const Text('Copy'),
+                child: Text(context.l10n.stfCopy),
               ),
             ),
         ],

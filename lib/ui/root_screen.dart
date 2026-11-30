@@ -8,6 +8,7 @@ import 'package:sigilbox/ui/lock_screen.dart';
 import 'package:sigilbox/ui/setup_screen.dart';
 import 'package:sigilbox/ui/vault_screen.dart';
 import 'package:sigilbox/l10n/l10n.dart';
+import 'package:sigilbox/l10n/ui_message.dart';
 
 class RootScreen extends StatelessWidget {
   const RootScreen({super.key});
@@ -55,7 +56,7 @@ class RootScreen extends StatelessWidget {
                   const BrandMark(size: 72),
                   const SizedBox(height: 16),
                   Text(
-                    controller.lastError ?? context.l10n.vaultOpenError,
+                    controller.lastError?.resolve(context.l10n) ?? context.l10n.vaultOpenError,
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 16),

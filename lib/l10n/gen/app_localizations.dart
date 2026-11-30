@@ -2181,6 +2181,1068 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{label} accent'**
   String accentSemantics(String label);
+
+  /// No description provided for @vaultFileUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'The vault file could not be read'**
+  String get vaultFileUnreadable;
+
+  /// No description provided for @passphraseRequiredBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'A passphrase is required in the browser'**
+  String get passphraseRequiredBrowser;
+
+  /// No description provided for @vaultCreateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create the vault'**
+  String get vaultCreateFailed;
+
+  /// No description provided for @fileOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That file could not be opened'**
+  String get fileOpenFailed;
+
+  /// No description provided for @fileSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be saved'**
+  String get fileSaveFailed;
+
+  /// No description provided for @unlockFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock the vault first'**
+  String get unlockFirst;
+
+  /// No description provided for @setPinOrPasswordFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a PIN or password first'**
+  String get setPinOrPasswordFirst;
+
+  /// No description provided for @deviceNoHardwareKey.
+  ///
+  /// In en, this message translates to:
+  /// **'This device cannot talk to a hardware key'**
+  String get deviceNoHardwareKey;
+
+  /// No description provided for @touchCurrentHardwareKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch the current hardware key'**
+  String get touchCurrentHardwareKey;
+
+  /// No description provided for @noHardwareEnrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'No hardware key is enrolled'**
+  String get noHardwareEnrolled;
+
+  /// No description provided for @typeEraseConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Type ERASE to confirm'**
+  String get typeEraseConfirm;
+
+  /// No description provided for @vaultMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Vault is missing'**
+  String get vaultMissing;
+
+  /// No description provided for @currentPassphraseMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Current passphrase did not match'**
+  String get currentPassphraseMismatch;
+
+  /// No description provided for @browserVaultNeedsPassphrase.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser vault needs a passphrase'**
+  String get browserVaultNeedsPassphrase;
+
+  /// No description provided for @noPassphraseSet.
+  ///
+  /// In en, this message translates to:
+  /// **'No passphrase is set'**
+  String get noPassphraseSet;
+
+  /// No description provided for @removeHardwareFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the hardware key first'**
+  String get removeHardwareFirst;
+
+  /// No description provided for @setVaultPinFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a vault PIN first'**
+  String get setVaultPinFirst;
+
+  /// No description provided for @duressPinLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Duress PIN must be 4 to 12 digits'**
+  String get duressPinLength;
+
+  /// No description provided for @duressPinDifferent.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a PIN that is different from the vault PIN'**
+  String get duressPinDifferent;
+
+  /// No description provided for @duressPinAlreadySet.
+  ///
+  /// In en, this message translates to:
+  /// **'That duress PIN is already set'**
+  String get duressPinAlreadySet;
+
+  /// No description provided for @setPinBeforeDisguise.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a PIN before disguising the app'**
+  String get setPinBeforeDisguise;
+
+  /// No description provided for @calculatorNeedsNumericPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculator disguise needs a numeric PIN'**
+  String get calculatorNeedsNumericPin;
+
+  /// No description provided for @passwordLengthError.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be 8 to 128 characters'**
+  String get passwordLengthError;
+
+  /// No description provided for @saveFailedKeepsMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save your changes. They are kept in memory until the vault can be written. Try again or export a backup.'**
+  String get saveFailedKeepsMemory;
+
+  /// No description provided for @steamConfirmationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam confirmation'**
+  String get steamConfirmationTitle;
+
+  /// No description provided for @browserApprovalAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'A paired browser is asking for approval'**
+  String get browserApprovalAlert;
+
+  /// Notification body when one Steam confirmation waits, who is the account name
+  ///
+  /// In en, this message translates to:
+  /// **'A confirmation is waiting for {who}.'**
+  String steamConfirmationWaiting(String who);
+
+  /// Notification body when several Steam confirmations wait
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{# Steam confirmation is waiting.} other{# Steam confirmations are waiting.}}'**
+  String steamConfirmationsWaiting(int count);
+
+  /// No description provided for @vaultKeyMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The vault key is missing. Import a backup to restore it'**
+  String get vaultKeyMissing;
+
+  /// No description provided for @vaultUnreadableRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'The vault file could not be read. Import a backup to restore it.'**
+  String get vaultUnreadableRestore;
+
+  /// No description provided for @backupErrorFolderMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup folder is missing'**
+  String get backupErrorFolderMissing;
+
+  /// No description provided for @backupErrorPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'The app lost permission to write in the backup folder'**
+  String get backupErrorPermission;
+
+  /// No description provided for @backupErrorVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup could not be verified after writing'**
+  String get backupErrorVerify;
+
+  /// No description provided for @backupErrorWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup could not be written'**
+  String get backupErrorWrite;
+
+  /// No description provided for @importTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'That file has too many accounts'**
+  String get importTooMany;
+
+  /// No description provided for @importUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'That file could not be read'**
+  String get importUnreadable;
+
+  /// No description provided for @importFileTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'That file is too large'**
+  String get importFileTooLarge;
+
+  /// No description provided for @importNeedsHardwareKey.
+  ///
+  /// In en, this message translates to:
+  /// **'That backup needs the hardware key it was written with'**
+  String get importNeedsHardwareKey;
+
+  /// No description provided for @importWrongPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'That password did not open the backup'**
+  String get importWrongPassword;
+
+  /// No description provided for @importFileEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'That file is empty'**
+  String get importFileEmpty;
+
+  /// No description provided for @importImageTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'That image is too large'**
+  String get importImageTooLarge;
+
+  /// No description provided for @importNoQr.
+  ///
+  /// In en, this message translates to:
+  /// **'No QR code was found in that image'**
+  String get importNoQr;
+
+  /// No description provided for @importQrNotAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'That QR code is not an account link'**
+  String get importQrNotAccount;
+
+  /// No description provided for @importBackupNoAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup has no accounts'**
+  String get importBackupNoAccounts;
+
+  /// No description provided for @importFormatUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'That file format is not supported'**
+  String get importFormatUnsupported;
+
+  /// No description provided for @importNoLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'No account links were found'**
+  String get importNoLinks;
+
+  /// No description provided for @importNoAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'No accounts were found'**
+  String get importNoAccounts;
+
+  /// No description provided for @importMigrationNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'Migration link had no data'**
+  String get importMigrationNoData;
+
+  /// No description provided for @importNotOtpauth.
+  ///
+  /// In en, this message translates to:
+  /// **'Link is not an otpauth link'**
+  String get importNotOtpauth;
+
+  /// No description provided for @importNoSecret.
+  ///
+  /// In en, this message translates to:
+  /// **'Link has no secret'**
+  String get importNoSecret;
+
+  /// No description provided for @importMigrationNoAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Migration link had no accounts'**
+  String get importMigrationNoAccounts;
+
+  /// No description provided for @importMigrationNoSecret.
+  ///
+  /// In en, this message translates to:
+  /// **'Migration entry had no secret'**
+  String get importMigrationNoSecret;
+
+  /// No description provided for @importAegisIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'That Aegis file is incomplete'**
+  String get importAegisIncomplete;
+
+  /// No description provided for @importAegisNoSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'That Aegis file has no password slot'**
+  String get importAegisNoSlot;
+
+  /// No description provided for @importAegisUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'That Aegis file uses unsupported parameters'**
+  String get importAegisUnsupported;
+
+  /// No description provided for @importAegisNoAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'That Aegis file has no accounts'**
+  String get importAegisNoAccounts;
+
+  /// No description provided for @importTwofasIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'That 2FAS file is incomplete'**
+  String get importTwofasIncomplete;
+
+  /// No description provided for @importTwofasNoAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'That 2FAS file has no accounts'**
+  String get importTwofasNoAccounts;
+
+  /// No description provided for @importBitwardenLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This Bitwarden export is locked to its account. Export a password protected file instead'**
+  String get importBitwardenLocked;
+
+  /// No description provided for @importBitwardenUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'That Bitwarden file uses unsupported parameters'**
+  String get importBitwardenUnsupported;
+
+  /// No description provided for @importBitwardenUnknownKdf.
+  ///
+  /// In en, this message translates to:
+  /// **'That Bitwarden file uses an unknown key derivation'**
+  String get importBitwardenUnknownKdf;
+
+  /// No description provided for @importBitwardenIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'That Bitwarden file is incomplete'**
+  String get importBitwardenIncomplete;
+
+  /// No description provided for @importBitwardenNoCodes.
+  ///
+  /// In en, this message translates to:
+  /// **'That Bitwarden file has no accounts with codes'**
+  String get importBitwardenNoCodes;
+
+  /// No description provided for @importBitwardenEncType.
+  ///
+  /// In en, this message translates to:
+  /// **'That Bitwarden file uses an unsupported encryption type'**
+  String get importBitwardenEncType;
+
+  /// No description provided for @importTruncated.
+  ///
+  /// In en, this message translates to:
+  /// **'That file is truncated'**
+  String get importTruncated;
+
+  /// No description provided for @importProtonNoAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'That Proton backup has no accounts'**
+  String get importProtonNoAccounts;
+
+  /// No description provided for @importProtonIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'That Proton backup is incomplete'**
+  String get importProtonIncomplete;
+
+  /// No description provided for @importProtonVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'That Proton backup version is not supported'**
+  String get importProtonVersion;
+
+  /// No description provided for @importLinkSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped a link that could not be read'**
+  String get importLinkSkipped;
+
+  /// No description provided for @importFmtSigilbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Sigilbox backups and seed files'**
+  String get importFmtSigilbox;
+
+  /// No description provided for @importFmtAegis.
+  ///
+  /// In en, this message translates to:
+  /// **'Aegis, plain and encrypted'**
+  String get importFmtAegis;
+
+  /// No description provided for @importFmtAndotp.
+  ///
+  /// In en, this message translates to:
+  /// **'andOTP, plain and encrypted'**
+  String get importFmtAndotp;
+
+  /// No description provided for @importFmtTwofas.
+  ///
+  /// In en, this message translates to:
+  /// **'2FAS, plain and encrypted'**
+  String get importFmtTwofas;
+
+  /// No description provided for @importFmtStratum.
+  ///
+  /// In en, this message translates to:
+  /// **'Stratum (Authenticator Pro), plain and encrypted'**
+  String get importFmtStratum;
+
+  /// No description provided for @importFmtProton.
+  ///
+  /// In en, this message translates to:
+  /// **'Proton Authenticator, plain and encrypted'**
+  String get importFmtProton;
+
+  /// No description provided for @importFmtBitwarden.
+  ///
+  /// In en, this message translates to:
+  /// **'Bitwarden JSON, plain and password protected'**
+  String get importFmtBitwarden;
+
+  /// No description provided for @importFmtFreeotp.
+  ///
+  /// In en, this message translates to:
+  /// **'FreeOTP+ JSON'**
+  String get importFmtFreeotp;
+
+  /// No description provided for @importFmtRaivo.
+  ///
+  /// In en, this message translates to:
+  /// **'Raivo JSON'**
+  String get importFmtRaivo;
+
+  /// No description provided for @importFmtGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Authenticator migration links'**
+  String get importFmtGoogle;
+
+  /// No description provided for @importFmtSteam.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam maFiles'**
+  String get importFmtSteam;
+
+  /// No description provided for @importFmtOtpauth.
+  ///
+  /// In en, this message translates to:
+  /// **'otpauth links and plain text lists (ente Auth, WinAuth and others)'**
+  String get importFmtOtpauth;
+
+  /// No description provided for @importFmtQr.
+  ///
+  /// In en, this message translates to:
+  /// **'QR code images (screenshots and photos of setup codes)'**
+  String get importFmtQr;
+
+  /// No description provided for @stfIfSteamAskedYouTo.
+  ///
+  /// In en, this message translates to:
+  /// **'If Steam asked you to approve this sign-in, accept it in the Steam app. Sigilbox waits here until Steam answers.'**
+  String get stfIfSteamAskedYouTo;
+
+  /// No description provided for @stfSteamGuardNowLivesIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam Guard now lives in Sigilbox. The previous authenticator will stop making codes. Keep the revocation code somewhere else.'**
+  String get stfSteamGuardNowLivesIn;
+
+  /// No description provided for @stfDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get stfDone;
+
+  /// No description provided for @stfCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get stfCopy;
+
+  /// No description provided for @stfRevocationCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Revocation code'**
+  String get stfRevocationCode;
+
+  /// No description provided for @stfRevocationCodeCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Revocation code copied'**
+  String get stfRevocationCodeCopied;
+
+  /// No description provided for @stcConfirmations.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmations'**
+  String get stcConfirmations;
+
+  /// No description provided for @stcSteamStillNeedsTheSms.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam still needs the SMS code before this authenticator is finished. The revocation code is on the setup screen.'**
+  String get stcSteamStillNeedsTheSms;
+
+  /// No description provided for @stcFinishSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish setup'**
+  String get stcFinishSetup;
+
+  /// No description provided for @stcSetUpSteamGuard.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up Steam Guard'**
+  String get stcSetUpSteamGuard;
+
+  /// No description provided for @stcSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get stcSignIn;
+
+  /// No description provided for @stcSignInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again'**
+  String get stcSignInAgain;
+
+  /// No description provided for @stcAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get stcAllow;
+
+  /// No description provided for @stcDeny.
+  ///
+  /// In en, this message translates to:
+  /// **'Deny'**
+  String get stcDeny;
+
+  /// No description provided for @stcThatAccountIsNoLonger.
+  ///
+  /// In en, this message translates to:
+  /// **'That account is no longer in the vault'**
+  String get stcThatAccountIsNoLonger;
+
+  /// No description provided for @stcTheBrowserCannotCallSteam.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser cannot call Steam. Open Sigilbox on a phone or desktop to allow or deny confirmations. Codes still work here.'**
+  String get stcTheBrowserCannotCallSteam;
+
+  /// No description provided for @stcNothingIsWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is waiting.'**
+  String get stcNothingIsWaiting;
+
+  /// No description provided for @stcRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get stcRefresh;
+
+  /// No description provided for @stqApproveASignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve a sign-in'**
+  String get stqApproveASignIn;
+
+  /// No description provided for @stqSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get stqSignIn;
+
+  /// No description provided for @stqScanQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan QR'**
+  String get stqScanQr;
+
+  /// No description provided for @stqLookUpSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Look up sign-in'**
+  String get stqLookUpSignIn;
+
+  /// No description provided for @stqSignInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again'**
+  String get stqSignInAgain;
+
+  /// No description provided for @stqApproveAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve another'**
+  String get stqApproveAnother;
+
+  /// No description provided for @stqAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get stqAllow;
+
+  /// No description provided for @stqDeny.
+  ///
+  /// In en, this message translates to:
+  /// **'Deny'**
+  String get stqDeny;
+
+  /// No description provided for @stqThatAccountIsNoLonger.
+  ///
+  /// In en, this message translates to:
+  /// **'That account is no longer in the vault'**
+  String get stqThatAccountIsNoLonger;
+
+  /// No description provided for @stqTheBrowserCannotCallSteam.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser cannot call Steam. Open Sigilbox on a phone or desktop to approve a QR sign-in. Codes still work here.'**
+  String get stqTheBrowserCannotCallSteam;
+
+  /// No description provided for @stqThisNetworkHasSignedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'This network has signed in before.'**
+  String get stqThisNetworkHasSignedIn;
+
+  /// No description provided for @stcAllowOrDenyFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow or deny what Steam is waiting on for {account}.'**
+  String stcAllowOrDenyFor(String account);
+
+  /// No description provided for @stqScanQrHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the QR code Steam shows on the other device. This signs {account} in there. Check the place before you allow it.'**
+  String stqScanQrHint(String account);
+
+  /// No description provided for @stqSignInOnceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in once so Sigilbox can approve a QR sign-in for {account}. The password is sent to Steam and is not stored.'**
+  String stqSignInOnceHint(String account);
+
+  /// No description provided for @synScanTheQrCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the QR code'**
+  String get synScanTheQrCode;
+
+  /// No description provided for @synPair.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair'**
+  String get synPair;
+
+  /// No description provided for @synSyncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get synSyncNow;
+
+  /// No description provided for @synNameForExampleHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, for example Home'**
+  String get synNameForExampleHome;
+
+  /// No description provided for @synPairedTheFirstSyncIs.
+  ///
+  /// In en, this message translates to:
+  /// **'Paired. The first sync is running.'**
+  String get synPairedTheFirstSyncIs;
+
+  /// No description provided for @synApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get synApply;
+
+  /// No description provided for @synNoPairedDevicesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No paired devices yet'**
+  String get synNoPairedDevicesYet;
+
+  /// No description provided for @synTurnsOffSyncAndRemoves.
+  ///
+  /// In en, this message translates to:
+  /// **'Turns off sync and removes every pairing'**
+  String get synTurnsOffSyncAndRemoves;
+
+  /// No description provided for @synNumbersMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Numbers match'**
+  String get synNumbersMatch;
+
+  /// No description provided for @synShownToDevicesYouPair.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown to devices you pair with'**
+  String get synShownToDevicesYouPair;
+
+  /// No description provided for @synItWillNeedToPair.
+  ///
+  /// In en, this message translates to:
+  /// **'It will need to pair again before it can sync.'**
+  String get synItWillNeedToPair;
+
+  /// No description provided for @synForgetDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget device?'**
+  String get synForgetDevice;
+
+  /// No description provided for @synSyncCopiesYourWholeVault.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync copies your whole vault, including Steam login tokens, to devices you pair. It is encrypted end to end over your local network. There are no servers and no cloud. Sync only runs while the app is open and the vault is unlocked.'**
+  String get synSyncCopiesYourWholeVault;
+
+  /// No description provided for @synAutoSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto sync'**
+  String get synAutoSync;
+
+  /// No description provided for @synYourWholeVaultIncludingSteam.
+  ///
+  /// In en, this message translates to:
+  /// **'Your whole vault, including Steam login tokens, will go to devices you pair. Encrypted end to end over your local network. No servers, no cloud.'**
+  String get synYourWholeVaultIncludingSteam;
+
+  /// No description provided for @synSyncIsNotAvailableIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync is not available in the browser. Use the Android, Linux or desktop app.'**
+  String get synSyncIsNotAvailableIn;
+
+  /// No description provided for @synDoesThisNumberMatchOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Does this number match on both devices?'**
+  String get synDoesThisNumberMatchOn;
+
+  /// No description provided for @synSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync'**
+  String get synSync;
+
+  /// No description provided for @synWhileAPairedDeviceIs.
+  ///
+  /// In en, this message translates to:
+  /// **'While a paired device is reachable'**
+  String get synWhileAPairedDeviceIs;
+
+  /// No description provided for @synRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get synRemove;
+
+  /// No description provided for @synShowCodeOnThisDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Show code on this device'**
+  String get synShowCodeOnThisDevice;
+
+  /// No description provided for @synCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get synCancel;
+
+  /// No description provided for @synTurnOnSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on sync?'**
+  String get synTurnOnSync;
+
+  /// No description provided for @synClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get synClose;
+
+  /// No description provided for @synIgnore.
+  ///
+  /// In en, this message translates to:
+  /// **'Ignore'**
+  String get synIgnore;
+
+  /// No description provided for @synConnectByAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect by address'**
+  String get synConnectByAddress;
+
+  /// No description provided for @synTurnOffSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off sync'**
+  String get synTurnOffSync;
+
+  /// No description provided for @synShowACodeOrEnter.
+  ///
+  /// In en, this message translates to:
+  /// **'Show a code or enter one'**
+  String get synShowACodeOrEnter;
+
+  /// No description provided for @synTrustThisNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Trust this network'**
+  String get synTrustThisNetwork;
+
+  /// No description provided for @synForgetAllDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget all devices'**
+  String get synForgetAllDevices;
+
+  /// No description provided for @synApplyDeletions.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply deletions?'**
+  String get synApplyDeletions;
+
+  /// No description provided for @synNameOrLeaveEmptyTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, or leave empty to skip'**
+  String get synNameOrLeaveEmptyTo;
+
+  /// No description provided for @synEnterACode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a code'**
+  String get synEnterACode;
+
+  /// No description provided for @synForget.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget'**
+  String get synForget;
+
+  /// No description provided for @synTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get synTurnOn;
+
+  /// No description provided for @synPairADevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair a device'**
+  String get synPairADevice;
+
+  /// No description provided for @synPairedDevicesAreKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Paired devices are kept'**
+  String get synPairedDevicesAreKept;
+
+  /// No description provided for @brsForget.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget'**
+  String get brsForget;
+
+  /// No description provided for @brsDoesThisNumberMatchIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Does this number match in the extension?'**
+  String get brsDoesThisNumberMatchIn;
+
+  /// No description provided for @brsPairedTheBrowserCanNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Paired. The browser can now ask for codes.'**
+  String get brsPairedTheBrowserCanNow;
+
+  /// No description provided for @brsSixWordsOrAQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Six words or a QR code, works once'**
+  String get brsSixWordsOrAQr;
+
+  /// No description provided for @brsRelayAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Relay address'**
+  String get brsRelayAddress;
+
+  /// No description provided for @brsBrowsersOnThisDeviceReach.
+  ///
+  /// In en, this message translates to:
+  /// **'Browsers on this device reach the app at 127.0.0.1'**
+  String get brsBrowsersOnThisDeviceReach;
+
+  /// No description provided for @brsOnlyTheCurrentCodeIs.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the current code is sent, inside the encrypted channel. The secret never leaves the vault.'**
+  String get brsOnlyTheCurrentCodeIs;
+
+  /// No description provided for @brsPort.
+  ///
+  /// In en, this message translates to:
+  /// **'Port'**
+  String get brsPort;
+
+  /// No description provided for @brsNumbersMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Numbers match'**
+  String get brsNumbersMatch;
+
+  /// No description provided for @brsThisHostNameIsShown.
+  ///
+  /// In en, this message translates to:
+  /// **'This host name is shown as punycode because it contains characters that can imitate other letters. Check it carefully.'**
+  String get brsThisHostNameIsShown;
+
+  /// No description provided for @brsTheBrowserBridgeNeedsA.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser bridge needs a local server, which the web build cannot run. Use the desktop or mobile app.'**
+  String get brsTheBrowserBridgeNeedsA;
+
+  /// No description provided for @brsNothingYetRequestsShowHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing yet. Requests show here while the app runs.'**
+  String get brsNothingYetRequestsShowHere;
+
+  /// No description provided for @brsBrowserBridge.
+  ///
+  /// In en, this message translates to:
+  /// **'Browser bridge'**
+  String get brsBrowserBridge;
+
+  /// No description provided for @brsLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Local'**
+  String get brsLocal;
+
+  /// No description provided for @brsNoBrowsersPairedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No browsers paired yet'**
+  String get brsNoBrowsersPairedYet;
+
+  /// No description provided for @brsDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get brsDecline;
+
+  /// No description provided for @brsClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get brsClose;
+
+  /// No description provided for @brsCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get brsCancel;
+
+  /// No description provided for @brsRelay.
+  ///
+  /// In en, this message translates to:
+  /// **'Relay'**
+  String get brsRelay;
+
+  /// No description provided for @brsPairingDidNotFinishTry.
+  ///
+  /// In en, this message translates to:
+  /// **'Pairing did not finish. Try again.'**
+  String get brsPairingDidNotFinishTry;
+
+  /// No description provided for @brsBrowserExtension.
+  ///
+  /// In en, this message translates to:
+  /// **'Browser extension'**
+  String get brsBrowserExtension;
+
+  /// No description provided for @brsBrowsersOnYourTrustedSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Browsers on your trusted sync networks can reach the app. Never on cellular or VPN'**
+  String get brsBrowsersOnYourTrustedSync;
+
+  /// No description provided for @brsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get brsSave;
+
+  /// No description provided for @brsPairABrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair a browser'**
+  String get brsPairABrowser;
+
+  /// No description provided for @brsTrustedNetworks.
+  ///
+  /// In en, this message translates to:
+  /// **'Trusted networks'**
+  String get brsTrustedNetworks;
+
+  /// No description provided for @synTurnOnSyncAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on sync'**
+  String get synTurnOnSyncAction;
 }
 
 class _AppLocalizationsDelegate

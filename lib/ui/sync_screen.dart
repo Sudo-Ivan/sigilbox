@@ -15,6 +15,7 @@ import 'package:sigilbox/ui/dialogs.dart';
 import 'package:sigilbox/ui/frame.dart';
 import 'package:sigilbox/ui/scan_screen.dart';
 import 'package:sigilbox/ui/widgets/app_card.dart';
+import 'package:sigilbox/l10n/l10n.dart';
 
 String _mergeSummary(MergeReport report) {
   final parts = <String>[];
@@ -56,15 +57,13 @@ class _SyncScreenState extends State<SyncScreen> {
     final controller = context.watch<VaultController>();
     if (kIsWeb) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Sync')),
-        body: const PageFrame(
+        appBar: AppBar(title: Text(context.l10n.synSync)),
+        body: PageFrame(
           maxWidth: 640,
           child: Center(
             child: Padding(
               padding: EdgeInsets.all(24),
-              child: Text(
-                'Sync is not available in the browser. Use the Android, Linux or desktop app.',
-              ),
+              child: Text(context.l10n.synSyncIsNotAvailableIn),
             ),
           ),
         ),
@@ -72,7 +71,7 @@ class _SyncScreenState extends State<SyncScreen> {
     }
     final sync = service(controller);
     return Scaffold(
-      appBar: AppBar(title: const Text('Sync')),
+      appBar: AppBar(title: Text(context.l10n.synSync)),
       body: AnimatedBuilder(
         animation: sync,
         builder: (context, _) {
@@ -103,7 +102,7 @@ class _SyncScreenState extends State<SyncScreen> {
       await showDialog<void>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Apply deletions?'),
+          title: Text(context.l10n.synApplyDeletions),
           content: Text(
             'The other device deleted $removed accounts. Apply the same deletions here, or ignore them.',
           ),
@@ -113,14 +112,14 @@ class _SyncScreenState extends State<SyncScreen> {
                 Navigator.pop(context);
                 pending.reject();
               },
-              child: const Text('Ignore'),
+              child: Text(context.l10n.synIgnore),
             ),
             TextButton(
               onPressed: () {
                 Navigator.pop(context);
                 pending.accept();
               },
-              child: const Text('Apply'),
+              child: Text(context.l10n.synApply),
             ),
           ],
         ),
@@ -134,16 +133,12 @@ class _SyncScreenState extends State<SyncScreen> {
     SyncService sync,
   ) {
     return [
-      const Padding(
+      Padding(
         padding: EdgeInsets.all(16),
-        child: Text(
-          'Sync copies your whole vault, including Steam login tokens, to devices you pair. '
-          'It is encrypted end to end over your local network. There are no servers and no cloud. '
-          'Sync only runs while the app is open and the vault is unlocked.',
-        ),
+        child: Text(context.l10n.synSyncCopiesYourWholeVault),
       ),
       ListTile(
-        title: const Text('Turn on sync'),
+        title: Text(context.l10n.synTurnOnSyncAction),
         onTap: () => _enable(context, controller, sync),
       ),
     ];
@@ -157,26 +152,23 @@ class _SyncScreenState extends State<SyncScreen> {
     final name = await promptText(
       context: context,
       title: 'Device name',
-      label: 'Shown to devices you pair with',
+      label: context.l10n.synShownToDevicesYouPair,
       obscure: false,
     );
     if (name == null || name.isEmpty || !context.mounted) return;
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Turn on sync?'),
-        content: const Text(
-          'Your whole vault, including Steam login tokens, will go to devices you pair. '
-          'Encrypted end to end over your local network. No servers, no cloud.',
-        ),
+        title: Text(context.l10n.synTurnOnSync),
+        content: Text(context.l10n.synYourWholeVaultIncludingSteam),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.synCancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Turn on'),
+            child: Text(context.l10n.synTurnOn),
           ),
         ],
       ),
@@ -201,26 +193,26 @@ class _SyncScreenState extends State<SyncScreen> {
         subtitle: Text(_statusHint(sync)),
       ),
       ListTile(
-        title: const Text('Sync now'),
+        title: Text(context.l10n.synSyncNow),
         subtitle: Text(_lastLine(sync)),
         onTap: () => sync.syncNow(),
       ),
       SwitchListTile(
-        title: const Text('Auto sync'),
-        subtitle: const Text('While a paired device is reachable'),
+        title: Text(context.l10n.synAutoSync),
+        subtitle: Text(context.l10n.synWhileAPairedDeviceIs),
         value: config.auto,
         onChanged: (value) =>
             controller.updateSyncConfig(config.copyWith(auto: value)),
       ),
       ListTile(
-        title: const Text('Pair a device'),
-        subtitle: const Text('Show a code or enter one'),
+        title: Text(context.l10n.synPairADevice),
+        subtitle: Text(context.l10n.synShowACodeOrEnter),
         onTap: () => _pairPicker(context, sync),
       ),
       const _Header('Paired devices'),
     ];
     if (config.peers.isEmpty) {
-      tiles.add(const ListTile(title: Text('No paired devices yet')));
+      tiles.add(ListTile(title: Text(context.l10n.synNoPairedDevicesYet)));
     }
     for (final peer in config.peers) {
       final result = sync.lastResults[peer.id];
@@ -247,11 +239,11 @@ class _SyncScreenState extends State<SyncScreen> {
                 children: [
                   TextButton(
                     onPressed: () => sync.syncNow(peerId: peer.id),
-                    child: const Text('Sync now'),
+                    child: Text(context.l10n.synSyncNow),
                   ),
                   TextButton(
                     onPressed: () => _forgetPeer(context, controller, peer.id),
-                    child: const Text('Forget'),
+                    child: Text(context.l10n.synForget),
                   ),
                 ],
               ),
@@ -266,7 +258,7 @@ class _SyncScreenState extends State<SyncScreen> {
         sync.network.transport == NetworkTransportKind.ethernet;
     tiles.add(
       ListTile(
-        title: const Text('Trust this network'),
+        title: Text(context.l10n.synTrustThisNetwork),
         subtitle: Text(
           canTrust
               ? (sync.networkAllowed
@@ -290,7 +282,7 @@ class _SyncScreenState extends State<SyncScreen> {
           ),
           trailing: TextButton(
             onPressed: () => sync.forgetNetwork(network.fp),
-            child: const Text('Remove'),
+            child: Text(context.l10n.synRemove),
           ),
         ),
       );
@@ -298,18 +290,18 @@ class _SyncScreenState extends State<SyncScreen> {
     tiles.add(const _Header('Turn off'));
     tiles.add(
       ListTile(
-        title: const Text('Turn off sync'),
-        subtitle: const Text('Paired devices are kept'),
+        title: Text(context.l10n.synTurnOffSync),
+        subtitle: Text(context.l10n.synPairedDevicesAreKept),
         onTap: () => _disable(context, controller, sync, forget: false),
       ),
     );
     tiles.add(
       ListTile(
         title: Text(
-          'Forget all devices',
+          context.l10n.synForgetAllDevices,
           style: TextStyle(color: palette.danger),
         ),
-        subtitle: const Text('Turns off sync and removes every pairing'),
+        subtitle: Text(context.l10n.synTurnsOffSyncAndRemoves),
         onTap: () => _disable(context, controller, sync, forget: true),
       ),
     );
@@ -362,7 +354,7 @@ class _SyncScreenState extends State<SyncScreen> {
     final label = await promptText(
       context: context,
       title: 'Trust this network',
-      label: 'Name, for example Home',
+      label: context.l10n.synNameForExampleHome,
       obscure: false,
     );
     if (label == null || label.isEmpty) return;
@@ -377,16 +369,16 @@ class _SyncScreenState extends State<SyncScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Forget device?'),
-        content: const Text('It will need to pair again before it can sync.'),
+        title: Text(context.l10n.synForgetDevice),
+        content: Text(context.l10n.synItWillNeedToPair),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.synCancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Forget'),
+            child: Text(context.l10n.synForget),
           ),
         ],
       ),
@@ -418,7 +410,7 @@ class _SyncScreenState extends State<SyncScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.synCancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
@@ -439,21 +431,21 @@ class _SyncScreenState extends State<SyncScreen> {
     showDialog<void>(
       context: context,
       builder: (context) => SimpleDialog(
-        title: const Text('Pair a device'),
+        title: Text(context.l10n.synPairADevice),
         children: [
           SimpleDialogOption(
             onPressed: () {
               Navigator.pop(context);
               _showPairing(context, sync, hostMode: true);
             },
-            child: const Text('Show code on this device'),
+            child: Text(context.l10n.synShowCodeOnThisDevice),
           ),
           SimpleDialogOption(
             onPressed: () {
               Navigator.pop(context);
               _showPairing(context, sync, hostMode: false);
             },
-            child: const Text('Enter a code'),
+            child: Text(context.l10n.synEnterACode),
           ),
         ],
       ),
@@ -626,7 +618,7 @@ class _PairingScreenState extends State<PairingScreen> {
       final label = await promptText(
         context: context,
         title: 'Trust this network for auto sync?',
-        label: 'Name, or leave empty to skip',
+        label: context.l10n.synNameOrLeaveEmptyTo,
         obscure: false,
         minLength: 1,
       );
@@ -704,7 +696,7 @@ class _PairingScreenState extends State<PairingScreen> {
           return [const Center(child: CircularProgressIndicator())];
         }
         return [
-          ListTile(title: const Text('Scan the QR code'), onTap: _scan),
+          ListTile(title: Text(context.l10n.synScanTheQrCode), onTap: _scan),
           const SizedBox(height: 12),
           TextField(
             controller: _wordsController,
@@ -716,7 +708,7 @@ class _PairingScreenState extends State<PairingScreen> {
           ),
           const SizedBox(height: 8),
           ExpansionTile(
-            title: const Text('Connect by address'),
+            title: Text(context.l10n.synConnectByAddress),
             children: [
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -731,7 +723,10 @@ class _PairingScreenState extends State<PairingScreen> {
             ],
           ),
           const SizedBox(height: 8),
-          FilledButton(onPressed: _typeWords, child: const Text('Pair')),
+          FilledButton(
+            onPressed: _typeWords,
+            child: Text(context.l10n.synPair),
+          ),
         ];
       case 'show':
       case 'wait':
@@ -777,7 +772,7 @@ class _PairingScreenState extends State<PairingScreen> {
         return [
           Center(
             child: Text(
-              'Does this number match on both devices?',
+              context.l10n.synDoesThisNumberMatchOn,
               style: Theme.of(context).textTheme.titleMedium,
             ),
           ),
@@ -796,21 +791,21 @@ class _PairingScreenState extends State<PairingScreen> {
             children: [
               TextButton(
                 onPressed: () => handle?.confirm(false),
-                child: const Text('Cancel'),
+                child: Text(context.l10n.synCancel),
               ),
               FilledButton(
                 onPressed: () => handle?.confirm(true),
-                child: const Text('Numbers match'),
+                child: Text(context.l10n.synNumbersMatch),
               ),
             ],
           ),
         ];
       case 'done':
         return [
-          const Center(
+          Center(
             child: Padding(
               padding: EdgeInsets.all(24),
-              child: Text('Paired. The first sync is running.'),
+              child: Text(context.l10n.synPairedTheFirstSyncIs),
             ),
           ),
         ];
@@ -819,7 +814,7 @@ class _PairingScreenState extends State<PairingScreen> {
           Center(
             child: TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Close'),
+              child: Text(context.l10n.synClose),
             ),
           ),
         ];

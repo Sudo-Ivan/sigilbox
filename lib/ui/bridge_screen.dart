@@ -12,6 +12,7 @@ import 'package:sigilbox/ui/palette.dart';
 import 'package:sigilbox/ui/widgets/app_dialog.dart';
 import 'package:sigilbox/ui/widgets/pick_option.dart';
 import 'package:sigilbox/ui/widgets/section_card.dart';
+import 'package:sigilbox/l10n/l10n.dart';
 
 String comfortLabel(Comfort comfort) {
   switch (comfort) {
@@ -42,12 +43,12 @@ class BridgeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     if (kIsWeb) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Browser extension')),
-        body: const Center(
+        appBar: AppBar(title: Text(context.l10n.brsBrowserExtension)),
+        body: Center(
           child: Padding(
             padding: EdgeInsets.all(28),
             child: Text(
-              'The browser bridge needs a local server, which the web build cannot run. Use the desktop or mobile app.',
+              context.l10n.brsTheBrowserBridgeNeedsA,
               textAlign: TextAlign.center,
             ),
           ),
@@ -96,14 +97,14 @@ class _BridgeBody extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.brsCancel),
           ),
           FilledButton(
             onPressed: () {
               final port = int.tryParse(field.text.trim()) ?? 0;
               Navigator.pop(context, port);
             },
-            child: const Text('Save'),
+            child: Text(context.l10n.brsSave),
           ),
         ],
         child: Padding(
@@ -137,7 +138,7 @@ class _BridgeBody extends StatelessWidget {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel'),
+              child: Text(context.l10n.brsCancel),
             ),
             FilledButton(
               onPressed: () {
@@ -148,7 +149,7 @@ class _BridgeBody extends StatelessWidget {
                 }
                 Navigator.pop(context, field.text.trim());
               },
-              child: const Text('Save'),
+              child: Text(context.l10n.brsSave),
             ),
           ],
           child: Padding(
@@ -206,7 +207,7 @@ class _BridgeBody extends StatelessWidget {
     final palette = context.palette;
     final config = controller.bridgeConfig;
     return Scaffold(
-      appBar: AppBar(title: const Text('Browser extension')),
+      appBar: AppBar(title: Text(context.l10n.brsBrowserExtension)),
       body: PageFrame(
         maxWidth: 720,
         child: ListView(
@@ -224,7 +225,7 @@ class _BridgeBody extends StatelessWidget {
                   ),
                 ),
                 SwitchListTile(
-                  title: const Text('Browser bridge'),
+                  title: Text(context.l10n.brsBrowserBridge),
                   subtitle: Text(config.enabled ? 'On' : 'Off'),
                   value: config.enabled,
                   onChanged: (value) => _toggleEnabled(context, value),
@@ -238,27 +239,23 @@ class _BridgeBody extends StatelessWidget {
                 icon: Icons.settings_input_antenna_outlined,
                 children: [
                   SwitchListTile(
-                    title: const Text('Local'),
-                    subtitle: const Text(
-                      'Browsers on this device reach the app at 127.0.0.1',
-                    ),
+                    title: Text(context.l10n.brsLocal),
+                    subtitle: Text(context.l10n.brsBrowsersOnThisDeviceReach),
                     value: config.local,
                     onChanged: (value) => controller.updateBridgeConfig(
                       config.copyWith(local: value),
                     ),
                   ),
                   SwitchListTile(
-                    title: const Text('Trusted networks'),
-                    subtitle: const Text(
-                      'Browsers on your trusted sync networks can reach the app. Never on cellular or VPN',
-                    ),
+                    title: Text(context.l10n.brsTrustedNetworks),
+                    subtitle: Text(context.l10n.brsBrowsersOnYourTrustedSync),
                     value: config.lan,
                     onChanged: (value) => controller.updateBridgeConfig(
                       config.copyWith(lan: value),
                     ),
                   ),
                   SwitchListTile(
-                    title: const Text('Relay'),
+                    title: Text(context.l10n.brsRelay),
                     subtitle: Text(
                       config.relayUrl.isEmpty
                           ? 'Through a relay server you host. Set the address first'
@@ -272,14 +269,14 @@ class _BridgeBody extends StatelessWidget {
                           ),
                   ),
                   ListTile(
-                    title: const Text('Relay address'),
+                    title: Text(context.l10n.brsRelayAddress),
                     subtitle: Text(
                       config.relayUrl.isEmpty ? 'Not set' : config.relayUrl,
                     ),
                     onTap: () => _editRelayUrl(context),
                   ),
                   ListTile(
-                    title: const Text('Port'),
+                    title: Text(context.l10n.brsPort),
                     subtitle: Text('${config.port}'),
                     onTap: () => _editPort(context),
                   ),
@@ -300,8 +297,8 @@ class _BridgeBody extends StatelessWidget {
                 children: [
                   ListTile(
                     leading: const Icon(Icons.add_link),
-                    title: const Text('Pair a browser'),
-                    subtitle: const Text('Six words or a QR code, works once'),
+                    title: Text(context.l10n.brsPairABrowser),
+                    subtitle: Text(context.l10n.brsSixWordsOrAQr),
                     onTap: service.pairing == null
                         ? () => _pair(context)
                         : null,
@@ -319,7 +316,7 @@ class _BridgeBody extends StatelessWidget {
                       subtitle: Text(comfortLabel(browser.comfort)),
                       trailing: IconButton(
                         icon: const Icon(Icons.delete_outline),
-                        tooltip: 'Forget',
+                        tooltip: context.l10n.brsForget,
                         onPressed: () => _forget(context, browser),
                       ),
                       onTap: () => _pickComfort(context, browser),
@@ -328,7 +325,7 @@ class _BridgeBody extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
                       child: Text(
-                        'No browsers paired yet',
+                        context.l10n.brsNoBrowsersPairedYet,
                         style: TextStyle(color: palette.mist, fontSize: 13),
                       ),
                     ),
@@ -343,7 +340,7 @@ class _BridgeBody extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
                       child: Text(
-                        'Nothing yet. Requests show here while the app runs.',
+                        context.l10n.brsNothingYetRequestsShowHere,
                         style: TextStyle(color: palette.mist, fontSize: 13),
                       ),
                     ),
@@ -454,7 +451,7 @@ class _BridgePairingScreenState extends State<BridgePairingScreen> {
     return PopScope(
       canPop: true,
       child: Scaffold(
-        appBar: AppBar(title: const Text('Pair a browser')),
+        appBar: AppBar(title: Text(context.l10n.brsPairABrowser)),
         body: PageFrame(
           maxWidth: 560,
           child: ListView(
@@ -500,7 +497,7 @@ class _BridgePairingScreenState extends State<BridgePairingScreen> {
               if (_stage == 'confirm') ...[
                 Center(
                   child: Text(
-                    'Does this number match in the extension?',
+                    context.l10n.brsDoesThisNumberMatchIn,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
@@ -519,33 +516,33 @@ class _BridgePairingScreenState extends State<BridgePairingScreen> {
                   children: [
                     TextButton(
                       onPressed: () => handle?.confirm(false),
-                      child: const Text('Cancel'),
+                      child: Text(context.l10n.brsCancel),
                     ),
                     FilledButton(
                       onPressed: () => handle?.confirm(true),
-                      child: const Text('Numbers match'),
+                      child: Text(context.l10n.brsNumbersMatch),
                     ),
                   ],
                 ),
               ],
               if (_stage == 'done')
-                const Center(
+                Center(
                   child: Padding(
                     padding: EdgeInsets.all(24),
-                    child: Text('Paired. The browser can now ask for codes.'),
+                    child: Text(context.l10n.brsPairedTheBrowserCanNow),
                   ),
                 ),
               if (_stage == 'error')
                 Center(
                   child: Column(
                     children: [
-                      const Padding(
+                      Padding(
                         padding: EdgeInsets.all(16),
-                        child: Text('Pairing did not finish. Try again.'),
+                        child: Text(context.l10n.brsPairingDidNotFinishTry),
                       ),
                       TextButton(
                         onPressed: () => Navigator.pop(context),
-                        child: const Text('Close'),
+                        child: Text(context.l10n.brsClose),
                       ),
                     ],
                   ),
@@ -645,7 +642,7 @@ class _PromptDialogState extends State<_PromptDialog> {
             prompt.decline();
             Navigator.pop(context);
           },
-          child: const Text('Decline'),
+          child: Text(context.l10n.brsDecline),
         ),
         const SizedBox(width: 8),
         FilledButton(
@@ -686,7 +683,7 @@ class _PromptDialogState extends State<_PromptDialog> {
               Padding(
                 padding: const EdgeInsets.only(top: 8),
                 child: Text(
-                  'This host name is shown as punycode because it contains characters that can imitate other letters. Check it carefully.',
+                  context.l10n.brsThisHostNameIsShown,
                   style: TextStyle(color: palette.danger, fontSize: 12),
                 ),
               ),
@@ -714,7 +711,7 @@ class _PromptDialogState extends State<_PromptDialog> {
             if (!link) ...[
               const SizedBox(height: 8),
               Text(
-                'Only the current code is sent, inside the encrypted channel. The secret never leaves the vault.',
+                context.l10n.brsOnlyTheCurrentCodeIs,
                 style: TextStyle(color: palette.mist, fontSize: 12),
               ),
             ],

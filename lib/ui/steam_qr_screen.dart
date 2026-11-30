@@ -10,6 +10,7 @@ import 'package:sigilbox/ui/palette.dart';
 import 'package:sigilbox/ui/frame.dart';
 import 'package:sigilbox/ui/scan_screen.dart';
 import 'package:sigilbox/ui/steam_flow_screen.dart';
+import 'package:sigilbox/l10n/l10n.dart';
 
 class SteamQrScreen extends StatefulWidget {
   const SteamQrScreen({super.key, required this.accountId});
@@ -147,13 +148,11 @@ class _SteamQrScreenState extends State<SteamQrScreen> {
       widget.accountId,
     );
     return Scaffold(
-      appBar: AppBar(title: const Text('Approve a sign-in')),
+      appBar: AppBar(title: Text(context.l10n.stqApproveASignIn)),
       body: PageFrame(
         maxWidth: 480,
         child: account == null
-            ? const Center(
-                child: Text('That account is no longer in the vault'),
-              )
+            ? Center(child: Text(context.l10n.stqThatAccountIsNoLonger))
             : ListView(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
                 children: _children(account),
@@ -165,11 +164,7 @@ class _SteamQrScreenState extends State<SteamQrScreen> {
   List<Widget> _children(Account account) {
     final palette = context.palette;
     if (kIsWeb) {
-      return const [
-        Text(
-          'The browser cannot call Steam. Open Sigilbox on a phone or desktop to approve a QR sign-in. Codes still work here.',
-        ),
-      ];
+      return [Text(context.l10n.stqTheBrowserCannotCallSteam)];
     }
     final signedIn =
         (account.accessToken ?? '').isNotEmpty &&
@@ -178,17 +173,17 @@ class _SteamQrScreenState extends State<SteamQrScreen> {
     return [
       Text(
         signedIn
-            ? 'Scan the QR code Steam shows on the other device. This signs ${account.name} in there. Check the place before you allow it.'
-            : 'Sign in once so Sigilbox can approve a QR sign-in for ${account.name}. The password is sent to Steam and is not stored.',
+            ? context.l10n.stqScanQrHint(account.name)
+            : context.l10n.stqSignInOnceHint(account.name),
       ),
       const SizedBox(height: 20),
       if (!signedIn)
-        FilledButton(onPressed: _signIn, child: const Text('Sign in')),
+        FilledButton(onPressed: _signIn, child: Text(context.l10n.stqSignIn)),
       if (signedIn && _login == null && !done) ...[
         if (PlatformGuard.supportsCamera)
           FilledButton(
             onPressed: _busy ? null : _scan,
-            child: const Text('Scan QR'),
+            child: Text(context.l10n.stqScanQr),
           ),
         const SizedBox(height: 16),
         TextField(
@@ -201,7 +196,7 @@ class _SteamQrScreenState extends State<SteamQrScreen> {
         const SizedBox(height: 12),
         OutlinedButton(
           onPressed: _busy ? null : () => _lookup(_link.text),
-          child: const Text('Look up sign-in'),
+          child: Text(context.l10n.stqLookUpSignIn),
         ),
       ],
       if (_busy) ...[
@@ -213,7 +208,10 @@ class _SteamQrScreenState extends State<SteamQrScreen> {
         Text(_error!, style: TextStyle(color: palette.danger)),
         if (signedIn) ...[
           const SizedBox(height: 8),
-          TextButton(onPressed: _signIn, child: const Text('Sign in again')),
+          TextButton(
+            onPressed: _signIn,
+            child: Text(context.l10n.stqSignInAgain),
+          ),
         ],
       ],
       if (_login != null) ...[const SizedBox(height: 16), _review(_login!)],
@@ -229,7 +227,7 @@ class _SteamQrScreenState extends State<SteamQrScreen> {
             _result = null;
             _link.clear();
           }),
-          child: const Text('Approve another'),
+          child: Text(context.l10n.stqApproveAnother),
         ),
       ],
     ];
@@ -271,7 +269,7 @@ class _SteamQrScreenState extends State<SteamQrScreen> {
             Text(details.ip, style: TextStyle(color: palette.mist)),
           if (details.history == 1)
             Text(
-              'This network has signed in before.',
+              context.l10n.stqThisNetworkHasSignedIn,
               style: TextStyle(color: palette.mist),
             ),
           for (final warning in warnings) ...[
@@ -284,14 +282,14 @@ class _SteamQrScreenState extends State<SteamQrScreen> {
               Expanded(
                 child: FilledButton(
                   onPressed: _busy ? null : () => _decide(true),
-                  child: const Text('Allow'),
+                  child: Text(context.l10n.stqAllow),
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: OutlinedButton(
                   onPressed: _busy ? null : () => _decide(false),
-                  child: const Text('Deny'),
+                  child: Text(context.l10n.stqDeny),
                 ),
               ),
             ],

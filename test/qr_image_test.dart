@@ -140,7 +140,7 @@ void main() {
       () => parseImport(bytes),
       throwsA(
         predicate(
-          (e) => e.toString().contains('No QR code was found in that image'),
+          (e) => e is ImportException && e.message.code == 'importNoQr',
         ),
       ),
     );
@@ -152,7 +152,7 @@ void main() {
       () => parseImport(bytes),
       throwsA(
         predicate(
-          (e) => e.toString().contains('That QR code is not an account link'),
+          (e) => e is ImportException && e.message.code == 'importQrNotAccount',
         ),
       ),
     );

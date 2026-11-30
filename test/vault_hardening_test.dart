@@ -11,13 +11,14 @@ import 'package:sigilbox/services/secure_keys.dart';
 import 'package:sigilbox/services/vault_backend.dart';
 import 'package:sigilbox/services/vault_file_io.dart';
 import 'package:sigilbox/state/vault_controller.dart';
+import 'package:sigilbox/l10n/ui_message.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   SharedPreferences.setMockInitialValues({});
 
   group('PIN length rules', () {
-    Future<String?> tryCreate(String pin) {
+    Future<UiMessage?> tryCreate(String pin) {
       final controller = VaultController(
         file: _MemoryVault(),
         keys: _QuietKeys(),
@@ -117,7 +118,7 @@ void main() {
       final rebooted = VaultController(file: file, keys: keys);
       await rebooted.boot();
       expect(rebooted.session, Session.recover);
-      expect(rebooted.lastError, contains('vault key is missing'));
+      expect(rebooted.lastError, UiMessage('vaultKeyMissing'));
     });
 
     test('biometric unlock fails cleanly when the key is missing', () async {

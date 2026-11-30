@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sigilbox/crypto/vault_codec.dart';
 import 'package:sigilbox/services/backup_sink.dart';
+import 'package:sigilbox/l10n/l10n.dart';
 
 enum BackupFrequency { onChange, daily, weekly }
 
@@ -319,16 +320,16 @@ class AutoBackup extends ChangeNotifier {
     return true;
   }
 
-  String describeError() {
+  String describeError(AppLocalizations l10n) {
     switch (lastResult?.error) {
       case BackupErrorKind.folderMissing:
-        return 'The backup folder is missing';
+        return l10n.backupErrorFolderMissing;
       case BackupErrorKind.permissionLost:
-        return 'The app lost permission to write in the backup folder';
+        return l10n.backupErrorPermission;
       case BackupErrorKind.verifyFailed:
-        return 'The backup could not be verified after writing';
+        return l10n.backupErrorVerify;
       case BackupErrorKind.writeFailed:
-        return 'The backup could not be written';
+        return l10n.backupErrorWrite;
       case null:
         return '';
     }

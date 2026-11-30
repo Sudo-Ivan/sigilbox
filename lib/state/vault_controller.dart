@@ -27,6 +27,8 @@ import 'package:sigilbox/sync/sync_service.dart';
 import 'package:sigilbox/sync/sync_transport_platform.dart';
 import 'package:sigilbox/steam/steam_api.dart';
 import 'package:sigilbox/steam/steam_types.dart';
+import 'package:sigilbox/l10n/l10n.dart';
+import 'package:sigilbox/l10n/ui_message.dart';
 
 enum Session { loading, setup, locked, duress, unlocked, recover }
 
@@ -86,8 +88,14 @@ class VaultController extends ChangeNotifier implements SyncHost {
   bool busy = false;
   bool biometricAvailable = false;
   bool saveFailed = false;
-  String? lastError;
-  String? fileError;
+  UiMessage? lastError;
+
+  /// Resolves the current app localizations for notification text.
+  /// Set from the app root; tests fall back to English.
+  AppLocalizations Function()? l10nProvider;
+
+  AppLocalizations get _l10n => l10nProvider?.call() ?? AppLocalizationsEn();
+  UiMessage? fileError;
   Uint8List? _pendingWrite;
   String query = '';
   String groupFilter = '';
@@ -195,7 +203,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
       final bytes = await _file.read();
       if (bytes == null) {
         session = Session.recover;
-        lastError = 'The vault file could not be read';
+        lastError = UiMessage('vaultFileUnreadable');
         _notify();
         return;
       }
@@ -208,8 +216,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
           final dek = await _keys.readDek();
           if (dek == null) {
             session = Session.recover;
-            lastError =
-                'The vault key is missing. Import a backup to restore it';
+            lastError = UiMessage('vaultKeyMissing');
           } else {
             final payload = await openWithDek(bytes, dek);
             await _accept(dek, payload, parsed.header);
@@ -223,12 +230,10 @@ class VaultController extends ChangeNotifier implements SyncHost {
       }
     } on FormatException {
       session = Session.recover;
-      lastError =
-          'The vault file could not be read. Import a backup to restore it.';
+      lastError = UiMessage('vaultUnreadableRestore');
     } catch (_) {
       session = Session.recover;
-      lastError =
-          'The vault file could not be read. Import a backup to restore it.';
+      lastError = UiMessage('vaultUnreadableRestore');
     }
     _notify();
   }
@@ -246,14 +251,14 @@ class VaultController extends ChangeNotifier implements SyncHost {
     _notify();
   }
 
-  Future<String?> create({
+  Future<UiMessage?> create({
     String? passphrase,
     String factor = 'none',
     List<Account> accounts = const [],
   }) async {
     final trimmed = passphrase?.trim() ?? '';
     if (trimmed.isEmpty && kIsWeb) {
-      return 'A passphrase is required in the browser';
+      return UiMessage('passphraseRequiredBrowser');
     }
     if (trimmed.isNotEmpty) {
       final check = _checkPassphrase(trimmed, factor);
@@ -284,7 +289,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
       return null;
     } catch (_) {
       wipeBytes(dek);
-      return 'Could not create the vault';
+      return UiMessage('vaultCreateFailed');
     } finally {
       wipeBytes(payload);
       busy = false;
@@ -446,7 +451,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
     _notify();
   }
 
-  Future<String?> saveAccount(Account account) async {
+  Future<UiMessage?> saveAccount(Account account) async {
     final stamped = account.copyWith(
       modified: DateTime.now().millisecondsSinceEpoch,
     );
@@ -575,7 +580,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
       if (files.isEmpty) return null;
       return await files.single.readAsBytes();
     } catch (_) {
-      fileError = 'That file could not be opened';
+      fileError = UiMessage('fileOpenFailed');
       return null;
     }
   }
@@ -589,7 +594,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
       );
       return uri != null;
     } catch (_) {
-      fileError = 'The file could not be saved';
+      fileError = UiMessage('fileSaveFailed');
       return false;
     }
   }
@@ -621,16 +626,16 @@ class VaultController extends ChangeNotifier implements SyncHost {
     );
   }
 
-  Future<String?> enrollHardware(String passphrase) async {
+  Future<UiMessage?> enrollHardware(String passphrase) async {
     final header = _header;
     final dek = _dek;
     final bytes = await _file.read();
     if (header == null || dek == null || bytes == null) {
-      return 'Unlock the vault first';
+      return UiMessage('unlockFirst');
     }
-    if (!header.hasPassphrase) return 'Set a PIN or password first';
+    if (!header.hasPassphrase) return UiMessage('setPinOrPasswordFirst');
     if (!PlatformGuard.supportsHardwareKey) {
-      return 'This device cannot talk to a hardware key';
+      return UiMessage('deviceNoHardwareKey');
     }
     Uint8List? currentMac;
     if (header.hardware != null) {
@@ -640,7 +645,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
           slot: header.hardware!.slot,
         );
       } catch (_) {
-        return 'Touch the current hardware key';
+        return UiMessage('touchCurrentHardwareKey');
       }
     }
     final opened = await openWithPassphrase(
@@ -648,7 +653,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
       passphrase,
       hardwareMac: currentMac,
     );
-    if (opened is! OpenOk) return 'Passphrase did not match';
+    if (opened is! OpenOk) return UiMessage('passphraseMismatch');
     wipeBytes(opened.dek);
     wipeBytes(opened.payload);
     final challenge = randomBytes(64);
@@ -656,7 +661,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
     try {
       mac = await PlatformGuard.hardwareHmac(challenge, slot: 2);
     } catch (_) {
-      return 'Hardware key was not read';
+      return UiMessage('hardwareKeyNotRead');
     }
     final payload = await openWithDek(bytes, dek);
     try {
@@ -688,13 +693,13 @@ class VaultController extends ChangeNotifier implements SyncHost {
     }
   }
 
-  Future<String?> clearHardware(String passphrase) async {
+  Future<UiMessage?> clearHardware(String passphrase) async {
     final header = _header;
     final dek = _dek;
     final bytes = await _file.read();
     final hardware = header?.hardware;
     if (header == null || dek == null || bytes == null || hardware == null) {
-      return 'No hardware key is enrolled';
+      return UiMessage('noHardwareEnrolled');
     }
     late final Uint8List mac;
     try {
@@ -703,14 +708,14 @@ class VaultController extends ChangeNotifier implements SyncHost {
         slot: hardware.slot,
       );
     } catch (_) {
-      return 'Hardware key was not read';
+      return UiMessage('hardwareKeyNotRead');
     }
     final opened = await openWithPassphrase(
       bytes,
       passphrase,
       hardwareMac: mac,
     );
-    if (opened is! OpenOk) return 'Passphrase did not match';
+    if (opened is! OpenOk) return UiMessage('passphraseMismatch');
     wipeBytes(opened.dek);
     wipeBytes(opened.payload);
     wipeBytes(mac);
@@ -761,17 +766,17 @@ class VaultController extends ChangeNotifier implements SyncHost {
     return false;
   }
 
-  Future<String?> eraseVault(String confirmation) async {
+  Future<UiMessage?> eraseVault(String confirmation) async {
     unawaited(_stopBridge());
     if (session != Session.unlocked || _dek == null) {
-      return 'Unlock the vault first';
+      return UiMessage('unlockFirst');
     }
     final trimmed = confirmation.trim();
     if (hasPassphrase) {
       final ok = await confirmPassphrase(trimmed);
-      if (!ok) return 'Passphrase did not match';
+      if (!ok) return UiMessage('passphraseMismatch');
     } else if (trimmed != 'ERASE') {
-      return 'Type ERASE to confirm';
+      return UiMessage('typeEraseConfirm');
     }
     await _file.delete();
     await _keys.deleteAll();
@@ -793,14 +798,14 @@ class VaultController extends ChangeNotifier implements SyncHost {
     return null;
   }
 
-  Future<String?> changePassphrase(
+  Future<UiMessage?> changePassphrase(
     String? current,
     String next,
     String factor,
   ) async {
     final header = _header;
     final dek = _dek;
-    if (header == null || dek == null) return 'Unlock the vault first';
+    if (header == null || dek == null) return UiMessage('unlockFirst');
     final check = _checkPassphrase(next, factor);
     if (check != null) return check;
     Uint8List? mac;
@@ -811,21 +816,21 @@ class VaultController extends ChangeNotifier implements SyncHost {
           slot: header.hardware!.slot,
         );
       } catch (_) {
-        return 'Touch the hardware key';
+        return UiMessage('hardwareKeyTouch');
       }
       final bytes = await _file.read();
-      if (bytes == null) return 'Vault is missing';
+      if (bytes == null) return UiMessage('vaultMissing');
       final opened = await openWithPassphrase(
         bytes,
         current ?? '',
         hardwareMac: mac,
       );
-      if (opened is! OpenOk) return 'Current passphrase did not match';
+      if (opened is! OpenOk) return UiMessage('currentPassphraseMismatch');
       wipeBytes(opened.dek);
       wipeBytes(opened.payload);
     } else if (header.hasPassphrase) {
       final ok = await confirmPassphrase(current ?? '');
-      if (!ok) return 'Current passphrase did not match';
+      if (!ok) return UiMessage('currentPassphraseMismatch');
     }
     final payload = _encodeVault(
       _accounts,
@@ -856,16 +861,16 @@ class VaultController extends ChangeNotifier implements SyncHost {
     }
   }
 
-  Future<String?> removePassphrase(String current) async {
-    if (kIsWeb) return 'The browser vault needs a passphrase';
+  Future<UiMessage?> removePassphrase(String current) async {
+    if (kIsWeb) return UiMessage('browserVaultNeedsPassphrase');
     final header = _header;
     final dek = _dek;
     if (header == null || dek == null || !header.hasPassphrase) {
-      return 'No passphrase is set';
+      return UiMessage('noPassphraseSet');
     }
-    if (header.hardware != null) return 'Remove the hardware key first';
+    if (header.hardware != null) return UiMessage('removeHardwareFirst');
     final ok = await confirmPassphrase(current);
-    if (!ok) return 'Current passphrase did not match';
+    if (!ok) return UiMessage('currentPassphraseMismatch');
     final payload = _encodeVault(
       _accounts,
       _tombstones,
@@ -896,14 +901,14 @@ class VaultController extends ChangeNotifier implements SyncHost {
     }
   }
 
-  Future<String?> enableDuress(String pin) async {
+  Future<UiMessage?> enableDuress(String pin) async {
     final header = _header;
-    if (header == null || !header.hasPassphrase) return 'Set a vault PIN first';
+    if (header == null || !header.hasPassphrase) return UiMessage('setVaultPinFirst');
     if (!RegExp(r'^\d{4,12}$').hasMatch(pin)) {
-      return 'Duress PIN must be 4 to 12 digits';
+      return UiMessage('duressPinLength');
     }
     final bytes = await _file.read();
-    if (bytes == null) return 'Vault is missing';
+    if (bytes == null) return UiMessage('vaultMissing');
     Uint8List? mac;
     if (header.hardware != null) {
       try {
@@ -912,17 +917,17 @@ class VaultController extends ChangeNotifier implements SyncHost {
           slot: header.hardware!.slot,
         );
       } catch (_) {
-        return 'Touch the hardware key';
+        return UiMessage('hardwareKeyTouch');
       }
     }
     final opened = await openWithPassphrase(bytes, pin, hardwareMac: mac);
-    if (opened is OpenNeedsHardware) return 'Touch the hardware key';
+    if (opened is OpenNeedsHardware) return UiMessage('hardwareKeyTouch');
     if (opened is OpenOk) {
       wipeBytes(opened.dek);
       wipeBytes(opened.payload);
-      return 'Choose a PIN that is different from the vault PIN';
+      return UiMessage('duressPinDifferent');
     }
-    if (opened is OpenDuress) return 'That duress PIN is already set';
+    if (opened is OpenDuress) return UiMessage('duressPinAlreadySet');
     final record = await sealDuress(pin, header.params);
     final updated = header.copy(duress: record);
     await _file.write(replaceHeader(bytes, updated));
@@ -943,12 +948,12 @@ class VaultController extends ChangeNotifier implements SyncHost {
     _notify();
   }
 
-  Future<String?> setLauncher(LauncherStyle style) async {
+  Future<UiMessage?> setLauncher(LauncherStyle style) async {
     if (style != LauncherStyle.sigil && !hasPassphrase) {
-      return 'Set a PIN before disguising the app';
+      return UiMessage('setPinBeforeDisguise');
     }
     if (style == LauncherStyle.calculator && factor == 'password') {
-      return 'Calculator disguise needs a numeric PIN';
+      return UiMessage('calculatorNeedsNumericPin');
     }
     await updateSettings(settings.copyWith(launcher: style));
     return null;
@@ -1176,8 +1181,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
     }
   }
 
-  static const saveFailedMessage =
-      'Could not save your changes. They are kept in memory until the vault can be written. Try again or export a backup.';
+  static const saveFailedMessage = UiMessage('saveFailedKeepsMemory');
 
   Future<bool> _persist() async {
     final dek = _dek;
@@ -1380,9 +1384,9 @@ class VaultController extends ChangeNotifier implements SyncHost {
       if (!granted || !_vaultOpen) return;
       final who = names.first.trim().isEmpty ? 'Steam' : names.first.trim();
       final body = added == 1
-          ? 'A confirmation is waiting for $who.'
-          : '$added Steam confirmations are waiting.';
-      await showAlert(title: 'Steam confirmation', body: body);
+          ? _l10n.steamConfirmationWaiting(who)
+          : _l10n.steamConfirmationsWaiting(added);
+      await showAlert(title: _l10n.steamConfirmationTitle, body: body);
     } finally {
       _confirmBusy = false;
     }
@@ -1601,15 +1605,15 @@ class VaultController extends ChangeNotifier implements SyncHost {
   };
 }
 
-String? _checkPassphrase(String value, String factor) {
+UiMessage? _checkPassphrase(String value, String factor) {
   if (factor == 'pin') {
     if (!RegExp(r'^\d{6,12}$').hasMatch(value)) {
-      return 'PIN must be 6 to 12 digits';
+      return UiMessage('pinLength');
     }
     return null;
   }
   if (value.length < 8 || value.length > 128) {
-    return 'Password must be 8 to 128 characters';
+    return UiMessage('passwordLengthError');
   }
   return null;
 }
@@ -1761,7 +1765,7 @@ class _BridgeHostImpl implements BridgeHost {
     unawaited(
       showAlert(
         title: 'Sigilbox',
-        body: 'A paired browser is asking for approval',
+        body: controller._l10n.browserApprovalAlert,
       ),
     );
   }

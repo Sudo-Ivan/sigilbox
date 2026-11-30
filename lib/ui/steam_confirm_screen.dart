@@ -8,6 +8,7 @@ import 'package:sigilbox/steam/steam_types.dart';
 import 'package:sigilbox/ui/palette.dart';
 import 'package:sigilbox/ui/frame.dart';
 import 'package:sigilbox/ui/steam_flow_screen.dart';
+import 'package:sigilbox/l10n/l10n.dart';
 
 class SteamConfirmScreen extends StatefulWidget {
   const SteamConfirmScreen({super.key, required this.accountId});
@@ -158,11 +159,11 @@ class _SteamConfirmScreenState extends State<SteamConfirmScreen> {
     );
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Confirmations'),
+        title: Text(context.l10n.stcConfirmations),
         actions: [
           if (!kIsWeb && account != null && account.canConfirm)
             IconButton(
-              tooltip: 'Refresh',
+              tooltip: context.l10n.stcRefresh,
               onPressed: _loading ? null : _load,
               icon: const Icon(Icons.refresh),
             ),
@@ -171,9 +172,7 @@ class _SteamConfirmScreenState extends State<SteamConfirmScreen> {
       body: PageFrame(
         maxWidth: 640,
         child: account == null
-            ? const Center(
-                child: Text('That account is no longer in the vault'),
-              )
+            ? Center(child: Text(context.l10n.stcThatAccountIsNoLonger))
             : ListView(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
                 children: _children(account),
@@ -185,17 +184,11 @@ class _SteamConfirmScreenState extends State<SteamConfirmScreen> {
   List<Widget> _children(Account account) {
     final palette = context.palette;
     if (kIsWeb) {
-      return const [
-        Text(
-          'The browser cannot call Steam. Open Sigilbox on a phone or desktop to allow or deny confirmations. Codes still work here.',
-        ),
-      ];
+      return [Text(context.l10n.stcTheBrowserCannotCallSteam)];
     }
     if (account.activationPending) {
       return [
-        const Text(
-          'Steam still needs the SMS code before this authenticator is finished. The revocation code is on the setup screen.',
-        ),
+        Text(context.l10n.stcSteamStillNeedsTheSms),
         const SizedBox(height: 20),
         FilledButton(
           onPressed: () => Navigator.push(
@@ -205,7 +198,7 @@ class _SteamConfirmScreenState extends State<SteamConfirmScreen> {
                   SteamFlowScreen(accountId: account.id, finish: true),
             ),
           ),
-          child: const Text('Finish setup'),
+          child: Text(context.l10n.stcFinishSetup),
         ),
       ];
     }
@@ -222,20 +215,18 @@ class _SteamConfirmScreenState extends State<SteamConfirmScreen> {
             context,
             MaterialPageRoute(builder: (_) => const SteamFlowScreen()),
           ),
-          child: const Text('Set up Steam Guard'),
+          child: Text(context.l10n.stcSetUpSteamGuard),
         ),
       ];
     }
     final signedIn = (account.accessToken ?? '').isNotEmpty;
     return [
       Text(
-        signedIn
-            ? 'Allow or deny what Steam is waiting on for ${account.name}.'
-            : 'Sign in once so Sigilbox can ask Steam what is waiting. The session stays in the vault.',
+        signedIn ? context.l10n.stcAllowOrDenyFor(account.name) : 'Sign in once so Sigilbox can ask Steam what is waiting. The session stays in the vault.',
       ),
       const SizedBox(height: 16),
       if (!signedIn)
-        FilledButton(onPressed: _signIn, child: const Text('Sign in')),
+        FilledButton(onPressed: _signIn, child: Text(context.l10n.stcSignIn)),
       if (_loading) ...[
         const SizedBox(height: 24),
         const Center(child: CircularProgressIndicator()),
@@ -245,12 +236,18 @@ class _SteamConfirmScreenState extends State<SteamConfirmScreen> {
         Text(_error!, style: TextStyle(color: palette.danger)),
         if (signedIn) ...[
           const SizedBox(height: 8),
-          TextButton(onPressed: _signIn, child: const Text('Sign in again')),
+          TextButton(
+            onPressed: _signIn,
+            child: Text(context.l10n.stcSignInAgain),
+          ),
         ],
       ],
       if (!_loading && signedIn && _items.isEmpty && _error == null) ...[
         const SizedBox(height: 16),
-        Text('Nothing is waiting.', style: TextStyle(color: palette.mist)),
+        Text(
+          context.l10n.stcNothingIsWaiting,
+          style: TextStyle(color: palette.mist),
+        ),
       ],
       for (final item in _items) ...[const SizedBox(height: 12), _card(item)],
     ];
@@ -284,14 +281,14 @@ class _SteamConfirmScreenState extends State<SteamConfirmScreen> {
               Expanded(
                 child: FilledButton(
                   onPressed: busy ? null : () => _decide(item, true),
-                  child: const Text('Allow'),
+                  child: Text(context.l10n.stcAllow),
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: OutlinedButton(
                   onPressed: busy ? null : () => _decide(item, false),
-                  child: const Text('Deny'),
+                  child: Text(context.l10n.stcDeny),
                 ),
               ),
             ],

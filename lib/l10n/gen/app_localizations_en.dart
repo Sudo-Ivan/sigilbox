@@ -1179,4 +1179,593 @@ class AppLocalizationsEn extends AppLocalizations {
   String accentSemantics(String label) {
     return '$label accent';
   }
+
+  @override
+  String get vaultFileUnreadable => 'The vault file could not be read';
+
+  @override
+  String get passphraseRequiredBrowser =>
+      'A passphrase is required in the browser';
+
+  @override
+  String get vaultCreateFailed => 'Could not create the vault';
+
+  @override
+  String get fileOpenFailed => 'That file could not be opened';
+
+  @override
+  String get fileSaveFailed => 'The file could not be saved';
+
+  @override
+  String get unlockFirst => 'Unlock the vault first';
+
+  @override
+  String get setPinOrPasswordFirst => 'Set a PIN or password first';
+
+  @override
+  String get deviceNoHardwareKey => 'This device cannot talk to a hardware key';
+
+  @override
+  String get touchCurrentHardwareKey => 'Touch the current hardware key';
+
+  @override
+  String get noHardwareEnrolled => 'No hardware key is enrolled';
+
+  @override
+  String get typeEraseConfirm => 'Type ERASE to confirm';
+
+  @override
+  String get vaultMissing => 'Vault is missing';
+
+  @override
+  String get currentPassphraseMismatch => 'Current passphrase did not match';
+
+  @override
+  String get browserVaultNeedsPassphrase =>
+      'The browser vault needs a passphrase';
+
+  @override
+  String get noPassphraseSet => 'No passphrase is set';
+
+  @override
+  String get removeHardwareFirst => 'Remove the hardware key first';
+
+  @override
+  String get setVaultPinFirst => 'Set a vault PIN first';
+
+  @override
+  String get duressPinLength => 'Duress PIN must be 4 to 12 digits';
+
+  @override
+  String get duressPinDifferent =>
+      'Choose a PIN that is different from the vault PIN';
+
+  @override
+  String get duressPinAlreadySet => 'That duress PIN is already set';
+
+  @override
+  String get setPinBeforeDisguise => 'Set a PIN before disguising the app';
+
+  @override
+  String get calculatorNeedsNumericPin =>
+      'Calculator disguise needs a numeric PIN';
+
+  @override
+  String get passwordLengthError => 'Password must be 8 to 128 characters';
+
+  @override
+  String get saveFailedKeepsMemory =>
+      'Could not save your changes. They are kept in memory until the vault can be written. Try again or export a backup.';
+
+  @override
+  String get steamConfirmationTitle => 'Steam confirmation';
+
+  @override
+  String get browserApprovalAlert => 'A paired browser is asking for approval';
+
+  @override
+  String steamConfirmationWaiting(String who) {
+    return 'A confirmation is waiting for $who.';
+  }
+
+  @override
+  String steamConfirmationsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# Steam confirmations are waiting.',
+      one: '# Steam confirmation is waiting.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get vaultKeyMissing =>
+      'The vault key is missing. Import a backup to restore it';
+
+  @override
+  String get vaultUnreadableRestore =>
+      'The vault file could not be read. Import a backup to restore it.';
+
+  @override
+  String get backupErrorFolderMissing => 'The backup folder is missing';
+
+  @override
+  String get backupErrorPermission =>
+      'The app lost permission to write in the backup folder';
+
+  @override
+  String get backupErrorVerify =>
+      'The backup could not be verified after writing';
+
+  @override
+  String get backupErrorWrite => 'The backup could not be written';
+
+  @override
+  String get importTooMany => 'That file has too many accounts';
+
+  @override
+  String get importUnreadable => 'That file could not be read';
+
+  @override
+  String get importFileTooLarge => 'That file is too large';
+
+  @override
+  String get importNeedsHardwareKey =>
+      'That backup needs the hardware key it was written with';
+
+  @override
+  String get importWrongPassword => 'That password did not open the backup';
+
+  @override
+  String get importFileEmpty => 'That file is empty';
+
+  @override
+  String get importImageTooLarge => 'That image is too large';
+
+  @override
+  String get importNoQr => 'No QR code was found in that image';
+
+  @override
+  String get importQrNotAccount => 'That QR code is not an account link';
+
+  @override
+  String get importBackupNoAccounts => 'Backup has no accounts';
+
+  @override
+  String get importFormatUnsupported => 'That file format is not supported';
+
+  @override
+  String get importNoLinks => 'No account links were found';
+
+  @override
+  String get importNoAccounts => 'No accounts were found';
+
+  @override
+  String get importMigrationNoData => 'Migration link had no data';
+
+  @override
+  String get importNotOtpauth => 'Link is not an otpauth link';
+
+  @override
+  String get importNoSecret => 'Link has no secret';
+
+  @override
+  String get importMigrationNoAccounts => 'Migration link had no accounts';
+
+  @override
+  String get importMigrationNoSecret => 'Migration entry had no secret';
+
+  @override
+  String get importAegisIncomplete => 'That Aegis file is incomplete';
+
+  @override
+  String get importAegisNoSlot => 'That Aegis file has no password slot';
+
+  @override
+  String get importAegisUnsupported =>
+      'That Aegis file uses unsupported parameters';
+
+  @override
+  String get importAegisNoAccounts => 'That Aegis file has no accounts';
+
+  @override
+  String get importTwofasIncomplete => 'That 2FAS file is incomplete';
+
+  @override
+  String get importTwofasNoAccounts => 'That 2FAS file has no accounts';
+
+  @override
+  String get importBitwardenLocked =>
+      'This Bitwarden export is locked to its account. Export a password protected file instead';
+
+  @override
+  String get importBitwardenUnsupported =>
+      'That Bitwarden file uses unsupported parameters';
+
+  @override
+  String get importBitwardenUnknownKdf =>
+      'That Bitwarden file uses an unknown key derivation';
+
+  @override
+  String get importBitwardenIncomplete => 'That Bitwarden file is incomplete';
+
+  @override
+  String get importBitwardenNoCodes =>
+      'That Bitwarden file has no accounts with codes';
+
+  @override
+  String get importBitwardenEncType =>
+      'That Bitwarden file uses an unsupported encryption type';
+
+  @override
+  String get importTruncated => 'That file is truncated';
+
+  @override
+  String get importProtonNoAccounts => 'That Proton backup has no accounts';
+
+  @override
+  String get importProtonIncomplete => 'That Proton backup is incomplete';
+
+  @override
+  String get importProtonVersion =>
+      'That Proton backup version is not supported';
+
+  @override
+  String get importLinkSkipped => 'Skipped a link that could not be read';
+
+  @override
+  String get importFmtSigilbox => 'Sigilbox backups and seed files';
+
+  @override
+  String get importFmtAegis => 'Aegis, plain and encrypted';
+
+  @override
+  String get importFmtAndotp => 'andOTP, plain and encrypted';
+
+  @override
+  String get importFmtTwofas => '2FAS, plain and encrypted';
+
+  @override
+  String get importFmtStratum =>
+      'Stratum (Authenticator Pro), plain and encrypted';
+
+  @override
+  String get importFmtProton => 'Proton Authenticator, plain and encrypted';
+
+  @override
+  String get importFmtBitwarden =>
+      'Bitwarden JSON, plain and password protected';
+
+  @override
+  String get importFmtFreeotp => 'FreeOTP+ JSON';
+
+  @override
+  String get importFmtRaivo => 'Raivo JSON';
+
+  @override
+  String get importFmtGoogle => 'Google Authenticator migration links';
+
+  @override
+  String get importFmtSteam => 'Steam maFiles';
+
+  @override
+  String get importFmtOtpauth =>
+      'otpauth links and plain text lists (ente Auth, WinAuth and others)';
+
+  @override
+  String get importFmtQr =>
+      'QR code images (screenshots and photos of setup codes)';
+
+  @override
+  String get stfIfSteamAskedYouTo =>
+      'If Steam asked you to approve this sign-in, accept it in the Steam app. Sigilbox waits here until Steam answers.';
+
+  @override
+  String get stfSteamGuardNowLivesIn =>
+      'Steam Guard now lives in Sigilbox. The previous authenticator will stop making codes. Keep the revocation code somewhere else.';
+
+  @override
+  String get stfDone => 'Done';
+
+  @override
+  String get stfCopy => 'Copy';
+
+  @override
+  String get stfRevocationCode => 'Revocation code';
+
+  @override
+  String get stfRevocationCodeCopied => 'Revocation code copied';
+
+  @override
+  String get stcConfirmations => 'Confirmations';
+
+  @override
+  String get stcSteamStillNeedsTheSms =>
+      'Steam still needs the SMS code before this authenticator is finished. The revocation code is on the setup screen.';
+
+  @override
+  String get stcFinishSetup => 'Finish setup';
+
+  @override
+  String get stcSetUpSteamGuard => 'Set up Steam Guard';
+
+  @override
+  String get stcSignIn => 'Sign in';
+
+  @override
+  String get stcSignInAgain => 'Sign in again';
+
+  @override
+  String get stcAllow => 'Allow';
+
+  @override
+  String get stcDeny => 'Deny';
+
+  @override
+  String get stcThatAccountIsNoLonger =>
+      'That account is no longer in the vault';
+
+  @override
+  String get stcTheBrowserCannotCallSteam =>
+      'The browser cannot call Steam. Open Sigilbox on a phone or desktop to allow or deny confirmations. Codes still work here.';
+
+  @override
+  String get stcNothingIsWaiting => 'Nothing is waiting.';
+
+  @override
+  String get stcRefresh => 'Refresh';
+
+  @override
+  String get stqApproveASignIn => 'Approve a sign-in';
+
+  @override
+  String get stqSignIn => 'Sign in';
+
+  @override
+  String get stqScanQr => 'Scan QR';
+
+  @override
+  String get stqLookUpSignIn => 'Look up sign-in';
+
+  @override
+  String get stqSignInAgain => 'Sign in again';
+
+  @override
+  String get stqApproveAnother => 'Approve another';
+
+  @override
+  String get stqAllow => 'Allow';
+
+  @override
+  String get stqDeny => 'Deny';
+
+  @override
+  String get stqThatAccountIsNoLonger =>
+      'That account is no longer in the vault';
+
+  @override
+  String get stqTheBrowserCannotCallSteam =>
+      'The browser cannot call Steam. Open Sigilbox on a phone or desktop to approve a QR sign-in. Codes still work here.';
+
+  @override
+  String get stqThisNetworkHasSignedIn => 'This network has signed in before.';
+
+  @override
+  String stcAllowOrDenyFor(String account) {
+    return 'Allow or deny what Steam is waiting on for $account.';
+  }
+
+  @override
+  String stqScanQrHint(String account) {
+    return 'Scan the QR code Steam shows on the other device. This signs $account in there. Check the place before you allow it.';
+  }
+
+  @override
+  String stqSignInOnceHint(String account) {
+    return 'Sign in once so Sigilbox can approve a QR sign-in for $account. The password is sent to Steam and is not stored.';
+  }
+
+  @override
+  String get synScanTheQrCode => 'Scan the QR code';
+
+  @override
+  String get synPair => 'Pair';
+
+  @override
+  String get synSyncNow => 'Sync now';
+
+  @override
+  String get synNameForExampleHome => 'Name, for example Home';
+
+  @override
+  String get synPairedTheFirstSyncIs => 'Paired. The first sync is running.';
+
+  @override
+  String get synApply => 'Apply';
+
+  @override
+  String get synNoPairedDevicesYet => 'No paired devices yet';
+
+  @override
+  String get synTurnsOffSyncAndRemoves =>
+      'Turns off sync and removes every pairing';
+
+  @override
+  String get synNumbersMatch => 'Numbers match';
+
+  @override
+  String get synShownToDevicesYouPair => 'Shown to devices you pair with';
+
+  @override
+  String get synItWillNeedToPair =>
+      'It will need to pair again before it can sync.';
+
+  @override
+  String get synForgetDevice => 'Forget device?';
+
+  @override
+  String get synSyncCopiesYourWholeVault =>
+      'Sync copies your whole vault, including Steam login tokens, to devices you pair. It is encrypted end to end over your local network. There are no servers and no cloud. Sync only runs while the app is open and the vault is unlocked.';
+
+  @override
+  String get synAutoSync => 'Auto sync';
+
+  @override
+  String get synYourWholeVaultIncludingSteam =>
+      'Your whole vault, including Steam login tokens, will go to devices you pair. Encrypted end to end over your local network. No servers, no cloud.';
+
+  @override
+  String get synSyncIsNotAvailableIn =>
+      'Sync is not available in the browser. Use the Android, Linux or desktop app.';
+
+  @override
+  String get synDoesThisNumberMatchOn =>
+      'Does this number match on both devices?';
+
+  @override
+  String get synSync => 'Sync';
+
+  @override
+  String get synWhileAPairedDeviceIs => 'While a paired device is reachable';
+
+  @override
+  String get synRemove => 'Remove';
+
+  @override
+  String get synShowCodeOnThisDevice => 'Show code on this device';
+
+  @override
+  String get synCancel => 'Cancel';
+
+  @override
+  String get synTurnOnSync => 'Turn on sync?';
+
+  @override
+  String get synClose => 'Close';
+
+  @override
+  String get synIgnore => 'Ignore';
+
+  @override
+  String get synConnectByAddress => 'Connect by address';
+
+  @override
+  String get synTurnOffSync => 'Turn off sync';
+
+  @override
+  String get synShowACodeOrEnter => 'Show a code or enter one';
+
+  @override
+  String get synTrustThisNetwork => 'Trust this network';
+
+  @override
+  String get synForgetAllDevices => 'Forget all devices';
+
+  @override
+  String get synApplyDeletions => 'Apply deletions?';
+
+  @override
+  String get synNameOrLeaveEmptyTo => 'Name, or leave empty to skip';
+
+  @override
+  String get synEnterACode => 'Enter a code';
+
+  @override
+  String get synForget => 'Forget';
+
+  @override
+  String get synTurnOn => 'Turn on';
+
+  @override
+  String get synPairADevice => 'Pair a device';
+
+  @override
+  String get synPairedDevicesAreKept => 'Paired devices are kept';
+
+  @override
+  String get brsForget => 'Forget';
+
+  @override
+  String get brsDoesThisNumberMatchIn =>
+      'Does this number match in the extension?';
+
+  @override
+  String get brsPairedTheBrowserCanNow =>
+      'Paired. The browser can now ask for codes.';
+
+  @override
+  String get brsSixWordsOrAQr => 'Six words or a QR code, works once';
+
+  @override
+  String get brsRelayAddress => 'Relay address';
+
+  @override
+  String get brsBrowsersOnThisDeviceReach =>
+      'Browsers on this device reach the app at 127.0.0.1';
+
+  @override
+  String get brsOnlyTheCurrentCodeIs =>
+      'Only the current code is sent, inside the encrypted channel. The secret never leaves the vault.';
+
+  @override
+  String get brsPort => 'Port';
+
+  @override
+  String get brsNumbersMatch => 'Numbers match';
+
+  @override
+  String get brsThisHostNameIsShown =>
+      'This host name is shown as punycode because it contains characters that can imitate other letters. Check it carefully.';
+
+  @override
+  String get brsTheBrowserBridgeNeedsA =>
+      'The browser bridge needs a local server, which the web build cannot run. Use the desktop or mobile app.';
+
+  @override
+  String get brsNothingYetRequestsShowHere =>
+      'Nothing yet. Requests show here while the app runs.';
+
+  @override
+  String get brsBrowserBridge => 'Browser bridge';
+
+  @override
+  String get brsLocal => 'Local';
+
+  @override
+  String get brsNoBrowsersPairedYet => 'No browsers paired yet';
+
+  @override
+  String get brsDecline => 'Decline';
+
+  @override
+  String get brsClose => 'Close';
+
+  @override
+  String get brsCancel => 'Cancel';
+
+  @override
+  String get brsRelay => 'Relay';
+
+  @override
+  String get brsPairingDidNotFinishTry => 'Pairing did not finish. Try again.';
+
+  @override
+  String get brsBrowserExtension => 'Browser extension';
+
+  @override
+  String get brsBrowsersOnYourTrustedSync =>
+      'Browsers on your trusted sync networks can reach the app. Never on cellular or VPN';
+
+  @override
+  String get brsSave => 'Save';
+
+  @override
+  String get brsPairABrowser => 'Pair a browser';
+
+  @override
+  String get brsTrustedNetworks => 'Trusted networks';
+
+  @override
+  String get synTurnOnSyncAction => 'Turn on sync';
 }

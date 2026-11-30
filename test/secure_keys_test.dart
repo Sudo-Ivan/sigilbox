@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sigilbox/services/secure_keys.dart';
+import 'package:sigilbox/l10n/ui_message.dart';
 
 class FakeSecureStorage extends FlutterSecureStorage {
   final map = <String, String>{};

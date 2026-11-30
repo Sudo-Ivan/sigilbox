@@ -159,6 +159,7 @@ class _SigilboxAppState extends State<SigilboxApp> with WidgetsBindingObserver {
               GlobalMaterialLocalizations.delegate,
             ],
             builder: (context, child) {
+              _controller.l10nProvider = () => AppLocalizations.of(context);
               final query = MediaQuery.of(context);
               final osScale = query.textScaler.scale(1.0);
               final scale = appearance.clampedTextScale(osScale);

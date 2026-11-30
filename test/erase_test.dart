@@ -6,6 +6,7 @@ import 'package:sigilbox/models/settings.dart';
 import 'package:sigilbox/services/secure_keys.dart';
 import 'package:sigilbox/services/vault_backend.dart';
 import 'package:sigilbox/state/vault_controller.dart';
+import 'package:sigilbox/l10n/ui_message.dart';
 
 void main() {
   test('erase requires the passphrase and then returns to setup', () async {
@@ -18,7 +19,10 @@ void main() {
     expect(controller.session, Session.unlocked);
     expect(await file.exists(), isTrue);
 
-    expect(await controller.eraseVault('0000'), 'Passphrase did not match');
+    expect(
+      await controller.eraseVault('0000'),
+      UiMessage('passphraseMismatch'),
+    );
     expect(controller.session, Session.unlocked);
     expect(await file.exists(), isTrue);
 
@@ -34,7 +38,7 @@ void main() {
     final controller = VaultController(file: file, keys: _QuietKeys());
     expect(await controller.create(), isNull);
 
-    expect(await controller.eraseVault('nope'), 'Type ERASE to confirm');
+    expect(await controller.eraseVault('nope'), UiMessage('typeEraseConfirm'));
     expect(await file.exists(), isTrue);
 
     expect(await controller.eraseVault('ERASE'), isNull);

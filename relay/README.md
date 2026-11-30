@@ -13,6 +13,18 @@ npm start
 
 Listens on port 8788. `/healthz` answers with counts only.
 
+
+## Room behavior
+
+Rooms live at `/r/<32 hex>`. The first socket to a room waits, the second
+connects the pipe, a third is rejected with 409. Messages over 64 KiB are
+dropped and the sender is disconnected. When either side leaves, the whole
+room closes, because a half-open pipe is useless once the end to end
+handshake has completed. Clients that want to keep a session alive reconnect
+with backoff and open a fresh room, so expect short-lived rooms rather than
+permanent ones. A room that idles for `IDLE_MS` (90 seconds by default) is
+closed.
+
 ## What to know before exposing it
 
 Put it behind a TLS terminator. Caddy example:

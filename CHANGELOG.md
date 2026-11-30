@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.4.0
+
+- Twelve languages: English, Spanish, French, German, Portuguese, Italian, Russian, Simplified Chinese, Japanese, Korean, Arabic, and Turkish. Arabic renders right-to-left with a mirrored layout, and Noto Sans Arabic is bundled so Arabic text renders on every platform. The translations were machine-assisted. Native review is welcome, see docs/translating.md
+- Appearance settings: themes, accents, fonts, text size, density, and corner styles, with a live preview
+- Import reads encrypted and plain exports from more authenticator apps: 2FAS, Stratum (Authenticator Pro), Proton Authenticator, Bitwarden, FreeOTP+, Raivo, and Google Authenticator migration links join the existing Aegis, andOTP, and Steam maFile readers
+- Accounts can be imported from QR code images, a screenshot or photo of a setup code. An account can be shared as a QR code after re-entering the passphrase
+- Automatic encrypted backups to a folder you choose, opt-in, with a keep count. The copies stay protected by the vault passphrase that was current when each copy was made, so an older backup may need an older passphrase
+- On Android, biometric unlock is now bound to the Keystore. The key only works inside a successful biometric prompt, uses StrongBox where available, and dies when the enrolled biometrics change. Because the key is new, fingerprint or face unlock has to be turned on again after this update
+- The PIN pad accepts typed digits, numpad keys, and pasted numbers alongside taps
+- Accounts carry a websites field, used by the browser bridge for domain matching
+- The browser bridge: an opt-in websocket server in the app, a Chrome and Firefox extension, and a small self-hostable relay. Paired browsers can fill one time codes into linked domains, with per-fill, while-active, or while-unlocked comfort levels. Everything is end to end encrypted and off by default. See docs/bridge.md before turning it on
+- The extension can protect its identity key with a passcode, and pair through a relay when the app and the browser are not on the same network
+- CI now builds and tests the extension and the relay, compile-checks the Android build, and runs part of the test suite in a browser so web-only bugs get caught
+- Fixes found along the way: settings rows with long translations no longer overflow their cards, and section headers ellipsize instead of breaking the layout
+
 ## 0.3.0
 
 - The app has a new look. Phones get a single column with a floating add button and a full screen add page. Desktops get a sidebar, a card grid, and an add menu anchored to its button

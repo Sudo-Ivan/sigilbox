@@ -401,10 +401,7 @@ class _SteamFlowScreenState extends State<SteamFlowScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Revocation code',
-            style: TextStyle(color: palette.mist),
-          ),
+          Text('Revocation code', style: TextStyle(color: palette.mist)),
           const SizedBox(height: 6),
           SelectableText(
             code.isEmpty ? 'Steam did not return a code' : code,

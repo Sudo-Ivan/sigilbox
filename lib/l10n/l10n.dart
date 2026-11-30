@@ -2,6 +2,8 @@ import 'package:flutter/widgets.dart';
 import 'package:sigilbox/l10n/gen/app_localizations.dart';
 
 export 'package:sigilbox/l10n/gen/app_localizations.dart';
+export 'package:sigilbox/l10n/gen/app_localizations_en.dart'
+    show AppLocalizationsEn;
 
 extension L10nContext on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this);

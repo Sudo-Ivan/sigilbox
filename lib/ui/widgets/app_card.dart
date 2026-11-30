@@ -29,9 +29,7 @@ class AppCard extends StatelessWidget {
     final content = Container(
       decoration: copperEdge
           ? BoxDecoration(
-              border: Border(
-                left: BorderSide(color: palette.accent, width: 2),
-              ),
+              border: Border(left: BorderSide(color: palette.accent, width: 2)),
             )
           : null,
       padding: padding,

@@ -210,5 +210,524 @@
   "setupWelcomeBody": "Sigilbox generates TOTP, HOTP, and Steam Guard codes on this device. Codes stay here. Steam enrollment, confirmations, and QR sign-in contact Steam only when you start them.",
   "@setupWelcomeBody": {
     "description": "Welcome text on the first setup screen"
+  },
+  "vaultEmptyTitle": "No accounts yet",
+  "@vaultEmptyTitle": {
+    "description": "Empty vault headline"
+  },
+  "vaultEmptyBody": "Add a TOTP, HOTP, or Steam Guard account.",
+  "@vaultEmptyBody": {
+    "description": "Empty vault explanation"
+  },
+  "vaultNoMatch": "Nothing matches",
+  "@vaultNoMatch": {
+    "description": "Search or group filter with no results"
+  },
+  "vaultNoMatchHint": "Try a different search or group.",
+  "@vaultNoMatchHint": {
+    "description": "Hint under the no-results message"
+  },
+  "vaultAllAccounts": "All accounts",
+  "@vaultAllAccounts": {
+    "description": "Group filter: every account"
+  },
+  "vaultFavorites": "Favorites",
+  "@vaultFavorites": {
+    "description": "Group filter: pinned accounts"
+  },
+  "vaultGroups": "Groups",
+  "@vaultGroups": {
+    "description": "Section header for account groups"
+  },
+  "search": "Search",
+  "@search": {
+    "description": "Search field label"
+  },
+  "searchShortcut": "Search (Ctrl+F)",
+  "@searchShortcut": {
+    "description": "Search tooltip including the keyboard shortcut"
+  },
+  "clearSearch": "Clear search",
+  "@clearSearch": {
+    "description": "Button: empty the search field"
+  },
+  "settings": "Settings",
+  "@settings": {
+    "description": "Menu entry opening the settings"
+  },
+  "sync": "Sync",
+  "@sync": {
+    "description": "Menu entry opening sync settings"
+  },
+  "import": "Import",
+  "@import": {
+    "description": "Menu entry for importing accounts"
+  },
+  "lock": "Lock",
+  "@lock": {
+    "description": "Menu entry locking the vault"
+  },
+  "lockShortcut": "Lock (Ctrl+L)",
+  "@lockShortcut": {
+    "description": "Lock tooltip including the keyboard shortcut"
+  },
+  "addAccountShortcut": "Add account (Ctrl+N)",
+  "@addAccountShortcut": {
+    "description": "Add button tooltip including the keyboard shortcut"
+  },
+  "lockNeedsPin": "Lock is available after a PIN is set",
+  "@lockNeedsPin": {
+    "description": "Hint why lock is not offered"
+  },
+  "moreActions": "More actions",
+  "@moreActions": {
+    "description": "Overflow menu tooltip"
+  },
+  "edit": "Edit",
+  "@edit": {
+    "description": "Menu entry: edit an account"
+  },
+  "shareAccount": "Share this account",
+  "@shareAccount": {
+    "description": "Menu entry: export one account as a QR"
+  },
+  "showQrCode": "Show QR code",
+  "@showQrCode": {
+    "description": "Menu entry: reveal the account QR"
+  },
+  "deleteAccount": "Delete account",
+  "@deleteAccount": {
+    "description": "Menu entry and dialog title"
+  },
+  "deleteAccountBody": "This removes the secret from the vault.",
+  "@deleteAccountBody": {
+    "description": "Warning in the delete confirmation"
+  },
+  "shareQrBody": "The QR code carries the account secret. Anyone who scans it can generate your codes.",
+  "@shareQrBody": {
+    "description": "Warning before revealing the share QR"
+  },
+  "pinToTop": "Pin to top",
+  "@pinToTop": {
+    "description": "Menu entry: pin the account"
+  },
+  "unpin": "Unpin",
+  "@unpin": {
+    "description": "Menu entry: unpin the account"
+  },
+  "nextCode": "Next code",
+  "@nextCode": {
+    "description": "Button: advance a HOTP counter or show the upcoming TOTP"
+  },
+  "confirmations": "Confirmations",
+  "@confirmations": {
+    "description": "Steam confirmations menu entry"
+  },
+  "approveSignIn": "Approve a sign-in",
+  "@approveSignIn": {
+    "description": "Steam sign-in approval menu entry"
+  },
+  "finishSteamSetup": "Finish Steam setup",
+  "@finishSteamSetup": {
+    "description": "Menu entry resuming Steam enrollment"
+  },
+  "signInWithQr": "Sign in with QR",
+  "@signInWithQr": {
+    "description": "Steam QR sign-in menu entry"
+  },
+  "linkedWebsites": "Linked websites",
+  "@linkedWebsites": {
+    "description": "Popup section listing the domains an account is linked to"
+  },
+  "confirmPassphrase": "Confirm passphrase",
+  "@confirmPassphrase": {
+    "description": "Prompt before revealing secrets"
+  },
+  "passphrase": "Passphrase",
+  "@passphrase": {
+    "description": "Passphrase input label"
+  },
+  "retry": "Retry",
+  "@retry": {
+    "description": "Button: try a failed action again"
+  },
+  "backupFailing": "Automatic backups are failing. {error}",
+  "@backupFailing": {
+    "description": "Banner shown when backups keep failing",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "browserDomainsBody": "A paired browser can ask for this account's code on:\n\n{domains}",
+  "@browserDomainsBody": {
+    "description": "Explains which websites a linked browser may use this account on",
+    "placeholders": {
+      "domains": {
+        "type": "String"
+      }
+    }
+  },
+  "codeExpiresIn": "{seconds, plural, one{code expires in # second} other{code expires in # seconds}}",
+  "@codeExpiresIn": {
+    "description": "Semantics label: time before the shown code rotates",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "on": "On",
+  "@on": {
+    "description": "Short state label"
+  },
+  "off": "Off",
+  "@off": {
+    "description": "Short state label"
+  },
+  "chooseIcon": "Choose an icon",
+  "@chooseIcon": {
+    "description": "Title of the account icon picker"
+  },
+  "searchIcons": "Search icons",
+  "@searchIcons": {
+    "description": "Search field hint in the icon picker"
+  },
+  "iconAuto": "Auto",
+  "@iconAuto": {
+    "description": "Icon choice: pick automatically from the issuer"
+  },
+  "iconLetter": "Letter",
+  "@iconLetter": {
+    "description": "Icon choice: first letter of the issuer name"
+  },
+  "semanticsOptionCard": "{title}. {line}",
+  "@semanticsOptionCard": {
+    "description": "Accessibility label combining an option card title and its explanation",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "durationSeconds": "{count, plural, one{# second} other{# seconds}}",
+  "@durationSeconds": {
+    "description": "Duration in seconds for settings labels",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "durationMinutes": "{count, plural, one{# minute} other{# minutes}}",
+  "@durationMinutes": {
+    "description": "Duration in minutes for settings labels",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "autoLockImmediately": "Immediately",
+  "@autoLockImmediately": {
+    "description": "Auto lock choice: lock as soon as the app hides"
+  },
+  "autoLockNever": "Never",
+  "@autoLockNever": {
+    "description": "Auto lock choice"
+  },
+  "sortIssuer": "Issuer",
+  "@sortIssuer": {
+    "description": "Sort order: by issuer"
+  },
+  "sortAccountName": "Account name",
+  "@sortAccountName": {
+    "description": "Sort order: by account name"
+  },
+  "sortManual": "Manual",
+  "@sortManual": {
+    "description": "Sort order: manual arrangement"
+  },
+  "launcherCalculator": "Calculator",
+  "@launcherCalculator": {
+    "description": "Disguise launcher style"
+  },
+  "launcherCalendar": "Calendar",
+  "@launcherCalendar": {
+    "description": "Disguise launcher style"
+  },
+  "settingsTitle": "Settings",
+  "secDisplay": "Display",
+  "secSecurity": "Security",
+  "secBackup": "Backup and import",
+  "secSync": "Sync",
+  "secBrowser": "Browser extension",
+  "secAbout": "About",
+  "appearanceTile": "Appearance",
+  "appearanceSubtitle": "Theme, accent, fonts, and sizes",
+  "sortTile": "Sort",
+  "hideCodesTile": "Hide codes until tap",
+  "keepAwakeTile": "Keep the screen awake",
+  "vaultPassphrase": "Vault passphrase",
+  "passphraseType": "Passphrase type",
+  "changePassphrase": "Change passphrase",
+  "removePassphrase": "Remove passphrase",
+  "passphraseUpdated": "Passphrase updated",
+  "passphraseRemoved": "Passphrase removed",
+  "currentPassphrase": "Current passphrase",
+  "newPassword": "New password",
+  "atLeast8": "At least 8 characters",
+  "pinDigits": "4 to 12 digits",
+  "pinWeakWarning": "A PIN can be guessed quickly by anyone who copies the vault file. A password or a hardware key is much stronger.",
+  "passwordsMismatch": "Passwords did not match",
+  "entriesMismatch": "Entries did not match",
+  "confirmMismatch": "Confirmation did not match",
+  "repeat": "Repeat",
+  "current": "Current",
+  "autoLockTile": "Auto lock",
+  "biometricUnlock": "Biometric unlock",
+  "biometricSubtitle": "Unlocks with your fingerprint or face. The key stays in the Android Keystore",
+  "biometricStoreKey": "Stores a vault key in secure storage",
+  "biometricHardwareConflict": "Turn the hardware key off before using biometrics",
+  "noBiometrics": "No biometrics on this device",
+  "hardwareKeyEnroll": "Enroll a hardware key",
+  "hardwareKeyEnrolled": "Hardware key enrolled",
+  "hardwareKeyRemoved": "Hardware key removed",
+  "hardwareKeyRemove": "Remove hardware key",
+  "hardwareKeyReplace": "Replace hardware key",
+  "hardwareKeySubtitle": "YubiKey HMAC-SHA1 on slot 2, over USB or NFC, in addition to the PIN or password",
+  "hardwareKeyTransport": "USB on Linux and Android. NFC on Android and iOS",
+  "blockScreenshots": "Block screenshots",
+  "blockScreenshotsAndroid": "Android blocks screenshots and screen recording",
+  "blockScreenshotsOther": "Android only. Other platforms cover codes in the app switcher",
+  "clipboardTile": "Clear clipboard",
+  "clipboardSection": "Clipboard",
+  "duressPin": "Duress PIN",
+  "duressPinSet": "Set duress PIN",
+  "duressPinChange": "Change duress PIN",
+  "duressPinRemove": "Remove duress PIN",
+  "duressPinSaved": "Duress PIN saved",
+  "duressPinWipes": "Duress PIN wipes the vault",
+  "duressScreen": "Duress screen",
+  "duressKeepDisguise": "The disguise stays. Restore only from a backup",
+  "disguiseTile": "Disguise",
+  "disguiseSubtitle": "Opens the disguise and does not show codes",
+  "launcherIcon": "Launcher icon",
+  "launcherAppliedNote": "{label}. Home screen updates can take a moment",
+  "@launcherAppliedNote": {
+    "description": "Subtitle after changing the launcher icon style",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "needsPinFirst": "Set a PIN or password first",
+  "lockTile": "Lock",
+  "processSandbox": "Process sandbox",
+  "autoBackups": "Automatic backups",
+  "backupCopyNote": "Copies of the encrypted vault, protected by your passphrase",
+  "backupNoPassphraseNote": "Backups copy the encrypted vault, so they are only readable with a passphrase. This vault has none.",
+  "backupNeedFolder": "Automatic backups need a folder the app can write to. Use Export on this platform.",
+  "backupNow": "Back up now",
+  "backupSaved": "Backup saved",
+  "backupVerified": "Backup written and verified",
+  "backupFolderHint": "Choose a folder under Documents, Downloads or Desktop because of the sandbox",
+  "folderBad": "That folder could not be used",
+  "folderTile": "Folder",
+  "frequencyTile": "Frequency",
+  "freqAfterChange": "After every change",
+  "freqDaily": "Daily",
+  "freqWeekly": "Weekly",
+  "backupsToKeep": "Backups to keep",
+  "lastBackup": "Last backup",
+  "lastBackupNamed": "{name}, {size}",
+  "@lastBackupNamed": {
+    "description": "Last backup line with file name and size",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "noBackupYet": "No backup written yet",
+  "notChosen": "Not chosen",
+  "exportEncrypted": "Export encrypted backup",
+  "exportSeed": "Export seed file",
+  "seedSavedNote": "Seed file saved. It is not encrypted",
+  "exportCancelled": "Export cancelled",
+  "confirmExportTitle": "Confirm export",
+  "confirmEraseTitle": "Confirm erase",
+  "confirmWipeTitle": "Confirm wipe",
+  "typeExport": "Type EXPORT",
+  "typeErase": "Type ERASE",
+  "typeWipe": "Type WIPE",
+  "wipeNotEnabled": "Wipe was not enabled",
+  "notEncryptedConfirm": "Not encrypted. Confirm before saving",
+  "eraseVault": "Erase vault",
+  "eraseVaultSubtitle": "Deletes every account and shows setup again",
+  "eraseConfirmBody": "This deletes every account on this device. Backups you already saved are not deleted. There is no undo.",
+  "erase": "Erase",
+  "importTile": "Import",
+  "syncOff": "Off. Pair devices over your local network",
+  "syncOn": "On. Devices pair over your local network",
+  "bridgeTile": "Browser bridge",
+  "bridgeOff": "Off. Let a paired browser ask for codes",
+  "bridgeOn": "On. Paired browsers can ask for linked codes",
+  "steamAlerts": "Steam confirmation alerts",
+  "steamAlertsSubtitle": "Notifies while the vault is unlocked. Checks stop when it locks.",
+  "needsAttention": "Needs your attention",
+  "checking": "Checking",
+  "livePreviewNote": "Live preview, applies everywhere",
+  "aboutVersion": "Version {version}. Apache License 2.0. Codes are generated on device.",
+  "@aboutVersion": {
+    "description": "About line with the app version",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "noneSet": "None set",
+  "notAvailableBrowser": "Not available in the browser",
+  "sizeBytes": "{count, plural, one{# byte} other{# bytes}}",
+  "@sizeBytes": {
+    "description": "File size in bytes",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sizeKilobytes": "{size} KB",
+  "@sizeKilobytes": {
+    "description": "File size in kilobytes, size is a preformatted number",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "enrollHardwareKeyTitle": "Enroll hardware key",
+  "whileAppOpen": "While Sigilbox is open",
+  "themeSigilDark": "Sigil dark",
+  "themeAmoled": "Amoled black",
+  "themePaperLight": "Paper light",
+  "themeDusk": "Dusk",
+  "themeContrast": "High contrast",
+  "themeSystem": "System",
+  "accentCopper": "Copper",
+  "accentAmber": "Amber",
+  "accentRose": "Rose",
+  "accentViolet": "Violet",
+  "accentIndigo": "Indigo",
+  "accentAzure": "Azure",
+  "accentTeal": "Teal",
+  "accentGreen": "Green",
+  "accentLime": "Lime",
+  "accentGraphite": "Graphite",
+  "accentCustom": "Custom",
+  "fontSameAsInterface": "Same as the interface",
+  "densityCompact": "Compact",
+  "densityComfortable": "Comfortable",
+  "densitySpacious": "Spacious",
+  "sizeSmall": "Small",
+  "sizeMedium": "Medium",
+  "sizeLarge": "Large",
+  "sizeXlarge": "Extra large",
+  "cornerSharp": "Sharp",
+  "cornerRounded": "Rounded",
+  "cornerRound": "Round",
+  "motionSystem": "System",
+  "motionReduce": "Reduce",
+  "motionFull": "Full",
+  "appearancePreview": "Preview",
+  "appearancePreviewNote": "Your codes and settings use these colors and fonts everywhere, including the lock screen.",
+  "accentAdjusted": "Adjusted for readability",
+  "themeSection": "Theme",
+  "accentSection": "Accent",
+  "interfaceFont": "Interface font",
+  "codeFontTile": "Code font",
+  "textSize": "Text size {percent}%",
+  "@textSize": {
+    "description": "Slider label with the current scale percentage",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "reset": "Reset",
+  "densityTile": "Density",
+  "codeSizeTile": "Code size",
+  "cornersTile": "Corners",
+  "motionTile": "Motion",
+  "countdownRings": "Countdown rings",
+  "resetAppearance": "Reset appearance",
+  "resetAppearanceBody": "Theme, accent, fonts, sizes, and density go back to the defaults.",
+  "themeSwatchSemantics": "{name} theme",
+  "@themeSwatchSemantics": {
+    "description": "Accessibility label for a theme choice swatch",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "formAccount": "Account",
+  "formAddWebsite": "Add website",
+  "formAlgorithm": "Algorithm",
+  "formAlreadyListed": "Already listed",
+  "formMaxWebsites": "At most 5 websites per account",
+  "formCounter": "Counter",
+  "formDeviceId": "Device id",
+  "formDigits": "Digits",
+  "formEditTitle": "Edit account",
+  "formGroup": "Group",
+  "formWebsitesHint": "Hosts a paired browser may use, like example.com",
+  "formIdentitySecret": "Identity secret",
+  "formIssuer": "Issuer",
+  "formDeviceIdHint": "Looks like android: and a UUID",
+  "formIconHint": "Matched from the name, or choose a letter",
+  "formNeededForConfirmations": "Needed for confirmations",
+  "formNote": "Note",
+  "formPeriod": "Period",
+  "formRevocationCode": "Revocation code",
+  "formSecret": "Secret",
+  "formSharedSecret": "Shared secret",
+  "formSteamId": "Steam ID",
+  "formInvalidHost": "That is not a valid host name",
+  "formType": "Type",
+  "formWebsites": "Websites",
+  "formAutoService": "Auto, {service}",
+  "@formAutoService": {
+    "description": "Icon choice: automatic match for a known service",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "formAutoLetter": "Auto, letter",
+  "iconLetterShort": "Letter",
+  "hexColor": "Hex color",
+  "hexColorHint": "Use six hex digits, like d7a15e",
+  "useThisColor": "Use this color",
+  "lightness": "Lightness",
+  "accentSemantics": "{label} accent",
+  "@accentSemantics": {
+    "description": "Accessibility label for an accent color choice",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -6,6 +6,7 @@ import 'package:sigilbox/models/service_icons.dart';
 import 'package:sigilbox/state/vault_controller.dart';
 import 'package:sigilbox/ui/account_mark.dart';
 import 'package:sigilbox/ui/frame.dart';
+import 'package:sigilbox/l10n/l10n.dart';
 
 class AccountFormScreen extends StatefulWidget {
   const AccountFormScreen({super.key, this.accountId});
@@ -92,7 +93,7 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
   }
 
   String _iconLabel() {
-    if (_icon == 'generic') return 'Letter';
+    if (_icon == 'generic') return context.l10n.iconLetterShort;
     final service = iconFor(
       issuer: _issuer.text,
       name: _name.text,
@@ -100,9 +101,11 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
       choice: _icon,
     );
     if (_icon == null) {
-      return service == null ? 'Auto, letter' : 'Auto, ${service.label}';
+      return service == null
+          ? context.l10n.formAutoLetter
+          : context.l10n.formAutoService(service.label);
     }
-    return service?.label ?? 'Letter';
+    return service?.label ?? context.l10n.iconLetterShort;
   }
 
   @override
@@ -127,15 +130,15 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
     final raw = hostToAscii(_website.text);
     final host = raw.isEmpty ? '' : normalizeHost(raw);
     if (!isValidLinkedHost(host)) {
-      setState(() => _websiteError = 'That is not a valid host name');
+      setState(() => _websiteError = context.l10n.formInvalidHost);
       return;
     }
     if (_domains.contains(host)) {
-      setState(() => _websiteError = 'Already listed');
+      setState(() => _websiteError = context.l10n.formAlreadyListed);
       return;
     }
     if (_domains.length >= 5) {
-      setState(() => _websiteError = 'At most 5 websites per account');
+      setState(() => _websiteError = context.l10n.formMaxWebsites);
       return;
     }
     setState(() {
@@ -200,7 +203,13 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
   Widget build(BuildContext context) {
     final steam = _kind == OtpKind.steam;
     return Scaffold(
-      appBar: AppBar(title: Text(_id == null ? 'Add account' : 'Edit account')),
+      appBar: AppBar(
+        title: Text(
+          _id == null
+              ? context.l10n.addAccountTitle
+              : context.l10n.formEditTitle,
+        ),
+      ),
       body: PageFrame(
         maxWidth: 640,
         child: ListView(
@@ -208,7 +217,7 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
           children: [
             DropdownButtonFormField<OtpKind>(
               initialValue: _kind,
-              decoration: const InputDecoration(labelText: 'Type'),
+              decoration: InputDecoration(labelText: context.l10n.formType),
               items: const [
                 DropdownMenuItem(value: OtpKind.totp, child: Text('TOTP')),
                 DropdownMenuItem(value: OtpKind.hotp, child: Text('HOTP')),
@@ -225,13 +234,13 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
             const SizedBox(height: 12),
             TextField(
               controller: _issuer,
-              decoration: const InputDecoration(labelText: 'Issuer'),
+              decoration: InputDecoration(labelText: context.l10n.formIssuer),
               textCapitalization: TextCapitalization.words,
             ),
             const SizedBox(height: 12),
             TextField(
               controller: _name,
-              decoration: const InputDecoration(labelText: 'Account'),
+              decoration: InputDecoration(labelText: context.l10n.formAccount),
             ),
             const SizedBox(height: 12),
             ListTile(
@@ -243,7 +252,7 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
                 icon: _icon,
               ),
               title: Text(_iconLabel()),
-              subtitle: const Text('Matched from the name, or choose a letter'),
+              subtitle: Text(context.l10n.formIconHint),
               trailing: const Icon(Icons.expand_more),
               onTap: _pickIcon,
             ),
@@ -254,7 +263,9 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
               enableSuggestions: false,
               autocorrect: false,
               decoration: InputDecoration(
-                labelText: steam ? 'Shared secret' : 'Secret',
+                labelText: steam
+                    ? context.l10n.formSharedSecret
+                    : context.l10n.formSecret,
                 suffixIcon: IconButton(
                   onPressed: () => setState(() => _reveal = !_reveal),
                   icon: Icon(_reveal ? Icons.visibility_off : Icons.visibility),
@@ -265,7 +276,9 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
             if (!steam) ...[
               DropdownButtonFormField<OtpAlgorithm>(
                 initialValue: _algorithm,
-                decoration: const InputDecoration(labelText: 'Algorithm'),
+                decoration: InputDecoration(
+                  labelText: context.l10n.formAlgorithm,
+                ),
                 items: const [
                   DropdownMenuItem(
                     value: OtpAlgorithm.sha1,
@@ -288,7 +301,7 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
               const SizedBox(height: 12),
               DropdownButtonFormField<int>(
                 initialValue: _digits,
-                decoration: const InputDecoration(labelText: 'Digits'),
+                decoration: InputDecoration(labelText: context.l10n.formDigits),
                 items: const [
                   DropdownMenuItem(value: 6, child: Text('6')),
                   DropdownMenuItem(value: 7, child: Text('7')),
@@ -304,11 +317,20 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
             if (_kind == OtpKind.totp) ...[
               DropdownButtonFormField<int>(
                 initialValue: _period,
-                decoration: const InputDecoration(labelText: 'Period'),
-                items: const [
-                  DropdownMenuItem(value: 15, child: Text('15 seconds')),
-                  DropdownMenuItem(value: 30, child: Text('30 seconds')),
-                  DropdownMenuItem(value: 60, child: Text('60 seconds')),
+                decoration: InputDecoration(labelText: context.l10n.formPeriod),
+                items: [
+                  DropdownMenuItem(
+                    value: 15,
+                    child: Text(context.l10n.durationSeconds(15)),
+                  ),
+                  DropdownMenuItem(
+                    value: 30,
+                    child: Text(context.l10n.durationSeconds(30)),
+                  ),
+                  DropdownMenuItem(
+                    value: 60,
+                    child: Text(context.l10n.durationSeconds(60)),
+                  ),
                 ],
                 onChanged: (value) {
                   if (value == null) return;
@@ -321,25 +343,29 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
               TextField(
                 controller: _counter,
                 keyboardType: TextInputType.number,
-                decoration: const InputDecoration(labelText: 'Counter'),
+                decoration: InputDecoration(
+                  labelText: context.l10n.formCounter,
+                ),
               ),
               const SizedBox(height: 12),
             ],
             TextField(
               controller: _group,
-              decoration: const InputDecoration(labelText: 'Group'),
+              decoration: InputDecoration(labelText: context.l10n.formGroup),
             ),
             const SizedBox(height: 12),
             TextField(
               controller: _note,
-              decoration: const InputDecoration(labelText: 'Note'),
+              decoration: InputDecoration(labelText: context.l10n.formNote),
               maxLines: 2,
             ),
             if (steam) ...[
               const SizedBox(height: 12),
               TextField(
                 controller: _steamId,
-                decoration: const InputDecoration(labelText: 'Steam ID'),
+                decoration: InputDecoration(
+                  labelText: context.l10n.formSteamId,
+                ),
               ),
               const SizedBox(height: 12),
               TextField(
@@ -347,7 +373,9 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
                 obscureText: !_reveal,
                 enableSuggestions: false,
                 autocorrect: false,
-                decoration: const InputDecoration(labelText: 'Revocation code'),
+                decoration: InputDecoration(
+                  labelText: context.l10n.formRevocationCode,
+                ),
               ),
               const SizedBox(height: 12),
               TextField(
@@ -355,9 +383,9 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
                 obscureText: !_reveal,
                 enableSuggestions: false,
                 autocorrect: false,
-                decoration: const InputDecoration(
-                  labelText: 'Identity secret',
-                  helperText: 'Needed for confirmations',
+                decoration: InputDecoration(
+                  labelText: context.l10n.formIdentitySecret,
+                  helperText: context.l10n.formNeededForConfirmations,
                 ),
               ),
               const SizedBox(height: 12),
@@ -365,9 +393,9 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
                 controller: _device,
                 enableSuggestions: false,
                 autocorrect: false,
-                decoration: const InputDecoration(
-                  labelText: 'Device id',
-                  helperText: 'Looks like android: and a UUID',
+                decoration: InputDecoration(
+                  labelText: context.l10n.formDeviceId,
+                  helperText: context.l10n.formDeviceIdHint,
                 ),
               ),
             ],
@@ -381,9 +409,8 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
                     enableSuggestions: false,
                     autocorrect: false,
                     decoration: InputDecoration(
-                      labelText: 'Websites',
-                      helperText:
-                          'Hosts a paired browser may use, like example.com',
+                      labelText: context.l10n.formWebsites,
+                      helperText: context.l10n.formWebsitesHint,
                       errorText: _websiteError,
                     ),
                     onSubmitted: (_) => _addWebsite(),
@@ -395,7 +422,7 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
                   child: IconButton(
                     onPressed: _addWebsite,
                     icon: const Icon(Icons.add_circle_outline),
-                    tooltip: 'Add website',
+                    tooltip: context.l10n.formAddWebsite,
                   ),
                 ),
               ],
@@ -425,7 +452,7 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
               ),
             ],
             const SizedBox(height: 20),
-            FilledButton(onPressed: _save, child: const Text('Save')),
+            FilledButton(onPressed: _save, child: Text(context.l10n.save)),
           ],
         ),
       ),

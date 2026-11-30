@@ -67,7 +67,12 @@ Future<void> pumpScreen(
   await tester.pumpWidget(
     ChangeNotifierProvider.value(
       value: controller,
-      child: MaterialApp(localizationsDelegates: [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate], supportedLocales: AppLocalizations.supportedLocales, 
+      child: MaterialApp(
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: AppTheme.dark,
         builder: (context, child) => MediaQuery(
           data: MediaQuery.of(context)
@@ -264,7 +269,7 @@ void main() {
       final target = AutoLock.values.firstWhere(
         (value) => value != controller.settings.autoLock,
       );
-      await tester.tap(find.text(autoLockLabel(target)));
+      await tester.tap(find.text(autoLockLabel(AppLocalizationsEn(), target)));
       for (var i = 0; i < 6; i++) {
         await tester.pump(const Duration(milliseconds: 100));
       }

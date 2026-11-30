@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:sigilbox/ui/palette.dart';
+import 'package:sigilbox/l10n/l10n.dart';
 
 Future<T?> showAppDialog<T>({
   required BuildContext context,
@@ -65,7 +66,7 @@ Future<bool?> confirmDialog(
   BuildContext context, {
   required String title,
   required String body,
-  String confirm = 'Delete',
+  String? confirm,
   bool danger = true,
 }) {
   final palette = context.palette;
@@ -76,16 +77,14 @@ Future<bool?> confirmDialog(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context, false),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.cancel),
         ),
         const SizedBox(width: 8),
         TextButton(
           onPressed: () => Navigator.pop(context, true),
           child: Text(
-            confirm,
-            style: TextStyle(
-              color: danger ? palette.danger : palette.accent,
-            ),
+            confirm ?? context.l10n.delete,
+            style: TextStyle(color: danger ? palette.danger : palette.accent),
           ),
         ),
       ],

@@ -484,11 +484,7 @@ class _Header extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 24, 16, 4),
       child: Text(
         title.toUpperCase(),
-        style: TextStyle(
-          color: palette.mist,
-          fontSize: 12,
-          letterSpacing: 1.2,
-        ),
+        style: TextStyle(color: palette.mist, fontSize: 12, letterSpacing: 1.2),
       ),
     );
   }
@@ -690,10 +686,7 @@ class _PairingScreenState extends State<PairingScreen> {
             if (_error != null)
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
-                child: Text(
-                  _error!,
-                  style: TextStyle(color: palette.danger),
-                ),
+                child: Text(_error!, style: TextStyle(color: palette.danger)),
               ),
             ..._body(),
           ],

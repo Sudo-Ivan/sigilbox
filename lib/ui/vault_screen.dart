@@ -26,6 +26,7 @@ import 'package:sigilbox/ui/widgets/countdown_ring.dart';
 import 'package:sigilbox/ui/share_qr_screen.dart';
 import 'package:sigilbox/ui/widgets/popup.dart';
 import 'package:sigilbox/ui/widgets/sigil_art.dart';
+import 'package:sigilbox/l10n/l10n.dart';
 
 class VaultScreen extends StatefulWidget {
   const VaultScreen({super.key});
@@ -115,13 +116,15 @@ class _VaultScreenState extends State<VaultScreen> {
       focusNode: _searchFocus,
       onChanged: controller.setQuery,
       decoration: InputDecoration(
-        hintText: isWide(context) ? 'Search (Ctrl+F)' : 'Search',
+        hintText: isWide(context)
+            ? context.l10n.searchShortcut
+            : context.l10n.search,
         prefixIcon: const Icon(Icons.search),
         isDense: true,
         suffixIcon: _search.text.isEmpty
             ? null
             : IconButton(
-                tooltip: 'Clear search',
+                tooltip: context.l10n.clearSearch,
                 icon: const Icon(Icons.close, size: 18),
                 onPressed: () {
                   _search.clear();
@@ -140,7 +143,7 @@ class _VaultScreenState extends State<VaultScreen> {
       floatingActionButton: Padding(
         padding: const EdgeInsets.only(bottom: 4),
         child: FloatingActionButton.extended(
-          tooltip: 'Add account',
+          tooltip: context.l10n.addAccountTitle,
           heroTag: 'add-account',
           backgroundColor: palette.accent,
           foregroundColor: palette.accentDeep,
@@ -149,8 +152,8 @@ class _VaultScreenState extends State<VaultScreen> {
           ),
           onPressed: () => openAddFlow(context),
           icon: const Icon(Icons.add),
-          label: const Text(
-            'Add account',
+          label: Text(
+            context.l10n.addAccountTitle,
             style: TextStyle(fontWeight: FontWeight.w600),
           ),
         ),
@@ -177,13 +180,13 @@ class _VaultScreenState extends State<VaultScreen> {
                   ),
                   IconButton(
                     tooltip: controller.canLock
-                        ? 'Lock'
-                        : 'Lock is available after a PIN is set',
+                        ? context.l10n.lock
+                        : context.l10n.lockNeedsPin,
                     onPressed: controller.canLock ? controller.lock : null,
                     icon: const Icon(Icons.lock_outline),
                   ),
                   IconButton(
-                    tooltip: 'Settings',
+                    tooltip: context.l10n.settings,
                     onPressed: () => Navigator.push(
                       context,
                       MaterialPageRoute(builder: (_) => const SettingsScreen()),
@@ -314,7 +317,7 @@ class _VaultScreenState extends State<VaultScreen> {
                         _navItem(
                           controller,
                           icon: Icons.star_outline,
-                          label: 'Favorites',
+                          label: context.l10n.vaultFavorites,
                           count: favorites,
                           selected: controller.groupFilter == '\u0000fav',
                           onTap: () => controller.setGroup('\u0000fav'),
@@ -324,7 +327,7 @@ class _VaultScreenState extends State<VaultScreen> {
                           Padding(
                             padding: EdgeInsets.fromLTRB(12, 14, 12, 6),
                             child: Text(
-                              'Groups',
+                              context.l10n.vaultGroups,
                               style: TextStyle(
                                 color: palette.mist,
                                 fontSize: 12,
@@ -349,7 +352,7 @@ class _VaultScreenState extends State<VaultScreen> {
                         _navItem(
                           controller,
                           icon: Icons.sync,
-                          label: 'Sync',
+                          label: context.l10n.sync,
                           labelTrailing: Padding(
                             padding: EdgeInsets.only(left: 8),
                             child: _SyncDot(controller: controller),
@@ -369,7 +372,7 @@ class _VaultScreenState extends State<VaultScreen> {
                         _navItem(
                           controller,
                           icon: Icons.settings_outlined,
-                          label: 'Settings',
+                          label: context.l10n.settings,
                           selected: false,
                           onTap: () => Navigator.push(
                             context,
@@ -384,11 +387,11 @@ class _VaultScreenState extends State<VaultScreen> {
                   Padding(
                     padding: const EdgeInsets.all(8),
                     child: Tooltip(
-                      message: 'Lock (Ctrl+L)',
+                      message: context.l10n.lockShortcut,
                       child: _navItem(
                         controller,
                         icon: Icons.lock_outline,
-                        label: 'Lock',
+                        label: context.l10n.lock,
                         selected: false,
                         onTap: controller.canLock ? controller.lock : null,
                       ),
@@ -418,14 +421,14 @@ class _VaultScreenState extends State<VaultScreen> {
                         ),
                         Builder(
                           builder: (buttonContext) => Tooltip(
-                            message: 'Add account (Ctrl+N)',
+                            message: context.l10n.addAccountShortcut,
                             child: FilledButton.icon(
                               style: FilledButton.styleFrom(
                                 minimumSize: const Size(0, 44),
                               ),
                               onPressed: () => openAddFlow(buttonContext),
                               icon: const Icon(Icons.add, size: 20),
-                              label: const Text('Add account'),
+                              label: Text(context.l10n.addAccountTitle),
                             ),
                           ),
                         ),
@@ -469,8 +472,9 @@ class _VaultScreenState extends State<VaultScreen> {
   }
 
   String _sectionTitle(VaultController controller) {
-    if (controller.groupFilter.isEmpty) return 'All accounts';
-    if (controller.groupFilter == '\u0000fav') return 'Favorites';
+    if (controller.groupFilter.isEmpty) return context.l10n.vaultAllAccounts;
+    if (controller.groupFilter == '\u0000fav')
+      return context.l10n.vaultFavorites;
     return controller.groupFilter;
   }
 
@@ -641,7 +645,9 @@ class EmptyVault extends StatelessWidget {
               const SigilArt(size: 150),
               const SizedBox(height: 18),
               Text(
-                filtered ? 'Nothing matches' : 'No accounts yet',
+                filtered
+                    ? context.l10n.vaultNoMatch
+                    : context.l10n.vaultEmptyTitle,
                 style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
@@ -650,8 +656,8 @@ class EmptyVault extends StatelessWidget {
               SizedBox(height: 6),
               Text(
                 filtered
-                    ? 'Try a different search or group.'
-                    : 'Add a TOTP, HOTP, or Steam Guard account.',
+                    ? context.l10n.vaultNoMatchHint
+                    : context.l10n.vaultEmptyBody,
                 textAlign: TextAlign.center,
                 style: TextStyle(color: palette.mist),
               ),
@@ -662,7 +668,7 @@ class EmptyVault extends StatelessWidget {
                   child: FilledButton.icon(
                     onPressed: onAdd,
                     icon: const Icon(Icons.add, size: 20),
-                    label: const Text('Add account'),
+                    label: Text(context.l10n.addAccountTitle),
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -671,7 +677,7 @@ class EmptyVault extends StatelessWidget {
                   child: OutlinedButton.icon(
                     onPressed: () => openAddFlow(context),
                     icon: const Icon(Icons.file_open_outlined, size: 20),
-                    label: const Text('Import'),
+                    label: Text(context.l10n.import),
                   ),
                 ),
               ],
@@ -846,7 +852,7 @@ class _AccountTileState extends State<AccountTile> {
                               const SizedBox(height: 3),
                               _copied
                                   ? Text(
-                                      'Copied',
+                                      context.l10n.copied,
                                       style: TextStyle(
                                         fontSize: 20,
                                         fontWeight: FontWeight.w600,
@@ -862,7 +868,7 @@ class _AccountTileState extends State<AccountTile> {
                           _steamActions(context, narrow),
                         if (isHotp)
                           IconButton(
-                            tooltip: 'Next code',
+                            tooltip: context.l10n.nextCode,
                             visualDensity: VisualDensity.compact,
                             onPressed: () => controller.advanceHotp(account.id),
                             icon: const Icon(Icons.skip_next, size: 22),
@@ -884,7 +890,7 @@ class _AccountTileState extends State<AccountTile> {
                             ),
                           ),
                         IconButton(
-                          tooltip: 'More actions',
+                          tooltip: context.l10n.moreActions,
                           visualDensity: VisualDensity.compact,
                           onPressed: () => _menu(context),
                           icon: const Icon(Icons.more_vert, size: 20),
@@ -919,7 +925,7 @@ class _AccountTileState extends State<AccountTile> {
       isLabelVisible: waiting > 0,
       label: Text(waiting > 9 ? '9+' : '$waiting'),
       child: IconButton(
-        tooltip: 'Confirmations',
+        tooltip: context.l10n.confirmations,
         visualDensity: VisualDensity.compact,
         onPressed: () => Navigator.push(
           context,
@@ -936,7 +942,7 @@ class _AccountTileState extends State<AccountTile> {
       children: [
         if (!account.activationPending)
           IconButton(
-            tooltip: 'Sign in with QR',
+            tooltip: context.l10n.signInWithQr,
             visualDensity: VisualDensity.compact,
             onPressed: () => Navigator.push(
               context,
@@ -948,7 +954,7 @@ class _AccountTileState extends State<AccountTile> {
           )
         else
           IconButton(
-            tooltip: 'Finish Steam setup',
+            tooltip: context.l10n.finishSteamSetup,
             visualDensity: VisualDensity.compact,
             onPressed: () => Navigator.push(
               context,
@@ -967,51 +973,59 @@ class _AccountTileState extends State<AccountTile> {
   Future<void> _menu(BuildContext context) async {
     final controller = context.read<VaultController>();
     final entries = <PopupEntry>[
-      const PopupEntry(value: 'copy', label: 'Copy', icon: Icons.copy_outlined),
+      PopupEntry(
+        value: 'copy',
+        label: context.l10n.copy,
+        icon: Icons.copy_outlined,
+      ),
       if (account.kind == OtpKind.hotp)
-        const PopupEntry(
+        PopupEntry(
           value: 'next',
-          label: 'Next code',
+          label: context.l10n.nextCode,
           icon: Icons.skip_next,
         ),
       PopupEntry(
         value: 'pin',
-        label: account.favorite ? 'Unpin' : 'Pin to top',
+        label: account.favorite ? context.l10n.unpin : context.l10n.pinToTop,
         icon: Icons.push_pin_outlined,
       ),
-      const PopupEntry(value: 'edit', label: 'Edit', icon: Icons.edit_outlined),
-      const PopupEntry(
+      PopupEntry(
+        value: 'edit',
+        label: context.l10n.edit,
+        icon: Icons.edit_outlined,
+      ),
+      PopupEntry(
         value: 'share',
-        label: 'Show QR code',
+        label: context.l10n.showQrCode,
         icon: Icons.qr_code_2,
       ),
       if (account.domains.isNotEmpty)
-        const PopupEntry(
+        PopupEntry(
           value: 'websites',
-          label: 'Linked websites',
+          label: context.l10n.linkedWebsites,
           icon: Icons.language,
         ),
       if (account.activationPending)
-        const PopupEntry(
+        PopupEntry(
           value: 'finish',
-          label: 'Finish Steam setup',
+          label: context.l10n.finishSteamSetup,
           icon: Icons.sms_outlined,
         ),
       if (account.kind == OtpKind.steam && !account.activationPending)
-        const PopupEntry(
+        PopupEntry(
           value: 'qr',
-          label: 'Approve a sign-in',
+          label: context.l10n.approveSignIn,
           icon: Icons.qr_code_scanner,
         ),
       if (account.kind == OtpKind.steam)
-        const PopupEntry(
+        PopupEntry(
           value: 'confirm',
-          label: 'Confirmations',
+          label: context.l10n.confirmations,
           icon: Icons.verified_user_outlined,
         ),
-      const PopupEntry(
+      PopupEntry(
         value: 'delete',
-        label: 'Delete',
+        label: context.l10n.delete,
         icon: Icons.delete_outline,
         danger: true,
       ),
@@ -1065,14 +1079,14 @@ class _AccountTileState extends State<AccountTile> {
       await showDialog<void>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Linked websites'),
+          title: Text(context.l10n.linkedWebsites),
           content: Text(
-            'A paired browser can ask for this account\'s code on:\n\n${account.domains.join('\n')}',
+            context.l10n.browserDomainsBody(account.domains.join('\n')),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Close'),
+              child: Text(context.l10n.close),
             ),
           ],
         ),
@@ -1090,8 +1104,8 @@ class _AccountTileState extends State<AccountTile> {
     }
     final yes = await confirmDialog(
       context,
-      title: 'Delete account',
-      body: 'This removes the secret from the vault.',
+      title: context.l10n.deleteAccount,
+      body: context.l10n.deleteAccountBody,
     );
     if (yes == true) await controller.deleteAccount(account.id);
   }
@@ -1104,8 +1118,8 @@ class _AccountTileState extends State<AccountTile> {
     if (controller.hasPassphrase) {
       final secret = await promptText(
         context: context,
-        title: 'Confirm passphrase',
-        label: 'Passphrase',
+        title: context.l10n.confirmPassphrase,
+        label: context.l10n.passphrase,
       );
       if (secret == null || !context.mounted) return;
       allowed = await controller.confirmPassphrase(secret);
@@ -1114,8 +1128,8 @@ class _AccountTileState extends State<AccountTile> {
     } else {
       final yes = await confirmDialog(
         context,
-        title: 'Share this account',
-        body: 'The QR code carries the account secret. Anyone who scans it can generate your codes.',
+        title: context.l10n.shareAccount,
+        body: context.l10n.shareQrBody,
       );
       allowed = yes == true;
     }
@@ -1159,7 +1173,7 @@ class SaveFailedBanner extends StatelessWidget {
           const SizedBox(width: 8),
           TextButton(
             onPressed: controller.retrySave,
-            child: const Text('Retry'),
+            child: Text(context.l10n.retry),
           ),
         ],
       ),
@@ -1193,14 +1207,14 @@ class BackupFailedBanner extends StatelessWidget {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  'Automatic backups are failing. ${backup.describeError()}',
+                  context.l10n.backupFailing(backup.describeError()),
                   style: const TextStyle(fontSize: 13),
                 ),
               ),
               const SizedBox(width: 8),
               TextButton(
                 onPressed: backup.backupNow,
-                child: const Text('Retry'),
+                child: Text(context.l10n.retry),
               ),
             ],
           ),

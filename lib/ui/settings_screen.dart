@@ -16,6 +16,7 @@ import 'package:sigilbox/ui/sync_screen.dart';
 import 'package:sigilbox/ui/widgets/app_dialog.dart';
 import 'package:sigilbox/ui/widgets/pick_option.dart';
 import 'package:sigilbox/ui/widgets/section_card.dart';
+import 'package:sigilbox/l10n/l10n.dart';
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, kIsWeb, TargetPlatform;
 
@@ -28,19 +29,19 @@ class SettingsScreen extends StatelessWidget {
     final controller = context.watch<VaultController>();
     final settings = controller.settings;
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
+      appBar: AppBar(title: Text(context.l10n.settingsTitle)),
       body: PageFrame(
         maxWidth: 720,
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
           children: [
             SectionCard(
-              title: 'Appearance',
+              title: context.l10n.appearanceTile,
               icon: Icons.palette_outlined,
               children: [
                 ListTile(
-                  title: const Text('Theme, accent, fonts, and sizes'),
-                  subtitle: const Text('Live preview, applies everywhere'),
+                  title: Text(context.l10n.appearanceSubtitle),
+                  subtitle: Text(context.l10n.livePreviewNote),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => Navigator.push(
                     context,
@@ -53,35 +54,35 @@ class SettingsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 14),
             SectionCard(
-              title: 'Lock',
+              title: context.l10n.lock,
               icon: Icons.lock_outline,
               children: [
                 ListTile(
-                  title: const Text('Change passphrase'),
+                  title: Text(context.l10n.changePassphrase),
                   subtitle: Text(
                     controller.factor == 'none'
-                        ? 'None set'
+                        ? context.l10n.noneSet
                         : controller.factor == 'pin'
                         ? 'PIN'
-                        : 'Password',
+                        : context.l10n.password,
                   ),
                   onTap: () => _changePassphrase(context),
                 ),
                 if (!controller.webNeedsPassphrase && controller.hasPassphrase)
                   ListTile(
-                    title: const Text('Remove passphrase'),
+                    title: Text(context.l10n.removePassphrase),
                     onTap: () => _removePassphrase(context),
                   ),
                 SwitchListTile(
-                  title: const Text('Biometric unlock'),
+                  title: Text(context.l10n.biometricUnlock),
                   subtitle: Text(
                     controller.hasHardware
-                        ? 'Turn the hardware key off before using biometrics'
+                        ? context.l10n.biometricHardwareConflict
                         : controller.biometricAvailable
                         ? (PlatformGuard.supportsKeystoreBiometric
-                              ? 'Unlocks with your fingerprint or face. The key stays in the Android Keystore'
-                              : 'Stores a vault key in secure storage')
-                        : 'No biometrics on this device',
+                              ? context.l10n.biometricSubtitle
+                              : context.l10n.biometricStoreKey)
+                        : context.l10n.noBiometrics,
                   ),
                   value: settings.biometric && !controller.hasHardware,
                   onChanged:
@@ -92,14 +93,16 @@ class SettingsScreen extends StatelessWidget {
                       : null,
                 ),
                 ListTile(
-                  title: const Text('Auto lock'),
-                  subtitle: Text(autoLockLabel(settings.autoLock)),
+                  title: Text(context.l10n.autoLockTile),
+                  subtitle: Text(
+                    autoLockLabel(context.l10n, settings.autoLock),
+                  ),
                   onTap: () => _pick<AutoLock>(
                     context,
-                    'Auto lock',
+                    context.l10n.autoLockTile,
                     AutoLock.values,
                     settings.autoLock,
-                    autoLockLabel,
+                    (v) => autoLockLabel(context.l10n, v),
                     (value) => controller.updateSettings(
                       settings.copyWith(autoLock: value),
                     ),
@@ -108,13 +111,13 @@ class SettingsScreen extends StatelessWidget {
                 ListTile(
                   title: Text(
                     controller.hasHardware
-                        ? 'Replace hardware key'
-                        : 'Enroll a hardware key',
+                        ? context.l10n.hardwareKeyReplace
+                        : context.l10n.hardwareKeyEnroll,
                   ),
                   subtitle: Text(
                     PlatformGuard.supportsHardwareKey
-                        ? 'YubiKey HMAC-SHA1 on slot 2, over USB or NFC, in addition to the PIN or password'
-                        : 'USB on Linux and Android. NFC on Android and iOS',
+                        ? context.l10n.hardwareKeySubtitle
+                        : context.l10n.hardwareKeyTransport,
                   ),
                   onTap: PlatformGuard.supportsHardwareKey
                       ? () => _hardware(context, enroll: true)
@@ -122,40 +125,40 @@ class SettingsScreen extends StatelessWidget {
                 ),
                 if (controller.hasHardware)
                   ListTile(
-                    title: const Text('Remove hardware key'),
+                    title: Text(context.l10n.hardwareKeyRemove),
                     onTap: () => _hardware(context, enroll: false),
                   ),
               ],
             ),
             const SizedBox(height: 14),
             SectionCard(
-              title: 'Display',
+              title: context.l10n.secDisplay,
               icon: Icons.visibility_outlined,
               children: [
                 SwitchListTile(
-                  title: const Text('Hide codes until tap'),
+                  title: Text(context.l10n.hideCodesTile),
                   value: settings.hideCodes,
                   onChanged: (value) => controller.updateSettings(
                     settings.copyWith(hideCodes: value),
                   ),
                 ),
                 ListTile(
-                  title: const Text('Sort'),
-                  subtitle: Text(sortLabel(settings.sort)),
+                  title: Text(context.l10n.sortTile),
+                  subtitle: Text(sortLabel(context.l10n, settings.sort)),
                   onTap: () => _pick<SortMode>(
                     context,
-                    'Sort',
+                    context.l10n.sortTile,
                     SortMode.values,
                     settings.sort,
-                    sortLabel,
+                    (v) => sortLabel(context.l10n, v),
                     (value) => controller.updateSettings(
                       settings.copyWith(sort: value),
                     ),
                   ),
                 ),
                 SwitchListTile(
-                  title: const Text('Keep the screen awake'),
-                  subtitle: const Text('While Sigilbox is open'),
+                  title: Text(context.l10n.keepAwakeTile),
+                  subtitle: Text(context.l10n.whileAppOpen),
                   value: settings.keepAwake,
                   onChanged: (value) => controller.updateSettings(
                     settings.copyWith(keepAwake: value),
@@ -165,18 +168,20 @@ class SettingsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 14),
             SectionCard(
-              title: 'Clipboard',
+              title: context.l10n.clipboardSection,
               icon: Icons.content_paste_outlined,
               children: [
                 ListTile(
-                  title: const Text('Clear clipboard'),
-                  subtitle: Text(clipboardLabel(settings.clipboard)),
+                  title: Text(context.l10n.clipboardTile),
+                  subtitle: Text(
+                    clipboardLabel(context.l10n, settings.clipboard),
+                  ),
                   onTap: () => _pick<ClipboardPolicy>(
                     context,
-                    'Clear clipboard',
+                    context.l10n.clipboardTile,
                     ClipboardPolicy.values,
                     settings.clipboard,
-                    clipboardLabel,
+                    (v) => clipboardLabel(context.l10n, v),
                     (value) => controller.updateSettings(
                       settings.copyWith(clipboard: value),
                     ),
@@ -186,20 +191,20 @@ class SettingsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 14),
             SectionCard(
-              title: 'Backup and import',
+              title: context.l10n.secBackup,
               icon: Icons.file_open_outlined,
               children: [
                 ListTile(
-                  title: const Text('Export encrypted backup'),
+                  title: Text(context.l10n.exportEncrypted),
                   onTap: () => _exportBackup(context),
                 ),
                 ListTile(
-                  title: const Text('Export seed file'),
-                  subtitle: const Text('Not encrypted. Confirm before saving'),
+                  title: Text(context.l10n.exportSeed),
+                  subtitle: Text(context.l10n.notEncryptedConfirm),
                   onTap: () => _exportSeeds(context),
                 ),
                 ListTile(
-                  title: const Text('Import'),
+                  title: Text(context.l10n.import),
                   onTap: () async {
                     final batch = await pickImport(context, controller);
                     if (batch == null || !context.mounted) return;
@@ -211,19 +216,19 @@ class SettingsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 14),
             SectionCard(
-              title: 'Sync',
+              title: context.l10n.sync,
               icon: Icons.sync,
               children: [
                 ListTile(
-                  title: const Text('Sync'),
+                  title: Text(context.l10n.sync),
                   subtitle: Text(
                     kIsWeb
-                        ? 'Not available in the browser'
+                        ? context.l10n.notAvailableBrowser
                         : !controller.syncConfig.enabled
-                        ? 'Off. Pair devices over your local network'
+                        ? context.l10n.syncOff
                         : (controller.syncServiceOrNull?.pending != null
-                              ? 'Needs your attention'
-                              : 'On. Devices pair over your local network'),
+                              ? context.l10n.needsAttention
+                              : context.l10n.syncOn),
                   ),
                   onTap: kIsWeb
                       ? null
@@ -237,17 +242,17 @@ class SettingsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 14),
             SectionCard(
-              title: 'Browser extension',
+              title: context.l10n.secBrowser,
               icon: Icons.extension_outlined,
               children: [
                 ListTile(
-                  title: const Text('Browser bridge'),
+                  title: Text(context.l10n.bridgeTile),
                   subtitle: Text(
                     kIsWeb
-                        ? 'Not available in the browser'
+                        ? context.l10n.notAvailableBrowser
                         : controller.bridgeConfig.enabled
-                        ? 'On. Paired browsers can ask for linked codes'
-                        : 'Off. Let a paired browser ask for codes',
+                        ? context.l10n.bridgeOn
+                        : context.l10n.bridgeOff,
                   ),
                   onTap: kIsWeb
                       ? null
@@ -261,25 +266,29 @@ class SettingsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 14),
             SectionCard(
-              title: 'Disguise',
+              title: context.l10n.disguiseTile,
               icon: Icons.theater_comedy_outlined,
               children: [
                 ListTile(
-                  title: const Text('Launcher icon'),
+                  title: Text(context.l10n.launcherIcon),
                   subtitle: Text(
-                    '${launcherLabel(settings.launcher)}. Home screen updates can take a moment',
+                    context.l10n.launcherAppliedNote(
+                      launcherLabel(context.l10n, settings.launcher),
+                    ),
                   ),
                   onTap: () => _launcher(context),
                 ),
                 ListTile(
-                  title: const Text('Duress screen'),
-                  subtitle: Text(launcherLabel(settings.duressScreen)),
+                  title: Text(context.l10n.duressScreen),
+                  subtitle: Text(
+                    launcherLabel(context.l10n, settings.duressScreen),
+                  ),
                   onTap: () => _pick<LauncherStyle>(
                     context,
-                    'Duress screen',
+                    context.l10n.duressScreen,
                     const [LauncherStyle.calculator, LauncherStyle.calendar],
                     settings.duressScreen,
-                    launcherLabel,
+                    (v) => launcherLabel(context.l10n, v),
                     (value) => controller.updateSettings(
                       settings.copyWith(duressScreen: value),
                     ),
@@ -288,41 +297,37 @@ class SettingsScreen extends StatelessWidget {
                 ListTile(
                   title: Text(
                     controller.hasDuress
-                        ? 'Change duress PIN'
-                        : 'Set duress PIN',
+                        ? context.l10n.duressPinChange
+                        : context.l10n.duressPinSet,
                   ),
-                  subtitle: const Text(
-                    'Opens the disguise and does not show codes',
-                  ),
+                  subtitle: Text(context.l10n.disguiseSubtitle),
                   onTap: () => _duress(context),
                 ),
                 if (controller.hasDuress)
                   SwitchListTile(
-                    title: const Text('Duress PIN wipes the vault'),
-                    subtitle: const Text(
-                      'The disguise stays. Restore only from a backup',
-                    ),
+                    title: Text(context.l10n.duressPinWipes),
+                    subtitle: Text(context.l10n.duressKeepDisguise),
                     value: settings.duressWipe,
                     onChanged: (value) => _wipeToggle(context, value),
                   ),
                 if (controller.hasDuress)
                   ListTile(
-                    title: const Text('Remove duress PIN'),
+                    title: Text(context.l10n.duressPinRemove),
                     onTap: () => controller.clearDuress(),
                   ),
               ],
             ),
             const SizedBox(height: 14),
             SectionCard(
-              title: 'Security',
+              title: context.l10n.secSecurity,
               icon: Icons.shield_outlined,
               children: [
                 SwitchListTile(
-                  title: const Text('Block screenshots'),
+                  title: Text(context.l10n.blockScreenshots),
                   subtitle: Text(
                     PlatformGuard.supportsSecureFlag
-                        ? 'Android blocks screenshots and screen recording'
-                        : 'Android only. Other platforms cover codes in the app switcher',
+                        ? context.l10n.blockScreenshotsAndroid
+                        : context.l10n.blockScreenshotsOther,
                   ),
                   value: settings.blockScreenshots,
                   onChanged: (value) => controller.updateSettings(
@@ -330,10 +335,8 @@ class SettingsScreen extends StatelessWidget {
                   ),
                 ),
                 SwitchListTile(
-                  title: const Text('Steam confirmation alerts'),
-                  subtitle: const Text(
-                    'Notifies while the vault is unlocked. Checks stop when it locks.',
-                  ),
+                  title: Text(context.l10n.steamAlerts),
+                  subtitle: Text(context.l10n.steamAlertsSubtitle),
                   value: settings.confirmAlerts,
                   onChanged: (value) => controller.updateSettings(
                     settings.copyWith(confirmAlerts: value),
@@ -344,15 +347,13 @@ class SettingsScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 14),
-            const SectionCard(
-              title: 'About',
+            SectionCard(
+              title: context.l10n.secAbout,
               icon: Icons.info_outline,
               children: [
                 ListTile(
                   title: Text(appName),
-                  subtitle: Text(
-                    'Version $appVersion. Apache License 2.0. Codes are generated on device.',
-                  ),
+                  subtitle: Text(context.l10n.aboutVersion(appVersion)),
                 ),
               ],
             ),
@@ -366,12 +367,10 @@ class SettingsScreen extends StatelessWidget {
               clipBehavior: Clip.antiAlias,
               child: ListTile(
                 title: Text(
-                  'Erase vault',
+                  context.l10n.eraseVault,
                   style: TextStyle(color: palette.danger),
                 ),
-                subtitle: const Text(
-                  'Deletes every account and shows setup again',
-                ),
+                subtitle: Text(context.l10n.eraseVaultSubtitle),
                 onTap: () => _erase(context),
               ),
             ),
@@ -389,11 +388,9 @@ class SettingsScreen extends StatelessWidget {
     final sink = backup.sink;
     if (kIsWeb || sink == null || !sink.supported) {
       return [
-        const ListTile(
-          title: Text('Automatic backups'),
-          subtitle: Text(
-            'Automatic backups need a folder the app can write to. Use Export on this platform.',
-          ),
+        ListTile(
+          title: Text(context.l10n.autoBackups),
+          subtitle: Text(context.l10n.backupNeedFolder),
         ),
       ];
     }
@@ -405,14 +402,12 @@ class SettingsScreen extends StatelessWidget {
           if (!controller.hasPassphrase && !config.enabled) {
             return Column(
               children: [
-                const ListTile(
-                  title: Text('Automatic backups'),
-                  subtitle: Text(
-                    'Backups copy the encrypted vault, so they are only readable with a passphrase. This vault has none.',
-                  ),
+                ListTile(
+                  title: Text(context.l10n.autoBackups),
+                  subtitle: Text(context.l10n.backupNoPassphraseNote),
                 ),
                 ListTile(
-                  title: const Text('Set a PIN or password first'),
+                  title: Text(context.l10n.needsPinFirst),
                   onTap: () => _changePassphrase(context),
                 ),
               ],
@@ -420,41 +415,46 @@ class SettingsScreen extends StatelessWidget {
           }
           final result = backup.lastResult;
           final status = result == null
-              ? 'No backup written yet'
+              ? context.l10n.noBackupYet
               : result.ok
-              ? 'Last backup ${result.fileName}, ${_sizeLabel(result.size)}'
+              ? context.l10n.lastBackupNamed(
+                  result.fileName,
+                  _sizeLabel(context.l10n, result.size),
+                )
               : backup.describeError();
           return Column(
             children: [
               SwitchListTile(
-                title: const Text('Automatic backups'),
+                title: Text(context.l10n.autoBackups),
                 subtitle: Text(
                   config.enabled && config.folderName.isNotEmpty
                       ? config.folderName
-                      : 'Copies of the encrypted vault, protected by your passphrase',
+                      : context.l10n.backupCopyNote,
                 ),
                 value: config.enabled,
                 onChanged: (value) => _toggleBackup(context, controller, value),
               ),
               if (config.enabled) ...[
                 ListTile(
-                  title: const Text('Folder'),
+                  title: Text(context.l10n.folderTile),
                   subtitle: Text(
                     config.folderName.isEmpty
-                        ? 'Not chosen'
+                        ? context.l10n.notChosen
                         : config.folderName,
                   ),
                   onTap: () => _pickBackupFolder(context, controller),
                 ),
                 ListTile(
-                  title: const Text('Frequency'),
-                  subtitle: Text(_frequencyLabel(config.frequency)),
+                  title: Text(context.l10n.frequencyTile),
+                  subtitle: Text(
+                    _frequencyLabel(context.l10n, config.frequency),
+                  ),
                   onTap: () => _pick<BackupFrequency>(
                     context,
-                    'Frequency',
+                    context.l10n.frequencyTile,
                     BackupFrequency.values,
                     config.frequency,
-                    _frequencyLabel,
+                    (v) => _frequencyLabel(context.l10n, v),
                     (value) async {
                       await controller.backup.configure(
                         config.copyWith(frequency: value),
@@ -463,11 +463,11 @@ class SettingsScreen extends StatelessWidget {
                   ),
                 ),
                 ListTile(
-                  title: const Text('Backups to keep'),
+                  title: Text(context.l10n.backupsToKeep),
                   subtitle: Text('${config.keepCount}'),
                   onTap: () => _pick<int>(
                     context,
-                    'Backups to keep',
+                    context.l10n.backupsToKeep,
                     AutoBackupConfig.keepOptions,
                     config.keepCount,
                     (value) => '$value',
@@ -479,20 +479,20 @@ class SettingsScreen extends StatelessWidget {
                   ),
                 ),
                 ListTile(
-                  title: const Text('Back up now'),
+                  title: Text(context.l10n.backupNow),
                   onTap: () async {
                     final ok = await controller.backup.backupNow();
                     if (!context.mounted) return;
                     _toast(
                       context,
                       ok
-                          ? 'Backup written and verified'
+                          ? context.l10n.backupVerified
                           : controller.backup.describeError(),
                     );
                   },
                 ),
                 ListTile(
-                  title: const Text('Last backup'),
+                  title: Text(context.l10n.lastBackup),
                   subtitle: Text(status),
                   enabled: false,
                 ),
@@ -504,19 +504,19 @@ class SettingsScreen extends StatelessWidget {
     ];
   }
 
-  String _sizeLabel(int size) {
-    if (size < 1024) return '$size bytes';
-    return '${(size / 1024).toStringAsFixed(1)} KB';
+  String _sizeLabel(AppLocalizations l10n, int size) {
+    if (size < 1024) return l10n.sizeBytes(size);
+    return l10n.sizeKilobytes((size / 1024).toStringAsFixed(1));
   }
 
-  String _frequencyLabel(BackupFrequency frequency) {
+  String _frequencyLabel(AppLocalizations l10n, BackupFrequency frequency) {
     switch (frequency) {
       case BackupFrequency.onChange:
-        return 'After every change';
+        return l10n.freqAfterChange;
       case BackupFrequency.daily:
-        return 'Daily';
+        return l10n.freqDaily;
       case BackupFrequency.weekly:
-        return 'Weekly';
+        return l10n.freqWeekly;
     }
   }
 
@@ -531,7 +531,7 @@ class SettingsScreen extends StatelessWidget {
       return;
     }
     if (!controller.hasPassphrase) {
-      _toast(context, 'Set a PIN or password first');
+      _toast(context, context.l10n.needsPinFirst);
       return;
     }
     if (backup.config.folder.isEmpty) {
@@ -563,12 +563,9 @@ class SettingsScreen extends StatelessWidget {
     } on BackupException catch (error) {
       if (!context.mounted) return;
       if (error.detail == 'sandboxed-folder') {
-        _toast(
-          context,
-          'Choose a folder under Documents, Downloads or Desktop because of the sandbox',
-        );
+        _toast(context, context.l10n.backupFolderHint);
       } else {
-        _toast(context, 'That folder could not be used');
+        _toast(context, context.l10n.folderBad);
       }
     }
   }
@@ -595,68 +592,66 @@ class SettingsScreen extends StatelessWidget {
     final controller = context.read<VaultController>();
     final factor = await pickOption<String>(
       context: context,
-      title: 'Passphrase type',
+      title: context.l10n.passphraseType,
       values: const ['pin', 'password'],
       current: controller.factor == 'password' ? 'password' : 'pin',
-      label: (value) => value == 'pin' ? 'PIN' : 'Password',
+      label: (value) => value == 'pin' ? 'PIN' : context.l10n.password,
     );
     if (factor == null || !context.mounted) return;
     String? current;
     if (controller.hasPassphrase) {
       current = await promptText(
         context: context,
-        title: 'Current passphrase',
-        label: 'Current',
+        title: context.l10n.currentPassphrase,
+        label: context.l10n.current,
       );
       if (current == null || !context.mounted) return;
     }
     final next = await promptText(
       context: context,
-      title: factor == 'pin' ? 'New PIN' : 'New password',
-      label: factor == 'pin' ? 'PIN' : 'Password',
+      title: factor == 'pin' ? 'New PIN' : context.l10n.newPassword,
+      label: factor == 'pin' ? 'PIN' : context.l10n.password,
       minLength: factor == 'pin' ? 6 : 8,
-      note: factor == 'pin'
-          ? 'A PIN can be guessed quickly by anyone who copies the vault file. A password or a hardware key is much stronger.'
-          : null,
+      note: factor == 'pin' ? context.l10n.pinWeakWarning : null,
     );
     if (next == null || !context.mounted) return;
     final again = await promptText(
       context: context,
-      title: 'Confirm',
-      label: 'Repeat',
+      title: context.l10n.confirm,
+      label: context.l10n.repeat,
       minLength: factor == 'pin' ? 6 : 8,
     );
     if (again == null || !context.mounted) return;
     if (next != again) {
-      _toast(context, 'Entries did not match');
+      _toast(context, context.l10n.entriesMismatch);
       return;
     }
     final error = await controller.changePassphrase(current, next, factor);
     if (!context.mounted) return;
-    _toast(context, error ?? 'Passphrase updated');
+    _toast(context, error ?? context.l10n.passphraseUpdated);
   }
 
   Future<void> _removePassphrase(BuildContext context) async {
     final controller = context.read<VaultController>();
     final current = await promptText(
       context: context,
-      title: 'Current passphrase',
-      label: 'Current',
+      title: context.l10n.currentPassphrase,
+      label: context.l10n.current,
     );
     if (current == null || !context.mounted) return;
     final error = await controller.removePassphrase(current);
     if (!context.mounted) return;
-    _toast(context, error ?? 'Passphrase removed');
+    _toast(context, error ?? context.l10n.passphraseRemoved);
   }
 
   Future<void> _launcher(BuildContext context) async {
     final controller = context.read<VaultController>();
     final choice = await pickOption<LauncherStyle>(
       context: context,
-      title: 'Launcher icon',
+      title: context.l10n.launcherIcon,
       values: LauncherStyle.values,
       current: controller.settings.launcher,
-      label: launcherLabel,
+      label: (v) => launcherLabel(context.l10n, v),
     );
     if (choice == null || !context.mounted) return;
     final error = await controller.setLauncher(choice);
@@ -667,8 +662,10 @@ class SettingsScreen extends StatelessWidget {
     final controller = context.read<VaultController>();
     final passphrase = await promptText(
       context: context,
-      title: enroll ? 'Enroll hardware key' : 'Remove hardware key',
-      label: 'Vault passphrase',
+      title: enroll
+          ? context.l10n.enrollHardwareKeyTitle
+          : context.l10n.hardwareKeyRemove,
+      label: context.l10n.vaultPassphrase,
     );
     if (passphrase == null || !context.mounted) return;
     final error = enroll
@@ -677,7 +674,10 @@ class SettingsScreen extends StatelessWidget {
     if (!context.mounted) return;
     _toast(
       context,
-      error ?? (enroll ? 'Hardware key enrolled' : 'Hardware key removed'),
+      error ??
+          (enroll
+              ? context.l10n.hardwareKeyEnrolled
+              : context.l10n.hardwareKeyRemoved),
     );
   }
 
@@ -685,14 +685,14 @@ class SettingsScreen extends StatelessWidget {
     final controller = context.read<VaultController>();
     final pin = await promptText(
       context: context,
-      title: 'Duress PIN',
-      label: '4 to 12 digits',
+      title: context.l10n.duressPin,
+      label: context.l10n.pinDigits,
       minLength: 4,
     );
     if (pin == null || !context.mounted) return;
     final error = await controller.enableDuress(pin);
     if (!context.mounted) return;
-    _toast(context, error ?? 'Duress PIN saved');
+    _toast(context, error ?? context.l10n.duressPinSaved);
   }
 
   Future<void> _wipeToggle(BuildContext context, bool value) async {
@@ -705,14 +705,14 @@ class SettingsScreen extends StatelessWidget {
     }
     final typed = await promptText(
       context: context,
-      title: 'Confirm wipe',
-      label: 'Type WIPE',
+      title: context.l10n.confirmWipeTitle,
+      label: context.l10n.typeWipe,
       obscure: false,
       minLength: 4,
     );
     if (!context.mounted) return;
     if (typed != 'WIPE') {
-      _toast(context, 'Wipe was not enabled');
+      _toast(context, context.l10n.wipeNotEnabled);
       return;
     }
     await controller.updateSettings(
@@ -724,35 +724,40 @@ class SettingsScreen extends StatelessWidget {
     final controller = context.read<VaultController>();
     final password = await promptText(
       context: context,
-      title: 'Backup password',
-      label: 'At least 8 characters',
+      title: context.l10n.backupPassword,
+      label: context.l10n.atLeast8,
       minLength: 8,
     );
     if (password == null || !context.mounted) return;
     final again = await promptText(
       context: context,
-      title: 'Confirm backup password',
-      label: 'Repeat',
+      title: context.l10n.backupPassword,
+      label: context.l10n.repeat,
       minLength: 8,
     );
     if (again == null || !context.mounted) return;
     if (password != again) {
-      _toast(context, 'Passwords did not match');
+      _toast(context, context.l10n.passwordsMismatch);
       return;
     }
     final bytes = await controller.buildBackup(password);
     if (!context.mounted) return;
     final saved = await controller.saveFile('sigilbox-backup.sigilbox', bytes);
     if (!context.mounted) return;
-    _toast(context, saved ? 'Backup saved' : 'Export cancelled');
+    _toast(
+      context,
+      saved ? context.l10n.backupSaved : context.l10n.exportCancelled,
+    );
   }
 
   Future<void> _exportSeeds(BuildContext context) async {
     final controller = context.read<VaultController>();
     final confirm = await promptText(
       context: context,
-      title: 'Confirm export',
-      label: controller.hasPassphrase ? 'Vault passphrase' : 'Type EXPORT',
+      title: context.l10n.confirmExportTitle,
+      label: controller.hasPassphrase
+          ? context.l10n.vaultPassphrase
+          : context.l10n.typeExport,
       obscure: controller.hasPassphrase,
       minLength: controller.hasPassphrase ? 1 : 6,
     );
@@ -760,7 +765,7 @@ class SettingsScreen extends StatelessWidget {
     final ok = await controller.confirmPassphrase(confirm);
     if (!context.mounted) return;
     if (!ok) {
-      _toast(context, 'Confirmation did not match');
+      _toast(context, context.l10n.confirmMismatch);
       return;
     }
     final saved = await controller.saveFile(
@@ -770,7 +775,7 @@ class SettingsScreen extends StatelessWidget {
     if (!context.mounted) return;
     _toast(
       context,
-      saved ? 'Seed file saved. It is not encrypted' : 'Export cancelled',
+      saved ? context.l10n.seedSavedNote : context.l10n.exportCancelled,
     );
   }
 
@@ -778,15 +783,17 @@ class SettingsScreen extends StatelessWidget {
     final controller = context.read<VaultController>();
     final yes = await confirmDialog(
       context,
-      title: 'Erase vault',
-      body: 'This deletes every account on this device. Backups you already saved are not deleted. There is no undo.',
-      confirm: 'Erase',
+      title: context.l10n.eraseVault,
+      body: context.l10n.eraseConfirmBody,
+      confirm: context.l10n.erase,
     );
     if (yes != true || !context.mounted) return;
     final typed = await promptText(
       context: context,
-      title: 'Confirm erase',
-      label: controller.hasPassphrase ? 'Vault passphrase' : 'Type ERASE',
+      title: context.l10n.confirmEraseTitle,
+      label: controller.hasPassphrase
+          ? context.l10n.vaultPassphrase
+          : context.l10n.typeErase,
       obscure: controller.hasPassphrase,
       minLength: controller.hasPassphrase ? 1 : 5,
     );
@@ -828,8 +835,10 @@ class _SandboxTileState extends State<_SandboxTile> {
   Widget build(BuildContext context) {
     final status = _status;
     return ListTile(
-      title: const Text('Process sandbox'),
-      subtitle: Text(status == null ? 'Checking' : status.describe()),
+      title: Text(context.l10n.processSandbox),
+      subtitle: Text(
+        status == null ? context.l10n.checking : status.describe(),
+      ),
     );
   }
 }

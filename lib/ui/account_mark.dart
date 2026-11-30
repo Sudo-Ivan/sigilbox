@@ -5,6 +5,7 @@ import 'package:sigilbox/theme.dart';
 import 'package:sigilbox/ui/palette.dart';
 import 'package:sigilbox/ui/layout.dart';
 import 'package:sigilbox/ui/widgets/app_dialog.dart';
+import 'package:sigilbox/l10n/l10n.dart';
 
 class AccountMark extends StatelessWidget {
   const AccountMark({
@@ -68,7 +69,7 @@ Future<String?> pickServiceIcon(BuildContext context, String? current) {
     context,
     MaterialPageRoute(
       builder: (context) => Scaffold(
-        appBar: AppBar(title: const Text('Choose an icon')),
+        appBar: AppBar(title: Text(context.l10n.chooseIcon)),
         body: SafeArea(child: IconPickerContent(current: current, columns: 4)),
       ),
     ),
@@ -114,8 +115,8 @@ class _IconPickerContentState extends State<IconPickerContent> {
           child: TextField(
             controller: _query,
             autofocus: true,
-            decoration: const InputDecoration(
-              hintText: 'Search icons',
+            decoration: InputDecoration(
+              hintText: context.l10n.searchIcons,
               prefixIcon: Icon(Icons.search),
               isDense: true,
             ),
@@ -132,13 +133,18 @@ class _IconPickerContentState extends State<IconPickerContent> {
             itemCount: unique.length + 2,
             itemBuilder: (context, i) {
               if (i == 0) {
-                return _choice(context, null, 'Auto', widget.current == null);
+                return _choice(
+                  context,
+                  null,
+                  context.l10n.iconAuto,
+                  widget.current == null,
+                );
               }
               if (i == 1) {
                 return _choice(
                   context,
                   'generic',
-                  'Letter',
+                  context.l10n.iconLetter,
                   widget.current == 'generic',
                 );
               }

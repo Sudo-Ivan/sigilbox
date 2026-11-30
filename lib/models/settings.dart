@@ -1,3 +1,5 @@
+import 'package:sigilbox/l10n/l10n.dart';
+
 enum ClipboardPolicy { off, s15, s30, s60, m2, m5 }
 
 enum AutoLock { immediate, s30, m1, m5, m15, never }
@@ -94,32 +96,34 @@ class AppSettings {
   }
 }
 
-String clipboardLabel(ClipboardPolicy value) => switch (value) {
-  ClipboardPolicy.off => 'Off',
-  ClipboardPolicy.s15 => '15 seconds',
-  ClipboardPolicy.s30 => '30 seconds',
-  ClipboardPolicy.s60 => '1 minute',
-  ClipboardPolicy.m2 => '2 minutes',
-  ClipboardPolicy.m5 => '5 minutes',
+String clipboardLabel(AppLocalizations l10n, ClipboardPolicy value) =>
+    switch (value) {
+      ClipboardPolicy.off => l10n.off,
+      ClipboardPolicy.s15 => l10n.durationSeconds(15),
+      ClipboardPolicy.s30 => l10n.durationSeconds(30),
+      ClipboardPolicy.s60 => l10n.durationMinutes(1),
+      ClipboardPolicy.m2 => l10n.durationMinutes(2),
+      ClipboardPolicy.m5 => l10n.durationMinutes(5),
+    };
+
+String autoLockLabel(AppLocalizations l10n, AutoLock value) => switch (value) {
+  AutoLock.immediate => l10n.autoLockImmediately,
+  AutoLock.s30 => l10n.durationSeconds(30),
+  AutoLock.m1 => l10n.durationMinutes(1),
+  AutoLock.m5 => l10n.durationMinutes(5),
+  AutoLock.m15 => l10n.durationMinutes(15),
+  AutoLock.never => l10n.autoLockNever,
 };
 
-String autoLockLabel(AutoLock value) => switch (value) {
-  AutoLock.immediate => 'Immediately',
-  AutoLock.s30 => '30 seconds',
-  AutoLock.m1 => '1 minute',
-  AutoLock.m5 => '5 minutes',
-  AutoLock.m15 => '15 minutes',
-  AutoLock.never => 'Never',
-};
+String launcherLabel(AppLocalizations l10n, LauncherStyle value) =>
+    switch (value) {
+      LauncherStyle.sigil => l10n.appName,
+      LauncherStyle.calculator => l10n.launcherCalculator,
+      LauncherStyle.calendar => l10n.launcherCalendar,
+    };
 
-String launcherLabel(LauncherStyle value) => switch (value) {
-  LauncherStyle.sigil => 'Sigilbox',
-  LauncherStyle.calculator => 'Calculator',
-  LauncherStyle.calendar => 'Calendar',
-};
-
-String sortLabel(SortMode value) => switch (value) {
-  SortMode.issuer => 'Issuer',
-  SortMode.name => 'Account name',
-  SortMode.manual => 'Manual',
+String sortLabel(AppLocalizations l10n, SortMode value) => switch (value) {
+  SortMode.issuer => l10n.sortIssuer,
+  SortMode.name => l10n.sortAccountName,
+  SortMode.manual => l10n.sortManual,
 };

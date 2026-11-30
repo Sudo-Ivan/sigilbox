@@ -25,7 +25,7 @@ class AppearanceScreen extends StatelessWidget {
     final preview = _Preview(settings: settings);
     final controls = _Controls(settings: settings);
     return Scaffold(
-      appBar: AppBar(title: const Text('Appearance')),
+      appBar: AppBar(title: Text(context.l10n.appearanceTile)),
       body: PageFrame(
         maxWidth: wide ? 1100 : 720,
         child: ListView(
@@ -64,7 +64,10 @@ class _Preview extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('Preview', style: Theme.of(context).textTheme.titleMedium),
+        Text(
+          context.l10n.appearancePreview,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
         const SizedBox(height: 10),
         Material(
           color: palette.raised,
@@ -115,13 +118,13 @@ class _Preview extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         Text(
-          'Your codes and settings use these colors and fonts everywhere, including the lock screen.',
+          context.l10n.appearancePreviewNote,
           style: TextStyle(color: palette.mist, height: 1.4),
         ),
         if (palette.accentAdjusted) ...[
           const SizedBox(height: 8),
           Text(
-            'Adjusted for readability',
+            context.l10n.accentAdjusted,
             style: TextStyle(color: palette.accent, fontSize: 12.5),
           ),
         ],
@@ -177,7 +180,10 @@ class _Controls extends StatelessWidget {
           },
         ),
         const SizedBox(height: 8),
-        Text('Theme', style: Theme.of(context).textTheme.titleMedium),
+        Text(
+          context.l10n.themeSection,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
         const SizedBox(height: 10),
         Wrap(
           spacing: 10,
@@ -192,7 +198,10 @@ class _Controls extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 24),
-        Text('Accent', style: Theme.of(context).textTheme.titleMedium),
+        Text(
+          context.l10n.accentSection,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
         const SizedBox(height: 10),
         Wrap(
           spacing: 12,
@@ -201,7 +210,7 @@ class _Controls extends StatelessWidget {
             for (final preset in AccentPreset.values)
               _AccentDot(
                 color: accentColors[preset]!,
-                label: accentLabels[preset]!,
+                label: accentLabel(context.l10n, preset),
                 selected:
                     settings.accent == preset && !settings.usesCustomAccent,
                 onTap: () => _save(
@@ -213,7 +222,7 @@ class _Controls extends StatelessWidget {
               color: settings.customAccent != null
                   ? Color(settings.customAccent!)
                   : palette.line,
-              label: 'Custom',
+              label: context.l10n.accentCustom,
               custom: true,
               selected: settings.usesCustomAccent,
               onTap: () async {
@@ -235,7 +244,7 @@ class _Controls extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                'Text size ${(settings.textScale * 100).round()}%',
+                context.l10n.textSize((settings.textScale * 100).round()),
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
@@ -243,7 +252,7 @@ class _Controls extends StatelessWidget {
               onPressed: settings.textScale == 1.0
                   ? null
                   : () => _save(context, settings.copyWith(textScale: 1.0)),
-              child: const Text('Reset'),
+              child: Text(context.l10n.reset),
             ),
           ],
         ),
@@ -259,43 +268,43 @@ class _Controls extends StatelessWidget {
         const SizedBox(height: 16),
         _segmented<AppDensity>(
           context,
-          'Density',
+          context.l10n.densityTile,
           AppDensity.values,
           settings.density,
-          densityLabels,
+          (v) => densityLabel(context.l10n, v),
           (v) => _save(context, settings.copyWith(density: v)),
         ),
         const SizedBox(height: 16),
         _segmented<CodeSize>(
           context,
-          'Code size',
+          context.l10n.codeSizeTile,
           CodeSize.values,
           settings.codeSize,
-          codeSizeLabels,
+          (v) => codeSizeLabel(context.l10n, v),
           (v) => _save(context, settings.copyWith(codeSize: v)),
         ),
         const SizedBox(height: 16),
         _segmented<CornerStyle>(
           context,
-          'Corners',
+          context.l10n.cornersTile,
           CornerStyle.values,
           settings.cornerStyle,
-          cornerLabels,
+          (v) => cornerLabel(context.l10n, v),
           (v) => _save(context, settings.copyWith(cornerStyle: v)),
         ),
         const SizedBox(height: 16),
         _segmented<MotionOverride>(
           context,
-          'Motion',
+          context.l10n.motionTile,
           MotionOverride.values,
           settings.reduceMotion,
-          motionLabels,
+          (v) => motionLabel(context.l10n, v),
           (v) => _save(context, settings.copyWith(reduceMotion: v)),
         ),
         const SizedBox(height: 8),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
-          title: const Text('Countdown rings'),
+          title: Text(context.l10n.countdownRings),
           value: settings.showRings,
           onChanged: (v) => _save(context, settings.copyWith(showRings: v)),
         ),
@@ -303,15 +312,15 @@ class _Controls extends StatelessWidget {
         OutlinedButton.icon(
           icon: Icon(Icons.restart_alt, color: palette.danger),
           label: Text(
-            'Reset appearance',
+            context.l10n.resetAppearance,
             style: TextStyle(color: palette.danger),
           ),
           onPressed: () async {
             final yes = await confirmDialog(
               context,
-              title: 'Reset appearance',
-              body: 'Theme, accent, fonts, sizes, and density go back to the defaults.',
-              confirm: 'Reset',
+              title: context.l10n.resetAppearance,
+              body: context.l10n.resetAppearanceBody,
+              confirm: context.l10n.reset,
             );
             if (yes == true && context.mounted) {
               context.read<AppearanceController>().reset();
@@ -329,15 +338,15 @@ class _Controls extends StatelessWidget {
       children: [
         ListTile(
           contentPadding: EdgeInsets.zero,
-          title: const Text('Interface font'),
-          subtitle: Text(uiFontLabels[settings.uiFont]!),
+          title: Text(context.l10n.interfaceFont),
+          subtitle: Text(uiFontLabel(context.l10n, settings.uiFont)),
           onTap: () async {
             final picked = await pickOption<UiFont>(
               context: context,
-              title: 'Interface font',
+              title: context.l10n.interfaceFont,
               values: UiFont.values,
               current: settings.uiFont,
-              label: (f) => uiFontLabels[f]!,
+              label: (f) => uiFontLabel(context.l10n, f),
               fontFamily: (f) => uiFontFamily(f),
             );
             if (picked != null && context.mounted) {
@@ -347,15 +356,15 @@ class _Controls extends StatelessWidget {
         ),
         ListTile(
           contentPadding: EdgeInsets.zero,
-          title: const Text('Code font'),
-          subtitle: Text(codeFontLabels[settings.codeFont]!),
+          title: Text(context.l10n.codeFontTile),
+          subtitle: Text(codeFontLabel(context.l10n, settings.codeFont)),
           onTap: () async {
             final picked = await pickOption<CodeFont>(
               context: context,
-              title: 'Code font',
+              title: context.l10n.codeFontTile,
               values: CodeFont.values,
               current: settings.codeFont,
-              label: (f) => codeFontLabels[f]!,
+              label: (f) => codeFontLabel(context.l10n, f),
               fontFamily: (f) => codeFontFamily(f),
             );
             if (picked != null && context.mounted) {
@@ -372,7 +381,7 @@ class _Controls extends StatelessWidget {
     String title,
     List<T> values,
     T current,
-    Map<T, String> labels,
+    String Function(T) label,
     void Function(T) onChanged,
   ) {
     return Column(
@@ -385,7 +394,7 @@ class _Controls extends StatelessWidget {
           child: SegmentedButton<T>(
             segments: [
               for (final value in values)
-                ButtonSegment(value: value, label: Text(labels[value]!)),
+                ButtonSegment(value: value, label: Text(label(value))),
             ],
             selected: {current},
             onSelectionChanged: (set) => onChanged(set.first),
@@ -418,7 +427,9 @@ class _ThemeSwatch extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: '${themeModeLabels[mode]} theme',
+      label: context.l10n.themeSwatchSemantics(
+        themeModeLabel(context.l10n, mode),
+      ),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
         onTap: onTap,
@@ -470,7 +481,7 @@ class _ThemeSwatch extends StatelessWidget {
                 switch (mode) {
                   AppThemeMode.amoled => 'Amoled',
                   AppThemeMode.contrast => 'Contrast',
-                  _ => themeModeLabels[mode]!,
+                  _ => themeModeLabel(context.l10n, mode),
                 },
                 style: const TextStyle(fontSize: 11),
                 maxLines: 1,
@@ -505,7 +516,7 @@ class _AccentDot extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: '$label accent',
+      label: context.l10n.accentSemantics(label),
       child: InkWell(
         customBorder: const CircleBorder(),
         onTap: onTap,
@@ -585,7 +596,7 @@ class _CustomAccentPickerState extends State<_CustomAccentPicker> {
     final text = _hex.text.trim().replaceFirst('#', '');
     final value = int.tryParse(text, radix: 16);
     if (text.length != 6 || value == null) {
-      setState(() => _error = 'Use six hex digits, like d7a15e');
+      setState(() => _error = context.l10n.hexColorHint);
       return;
     }
     setState(() {
@@ -618,7 +629,7 @@ class _CustomAccentPickerState extends State<_CustomAccentPicker> {
                 child: TextField(
                   controller: _hex,
                   decoration: InputDecoration(
-                    labelText: 'Hex color',
+                    labelText: context.l10n.hexColor,
                     errorText: _error,
                     prefixText: '#',
                   ),
@@ -643,7 +654,7 @@ class _CustomAccentPickerState extends State<_CustomAccentPicker> {
             }),
           ),
           Text(
-            'Lightness',
+            context.l10n.lightness,
             style: TextStyle(color: palette.mist, fontSize: 12.5),
           ),
           Slider(
@@ -661,12 +672,12 @@ class _CustomAccentPickerState extends State<_CustomAccentPicker> {
             children: [
               TextButton(
                 onPressed: () => Navigator.pop(context),
-                child: const Text('Cancel'),
+                child: Text(context.l10n.cancel),
               ),
               const SizedBox(width: 8),
               FilledButton(
                 onPressed: () => Navigator.pop(context, _color.toARGB32()),
-                child: const Text('Use this color'),
+                child: Text(context.l10n.useThisColor),
               ),
             ],
           ),

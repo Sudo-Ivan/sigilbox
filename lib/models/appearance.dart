@@ -1,5 +1,7 @@
 import 'dart:ui';
 
+import 'package:sigilbox/l10n/l10n.dart';
+
 enum AppThemeMode { sigilDark, amoled, paperLight, dusk, contrast, system }
 
 enum AccentPreset {
@@ -27,27 +29,29 @@ enum CornerStyle { sharp, rounded, round }
 
 enum MotionOverride { system, on, off }
 
-const themeModeLabels = {
-  AppThemeMode.sigilDark: 'Sigil dark',
-  AppThemeMode.amoled: 'Amoled black',
-  AppThemeMode.paperLight: 'Paper light',
-  AppThemeMode.dusk: 'Dusk',
-  AppThemeMode.contrast: 'High contrast',
-  AppThemeMode.system: 'System',
-};
+String themeModeLabel(AppLocalizations l10n, AppThemeMode mode) =>
+    switch (mode) {
+      AppThemeMode.sigilDark => l10n.themeSigilDark,
+      AppThemeMode.amoled => l10n.themeAmoled,
+      AppThemeMode.paperLight => l10n.themePaperLight,
+      AppThemeMode.dusk => l10n.themeDusk,
+      AppThemeMode.contrast => l10n.themeContrast,
+      AppThemeMode.system => l10n.themeSystem,
+    };
 
-const accentLabels = {
-  AccentPreset.copper: 'Copper',
-  AccentPreset.amber: 'Amber',
-  AccentPreset.rose: 'Rose',
-  AccentPreset.violet: 'Violet',
-  AccentPreset.indigo: 'Indigo',
-  AccentPreset.azure: 'Azure',
-  AccentPreset.teal: 'Teal',
-  AccentPreset.green: 'Green',
-  AccentPreset.lime: 'Lime',
-  AccentPreset.graphite: 'Graphite',
-};
+String accentLabel(AppLocalizations l10n, AccentPreset preset) =>
+    switch (preset) {
+      AccentPreset.copper => l10n.accentCopper,
+      AccentPreset.amber => l10n.accentAmber,
+      AccentPreset.rose => l10n.accentRose,
+      AccentPreset.violet => l10n.accentViolet,
+      AccentPreset.indigo => l10n.accentIndigo,
+      AccentPreset.azure => l10n.accentAzure,
+      AccentPreset.teal => l10n.accentTeal,
+      AccentPreset.green => l10n.accentGreen,
+      AccentPreset.lime => l10n.accentLime,
+      AccentPreset.graphite => l10n.accentGraphite,
+    };
 
 const accentColors = {
   AccentPreset.copper: Color(0xFFD7A15E),
@@ -62,43 +66,46 @@ const accentColors = {
   AccentPreset.graphite: Color(0xFF9AA0AA),
 };
 
-const uiFontLabels = {
-  UiFont.inter: 'Inter',
-  UiFont.atkinson: 'Atkinson Hyperlegible',
-  UiFont.plex: 'IBM Plex Sans',
-  UiFont.system: 'System default',
+String uiFontLabel(AppLocalizations l10n, UiFont font) => switch (font) {
+  UiFont.inter => 'Inter',
+  UiFont.atkinson => 'Atkinson Hyperlegible',
+  UiFont.plex => 'IBM Plex Sans',
+  UiFont.system => l10n.systemDefault,
 };
 
-const codeFontLabels = {
-  CodeFont.inherit: 'Same as the interface',
-  CodeFont.jetbrainsMono: 'JetBrains Mono',
-  CodeFont.plexMono: 'IBM Plex Mono',
+String codeFontLabel(AppLocalizations l10n, CodeFont font) => switch (font) {
+  CodeFont.inherit => l10n.fontSameAsInterface,
+  CodeFont.jetbrainsMono => 'JetBrains Mono',
+  CodeFont.plexMono => 'IBM Plex Mono',
 };
 
-const densityLabels = {
-  AppDensity.compact: 'Compact',
-  AppDensity.comfortable: 'Comfortable',
-  AppDensity.spacious: 'Spacious',
+String densityLabel(AppLocalizations l10n, AppDensity density) =>
+    switch (density) {
+      AppDensity.compact => l10n.densityCompact,
+      AppDensity.comfortable => l10n.densityComfortable,
+      AppDensity.spacious => l10n.densitySpacious,
+    };
+
+String codeSizeLabel(AppLocalizations l10n, CodeSize size) => switch (size) {
+  CodeSize.small => l10n.sizeSmall,
+  CodeSize.medium => l10n.sizeMedium,
+  CodeSize.large => l10n.sizeLarge,
+  CodeSize.xlarge => l10n.sizeXlarge,
 };
 
-const codeSizeLabels = {
-  CodeSize.small: 'Small',
-  CodeSize.medium: 'Medium',
-  CodeSize.large: 'Large',
-  CodeSize.xlarge: 'Extra large',
-};
+String cornerLabel(AppLocalizations l10n, CornerStyle corner) =>
+    switch (corner) {
+      CornerStyle.sharp => l10n.cornerSharp,
+      CornerStyle.rounded => l10n.cornerRounded,
+      CornerStyle.round => l10n.cornerRound,
+    };
 
-const cornerLabels = {
-  CornerStyle.sharp: 'Sharp',
-  CornerStyle.rounded: 'Rounded',
-  CornerStyle.round: 'Round',
-};
-
-const motionLabels = {
-  MotionOverride.system: 'System',
-  MotionOverride.on: 'Reduce',
-  MotionOverride.off: 'Full',
-};
+String motionLabel(AppLocalizations l10n, MotionOverride motion) =>
+    switch (motion) {
+      MotionOverride.system => l10n.motionSystem,
+      MotionOverride.on => l10n.motionReduce,
+      MotionOverride.off => l10n.motionFull,
+    };
 
 class AppearanceSettings {
   const AppearanceSettings({

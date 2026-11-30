@@ -250,10 +250,7 @@ class _SteamConfirmScreenState extends State<SteamConfirmScreen> {
       ],
       if (!_loading && signedIn && _items.isEmpty && _error == null) ...[
         const SizedBox(height: 16),
-        Text(
-          'Nothing is waiting.',
-          style: TextStyle(color: palette.mist),
-        ),
+        Text('Nothing is waiting.', style: TextStyle(color: palette.mist)),
       ],
       for (final item in _items) ...[const SizedBox(height: 12), _card(item)],
     ];

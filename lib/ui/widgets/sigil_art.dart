@@ -14,13 +14,23 @@ class SigilArt extends StatelessWidget {
     return SizedBox(
       width: size,
       height: size,
-      child: CustomPaint(painter: SigilPainter(glow: glow, accent: context.palette.accent, glowAlpha: context.palette.glowAlpha)),
+      child: CustomPaint(
+        painter: SigilPainter(
+          glow: glow,
+          accent: context.palette.accent,
+          glowAlpha: context.palette.glowAlpha,
+        ),
+      ),
     );
   }
 }
 
 class SigilPainter extends CustomPainter {
-  SigilPainter({required this.glow, required this.accent, this.glowAlpha = 0.09});
+  SigilPainter({
+    required this.glow,
+    required this.accent,
+    this.glowAlpha = 0.09,
+  });
 
   final bool glow;
   final Color accent;

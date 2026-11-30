@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:sigilbox/ui/palette.dart';
 import 'package:sigilbox/ui/widgets/app_card.dart';
+import 'package:sigilbox/l10n/l10n.dart';
 
 class OptionCard extends StatelessWidget {
   const OptionCard({
@@ -21,7 +22,7 @@ class OptionCard extends StatelessWidget {
     final palette = context.palette;
     return Semantics(
       button: true,
-      label: '$title. $line',
+      label: context.l10n.semanticsOptionCard(title, line),
       child: AppCard(
         onTap: onTap,
         padding: const EdgeInsets.all(16),

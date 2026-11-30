@@ -1,0 +1,10 @@
+# Brand names, product names, and technical strings that stay in English
+# even when the rest of the string is translated. Keys listed here are
+# exempt from the untranslated warning in tool/l10n_check.py.
+appName
+hardwareKeySubtitle
+hardwareKeyTransport
+launcherCalculator
+launcherCalendar
+formDeviceIdHint
+hexColorHint

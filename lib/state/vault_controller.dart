@@ -1,11 +1,9 @@
 import 'dart:async';
-import 'dart:collection';
 import 'dart:convert';
 
 import 'package:cryptography/cryptography.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sigilbox/crypto/otp.dart';
@@ -13,7 +11,6 @@ import 'package:sigilbox/crypto/vault_codec.dart';
 import 'package:sigilbox/import/importers.dart';
 import 'package:sigilbox/models/account.dart';
 import 'package:sigilbox/models/settings.dart';
-import 'package:sigilbox/services/alerts.dart';
 import 'package:sigilbox/services/auto_backup.dart';
 import 'package:sigilbox/services/backup_sink.dart';
 import 'package:sigilbox/services/clipboard_guard.dart';
@@ -26,10 +23,18 @@ import 'package:sigilbox/sync/sync_merge.dart';
 import 'package:sigilbox/sync/sync_model.dart';
 import 'package:sigilbox/sync/sync_service.dart';
 import 'package:sigilbox/sync/sync_transport_platform.dart';
-import 'package:sigilbox/steam/steam_api.dart';
-import 'package:sigilbox/steam/steam_types.dart';
 import 'package:sigilbox/l10n/l10n.dart';
 import 'package:sigilbox/l10n/ui_message.dart';
+import 'package:sigilbox/state/biometric_gate.dart';
+import 'package:sigilbox/state/code_ticker.dart';
+import 'package:sigilbox/state/settings_store.dart';
+import 'package:sigilbox/state/steam_confirm_watcher.dart';
+import 'package:sigilbox/state/unlock_throttle.dart';
+import 'package:sigilbox/state/vault_bridge_host.dart';
+import 'package:sigilbox/util/serial_queue.dart';
+
+part 'vault_controller_data.dart';
+part 'vault_controller_security.dart';
 
 enum Session { loading, setup, locked, duress, unlocked, recover }
 
@@ -56,13 +61,16 @@ class VaultController extends ChangeNotifier implements SyncHost {
   }) : _file = file ?? openVaultFile(),
        _keys = keys ?? SecureKeys(),
        _clipboard = clipboard ?? ClipboardGuard(),
-       _auth = auth ?? LocalAuthentication();
+       _gate = BiometricGate(auth: auth, authTimeout: authTimeout);
 
   final VaultFile _file;
   AutoBackup? _backup;
   final SecureKeys _keys;
   final ClipboardGuard _clipboard;
-  final LocalAuthentication _auth;
+  final BiometricGate _gate;
+  final SettingsStore _settingsStore = SettingsStore();
+  final UnlockThrottle _throttle = UnlockThrottle();
+  final SerialQueue _writes = SerialQueue();
   final Duration hardwareTimeout;
   final Duration authTimeout;
 
@@ -74,15 +82,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
   SyncConfig _syncConfig = SyncConfig.empty;
   BridgeConfig _bridgeConfig = BridgeConfig.empty;
   bool _appActive = true;
-  final Map<String, String> _codes = {};
-  Timer? _clock;
-  Timer? _confirmTimer;
   bool _disposed = false;
-  bool _confirmBusy = false;
-  bool _alertsAsked = false;
-  bool _alertsGranted = false;
-  final _steam = SteamApi();
-  final Map<String, Set<String>> _seenConfirms = {};
 
   Session session = Session.loading;
   AppSettings settings = AppSettings.defaults;
@@ -98,18 +98,31 @@ class VaultController extends ChangeNotifier implements SyncHost {
   AppLocalizations get _l10n => l10nProvider?.call() ?? AppLocalizationsEn();
   UiMessage? fileError;
   Uint8List? _pendingWrite;
-  final Queue<({Future<bool> Function() run, Completer<bool> done})>
-  _writeQueue = Queue();
-  bool _writeRunning = false;
   String query = '';
   String groupFilter = '';
   String? revealedId;
-  int _fails = 0;
-  int _lockUntil = 0;
   DateTime? _pausedAt;
-  Map<String, int> confirmCounts = {};
+
+  late final CodeTicker _ticker = CodeTicker(
+    accounts: () => _accounts,
+    onTick: _notify,
+  );
+
+  late final SteamConfirmWatcher _watcher = SteamConfirmWatcher(
+    accounts: () => _accounts,
+    vaultOpen: () => _vaultOpen,
+    sessionUnlocked: () => session == Session.unlocked,
+    confirmAlertsEnabled: () => settings.confirmAlerts,
+    l10n: () => _l10n,
+    saveAccount: (account) async => saveAccount(account),
+    notify: _notify,
+  );
+
+  Map<String, int> get confirmCounts => _watcher.confirmCounts;
 
   VaultHeader? get header => _header;
+  bool get appActive => _appActive;
+  AppLocalizations get l10n => _l10n;
   bool get hasPassphrase => _header?.hasPassphrase ?? false;
   bool get hasHardware => _header?.hardware != null;
   bool get hasDuress => _header?.duress != null;
@@ -117,11 +130,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
   List<Account> get accounts => List.unmodifiable(_accounts);
   bool get webNeedsPassphrase => kIsWeb;
 
-  int get lockoutSeconds {
-    final now = DateTime.now().millisecondsSinceEpoch;
-    if (_lockUntil <= now) return 0;
-    return ((_lockUntil - now) / 1000).ceil();
-  }
+  int get lockoutSeconds => _throttle.lockoutSeconds;
 
   List<String> get groups {
     final values = _accounts
@@ -183,7 +192,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
     return null;
   }
 
-  String? codeFor(String id) => _codes[id];
+  String? codeFor(String id) => _ticker.codeFor(id);
 
   int secondsLeft(Account account) {
     if (account.kind == OtpKind.hotp) return account.period;
@@ -195,7 +204,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
     await PlatformGuard.setSecure(settings.blockScreenshots);
     await PlatformGuard.setAwake(settings.keepAwake);
     await PlatformGuard.setLauncher(_launcherName(settings.launcher));
-    biometricAvailable = await _probeBiometric();
+    biometricAvailable = await _gate.probe();
     try {
       if (!await _file.exists()) {
         session = settings.launcher == LauncherStyle.sigil
@@ -337,7 +346,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
       if (opened is OpenNeedsHardware) return UnlockResult.needsHardware;
       if (opened is OpenOk) {
         await _accept(opened.dek, opened.payload, opened.header);
-        await _resetFails();
+        await _throttle.resetFails();
         if (opened.header.version < vaultFormatVersion) {
           await _upgradeFile(
             opened.header,
@@ -350,12 +359,12 @@ class VaultController extends ChangeNotifier implements SyncHost {
       }
       if (opened is OpenDuress) {
         _header = opened.header;
-        await _resetFails();
+        await _throttle.resetFails();
         if (settings.duressWipe) await _wipeKeepingDisguise();
         session = Session.duress;
         return UnlockResult.duress;
       }
-      await _registerFail();
+      await _throttle.registerFail();
       return lockoutSeconds > 0 ? UnlockResult.throttled : UnlockResult.failed;
     } finally {
       busy = false;
@@ -414,7 +423,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
   }
 
   Future<Uint8List?> _legacyBiometricDek() async {
-    final ok = await _authenticate();
+    final ok = await _gate.authenticate();
     if (!ok) return null;
     return await _keys.readBio() ??
         (_header?.hasPassphrase == true ? null : await _keys.readDek());
@@ -448,8 +457,8 @@ class VaultController extends ChangeNotifier implements SyncHost {
     if (saveFailed) await retrySave();
     unawaited(_stopBridge());
     unawaited(backup.onLock().whenComplete(backup.stop));
-    _stopClock();
-    _stopConfirms();
+    _ticker.stop();
+    _watcher.stop();
     _clearMemory();
     session = Session.locked;
     _notify();
@@ -466,7 +475,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
       _accounts[index] = stamped;
     }
     await _persist();
-    _recompute(force: true);
+    _ticker.recompute(force: true);
     _notify();
     _syncLocalChange();
     return null;
@@ -475,10 +484,9 @@ class VaultController extends ChangeNotifier implements SyncHost {
   Future<void> deleteAccount(String id) async {
     _accounts = _accounts.where((account) => account.id != id).toList();
     _tombstones[id] = DateTime.now().millisecondsSinceEpoch;
-    _seenConfirms.remove(id);
-    confirmCounts.remove(id);
+    _watcher.forget(id);
     await _persist();
-    _recompute();
+    _ticker.recompute();
     _notify();
     _syncLocalChange();
   }
@@ -505,22 +513,10 @@ class VaultController extends ChangeNotifier implements SyncHost {
       counter: _accounts[index].counter + 1,
       modified: DateTime.now().millisecondsSinceEpoch,
     );
-    _recompute();
+    _ticker.recompute();
     await _persist();
     _notify();
     _syncLocalChange();
-  }
-
-  Future<void> copyCode(String id) async {
-    final code = _codes[id];
-    if (code == null) return;
-    revealedId = id;
-    await _clipboard.copy(code, settings.clipboardDuration);
-    _notify();
-  }
-
-  Future<void> copyText(String value) async {
-    await _clipboard.copy(value, settings.clipboardDuration);
   }
 
   void reveal(String id) {
@@ -538,433 +534,6 @@ class VaultController extends ChangeNotifier implements SyncHost {
     _notify();
   }
 
-  Future<ImportBatch> readImport(Uint8List bytes, {String? password}) {
-    return parseImport(
-      bytes,
-      password: password,
-      hardwareMacProvider: (challenge, slot) async {
-        try {
-          final mac = await PlatformGuard.hardwareHmac(
-            challenge,
-            slot: slot,
-          ).timeout(hardwareTimeout);
-          return mac;
-        } catch (_) {
-          return null;
-        }
-      },
-    );
-  }
-
-  Future<void> commitImport(
-    List<Account> incoming, {
-    required bool replace,
-  }) async {
-    if (replace) {
-      _accounts = _indexed(incoming);
-    } else {
-      final merged = [..._accounts];
-      for (final account in incoming) {
-        if (merged.any((item) => sameAccountSecret(item, account))) continue;
-        merged.add(account.copyWith(sort: merged.length));
-      }
-      _accounts = merged;
-    }
-    await _persist();
-    _recompute(force: true);
-    _notify();
-    _syncLocalChange();
-  }
-
-  Future<Uint8List?> pickFile({bool imageOnly = false}) async {
-    try {
-      final files = await FilePicker.pickFiles(
-        type: imageOnly ? FileType.image : FileType.any,
-      );
-      if (files.isEmpty) return null;
-      return await files.single.readAsBytes();
-    } catch (_) {
-      fileError = UiMessage('fileOpenFailed');
-      return null;
-    }
-  }
-
-  Future<bool> saveFile(String fileName, Uint8List bytes) async {
-    try {
-      final uri = await FilePicker.saveFile(
-        dialogTitle: fileName,
-        fileName: fileName,
-        bytes: bytes,
-      );
-      return uri != null;
-    } catch (_) {
-      fileError = UiMessage('fileSaveFailed');
-      return false;
-    }
-  }
-
-  Future<Uint8List> buildBackup(String password) async {
-    final payload = _encode(_accounts);
-    try {
-      return await sealVault(
-        dek: randomBytes(32),
-        payload: payload,
-        purpose: 'backup',
-        passphrase: password,
-        factor: 'password',
-      );
-    } finally {
-      wipeBytes(payload);
-    }
-  }
-
-  Uint8List buildSeeds() {
-    return Uint8List.fromList(
-      utf8.encode(
-        jsonEncode({
-          'kind': 'sigilbox-seeds',
-          'version': 1,
-          'accounts': _accounts.map((account) => account.toSeedJson()).toList(),
-        }),
-      ),
-    );
-  }
-
-  Future<UiMessage?> enrollHardware(String passphrase) async {
-    final header = _header;
-    final dek = _dek;
-    final bytes = await _file.read();
-    if (header == null || dek == null || bytes == null) {
-      return UiMessage('unlockFirst');
-    }
-    if (!header.hasPassphrase) return UiMessage('setPinOrPasswordFirst');
-    if (!PlatformGuard.supportsHardwareKey) {
-      return UiMessage('deviceNoHardwareKey');
-    }
-    Uint8List? currentMac;
-    if (header.hardware != null) {
-      try {
-        currentMac = await PlatformGuard.hardwareHmac(
-          header.hardware!.challenge,
-          slot: header.hardware!.slot,
-        );
-      } catch (_) {
-        return UiMessage('touchCurrentHardwareKey');
-      }
-    }
-    final opened = await openWithPassphrase(
-      bytes,
-      passphrase,
-      hardwareMac: currentMac,
-    );
-    if (opened is! OpenOk) return UiMessage('passphraseMismatch');
-    wipeBytes(opened.dek);
-    wipeBytes(opened.payload);
-    final challenge = randomBytes(64);
-    late final Uint8List mac;
-    try {
-      mac = await PlatformGuard.hardwareHmac(challenge, slot: 2);
-    } catch (_) {
-      return UiMessage('hardwareKeyNotRead');
-    }
-    final payload = await openWithDek(bytes, dek);
-    try {
-      final sealed = await sealVault(
-        dek: dek,
-        payload: payload,
-        purpose: 'vault',
-        passphrase: passphrase,
-        factor: header.factor,
-        params: header.params,
-        duress: header.duress,
-        padSalt: header.padSalt,
-        hardware: HardwareFactor(slot: 2, challenge: challenge),
-        hardwareMac: mac,
-      );
-      await _file.write(sealed);
-      _header = unpackVault(sealed).header;
-      if (settings.biometric) {
-        settings = settings.copyWith(biometric: false);
-        await _saveSettings();
-      }
-      await _keys.deleteBio();
-      await PlatformGuard.bioClear();
-      _notify();
-      return null;
-    } finally {
-      wipeBytes(payload);
-      wipeBytes(mac);
-    }
-  }
-
-  Future<UiMessage?> clearHardware(String passphrase) async {
-    final header = _header;
-    final dek = _dek;
-    final bytes = await _file.read();
-    final hardware = header?.hardware;
-    if (header == null || dek == null || bytes == null || hardware == null) {
-      return UiMessage('noHardwareEnrolled');
-    }
-    late final Uint8List mac;
-    try {
-      mac = await PlatformGuard.hardwareHmac(
-        hardware.challenge,
-        slot: hardware.slot,
-      );
-    } catch (_) {
-      return UiMessage('hardwareKeyNotRead');
-    }
-    final opened = await openWithPassphrase(
-      bytes,
-      passphrase,
-      hardwareMac: mac,
-    );
-    if (opened is! OpenOk) return UiMessage('passphraseMismatch');
-    wipeBytes(opened.dek);
-    wipeBytes(opened.payload);
-    wipeBytes(mac);
-    final payload = await openWithDek(bytes, dek);
-    try {
-      final sealed = await sealVault(
-        dek: dek,
-        payload: payload,
-        purpose: 'vault',
-        passphrase: passphrase,
-        factor: header.factor,
-        params: header.params,
-        duress: header.duress,
-        padSalt: header.padSalt,
-      );
-      await _file.write(sealed);
-      _header = unpackVault(sealed).header;
-      _notify();
-      return null;
-    } finally {
-      wipeBytes(payload);
-    }
-  }
-
-  Future<bool> confirmPassphrase(String passphrase) async {
-    if (_header?.hasPassphrase != true) return passphrase == 'EXPORT';
-    final bytes = await _file.read();
-    if (bytes == null) return false;
-    var opened = await openWithPassphrase(bytes, passphrase);
-    if (opened is OpenNeedsHardware) {
-      final hardware = opened.header.hardware;
-      if (hardware == null) return false;
-      try {
-        final mac = await PlatformGuard.hardwareHmac(
-          hardware.challenge,
-          slot: hardware.slot,
-        );
-        opened = await openWithPassphrase(bytes, passphrase, hardwareMac: mac);
-      } catch (_) {
-        return false;
-      }
-    }
-    if (opened is OpenOk) {
-      wipeBytes(opened.dek);
-      wipeBytes(opened.payload);
-      return true;
-    }
-    return false;
-  }
-
-  Future<UiMessage?> eraseVault(String confirmation) async {
-    unawaited(_stopBridge());
-    if (session != Session.unlocked || _dek == null) {
-      return UiMessage('unlockFirst');
-    }
-    final trimmed = confirmation.trim();
-    if (hasPassphrase) {
-      final ok = await confirmPassphrase(trimmed);
-      if (!ok) return UiMessage('passphraseMismatch');
-    } else if (trimmed != 'ERASE') {
-      return UiMessage('typeEraseConfirm');
-    }
-    await _file.delete();
-    await _keys.deleteAll();
-    await PlatformGuard.bioClear();
-    backup.stop();
-    await backup.configure(const AutoBackupConfig());
-    _stopClock();
-    _clearMemory();
-    _header = null;
-    settings = AppSettings.defaults;
-    await _saveSettings();
-    await _resetFails();
-    await PlatformGuard.setSecure(settings.blockScreenshots);
-    await PlatformGuard.setAwake(settings.keepAwake);
-    await PlatformGuard.setLauncher(_launcherName(settings.launcher));
-    session = Session.setup;
-    lastError = null;
-    _notify();
-    return null;
-  }
-
-  Future<UiMessage?> changePassphrase(
-    String? current,
-    String next,
-    String factor,
-  ) async {
-    final header = _header;
-    final dek = _dek;
-    if (header == null || dek == null) return UiMessage('unlockFirst');
-    final check = _checkPassphrase(next, factor);
-    if (check != null) return check;
-    Uint8List? mac;
-    if (header.hardware != null) {
-      try {
-        mac = await PlatformGuard.hardwareHmac(
-          header.hardware!.challenge,
-          slot: header.hardware!.slot,
-        );
-      } catch (_) {
-        return UiMessage('hardwareKeyTouch');
-      }
-      final bytes = await _file.read();
-      if (bytes == null) return UiMessage('vaultMissing');
-      final opened = await openWithPassphrase(
-        bytes,
-        current ?? '',
-        hardwareMac: mac,
-      );
-      if (opened is! OpenOk) return UiMessage('currentPassphraseMismatch');
-      wipeBytes(opened.dek);
-      wipeBytes(opened.payload);
-    } else if (header.hasPassphrase) {
-      final ok = await confirmPassphrase(current ?? '');
-      if (!ok) return UiMessage('currentPassphraseMismatch');
-    }
-    final payload = _encodeVault(
-      _accounts,
-      _tombstones,
-      _syncConfig,
-      _bridgeConfig,
-    );
-    try {
-      final sealed = await sealVault(
-        dek: dek,
-        payload: payload,
-        purpose: 'vault',
-        passphrase: next,
-        factor: factor,
-        duress: header.duress,
-        padSalt: header.padSalt,
-        params: header.params,
-        hardware: header.hardware,
-        hardwareMac: mac,
-      );
-      await _file.write(sealed);
-      _header = unpackVault(sealed).header;
-      await _syncKeys();
-      return null;
-    } finally {
-      wipeBytes(payload);
-      _notify();
-    }
-  }
-
-  Future<UiMessage?> removePassphrase(String current) async {
-    if (kIsWeb) return UiMessage('browserVaultNeedsPassphrase');
-    final header = _header;
-    final dek = _dek;
-    if (header == null || dek == null || !header.hasPassphrase) {
-      return UiMessage('noPassphraseSet');
-    }
-    if (header.hardware != null) return UiMessage('removeHardwareFirst');
-    final ok = await confirmPassphrase(current);
-    if (!ok) return UiMessage('currentPassphraseMismatch');
-    final payload = _encodeVault(
-      _accounts,
-      _tombstones,
-      _syncConfig,
-      _bridgeConfig,
-    );
-    try {
-      final sealed = await sealVault(
-        dek: dek,
-        payload: payload,
-        purpose: 'vault',
-        duress: header.duress,
-        padSalt: header.padSalt,
-      );
-      await _file.write(sealed);
-      _header = unpackVault(sealed).header;
-      settings = settings.copyWith(
-        biometric: false,
-        launcher: LauncherStyle.sigil,
-      );
-      await _saveSettings();
-      await _syncKeys();
-      await PlatformGuard.setLauncher('sigil');
-      return null;
-    } finally {
-      wipeBytes(payload);
-      _notify();
-    }
-  }
-
-  Future<UiMessage?> enableDuress(String pin) async {
-    final header = _header;
-    if (header == null || !header.hasPassphrase) {
-      return UiMessage('setVaultPinFirst');
-    }
-    if (!RegExp(r'^\d{4,12}$').hasMatch(pin)) {
-      return UiMessage('duressPinLength');
-    }
-    final bytes = await _file.read();
-    if (bytes == null) return UiMessage('vaultMissing');
-    Uint8List? mac;
-    if (header.hardware != null) {
-      try {
-        mac = await PlatformGuard.hardwareHmac(
-          header.hardware!.challenge,
-          slot: header.hardware!.slot,
-        );
-      } catch (_) {
-        return UiMessage('hardwareKeyTouch');
-      }
-    }
-    final opened = await openWithPassphrase(bytes, pin, hardwareMac: mac);
-    if (opened is OpenNeedsHardware) return UiMessage('hardwareKeyTouch');
-    if (opened is OpenOk) {
-      wipeBytes(opened.dek);
-      wipeBytes(opened.payload);
-      return UiMessage('duressPinDifferent');
-    }
-    if (opened is OpenDuress) return UiMessage('duressPinAlreadySet');
-    final record = await sealDuress(pin, header.params);
-    final updated = header.copy(duress: record);
-    await _file.write(replaceHeader(bytes, updated));
-    _header = updated;
-    _notify();
-    return null;
-  }
-
-  Future<void> clearDuress() async {
-    final header = _header;
-    final bytes = await _file.read();
-    if (header == null || bytes == null || header.duress == null) return;
-    final updated = header.copy(clearDuress: true);
-    await _file.write(replaceHeader(bytes, updated));
-    _header = updated;
-    settings = settings.copyWith(duressWipe: false);
-    await _saveSettings();
-    _notify();
-  }
-
-  Future<UiMessage?> setLauncher(LauncherStyle style) async {
-    if (style != LauncherStyle.sigil && !hasPassphrase) {
-      return UiMessage('setPinBeforeDisguise');
-    }
-    if (style == LauncherStyle.calculator && factor == 'password') {
-      return UiMessage('calculatorNeedsNumericPin');
-    }
-    await updateSettings(settings.copyWith(launcher: style));
-    return null;
-  }
-
   Future<void> updateSettings(AppSettings next) async {
     final previousBio = settings.biometric;
     settings = next;
@@ -975,7 +544,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
     if (session == Session.unlocked && previousBio != next.biometric) {
       await _syncKeys();
     }
-    if (session == Session.unlocked) _startConfirms();
+    if (session == Session.unlocked) _watcher.start();
     _notify();
   }
 
@@ -985,8 +554,8 @@ class VaultController extends ChangeNotifier implements SyncHost {
     unawaited(_sync?.dispose());
     _backup?.dispose();
     _disposed = true;
-    _stopClock();
-    _stopConfirms();
+    _ticker.stop();
+    _watcher.stop();
     _clipboard.dispose();
     _clearMemory();
     super.dispose();
@@ -1028,8 +597,8 @@ class VaultController extends ChangeNotifier implements SyncHost {
     session = Session.unlocked;
     if (backup.config.enabled) backup.start();
     await _syncKeys();
-    _startClock();
-    _startConfirms();
+    _ticker.start();
+    _watcher.start();
     unawaited(_startSync());
     unawaited(_startBridge());
     if (_pendingWrite != null) unawaited(retrySave());
@@ -1089,7 +658,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
     _accounts = result.accounts;
     _tombstones = result.tombstones;
     await _persist();
-    _recompute(force: true);
+    _ticker.recompute(force: true);
     _notify();
     result.report.outcome = SyncOutcome.applied;
     return result.report;
@@ -1126,7 +695,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
 
   BridgeService get bridgeService {
     return _bridgeBacking ??= BridgeService(
-      host: _BridgeHostImpl(this),
+      host: VaultBridgeHost(this),
       probeFactory: newNetworkProbe,
     );
   }
@@ -1190,28 +759,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
 
   static const saveFailedMessage = UiMessage('saveFailedKeepsMemory');
 
-  Future<bool> _enqueueWrite(Future<bool> Function() run) {
-    final done = Completer<bool>();
-    _writeQueue.add((run: run, done: done));
-    if (!_writeRunning) unawaited(_drainWrites());
-    return done.future;
-  }
-
-  Future<void> _drainWrites() async {
-    if (_writeRunning) return;
-    _writeRunning = true;
-    while (_writeQueue.isNotEmpty) {
-      final item = _writeQueue.removeFirst();
-      try {
-        item.done.complete(await item.run());
-      } catch (error, stack) {
-        item.done.completeError(error, stack);
-      }
-    }
-    _writeRunning = false;
-  }
-
-  Future<bool> _persist() => _enqueueWrite(_persistNow);
+  Future<bool> _persist() => _writes.enqueue(_persistNow);
 
   Future<bool> _persistNow() async {
     final dek = _dek;
@@ -1261,7 +809,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
     return false;
   }
 
-  Future<bool> retrySave() => _enqueueWrite(_retrySaveNow);
+  Future<bool> retrySave() => _writes.enqueue(_retrySaveNow);
 
   Future<bool> _retrySaveNow() async {
     final pending = _pendingWrite;
@@ -1299,7 +847,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
       _tombstones = decoded.tombstones;
       _syncConfig = decoded.sync;
       _bridgeConfig = decoded.bridge;
-      _recompute(force: true);
+      _ticker.recompute(force: true);
     } catch (_) {
       // a failed reload keeps the in-memory state, which retrySave will
       // write again on the next attempt
@@ -1333,180 +881,12 @@ class VaultController extends ChangeNotifier implements SyncHost {
     _tombstones = {};
     _syncConfig = SyncConfig.empty;
     _bridgeConfig = BridgeConfig.empty;
-    _codes.clear();
-    _codeStep.clear();
+    _ticker.clear();
     revealedId = null;
     query = '';
   }
 
-  void _startClock() {
-    _clock?.cancel();
-    _recompute();
-    _clock = Timer.periodic(const Duration(seconds: 1), (_) {
-      _recompute();
-      _notify();
-    });
-  }
-
-  void _stopClock() {
-    _clock?.cancel();
-    _clock = null;
-  }
-
-  void _startConfirms() {
-    _confirmTimer?.cancel();
-    if (kIsWeb || session != Session.unlocked || !settings.confirmAlerts) {
-      confirmCounts = {};
-      _notify();
-      return;
-    }
-    _pollConfirms();
-    _confirmTimer = Timer.periodic(const Duration(seconds: 30), (_) {
-      _pollConfirms();
-    });
-  }
-
-  void _stopConfirms() {
-    _confirmTimer?.cancel();
-    _confirmTimer = null;
-    confirmCounts = {};
-  }
-
-  Future<void> _pollConfirms() async {
-    if (_confirmBusy ||
-        _disposed ||
-        kIsWeb ||
-        session != Session.unlocked ||
-        !settings.confirmAlerts) {
-      return;
-    }
-    _confirmBusy = true;
-    try {
-      final counts = <String, int>{};
-      final names = <String>[];
-      var added = 0;
-      for (final account in List<Account>.from(_accounts)) {
-        if (!account.canConfirm || account.activationPending) continue;
-        final token = account.accessToken ?? '';
-        if (token.isEmpty) continue;
-        List<SteamConfirmation> items;
-        try {
-          items = await _fetchConfirms(account);
-        } catch (_) {
-          final previous = confirmCounts[account.id];
-          if (previous != null) counts[account.id] = previous;
-          continue;
-        }
-        if (!_vaultOpen) return;
-        counts[account.id] = items.length;
-        final ids = items.map((item) => item.id).toSet();
-        final prior = _seenConfirms[account.id];
-        final fresh = prior == null ? ids.length : ids.difference(prior).length;
-        if (fresh > 0) {
-          names.add(account.name);
-          added += fresh;
-        }
-        _seenConfirms[account.id] = ids;
-      }
-      if (!_vaultOpen) return;
-      confirmCounts = counts;
-      _notify();
-      if (added == 0 || !_vaultOpen) return;
-      final granted = await _ensureAlerts();
-      if (!granted || !_vaultOpen) return;
-      final who = names.first.trim().isEmpty ? 'Steam' : names.first.trim();
-      final body = added == 1
-          ? _l10n.steamConfirmationWaiting(who)
-          : _l10n.steamConfirmationsWaiting(added);
-      await showAlert(title: _l10n.steamConfirmationTitle, body: body);
-    } finally {
-      _confirmBusy = false;
-    }
-  }
-
-  Future<bool> _ensureAlerts() async {
-    if (_alertsAsked) return _alertsGranted;
-    _alertsAsked = true;
-    _alertsGranted = await requestAlerts();
-    return _alertsGranted;
-  }
-
-  Future<List<SteamConfirmation>> _fetchConfirms(Account account) async {
-    final identity = decodeSteamSecret(account.identitySecret!);
-    try {
-      return await _steam.confirmations(
-        steamId: account.steamId!,
-        deviceId: account.deviceId!,
-        accessToken: account.accessToken!,
-        sessionId: account.sessionId ?? newSteamSessionId(),
-        identitySecret: identity,
-      );
-    } on SteamException {
-      final refresh = account.refreshToken ?? '';
-      if (refresh.isEmpty) rethrow;
-      final access = await _steam.refreshAccess(
-        refreshToken: refresh,
-        steamId: account.steamId!,
-      );
-      final updated = account.copyWith(
-        accessToken: access,
-        sessionId: account.sessionId ?? newSteamSessionId(),
-      );
-      await saveAccount(updated);
-      return _steam.confirmations(
-        steamId: updated.steamId!,
-        deviceId: updated.deviceId!,
-        accessToken: access,
-        sessionId: updated.sessionId ?? newSteamSessionId(),
-        identitySecret: identity,
-      );
-    }
-  }
-
   bool get _vaultOpen => !_disposed && session == Session.unlocked;
-
-  final Map<String, int> _codeStep = {};
-
-  void _recompute({bool force = false}) {
-    final unix = _unix();
-    if (!force && _codesCurrent(unix)) return;
-    _codeStep
-      ..clear()
-      ..addEntries(
-        _accounts.map(
-          (account) => MapEntry(account.id, _codeStepFor(account, unix)),
-        ),
-      );
-    _codes
-      ..clear()
-      ..addEntries(
-        _accounts.map(
-          (account) => MapEntry(account.id, _safeCode(account, unix)),
-        ),
-      );
-  }
-
-  String _safeCode(Account account, int unix) {
-    try {
-      return codeForAccount(account, unixSeconds: unix);
-    } catch (_) {
-      return '------';
-    }
-  }
-
-  bool _codesCurrent(int unix) {
-    if (_codeStep.length != _accounts.length) return false;
-    for (final account in _accounts) {
-      if (_codeStep[account.id] != _codeStepFor(account, unix)) return false;
-    }
-    return true;
-  }
-
-  int _codeStepFor(Account account, int unix) {
-    if (account.kind == OtpKind.hotp) return account.counter;
-    final period = account.period <= 0 ? 30 : account.period;
-    return unix ~/ period;
-  }
 
   @visibleForTesting
   set backupOverride(AutoBackup value) => _backup = value;
@@ -1522,113 +902,27 @@ class VaultController extends ChangeNotifier implements SyncHost {
     final prefs = await SharedPreferences.getInstance();
     _prefs = prefs;
     await backup.load();
-    _fails = prefs.getInt('lock_fails') ?? 0;
-    _lockUntil = prefs.getInt('lock_until') ?? 0;
-    settings = AppSettings(
-      blockScreenshots: prefs.getBool('block_screenshots') ?? true,
-      clipboard: _enum(
-        ClipboardPolicy.values,
-        prefs.getString('clipboard'),
-        ClipboardPolicy.s30,
-      ),
-      hideCodes: prefs.getBool('hide_codes') ?? false,
-      biometric: prefs.getBool('biometric') ?? false,
-      autoLock: _enum(
-        AutoLock.values,
-        prefs.getString('auto_lock'),
-        AutoLock.m1,
-      ),
-      launcher: _enum(
-        LauncherStyle.values,
-        prefs.getString('launcher'),
-        LauncherStyle.sigil,
-      ),
-      duressScreen: _enum(
-        LauncherStyle.values,
-        prefs.getString('duress_screen'),
-        LauncherStyle.calculator,
-      ),
-      duressWipe: prefs.getBool('duress_wipe') ?? false,
-      sort: _enum(SortMode.values, prefs.getString('sort'), SortMode.issuer),
-      keepAwake: prefs.getBool('keep_awake') ?? false,
-      confirmAlerts: prefs.getBool('confirm_alerts') ?? true,
-    );
-    if (settings.duressScreen == LauncherStyle.sigil) {
-      settings = settings.copyWith(duressScreen: LauncherStyle.calculator);
-    }
+    _throttle.load(prefs);
+    settings = _settingsStore.load(prefs);
   }
 
   Future<void> _saveSettings() async {
     final prefs = _prefs;
     if (prefs == null) return;
-    await prefs.setBool('block_screenshots', settings.blockScreenshots);
-    await prefs.setString('clipboard', settings.clipboard.name);
-    await prefs.setBool('hide_codes', settings.hideCodes);
-    await prefs.setBool('biometric', settings.biometric);
-    await prefs.setString('auto_lock', settings.autoLock.name);
-    await prefs.setString('launcher', settings.launcher.name);
-    await prefs.setString('duress_screen', settings.duressScreen.name);
-    await prefs.setBool('duress_wipe', settings.duressWipe);
-    await prefs.setString('sort', settings.sort.name);
-    await prefs.setBool('keep_awake', settings.keepAwake);
-    await prefs.setBool('confirm_alerts', settings.confirmAlerts);
-  }
-
-  Future<void> _registerFail() async {
-    _fails += 1;
-    if (_fails >= 5) {
-      final shift = (_fails - 4).clamp(1, 6).toInt();
-      _lockUntil = DateTime.now().millisecondsSinceEpoch + (1000 << shift);
-    }
-    await _prefs?.setInt('lock_fails', _fails);
-    await _prefs?.setInt('lock_until', _lockUntil);
-  }
-
-  Future<void> _resetFails() async {
-    _fails = 0;
-    _lockUntil = 0;
-    await _prefs?.setInt('lock_fails', 0);
-    await _prefs?.setInt('lock_until', 0);
-  }
-
-  Future<bool> _probeBiometric() async {
-    if (!PlatformGuard.supportsBiometric) return false;
-    try {
-      return await _auth.canCheckBiometrics;
-    } catch (_) {
-      return false;
-    }
+    await _settingsStore.save(prefs, settings);
   }
 
   /// biometric re-check for sensitive actions like sharing a qr.
   Future<bool> confirmBiometric() async {
     if (!settings.biometric || !biometricAvailable) return false;
-    return _authenticate();
-  }
-
-  Future<bool> _authenticate() async {
-    try {
-      return await _auth
-          .authenticate(
-            localizedReason: 'Unlock Sigilbox',
-            options: const AuthenticationOptions(
-              biometricOnly: true,
-              stickyAuth: true,
-            ),
-          )
-          .timeout(authTimeout);
-    } on PlatformException {
-      return false;
-    } on TimeoutException {
-      return false;
-    }
+    return _gate.authenticate();
   }
 
   void _notify() {
     if (!_disposed) notifyListeners();
   }
 
-  int _unix() => DateTime.now().millisecondsSinceEpoch ~/ 1000;
+  int _unix() => unixNow();
 
   String _launcherName(LauncherStyle style) => switch (style) {
     LauncherStyle.sigil => 'sigil',
@@ -1721,88 +1015,4 @@ _decodeVault(Uint8List payload) {
     sync: SyncConfig.fromJson(decoded['sync']),
     bridge: BridgeConfig.fromJson(decoded['bridge']),
   );
-}
-
-class _BridgeHostImpl implements BridgeHost {
-  _BridgeHostImpl(this.controller);
-  final VaultController controller;
-
-  @override
-  bool get isUnlocked => controller.session == Session.unlocked;
-
-  // Flutter exposes the app lifecycle but not desktop window focus without a
-  // platform plugin, so 'active' comfort treats a resumed app as active even
-  // if its window is buried behind others. Documented in docs/bridge.md.
-  @override
-  bool get appActive => controller._appActive;
-
-  @override
-  BridgeConfig get bridgeConfig => controller._bridgeConfig;
-
-  @override
-  Future<void> updateBridgeConfig(BridgeConfig config) =>
-      controller.updateBridgeConfig(config);
-
-  @override
-  Account? bridgeAccount(String id) {
-    for (final account in controller._accounts) {
-      if (account.id == id) return account;
-    }
-    return null;
-  }
-
-  @override
-  List<Account> accountsForBridge() => List.unmodifiable(controller._accounts);
-
-  @override
-  String? bridgeCodeFor(String id) {
-    final account = bridgeAccount(id);
-    if (account == null) return null;
-    try {
-      return codeForAccount(
-        account,
-        unixSeconds: DateTime.now().millisecondsSinceEpoch ~/ 1000,
-      );
-    } catch (_) {
-      return null;
-    }
-  }
-
-  @override
-  int bridgeValidFor(String id) {
-    final account = bridgeAccount(id);
-    if (account == null || account.kind == OtpKind.hotp) return 0;
-    return remainingSeconds(
-      DateTime.now().millisecondsSinceEpoch ~/ 1000,
-      account.period,
-    );
-  }
-
-  @override
-  Future<void> advanceBridgeHotp(String id) => controller.advanceHotp(id);
-
-  @override
-  Future<void> saveBridgeAccount(Account account) async {
-    await controller.saveAccount(account);
-  }
-
-  @override
-  bool lanNetworkTrusted(String fingerprint) {
-    return controller._syncConfig.networks.any((n) => n.fp == fingerprint);
-  }
-
-  @override
-  void bridgePromptAlert() {
-    if (controller._appActive) return;
-    unawaited(
-      showAlert(title: 'Sigilbox', body: controller._l10n.browserApprovalAlert),
-    );
-  }
-}
-
-T _enum<T extends Enum>(List<T> values, String? raw, T fallback) {
-  for (final value in values) {
-    if (value.name == raw) return value;
-  }
-  return fallback;
 }

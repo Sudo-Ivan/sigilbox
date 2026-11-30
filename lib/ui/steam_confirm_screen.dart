@@ -207,8 +207,8 @@ class _SteamConfirmScreenState extends State<SteamConfirmScreen> {
       return [
         Text(
           account.kind == OtpKind.steam
-              ? 'This account can make codes, and it cannot confirm trades yet. Enroll Steam Guard, or import a maFile that includes the identity secret and device id.'
-              : 'Confirmations are for Steam Guard accounts.',
+              ? context.l10n.stcCannotConfirmYet
+              : context.l10n.stcConfirmationsForGuard,
         ),
         const SizedBox(height: 20),
         FilledButton(
@@ -223,7 +223,9 @@ class _SteamConfirmScreenState extends State<SteamConfirmScreen> {
     final signedIn = (account.accessToken ?? '').isNotEmpty;
     return [
       Text(
-        signedIn ? context.l10n.stcAllowOrDenyFor(account.name) : 'Sign in once so Sigilbox can ask Steam what is waiting. The session stays in the vault.',
+        signedIn
+            ? context.l10n.stcAllowOrDenyFor(account.name)
+            : context.l10n.stcSignInOnceConfirmations,
       ),
       const SizedBox(height: 16),
       if (!signedIn)

@@ -291,7 +291,7 @@ class _SetupScreenState extends State<SetupScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            'A PIN can be guessed quickly by anyone who copies the vault file. A password or a hardware key is much stronger.',
+            context.l10n.setupPinWeakBody,
             textAlign: TextAlign.center,
             style: TextStyle(color: palette.mist, fontSize: 12),
           ),
@@ -353,7 +353,7 @@ class _SetupScreenState extends State<SetupScreen> {
         if (_pending.isNotEmpty) ...[
           const SizedBox(height: 12),
           Text(
-            '${_pending.length} accounts ready to import',
+            context.l10n.setupImportReadyCount(_pending.length),
             textAlign: TextAlign.center,
             style: TextStyle(color: palette.mist),
           ),

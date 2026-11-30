@@ -2084,4 +2084,371 @@ class AppLocalizationsTr extends AppLocalizations {
   String syncLastSyncFull(String time, String details) {
     return 'Son eşitleme: $time$details';
   }
+
+  @override
+  String synMergeAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# eklendi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synMergeUpdated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# güncellendi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synMergeRemoved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# kaldırıldı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get synNoChanges => 'Değişiklik yok';
+
+  @override
+  String get synJustNow => 'Az önce';
+
+  @override
+  String synMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# dk önce',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# sa önce',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# gün önce',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synDeletedAccountsApply(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Diğer cihaz # hesabı sildi. Aynı silmeleri burada uygula ya da yok say.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get synPairedDevicesHeader => 'Eşlenmiş cihazlar';
+
+  @override
+  String get synAllowedNetworks => 'İzin verilen ağlar';
+
+  @override
+  String get synNetworkAlreadyTrusted => 'Bu ağ zaten güvenilir';
+
+  @override
+  String get synAutoSyncOnlyTrusted =>
+      'Otomatik eşitleme yalnızca güvenilir ağlarda çalışır';
+
+  @override
+  String get synOnlyWifiEthernet =>
+      'Yalnızca wifi veya ethernette kullanılabilir, hücresel veya VPN\'de asla';
+
+  @override
+  String get synNetworkFallback => 'Ağ';
+
+  @override
+  String get synCurrentNetwork => 'Geçerli ağ';
+
+  @override
+  String get synTrusted => 'Güvenilir';
+
+  @override
+  String get synTurnOffHeader => 'Kapat';
+
+  @override
+  String get synReady => 'Hazır';
+
+  @override
+  String get synLookingForOther => 'Diğer cihaz aranıyor';
+
+  @override
+  String get synSyncingState => 'Eşitleniyor';
+
+  @override
+  String get synOnTrustedNetwork => 'Güvenilir bir ağda';
+
+  @override
+  String get synPairingWorksNoTrust =>
+      'Eşleme bu ağda çalışır. Otomatik eşitleme güven ister.';
+
+  @override
+  String get synBothDevicesOpen =>
+      'İki cihaz da açık, kilitsiz ve aynı ağda olmalı';
+
+  @override
+  String get synRemoveTrustedNetworkQ => 'Güvenilir ağ kaldırılsın mı?';
+
+  @override
+  String get synAutoSyncNoLongerRuns =>
+      'Otomatik eşitleme bu ağda artık çalışmayacak.';
+
+  @override
+  String get synForgetAllDevicesQ => 'Tüm cihazlar unutulsun mu?';
+
+  @override
+  String get synTurnOffSyncQ => 'Eşitleme kapatılsın mı?';
+
+  @override
+  String get synEveryPairingRemoved =>
+      'Tüm eşlemeler kaldırılır. Cihazların yeniden eşlenmesi gerekir.';
+
+  @override
+  String get synSyncStopsPairingsKept =>
+      'Eşitleme durur. Eşlemeler bir sonraki sefere saklanır.';
+
+  @override
+  String get synForgetAll => 'Tümünü unut';
+
+  @override
+  String get synTurnOffAction => 'Kapat';
+
+  @override
+  String get synWordsDoNotMatch =>
+      'Bu kelimeler hiçbir eşleme koduyla uyuşmuyor';
+
+  @override
+  String get synEnterAllSixWords =>
+      'Altı kelimenin tümünü boşluklarla ayırarak gir';
+
+  @override
+  String get synShowPairingCode => 'Eşleme kodunu göster';
+
+  @override
+  String get synEnterPairingCode => 'Eşleme kodunu gir';
+
+  @override
+  String get synOrTypeSixWords =>
+      'Ya da altı kelimeyi boşluklarla ayırarak yaz';
+
+  @override
+  String get synHostPortExample => 'host:port, örneğin 192.168.1.20:48312';
+
+  @override
+  String synExpiresInSeconds(int seconds) {
+    return '$seconds sn içinde sona erer. Kod bir kez çalışır.';
+  }
+
+  @override
+  String get brTurnOnBody =>
+      'Eşlenmiş bir tarayıcı uzantısı, bir siteye bağladığın hesapların kodlarını bu uygulamadan isteyebilir. Yalnızca bağlı bir sitenin kodu uygulamadan çıkar, eşlediğin bir tarayıcıya, şifreli bir kanal içinde gider. Başka hiçbir şey paylaşılmaz.';
+
+  @override
+  String brWhenMayGetCodes(String name) {
+    return '$name ne zaman kod alabilir?';
+  }
+
+  @override
+  String brForgetBrowserQ(String name) {
+    return '$name unutulsun mu?';
+  }
+
+  @override
+  String get brBrowserUnpairedBody =>
+      'Tarayıcının eşlemesi hemen kaldırılır ve kod istemek için yeniden eşlenmesi gerekir.';
+
+  @override
+  String get brBridgeIntroBody =>
+      'Sigilbox tarayıcı uzantısı, bir siteye bağladığın bir hesabın geçerli kodunu bu uygulamadan isteyebilir. Yalnızca bağlı bir sitenin kodu uygulamadan çıkar, yalnızca eşlediğin bir tarayıcıya, şifreli bir kanal içinde gider. Sırlar, hesaplar ve siteler asla gönderilmez.';
+
+  @override
+  String get brRelaySetAddressFirst =>
+      'Kendi barındırdığın bir relay sunucusu üzerinden. Önce adresi ayarla';
+
+  @override
+  String brThroughRelayUrl(String url) {
+    return '$url üzerinden';
+  }
+
+  @override
+  String get brNotSet => 'Ayarlanmadı';
+
+  @override
+  String brEnterInExtension(int seconds) {
+    return 'Bunları uzantıya gir. $seconds sn içinde sona erer. Kod bir kez çalışır.';
+  }
+
+  @override
+  String get brLinkWebsiteQ => 'Site bağlansın mı?';
+
+  @override
+  String get brSendCodeQ => 'Kod gönderilsin mi?';
+
+  @override
+  String get brLinkAction => 'Bağla';
+
+  @override
+  String get brSendOnce => 'Bir kez gönder';
+
+  @override
+  String get brPortHint => '1024 - 65535, varsayılan 47892';
+
+  @override
+  String get setNewPin => 'Yeni PIN';
+
+  @override
+  String get setRemovePassphraseBody =>
+      'Kasa bu cihazda artık parola gerektirmeyecek. Uygulama deposunu açabilen herkes kasayı açabilir.';
+
+  @override
+  String get setRemoveHardwareBody =>
+      'Donanım anahtarı bu kasayı artık korumayacak. Yalnızca parola gerekecek.';
+
+  @override
+  String get setRemoveDuressBody =>
+      'Zorlama PIN\'i çalışmayı bırakacak. Bu kasayı silmez.';
+
+  @override
+  String get setupPinWeakBody =>
+      'Kasa dosyasını kopyalayan biri bir PIN\'i hızla tahmin edebilir. Bir parola ya da donanım anahtarı çok daha güçlüdür.';
+
+  @override
+  String setupImportReadyCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# hesap içe aktarmaya hazır',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stfSignInToSteam => 'Steam\'de oturum aç';
+
+  @override
+  String get stfSteamGuardCodeLabel => 'Steam Guard kodu';
+
+  @override
+  String get stfWaitingForSteam => 'Steam bekleniyor';
+
+  @override
+  String get stfConfirmBySms => 'SMS ile onayla';
+
+  @override
+  String get stfSteamGuardIsOn => 'Steam Guard açık';
+
+  @override
+  String get stfWebCannotCall =>
+      'Tarayıcı Steam\'e ulaşamaz. Steam Guard\'ı kurmak ve onaylara izin vermek için telefon ya da masaüstü uygulamasını kullan. Kasada olan kodlar burada çalışmaya devam eder.';
+
+  @override
+  String get stfMoveSteamGuardBody =>
+      'Bu, Steam Guard\'ı bu cihaza taşır. Steam bir e-posta kodu, geçerli kimlik doğrulayıcıdan bir kod ya da Steam uygulamasında bir onay isteyebilir. Parola Steam\'e gönderilir ve saklanmaz.';
+
+  @override
+  String get stfSignInLoadBody =>
+      'Bu hesabın onaylarını yüklemek için oturum aç. Parola Steam\'e gönderilir ve saklanmaz.';
+
+  @override
+  String get stfHidePassword => 'Parolayı gizle';
+
+  @override
+  String get stfShowPassword => 'Parolayı göster';
+
+  @override
+  String get stfEnterEmailCode => 'Steam\'in e-postayla gönderdiği kodu gir.';
+
+  @override
+  String get stfEnterAuthCode =>
+      'Şu an etkin olan kimlik doğrulayıcının kodunu gir.';
+
+  @override
+  String get stfWriteRevocation =>
+      'SMS kodunu girmeden önce iptal kodunu not et. Bu cihazı kaybedersen Steam onu kullanır. Kimlik doğrulayıcı zaten kasada kayıtlı.';
+
+  @override
+  String get stfSmsCode => 'SMS kodu';
+
+  @override
+  String get stfSteamNoCode => 'Steam bir kod döndürmedi';
+
+  @override
+  String get stfSetupGone => 'Steam kurulumu artık kasada değil';
+
+  @override
+  String get stcCannotConfirmYet =>
+      'Bu hesap kod üretebilir ama henüz takas onaylayamaz. Steam Guard\'ı kur ya da identity secret ve device id içeren bir maFile içe aktar.';
+
+  @override
+  String get stcConfirmationsForGuard =>
+      'Onaylar Steam Guard hesapları içindir.';
+
+  @override
+  String get stcSignInOnceConfirmations =>
+      'Sigilbox\'ın Steam\'e neyin beklediğini sorabilmesi için bir kez oturum aç. Oturum kasada kalır.';
+
+  @override
+  String get stqSignInOnceApprove =>
+      'Sigilbox\'ın bu oturum açmayı onaylayabilmesi için bir kez oturum aç.';
+
+  @override
+  String get stqSharedSecretMissing => 'Shared secret eksik';
+
+  @override
+  String get stqSignInLink => 'Oturum açma bağlantısı';
+
+  @override
+  String get stqCanFinish => 'Steam o cihazda oturum açmayı tamamlayabilir.';
+
+  @override
+  String get stqDenied => 'Bu oturum açma reddedildi.';
+
+  @override
+  String get stqLocationMismatch => 'Oturum açma konumu bu cihazla uyuşmuyor.';
+
+  @override
+  String get stqManyAttempts =>
+      'Steam bu istekte çok sayıda oturum açma denemesi gördü.';
+
+  @override
+  String get stqNetworkNew => 'Bu ağ daha önce oturum açmadı.';
+
+  @override
+  String get stqSteamSignIn => 'Steam oturum açma';
+
+  @override
+  String get stqSteamClient => 'Steam istemcisi';
+
+  @override
+  String get stqMobileApp => 'Mobil uygulama';
+
+  @override
+  String get stqUnknownDevice => 'Bilinmeyen cihaz';
+
+  @override
+  String get bioUnlockSigilbox => 'Sigilbox kilidini aç';
 }

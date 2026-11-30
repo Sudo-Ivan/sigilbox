@@ -610,7 +610,9 @@ class SettingsScreen extends StatelessWidget {
     }
     final next = await promptText(
       context: context,
-      title: factor == 'pin' ? 'New PIN' : context.l10n.newPassword,
+      title: factor == 'pin'
+          ? context.l10n.setNewPin
+          : context.l10n.newPassword,
       label: factor == 'pin' ? 'PIN' : context.l10n.password,
       minLength: factor == 'pin' ? 6 : 8,
       note: factor == 'pin' ? context.l10n.pinWeakWarning : null,
@@ -640,7 +642,7 @@ class SettingsScreen extends StatelessWidget {
     final sure = await confirmDialog(
       context,
       title: context.l10n.removePassphrase,
-      body: 'The vault will no longer need a passphrase on this device. Anyone who can open the app storage may be able to open the vault.',
+      body: context.l10n.setRemovePassphraseBody,
       confirm: context.l10n.removePassphrase,
     );
     if (sure != true || !context.mounted) return;
@@ -680,7 +682,7 @@ class SettingsScreen extends StatelessWidget {
       final sure = await confirmDialog(
         context,
         title: context.l10n.hardwareKeyRemove,
-        body: 'The hardware key will no longer protect this vault. Only the passphrase will be needed.',
+        body: context.l10n.setRemoveHardwareBody,
         confirm: context.l10n.hardwareKeyRemove,
       );
       if (sure != true || !context.mounted) return;
@@ -728,7 +730,7 @@ class SettingsScreen extends StatelessWidget {
     final sure = await confirmDialog(
       context,
       title: context.l10n.duressPinRemove,
-      body: 'The duress PIN will stop working. This does not delete the vault.',
+      body: context.l10n.setRemoveDuressBody,
       confirm: context.l10n.duressPinRemove,
     );
     if (sure == true) await controller.clearDuress();

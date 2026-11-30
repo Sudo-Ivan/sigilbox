@@ -102,8 +102,8 @@ class _BridgeBody extends StatelessWidget {
       final sure = await confirmDialog(
         context,
         title: context.l10n.brTurnOnBridge,
-        body: 'A paired browser extension can then ask this app for codes of accounts you link to a website. Only a code for a linked site ever leaves the app, to a browser you paired, inside an encrypted channel. Nothing else is shared.',
-        confirm: 'Turn on',
+        body: context.l10n.brTurnOnBody,
+        confirm: context.l10n.synTurnOn,
       );
       if (sure != true) return;
     }
@@ -138,9 +138,7 @@ class _BridgeBody extends StatelessWidget {
           child: TextField(
             controller: field,
             keyboardType: TextInputType.number,
-            decoration: const InputDecoration(
-              labelText: '1024 to 65535, default 47892',
-            ),
+            decoration: InputDecoration(labelText: context.l10n.brPortHint),
             autofocus: true,
           ),
         ),
@@ -208,7 +206,7 @@ class _BridgeBody extends StatelessWidget {
   Future<void> _pickComfort(BuildContext context, PairedBrowser browser) async {
     final picked = await pickOption<Comfort>(
       context: context,
-      title: 'When may ${browser.name} get codes?',
+      title: context.l10n.brWhenMayGetCodes(browser.name),
       values: Comfort.values,
       current: browser.comfort,
       label: (c) => comfortLabel(context.l10n, c),
@@ -221,9 +219,9 @@ class _BridgeBody extends StatelessWidget {
   Future<void> _forget(BuildContext context, PairedBrowser browser) async {
     final sure = await confirmDialog(
       context,
-      title: 'Forget ${browser.name}?',
-      body: 'The browser is unpaired immediately and must pair again to ask for codes.',
-      confirm: 'Forget',
+      title: context.l10n.brForgetBrowserQ(browser.name),
+      body: context.l10n.brBrowserUnpairedBody,
+      confirm: context.l10n.brsForget,
     );
     if (sure == true) await service.forgetBrowser(browser.id);
   }
@@ -246,13 +244,15 @@ class _BridgeBody extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
                   child: Text(
-                    'The Sigilbox browser extension can ask this app for the current code of an account you linked to a website. Only a code for a linked site ever leaves the app, only to a browser you paired, inside an encrypted channel. Secrets, accounts and websites are never sent.',
+                    context.l10n.brBridgeIntroBody,
                     style: TextStyle(color: palette.mist, fontSize: 13),
                   ),
                 ),
                 SwitchListTile(
                   title: Text(context.l10n.brsBrowserBridge),
-                  subtitle: Text(config.enabled ? 'On' : 'Off'),
+                  subtitle: Text(
+                    config.enabled ? context.l10n.on : context.l10n.off,
+                  ),
                   value: config.enabled,
                   onChanged: (value) => _toggleEnabled(context, value),
                 ),
@@ -284,8 +284,8 @@ class _BridgeBody extends StatelessWidget {
                     title: Text(context.l10n.brsRelay),
                     subtitle: Text(
                       config.relayUrl.isEmpty
-                          ? 'Through a relay server you host. Set the address first'
-                          : 'Through ${config.relayUrl}',
+                          ? context.l10n.brRelaySetAddressFirst
+                          : context.l10n.brThroughRelayUrl(config.relayUrl),
                     ),
                     value: config.relay,
                     onChanged: config.relayUrl.isEmpty && !config.relay
@@ -297,7 +297,9 @@ class _BridgeBody extends StatelessWidget {
                   ListTile(
                     title: Text(context.l10n.brsRelayAddress),
                     subtitle: Text(
-                      config.relayUrl.isEmpty ? 'Not set' : config.relayUrl,
+                      config.relayUrl.isEmpty
+                          ? context.l10n.brNotSet
+                          : config.relayUrl,
                     ),
                     onTap: () => _editRelayUrl(context),
                   ),
@@ -523,7 +525,7 @@ class _BridgePairingScreenState extends State<BridgePairingScreen> {
                 const SizedBox(height: 16),
                 Center(
                   child: Text(
-                    'Enter these in the extension. Expires in ${_secondsLeft}s. The code works once.',
+                    context.l10n.brEnterInExtension(_secondsLeft),
                     style: TextStyle(color: palette.mist),
                     textAlign: TextAlign.center,
                   ),
@@ -692,13 +694,15 @@ class _PromptDialogState extends State<_PromptDialog> {
     final prompt = widget.prompt;
     final link = prompt.kind == BridgePromptKind.link;
     return AppDialogFrame(
-      title: link ? 'Link a website?' : 'Send a code?',
+      title: link ? context.l10n.brLinkWebsiteQ : context.l10n.brSendCodeQ,
       actions: [
         TextButton(onPressed: _decline, child: Text(context.l10n.brsDecline)),
         const SizedBox(width: 8),
         FilledButton(
           onPressed: _approve,
-          child: Text(link ? 'Link' : 'Send once'),
+          child: Text(
+            link ? context.l10n.brLinkAction : context.l10n.brSendOnce,
+          ),
         ),
       ],
       child: Padding(

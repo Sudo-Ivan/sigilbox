@@ -18,24 +18,24 @@ import 'package:sigilbox/ui/widgets/app_card.dart';
 import 'package:sigilbox/ui/widgets/app_dialog.dart';
 import 'package:sigilbox/l10n/l10n.dart';
 
-String _mergeSummary(MergeReport report) {
+String _mergeSummary(AppLocalizations l10n, MergeReport report) {
   final parts = <String>[];
-  if (report.added > 0) parts.add('${report.added} added');
-  if (report.updated > 0) parts.add('${report.updated} updated');
-  if (report.removed > 0) parts.add('${report.removed} removed');
-  if (parts.isEmpty) return 'No changes';
+  if (report.added > 0) parts.add(l10n.synMergeAdded(report.added));
+  if (report.updated > 0) parts.add(l10n.synMergeUpdated(report.updated));
+  if (report.removed > 0) parts.add(l10n.synMergeRemoved(report.removed));
+  if (parts.isEmpty) return l10n.synNoChanges;
   return parts.join(', ');
 }
 
-String _timeLine(int ms) {
-  if (ms <= 0) return 'Never';
+String _timeLine(AppLocalizations l10n, int ms) {
+  if (ms <= 0) return l10n.autoLockNever;
   final time = DateTime.fromMillisecondsSinceEpoch(ms);
   final now = DateTime.now();
   final diff = now.difference(time);
-  if (diff.inMinutes < 1) return 'Just now';
-  if (diff.inHours < 1) return '${diff.inMinutes} min ago';
-  if (diff.inDays < 1) return '${diff.inHours} h ago';
-  return '${diff.inDays} d ago';
+  if (diff.inMinutes < 1) return l10n.synJustNow;
+  if (diff.inHours < 1) return l10n.synMinutesAgo(diff.inMinutes);
+  if (diff.inDays < 1) return l10n.synHoursAgo(diff.inHours);
+  return l10n.synDaysAgo(diff.inDays);
 }
 
 class SyncScreen extends StatefulWidget {
@@ -104,9 +104,7 @@ class _SyncScreenState extends State<SyncScreen> {
         context: context,
         builder: (context) => AlertDialog(
           title: Text(context.l10n.synApplyDeletions),
-          content: Text(
-            'The other device deleted $removed accounts. Apply the same deletions here, or ignore them.',
-          ),
+          content: Text(context.l10n.synDeletedAccountsApply(removed)),
           actions: [
             TextButton(
               onPressed: () {
@@ -210,7 +208,7 @@ class _SyncScreenState extends State<SyncScreen> {
         subtitle: Text(context.l10n.synShowACodeOrEnter),
         onTap: () => _pairPicker(context, sync),
       ),
-      const _Header('Paired devices'),
+      _Header(context.l10n.synPairedDevicesHeader),
     ];
     if (config.peers.isEmpty) {
       tiles.add(ListTile(title: Text(context.l10n.synNoPairedDevicesYet)));
@@ -232,12 +230,12 @@ class _SyncScreenState extends State<SyncScreen> {
               title: Text(peer.name.isEmpty ? peer.id : peer.name),
               subtitle: Text(
                 context.l10n.syncLastSyncFull(
-                  _timeLine(peer.lastSync),
+                  _timeLine(context.l10n, peer.lastSync),
                   (result?.error != null
                           ? '. ${syncErrorMessage(context.l10n, result!.error!)}'
                           : '') +
                       (result?.report != null
-                          ? '. ${_mergeSummary(result!.report!)}'
+                          ? '. ${_mergeSummary(context.l10n, result!.report!)}'
                           : ''),
                 ),
               ),
@@ -259,7 +257,7 @@ class _SyncScreenState extends State<SyncScreen> {
         ),
       );
     }
-    tiles.add(const _Header('Allowed networks'));
+    tiles.add(_Header(context.l10n.synAllowedNetworks));
     final canTrust =
         sync.network.transport == NetworkTransportKind.wifi ||
         sync.network.transport == NetworkTransportKind.ethernet;
@@ -269,9 +267,9 @@ class _SyncScreenState extends State<SyncScreen> {
         subtitle: Text(
           canTrust
               ? (sync.networkAllowed
-                    ? 'This network is already trusted'
-                    : 'Auto sync only runs on trusted networks')
-              : 'Only available on wifi or ethernet, never on cellular or VPN',
+                    ? context.l10n.synNetworkAlreadyTrusted
+                    : context.l10n.synAutoSyncOnlyTrusted)
+              : context.l10n.synOnlyWifiEthernet,
         ),
         onTap: canTrust && !sync.networkAllowed
             ? () => _trustNetwork(context, sync)
@@ -281,11 +279,15 @@ class _SyncScreenState extends State<SyncScreen> {
     for (final network in config.networks) {
       tiles.add(
         ListTile(
-          title: Text(network.label.isEmpty ? 'Network' : network.label),
+          title: Text(
+            network.label.isEmpty
+                ? context.l10n.synNetworkFallback
+                : network.label,
+          ),
           subtitle: Text(
             network.fp == sync.currentNetworkFingerprint
-                ? 'Current network'
-                : 'Trusted',
+                ? context.l10n.synCurrentNetwork
+                : context.l10n.synTrusted,
           ),
           trailing: TextButton(
             onPressed: () => _forgetNetwork(context, sync, network.fp),
@@ -294,7 +296,7 @@ class _SyncScreenState extends State<SyncScreen> {
         ),
       );
     }
-    tiles.add(const _Header('Turn off'));
+    tiles.add(_Header(context.l10n.synTurnOffHeader));
     tiles.add(
       ListTile(
         title: Text(context.l10n.synTurnOffSync),
@@ -318,11 +320,11 @@ class _SyncScreenState extends State<SyncScreen> {
   String _statusLine(SyncService sync) {
     switch (sync.status.kind) {
       case SyncStatusKind.idle:
-        return 'Ready';
+        return context.l10n.synReady;
       case SyncStatusKind.searching:
-        return 'Looking for the other device';
+        return context.l10n.synLookingForOther;
       case SyncStatusKind.syncing:
-        return 'Syncing';
+        return context.l10n.synSyncingState;
       case SyncStatusKind.paused:
         return sync.status.reason != null
             ? syncErrorMessage(context.l10n, sync.status.reason!)
@@ -345,10 +347,10 @@ class _SyncScreenState extends State<SyncScreen> {
       default:
         if (sync.status.kind == SyncStatusKind.idle) {
           return sync.networkAllowed
-              ? 'On a trusted network'
-              : 'Pairing works on this network. Auto sync needs trust.';
+              ? context.l10n.synOnTrustedNetwork
+              : context.l10n.synPairingWorksNoTrust;
         }
-        return 'Both devices must be open, unlocked and on the same network';
+        return context.l10n.synBothDevicesOpen;
     }
   }
 
@@ -358,7 +360,7 @@ class _SyncScreenState extends State<SyncScreen> {
     for (final result in sync.lastResults.values) {
       if (result.time > best) best = result.time;
     }
-    return 'Last sync: ${_timeLine(best)}';
+    return context.l10n.syncLastSyncFull(_timeLine(context.l10n, best), '');
   }
 
   Future<void> _forgetNetwork(
@@ -368,8 +370,8 @@ class _SyncScreenState extends State<SyncScreen> {
   ) async {
     final sure = await confirmDialog(
       context,
-      title: 'Remove trusted network?',
-      body: 'Automatic sync will no longer run on this network.',
+      title: context.l10n.synRemoveTrustedNetworkQ,
+      body: context.l10n.synAutoSyncNoLongerRuns,
       confirm: context.l10n.synRemove,
     );
     if (sure == true) await sync.forgetNetwork(fingerprint);
@@ -426,11 +428,15 @@ class _SyncScreenState extends State<SyncScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(forget ? 'Forget all devices?' : 'Turn off sync?'),
+        title: Text(
+          forget
+              ? context.l10n.synForgetAllDevicesQ
+              : context.l10n.synTurnOffSyncQ,
+        ),
         content: Text(
           forget
-              ? 'Every pairing is removed. Devices will need to pair again.'
-              : 'Sync stops. Pairings are kept for next time.',
+              ? context.l10n.synEveryPairingRemoved
+              : context.l10n.synSyncStopsPairingsKept,
         ),
         actions: [
           TextButton(
@@ -439,7 +445,11 @@ class _SyncScreenState extends State<SyncScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text(forget ? 'Forget all' : 'Turn off'),
+            child: Text(
+              forget
+                  ? context.l10n.synForgetAll
+                  : context.l10n.synTurnOffAction,
+            ),
           ),
         ],
       ),
@@ -601,7 +611,7 @@ class _PairingScreenState extends State<PairingScreen> {
       _listen(attempt);
     } on FormatException {
       if (mounted) {
-        setState(() => _error = 'Those words do not match any pairing code');
+        setState(() => _error = context.l10n.synWordsDoNotMatch);
       }
     } catch (_) {
       if (mounted) {
@@ -674,7 +684,7 @@ class _PairingScreenState extends State<PairingScreen> {
         .where((w) => w.isNotEmpty)
         .toList();
     if (words.length != 6) {
-      setState(() => _error = 'Enter all six words, separated by spaces');
+      setState(() => _error = context.l10n.synEnterAllSixWords);
       return;
     }
     await _beginJoin(words: words);
@@ -697,7 +707,9 @@ class _PairingScreenState extends State<PairingScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          widget.hostMode ? 'Show pairing code' : 'Enter pairing code',
+          widget.hostMode
+              ? context.l10n.synShowPairingCode
+              : context.l10n.synEnterPairingCode,
         ),
       ),
       body: PageFrame(
@@ -730,8 +742,8 @@ class _PairingScreenState extends State<PairingScreen> {
           const SizedBox(height: 12),
           TextField(
             controller: _wordsController,
-            decoration: const InputDecoration(
-              labelText: 'Or type the six words, separated by spaces',
+            decoration: InputDecoration(
+              labelText: context.l10n.synOrTypeSixWords,
             ),
             autocorrect: false,
             enableSuggestions: false,
@@ -744,8 +756,8 @@ class _PairingScreenState extends State<PairingScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: TextField(
                   controller: _addressController,
-                  decoration: const InputDecoration(
-                    labelText: 'host:port, for example 192.168.1.20:48312',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.synHostPortExample,
                   ),
                   autocorrect: false,
                 ),
@@ -791,7 +803,7 @@ class _PairingScreenState extends State<PairingScreen> {
             const SizedBox(height: 16),
             Center(
               child: Text(
-                'Expires in ${_secondsLeft}s. The code works once.',
+                context.l10n.synExpiresInSeconds(_secondsLeft),
                 style: TextStyle(color: palette.mist),
               ),
             ),

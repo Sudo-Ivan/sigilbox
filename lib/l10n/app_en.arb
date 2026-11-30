@@ -1128,5 +1128,200 @@
         "type": "String"
       }
     }
-  }
+  },
+  "synMergeAdded": "{count, plural, one{# added} other{# added}}",
+  "@synMergeAdded": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synMergeUpdated": "{count, plural, one{# updated} other{# updated}}",
+  "@synMergeUpdated": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synMergeRemoved": "{count, plural, one{# removed} other{# removed}}",
+  "@synMergeRemoved": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synNoChanges": "No changes",
+  "synJustNow": "Just now",
+  "synMinutesAgo": "{count, plural, one{# min ago} other{# min ago}}",
+  "@synMinutesAgo": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synHoursAgo": "{count, plural, one{# h ago} other{# h ago}}",
+  "@synHoursAgo": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synDaysAgo": "{count, plural, one{# d ago} other{# d ago}}",
+  "@synDaysAgo": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synDeletedAccountsApply": "{count, plural, one{The other device deleted # account. Apply the same deletions here, or ignore them.} other{The other device deleted # accounts. Apply the same deletions here, or ignore them.}}",
+  "@synDeletedAccountsApply": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synPairedDevicesHeader": "Paired devices",
+  "synAllowedNetworks": "Allowed networks",
+  "synNetworkAlreadyTrusted": "This network is already trusted",
+  "synAutoSyncOnlyTrusted": "Auto sync only runs on trusted networks",
+  "synOnlyWifiEthernet": "Only available on wifi or ethernet, never on cellular or VPN",
+  "synNetworkFallback": "Network",
+  "synCurrentNetwork": "Current network",
+  "synTrusted": "Trusted",
+  "synTurnOffHeader": "Turn off",
+  "synReady": "Ready",
+  "synLookingForOther": "Looking for the other device",
+  "synSyncingState": "Syncing",
+  "synOnTrustedNetwork": "On a trusted network",
+  "synPairingWorksNoTrust": "Pairing works on this network. Auto sync needs trust.",
+  "synBothDevicesOpen": "Both devices must be open, unlocked and on the same network",
+  "synRemoveTrustedNetworkQ": "Remove trusted network?",
+  "synAutoSyncNoLongerRuns": "Automatic sync will no longer run on this network.",
+  "synForgetAllDevicesQ": "Forget all devices?",
+  "synTurnOffSyncQ": "Turn off sync?",
+  "synEveryPairingRemoved": "Every pairing is removed. Devices will need to pair again.",
+  "synSyncStopsPairingsKept": "Sync stops. Pairings are kept for next time.",
+  "synForgetAll": "Forget all",
+  "synTurnOffAction": "Turn off",
+  "synWordsDoNotMatch": "Those words do not match any pairing code",
+  "synEnterAllSixWords": "Enter all six words, separated by spaces",
+  "synShowPairingCode": "Show pairing code",
+  "synEnterPairingCode": "Enter pairing code",
+  "synOrTypeSixWords": "Or type the six words, separated by spaces",
+  "synHostPortExample": "host:port, for example 192.168.1.20:48312",
+  "synExpiresInSeconds": "Expires in {seconds}s. The code works once.",
+  "@synExpiresInSeconds": {
+    "description": "UI string",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "brTurnOnBody": "A paired browser extension can then ask this app for codes of accounts you link to a website. Only a code for a linked site ever leaves the app, to a browser you paired, inside an encrypted channel. Nothing else is shared.",
+  "brWhenMayGetCodes": "When may {name} get codes?",
+  "@brWhenMayGetCodes": {
+    "description": "UI string",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brForgetBrowserQ": "Forget {name}?",
+  "@brForgetBrowserQ": {
+    "description": "UI string",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brBrowserUnpairedBody": "The browser is unpaired immediately and must pair again to ask for codes.",
+  "brBridgeIntroBody": "The Sigilbox browser extension can ask this app for the current code of an account you linked to a website. Only a code for a linked site ever leaves the app, only to a browser you paired, inside an encrypted channel. Secrets, accounts and websites are never sent.",
+  "brRelaySetAddressFirst": "Through a relay server you host. Set the address first",
+  "brThroughRelayUrl": "Through {url}",
+  "@brThroughRelayUrl": {
+    "description": "UI string",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "brNotSet": "Not set",
+  "brEnterInExtension": "Enter these in the extension. Expires in {seconds}s. The code works once.",
+  "@brEnterInExtension": {
+    "description": "UI string",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "brLinkWebsiteQ": "Link a website?",
+  "brSendCodeQ": "Send a code?",
+  "brLinkAction": "Link",
+  "brSendOnce": "Send once",
+  "brPortHint": "1024 to 65535, default 47892",
+  "setNewPin": "New PIN",
+  "setRemovePassphraseBody": "The vault will no longer need a passphrase on this device. Anyone who can open the app storage may be able to open the vault.",
+  "setRemoveHardwareBody": "The hardware key will no longer protect this vault. Only the passphrase will be needed.",
+  "setRemoveDuressBody": "The duress PIN will stop working. This does not delete the vault.",
+  "setupPinWeakBody": "A PIN can be guessed quickly by anyone who copies the vault file. A password or a hardware key is much stronger.",
+  "setupImportReadyCount": "{count, plural, one{# account ready to import} other{# accounts ready to import}}",
+  "@setupImportReadyCount": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stfSignInToSteam": "Sign in to Steam",
+  "stfSteamGuardCodeLabel": "Steam Guard code",
+  "stfWaitingForSteam": "Waiting for Steam",
+  "stfConfirmBySms": "Confirm by SMS",
+  "stfSteamGuardIsOn": "Steam Guard is on",
+  "stfWebCannotCall": "The browser cannot call Steam. Use the phone or desktop app to enroll Steam Guard and to allow confirmations. Codes already in the vault still work here.",
+  "stfMoveSteamGuardBody": "This moves Steam Guard onto this device. Steam may ask for an email code, a code from the current authenticator, or an approval in the Steam app. The password is sent to Steam and is not stored.",
+  "stfSignInLoadBody": "Sign in to load confirmations for this account. The password is sent to Steam and is not stored.",
+  "stfHidePassword": "Hide password",
+  "stfShowPassword": "Show password",
+  "stfEnterEmailCode": "Enter the code Steam emailed you.",
+  "stfEnterAuthCode": "Enter the code from the authenticator that is active now.",
+  "stfWriteRevocation": "Write down the revocation code before you enter the SMS code. Steam uses it if you lose this device. The authenticator is already saved in the vault.",
+  "stfSmsCode": "SMS code",
+  "stfSteamNoCode": "Steam did not return a code",
+  "stfSetupGone": "The Steam setup is no longer in the vault",
+  "stcCannotConfirmYet": "This account can make codes, and it cannot confirm trades yet. Enroll Steam Guard, or import a maFile that includes the identity secret and device id.",
+  "stcConfirmationsForGuard": "Confirmations are for Steam Guard accounts.",
+  "stcSignInOnceConfirmations": "Sign in once so Sigilbox can ask Steam what is waiting. The session stays in the vault.",
+  "stqSignInOnceApprove": "Sign in once so Sigilbox can approve this sign-in.",
+  "stqSharedSecretMissing": "Shared secret is missing",
+  "stqSignInLink": "Sign-in link",
+  "stqCanFinish": "Steam can finish signing in on that device.",
+  "stqDenied": "That sign-in was denied.",
+  "stqLocationMismatch": "The sign-in location does not match this device.",
+  "stqManyAttempts": "Steam has seen a lot of sign-in attempts on this request.",
+  "stqNetworkNew": "This network has not signed in before.",
+  "stqSteamSignIn": "Steam sign-in",
+  "stqSteamClient": "Steam client",
+  "stqMobileApp": "Mobile app",
+  "stqUnknownDevice": "Unknown device",
+  "bioUnlockSigilbox": "Unlock Sigilbox"
 }

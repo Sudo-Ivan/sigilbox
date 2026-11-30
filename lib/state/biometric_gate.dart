@@ -24,11 +24,11 @@ class BiometricGate {
     }
   }
 
-  Future<bool> authenticate() async {
+  Future<bool> authenticate(String localizedReason) async {
     try {
       return await _auth
           .authenticate(
-            localizedReason: 'Unlock Sigilbox',
+            localizedReason: localizedReason,
             options: const AuthenticationOptions(
               biometricOnly: true,
               stickyAuth: true,

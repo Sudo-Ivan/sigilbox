@@ -612,5 +612,200 @@
   "brRelayAddress": "Relay adresi",
   "brPairedBrowsers": "Eşleşmiş tarayıcılar",
   "brRecentRequests": "Son istekler",
-  "syncLastSyncFull": "Son eşitleme: {time}{details}"
+  "syncLastSyncFull": "Son eşitleme: {time}{details}",
+  "synMergeAdded": "{count, plural, other{# eklendi}}",
+  "@synMergeAdded": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synMergeUpdated": "{count, plural, other{# güncellendi}}",
+  "@synMergeUpdated": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synMergeRemoved": "{count, plural, other{# kaldırıldı}}",
+  "@synMergeRemoved": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synNoChanges": "Değişiklik yok",
+  "synJustNow": "Az önce",
+  "synMinutesAgo": "{count, plural, other{# dk önce}}",
+  "@synMinutesAgo": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synHoursAgo": "{count, plural, other{# sa önce}}",
+  "@synHoursAgo": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synDaysAgo": "{count, plural, other{# gün önce}}",
+  "@synDaysAgo": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synDeletedAccountsApply": "{count, plural, other{Diğer cihaz # hesabı sildi. Aynı silmeleri burada uygula ya da yok say.}}",
+  "@synDeletedAccountsApply": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synPairedDevicesHeader": "Eşlenmiş cihazlar",
+  "synAllowedNetworks": "İzin verilen ağlar",
+  "synNetworkAlreadyTrusted": "Bu ağ zaten güvenilir",
+  "synAutoSyncOnlyTrusted": "Otomatik eşitleme yalnızca güvenilir ağlarda çalışır",
+  "synOnlyWifiEthernet": "Yalnızca wifi veya ethernette kullanılabilir, hücresel veya VPN'de asla",
+  "synNetworkFallback": "Ağ",
+  "synCurrentNetwork": "Geçerli ağ",
+  "synTrusted": "Güvenilir",
+  "synTurnOffHeader": "Kapat",
+  "synReady": "Hazır",
+  "synLookingForOther": "Diğer cihaz aranıyor",
+  "synSyncingState": "Eşitleniyor",
+  "synOnTrustedNetwork": "Güvenilir bir ağda",
+  "synPairingWorksNoTrust": "Eşleme bu ağda çalışır. Otomatik eşitleme güven ister.",
+  "synBothDevicesOpen": "İki cihaz da açık, kilitsiz ve aynı ağda olmalı",
+  "synRemoveTrustedNetworkQ": "Güvenilir ağ kaldırılsın mı?",
+  "synAutoSyncNoLongerRuns": "Otomatik eşitleme bu ağda artık çalışmayacak.",
+  "synForgetAllDevicesQ": "Tüm cihazlar unutulsun mu?",
+  "synTurnOffSyncQ": "Eşitleme kapatılsın mı?",
+  "synEveryPairingRemoved": "Tüm eşlemeler kaldırılır. Cihazların yeniden eşlenmesi gerekir.",
+  "synSyncStopsPairingsKept": "Eşitleme durur. Eşlemeler bir sonraki sefere saklanır.",
+  "synForgetAll": "Tümünü unut",
+  "synTurnOffAction": "Kapat",
+  "synWordsDoNotMatch": "Bu kelimeler hiçbir eşleme koduyla uyuşmuyor",
+  "synEnterAllSixWords": "Altı kelimenin tümünü boşluklarla ayırarak gir",
+  "synShowPairingCode": "Eşleme kodunu göster",
+  "synEnterPairingCode": "Eşleme kodunu gir",
+  "synOrTypeSixWords": "Ya da altı kelimeyi boşluklarla ayırarak yaz",
+  "synHostPortExample": "host:port, örneğin 192.168.1.20:48312",
+  "synExpiresInSeconds": "{seconds} sn içinde sona erer. Kod bir kez çalışır.",
+  "@synExpiresInSeconds": {
+    "description": "UI string",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "brTurnOnBody": "Eşlenmiş bir tarayıcı uzantısı, bir siteye bağladığın hesapların kodlarını bu uygulamadan isteyebilir. Yalnızca bağlı bir sitenin kodu uygulamadan çıkar, eşlediğin bir tarayıcıya, şifreli bir kanal içinde gider. Başka hiçbir şey paylaşılmaz.",
+  "brWhenMayGetCodes": "{name} ne zaman kod alabilir?",
+  "@brWhenMayGetCodes": {
+    "description": "UI string",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brForgetBrowserQ": "{name} unutulsun mu?",
+  "@brForgetBrowserQ": {
+    "description": "UI string",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brBrowserUnpairedBody": "Tarayıcının eşlemesi hemen kaldırılır ve kod istemek için yeniden eşlenmesi gerekir.",
+  "brBridgeIntroBody": "Sigilbox tarayıcı uzantısı, bir siteye bağladığın bir hesabın geçerli kodunu bu uygulamadan isteyebilir. Yalnızca bağlı bir sitenin kodu uygulamadan çıkar, yalnızca eşlediğin bir tarayıcıya, şifreli bir kanal içinde gider. Sırlar, hesaplar ve siteler asla gönderilmez.",
+  "brRelaySetAddressFirst": "Kendi barındırdığın bir relay sunucusu üzerinden. Önce adresi ayarla",
+  "brThroughRelayUrl": "{url} üzerinden",
+  "@brThroughRelayUrl": {
+    "description": "UI string",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "brNotSet": "Ayarlanmadı",
+  "brEnterInExtension": "Bunları uzantıya gir. {seconds} sn içinde sona erer. Kod bir kez çalışır.",
+  "@brEnterInExtension": {
+    "description": "UI string",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "brLinkWebsiteQ": "Site bağlansın mı?",
+  "brSendCodeQ": "Kod gönderilsin mi?",
+  "brLinkAction": "Bağla",
+  "brSendOnce": "Bir kez gönder",
+  "brPortHint": "1024 - 65535, varsayılan 47892",
+  "setNewPin": "Yeni PIN",
+  "setRemovePassphraseBody": "Kasa bu cihazda artık parola gerektirmeyecek. Uygulama deposunu açabilen herkes kasayı açabilir.",
+  "setRemoveHardwareBody": "Donanım anahtarı bu kasayı artık korumayacak. Yalnızca parola gerekecek.",
+  "setRemoveDuressBody": "Zorlama PIN'i çalışmayı bırakacak. Bu kasayı silmez.",
+  "setupPinWeakBody": "Kasa dosyasını kopyalayan biri bir PIN'i hızla tahmin edebilir. Bir parola ya da donanım anahtarı çok daha güçlüdür.",
+  "setupImportReadyCount": "{count, plural, other{# hesap içe aktarmaya hazır}}",
+  "@setupImportReadyCount": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stfSignInToSteam": "Steam'de oturum aç",
+  "stfSteamGuardCodeLabel": "Steam Guard kodu",
+  "stfWaitingForSteam": "Steam bekleniyor",
+  "stfConfirmBySms": "SMS ile onayla",
+  "stfSteamGuardIsOn": "Steam Guard açık",
+  "stfWebCannotCall": "Tarayıcı Steam'e ulaşamaz. Steam Guard'ı kurmak ve onaylara izin vermek için telefon ya da masaüstü uygulamasını kullan. Kasada olan kodlar burada çalışmaya devam eder.",
+  "stfMoveSteamGuardBody": "Bu, Steam Guard'ı bu cihaza taşır. Steam bir e-posta kodu, geçerli kimlik doğrulayıcıdan bir kod ya da Steam uygulamasında bir onay isteyebilir. Parola Steam'e gönderilir ve saklanmaz.",
+  "stfSignInLoadBody": "Bu hesabın onaylarını yüklemek için oturum aç. Parola Steam'e gönderilir ve saklanmaz.",
+  "stfHidePassword": "Parolayı gizle",
+  "stfShowPassword": "Parolayı göster",
+  "stfEnterEmailCode": "Steam'in e-postayla gönderdiği kodu gir.",
+  "stfEnterAuthCode": "Şu an etkin olan kimlik doğrulayıcının kodunu gir.",
+  "stfWriteRevocation": "SMS kodunu girmeden önce iptal kodunu not et. Bu cihazı kaybedersen Steam onu kullanır. Kimlik doğrulayıcı zaten kasada kayıtlı.",
+  "stfSmsCode": "SMS kodu",
+  "stfSteamNoCode": "Steam bir kod döndürmedi",
+  "stfSetupGone": "Steam kurulumu artık kasada değil",
+  "stcCannotConfirmYet": "Bu hesap kod üretebilir ama henüz takas onaylayamaz. Steam Guard'ı kur ya da identity secret ve device id içeren bir maFile içe aktar.",
+  "stcConfirmationsForGuard": "Onaylar Steam Guard hesapları içindir.",
+  "stcSignInOnceConfirmations": "Sigilbox'ın Steam'e neyin beklediğini sorabilmesi için bir kez oturum aç. Oturum kasada kalır.",
+  "stqSignInOnceApprove": "Sigilbox'ın bu oturum açmayı onaylayabilmesi için bir kez oturum aç.",
+  "stqSharedSecretMissing": "Shared secret eksik",
+  "stqSignInLink": "Oturum açma bağlantısı",
+  "stqCanFinish": "Steam o cihazda oturum açmayı tamamlayabilir.",
+  "stqDenied": "Bu oturum açma reddedildi.",
+  "stqLocationMismatch": "Oturum açma konumu bu cihazla uyuşmuyor.",
+  "stqManyAttempts": "Steam bu istekte çok sayıda oturum açma denemesi gördü.",
+  "stqNetworkNew": "Bu ağ daha önce oturum açmadı.",
+  "stqSteamSignIn": "Steam oturum açma",
+  "stqSteamClient": "Steam istemcisi",
+  "stqMobileApp": "Mobil uygulama",
+  "stqUnknownDevice": "Bilinmeyen cihaz",
+  "bioUnlockSigilbox": "Sigilbox kilidini aç"
 }

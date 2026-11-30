@@ -3795,6 +3795,552 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last sync: {time}{details}'**
   String syncLastSyncFull(String time, String details);
+
+  /// UI string
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{# added} other{# added}}'**
+  String synMergeAdded(int count);
+
+  /// UI string
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{# updated} other{# updated}}'**
+  String synMergeUpdated(int count);
+
+  /// UI string
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{# removed} other{# removed}}'**
+  String synMergeRemoved(int count);
+
+  /// No description provided for @synNoChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'No changes'**
+  String get synNoChanges;
+
+  /// No description provided for @synJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Just now'**
+  String get synJustNow;
+
+  /// UI string
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{# min ago} other{# min ago}}'**
+  String synMinutesAgo(int count);
+
+  /// UI string
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{# h ago} other{# h ago}}'**
+  String synHoursAgo(int count);
+
+  /// UI string
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{# d ago} other{# d ago}}'**
+  String synDaysAgo(int count);
+
+  /// UI string
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{The other device deleted # account. Apply the same deletions here, or ignore them.} other{The other device deleted # accounts. Apply the same deletions here, or ignore them.}}'**
+  String synDeletedAccountsApply(int count);
+
+  /// No description provided for @synPairedDevicesHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Paired devices'**
+  String get synPairedDevicesHeader;
+
+  /// No description provided for @synAllowedNetworks.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed networks'**
+  String get synAllowedNetworks;
+
+  /// No description provided for @synNetworkAlreadyTrusted.
+  ///
+  /// In en, this message translates to:
+  /// **'This network is already trusted'**
+  String get synNetworkAlreadyTrusted;
+
+  /// No description provided for @synAutoSyncOnlyTrusted.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto sync only runs on trusted networks'**
+  String get synAutoSyncOnlyTrusted;
+
+  /// No description provided for @synOnlyWifiEthernet.
+  ///
+  /// In en, this message translates to:
+  /// **'Only available on wifi or ethernet, never on cellular or VPN'**
+  String get synOnlyWifiEthernet;
+
+  /// No description provided for @synNetworkFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Network'**
+  String get synNetworkFallback;
+
+  /// No description provided for @synCurrentNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Current network'**
+  String get synCurrentNetwork;
+
+  /// No description provided for @synTrusted.
+  ///
+  /// In en, this message translates to:
+  /// **'Trusted'**
+  String get synTrusted;
+
+  /// No description provided for @synTurnOffHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get synTurnOffHeader;
+
+  /// No description provided for @synReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get synReady;
+
+  /// No description provided for @synLookingForOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for the other device'**
+  String get synLookingForOther;
+
+  /// No description provided for @synSyncingState.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing'**
+  String get synSyncingState;
+
+  /// No description provided for @synOnTrustedNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'On a trusted network'**
+  String get synOnTrustedNetwork;
+
+  /// No description provided for @synPairingWorksNoTrust.
+  ///
+  /// In en, this message translates to:
+  /// **'Pairing works on this network. Auto sync needs trust.'**
+  String get synPairingWorksNoTrust;
+
+  /// No description provided for @synBothDevicesOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Both devices must be open, unlocked and on the same network'**
+  String get synBothDevicesOpen;
+
+  /// No description provided for @synRemoveTrustedNetworkQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove trusted network?'**
+  String get synRemoveTrustedNetworkQ;
+
+  /// No description provided for @synAutoSyncNoLongerRuns.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic sync will no longer run on this network.'**
+  String get synAutoSyncNoLongerRuns;
+
+  /// No description provided for @synForgetAllDevicesQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget all devices?'**
+  String get synForgetAllDevicesQ;
+
+  /// No description provided for @synTurnOffSyncQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off sync?'**
+  String get synTurnOffSyncQ;
+
+  /// No description provided for @synEveryPairingRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Every pairing is removed. Devices will need to pair again.'**
+  String get synEveryPairingRemoved;
+
+  /// No description provided for @synSyncStopsPairingsKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync stops. Pairings are kept for next time.'**
+  String get synSyncStopsPairingsKept;
+
+  /// No description provided for @synForgetAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget all'**
+  String get synForgetAll;
+
+  /// No description provided for @synTurnOffAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get synTurnOffAction;
+
+  /// No description provided for @synWordsDoNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Those words do not match any pairing code'**
+  String get synWordsDoNotMatch;
+
+  /// No description provided for @synEnterAllSixWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter all six words, separated by spaces'**
+  String get synEnterAllSixWords;
+
+  /// No description provided for @synShowPairingCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Show pairing code'**
+  String get synShowPairingCode;
+
+  /// No description provided for @synEnterPairingCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter pairing code'**
+  String get synEnterPairingCode;
+
+  /// No description provided for @synOrTypeSixWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Or type the six words, separated by spaces'**
+  String get synOrTypeSixWords;
+
+  /// No description provided for @synHostPortExample.
+  ///
+  /// In en, this message translates to:
+  /// **'host:port, for example 192.168.1.20:48312'**
+  String get synHostPortExample;
+
+  /// UI string
+  ///
+  /// In en, this message translates to:
+  /// **'Expires in {seconds}s. The code works once.'**
+  String synExpiresInSeconds(int seconds);
+
+  /// No description provided for @brTurnOnBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A paired browser extension can then ask this app for codes of accounts you link to a website. Only a code for a linked site ever leaves the app, to a browser you paired, inside an encrypted channel. Nothing else is shared.'**
+  String get brTurnOnBody;
+
+  /// UI string
+  ///
+  /// In en, this message translates to:
+  /// **'When may {name} get codes?'**
+  String brWhenMayGetCodes(String name);
+
+  /// UI string
+  ///
+  /// In en, this message translates to:
+  /// **'Forget {name}?'**
+  String brForgetBrowserQ(String name);
+
+  /// No description provided for @brBrowserUnpairedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser is unpaired immediately and must pair again to ask for codes.'**
+  String get brBrowserUnpairedBody;
+
+  /// No description provided for @brBridgeIntroBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The Sigilbox browser extension can ask this app for the current code of an account you linked to a website. Only a code for a linked site ever leaves the app, only to a browser you paired, inside an encrypted channel. Secrets, accounts and websites are never sent.'**
+  String get brBridgeIntroBody;
+
+  /// No description provided for @brRelaySetAddressFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Through a relay server you host. Set the address first'**
+  String get brRelaySetAddressFirst;
+
+  /// UI string
+  ///
+  /// In en, this message translates to:
+  /// **'Through {url}'**
+  String brThroughRelayUrl(String url);
+
+  /// No description provided for @brNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get brNotSet;
+
+  /// UI string
+  ///
+  /// In en, this message translates to:
+  /// **'Enter these in the extension. Expires in {seconds}s. The code works once.'**
+  String brEnterInExtension(int seconds);
+
+  /// No description provided for @brLinkWebsiteQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a website?'**
+  String get brLinkWebsiteQ;
+
+  /// No description provided for @brSendCodeQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a code?'**
+  String get brSendCodeQ;
+
+  /// No description provided for @brLinkAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get brLinkAction;
+
+  /// No description provided for @brSendOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Send once'**
+  String get brSendOnce;
+
+  /// No description provided for @brPortHint.
+  ///
+  /// In en, this message translates to:
+  /// **'1024 to 65535, default 47892'**
+  String get brPortHint;
+
+  /// No description provided for @setNewPin.
+  ///
+  /// In en, this message translates to:
+  /// **'New PIN'**
+  String get setNewPin;
+
+  /// No description provided for @setRemovePassphraseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The vault will no longer need a passphrase on this device. Anyone who can open the app storage may be able to open the vault.'**
+  String get setRemovePassphraseBody;
+
+  /// No description provided for @setRemoveHardwareBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The hardware key will no longer protect this vault. Only the passphrase will be needed.'**
+  String get setRemoveHardwareBody;
+
+  /// No description provided for @setRemoveDuressBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The duress PIN will stop working. This does not delete the vault.'**
+  String get setRemoveDuressBody;
+
+  /// No description provided for @setupPinWeakBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A PIN can be guessed quickly by anyone who copies the vault file. A password or a hardware key is much stronger.'**
+  String get setupPinWeakBody;
+
+  /// UI string
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{# account ready to import} other{# accounts ready to import}}'**
+  String setupImportReadyCount(int count);
+
+  /// No description provided for @stfSignInToSteam.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to Steam'**
+  String get stfSignInToSteam;
+
+  /// No description provided for @stfSteamGuardCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam Guard code'**
+  String get stfSteamGuardCodeLabel;
+
+  /// No description provided for @stfWaitingForSteam.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for Steam'**
+  String get stfWaitingForSteam;
+
+  /// No description provided for @stfConfirmBySms.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm by SMS'**
+  String get stfConfirmBySms;
+
+  /// No description provided for @stfSteamGuardIsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam Guard is on'**
+  String get stfSteamGuardIsOn;
+
+  /// No description provided for @stfWebCannotCall.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser cannot call Steam. Use the phone or desktop app to enroll Steam Guard and to allow confirmations. Codes already in the vault still work here.'**
+  String get stfWebCannotCall;
+
+  /// No description provided for @stfMoveSteamGuardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This moves Steam Guard onto this device. Steam may ask for an email code, a code from the current authenticator, or an approval in the Steam app. The password is sent to Steam and is not stored.'**
+  String get stfMoveSteamGuardBody;
+
+  /// No description provided for @stfSignInLoadBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to load confirmations for this account. The password is sent to Steam and is not stored.'**
+  String get stfSignInLoadBody;
+
+  /// No description provided for @stfHidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get stfHidePassword;
+
+  /// No description provided for @stfShowPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get stfShowPassword;
+
+  /// No description provided for @stfEnterEmailCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code Steam emailed you.'**
+  String get stfEnterEmailCode;
+
+  /// No description provided for @stfEnterAuthCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code from the authenticator that is active now.'**
+  String get stfEnterAuthCode;
+
+  /// No description provided for @stfWriteRevocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Write down the revocation code before you enter the SMS code. Steam uses it if you lose this device. The authenticator is already saved in the vault.'**
+  String get stfWriteRevocation;
+
+  /// No description provided for @stfSmsCode.
+  ///
+  /// In en, this message translates to:
+  /// **'SMS code'**
+  String get stfSmsCode;
+
+  /// No description provided for @stfSteamNoCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam did not return a code'**
+  String get stfSteamNoCode;
+
+  /// No description provided for @stfSetupGone.
+  ///
+  /// In en, this message translates to:
+  /// **'The Steam setup is no longer in the vault'**
+  String get stfSetupGone;
+
+  /// No description provided for @stcCannotConfirmYet.
+  ///
+  /// In en, this message translates to:
+  /// **'This account can make codes, and it cannot confirm trades yet. Enroll Steam Guard, or import a maFile that includes the identity secret and device id.'**
+  String get stcCannotConfirmYet;
+
+  /// No description provided for @stcConfirmationsForGuard.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmations are for Steam Guard accounts.'**
+  String get stcConfirmationsForGuard;
+
+  /// No description provided for @stcSignInOnceConfirmations.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in once so Sigilbox can ask Steam what is waiting. The session stays in the vault.'**
+  String get stcSignInOnceConfirmations;
+
+  /// No description provided for @stqSignInOnceApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in once so Sigilbox can approve this sign-in.'**
+  String get stqSignInOnceApprove;
+
+  /// No description provided for @stqSharedSecretMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared secret is missing'**
+  String get stqSharedSecretMissing;
+
+  /// No description provided for @stqSignInLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in link'**
+  String get stqSignInLink;
+
+  /// No description provided for @stqCanFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam can finish signing in on that device.'**
+  String get stqCanFinish;
+
+  /// No description provided for @stqDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'That sign-in was denied.'**
+  String get stqDenied;
+
+  /// No description provided for @stqLocationMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The sign-in location does not match this device.'**
+  String get stqLocationMismatch;
+
+  /// No description provided for @stqManyAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam has seen a lot of sign-in attempts on this request.'**
+  String get stqManyAttempts;
+
+  /// No description provided for @stqNetworkNew.
+  ///
+  /// In en, this message translates to:
+  /// **'This network has not signed in before.'**
+  String get stqNetworkNew;
+
+  /// No description provided for @stqSteamSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam sign-in'**
+  String get stqSteamSignIn;
+
+  /// No description provided for @stqSteamClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Steam client'**
+  String get stqSteamClient;
+
+  /// No description provided for @stqMobileApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile app'**
+  String get stqMobileApp;
+
+  /// No description provided for @stqUnknownDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown device'**
+  String get stqUnknownDevice;
+
+  /// No description provided for @bioUnlockSigilbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock Sigilbox'**
+  String get bioUnlockSigilbox;
 }
 
 class _AppLocalizationsDelegate

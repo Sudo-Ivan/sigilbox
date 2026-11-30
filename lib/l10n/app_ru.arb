@@ -612,5 +612,200 @@
   "brRelayAddress": "Адрес ретранслятора",
   "brPairedBrowsers": "Связанные браузеры",
   "brRecentRequests": "Недавние запросы",
-  "syncLastSyncFull": "Последняя синхронизация: {time}{details}"
+  "syncLastSyncFull": "Последняя синхронизация: {time}{details}",
+  "synMergeAdded": "{count, plural, one{добавлен: #} few{добавлено: #} many{добавлено: #} other{добавлено: #}}",
+  "@synMergeAdded": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synMergeUpdated": "{count, plural, one{обновлён: #} few{обновлено: #} many{обновлено: #} other{обновлено: #}}",
+  "@synMergeUpdated": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synMergeRemoved": "{count, plural, one{удалён: #} few{удалено: #} many{удалено: #} other{удалено: #}}",
+  "@synMergeRemoved": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synNoChanges": "Нет изменений",
+  "synJustNow": "Только что",
+  "synMinutesAgo": "{count, plural, one{# мин назад} few{# мин назад} many{# мин назад} other{# мин назад}}",
+  "@synMinutesAgo": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synHoursAgo": "{count, plural, one{# ч назад} few{# ч назад} many{# ч назад} other{# ч назад}}",
+  "@synHoursAgo": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synDaysAgo": "{count, plural, one{# дн назад} few{# дн назад} many{# дн назад} other{# дн назад}}",
+  "@synDaysAgo": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synDeletedAccountsApply": "{count, plural, one{Другое устройство удалило # аккаунт. Применить те же удаления здесь или проигнорировать их.} few{Другое устройство удалило # аккаунта. Применить те же удаления здесь или проигнорировать их.} many{Другое устройство удалило # аккаунтов. Применить те же удаления здесь или проигнорировать их.} other{Другое устройство удалило # аккаунта. Применить те же удаления здесь или проигнорировать их.}}",
+  "@synDeletedAccountsApply": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synPairedDevicesHeader": "Сопряжённые устройства",
+  "synAllowedNetworks": "Разрешённые сети",
+  "synNetworkAlreadyTrusted": "Эта сеть уже доверенная",
+  "synAutoSyncOnlyTrusted": "Автосинхронизация работает только в доверенных сетях",
+  "synOnlyWifiEthernet": "Доступно только в wifi или ethernet, никогда в сотовой сети или VPN",
+  "synNetworkFallback": "Сеть",
+  "synCurrentNetwork": "Текущая сеть",
+  "synTrusted": "Доверенная",
+  "synTurnOffHeader": "Выключить",
+  "synReady": "Готово",
+  "synLookingForOther": "Поиск другого устройства",
+  "synSyncingState": "Синхронизация",
+  "synOnTrustedNetwork": "В доверенной сети",
+  "synPairingWorksNoTrust": "Сопряжение работает в этой сети. Автосинхронизации нужно доверие.",
+  "synBothDevicesOpen": "Оба устройства должны быть открыты, разблокированы и в одной сети",
+  "synRemoveTrustedNetworkQ": "Убрать доверенную сеть?",
+  "synAutoSyncNoLongerRuns": "Автосинхронизация больше не будет работать в этой сети.",
+  "synForgetAllDevicesQ": "Забыть все устройства?",
+  "synTurnOffSyncQ": "Выключить синхронизацию?",
+  "synEveryPairingRemoved": "Все сопряжения удаляются. Устройствам нужно будет сопрягаться заново.",
+  "synSyncStopsPairingsKept": "Синхронизация останавливается. Сопряжения сохраняются на следующий раз.",
+  "synForgetAll": "Забыть все",
+  "synTurnOffAction": "Выключить",
+  "synWordsDoNotMatch": "Эти слова не подходят ни к одному коду сопряжения",
+  "synEnterAllSixWords": "Введите все шесть слов через пробелы",
+  "synShowPairingCode": "Показать код сопряжения",
+  "synEnterPairingCode": "Ввести код сопряжения",
+  "synOrTypeSixWords": "Или введите шесть слов через пробелы",
+  "synHostPortExample": "хост:порт, например 192.168.1.20:48312",
+  "synExpiresInSeconds": "Истекает через {seconds} с. Код работает один раз.",
+  "@synExpiresInSeconds": {
+    "description": "UI string",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "brTurnOnBody": "Сопряжённое расширение браузера сможет запрашивать у этого приложения коды аккаунтов, которые вы привяжете к сайту. Приложение отдаёт только код для привязанного сайта, только браузеру, который вы сопрягли, внутри зашифрованного канала. Больше ничего не передаётся.",
+  "brWhenMayGetCodes": "Когда {name} может получать коды?",
+  "@brWhenMayGetCodes": {
+    "description": "UI string",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brForgetBrowserQ": "Забыть {name}?",
+  "@brForgetBrowserQ": {
+    "description": "UI string",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brBrowserUnpairedBody": "Сопряжение браузера снимается сразу, и для запроса кодов его нужно будет сопрячь заново.",
+  "brBridgeIntroBody": "Расширение Sigilbox для браузера может запрашивать у этого приложения текущий код аккаунта, который вы привязали к сайту. Приложение отдаёт только код для привязанного сайта, только браузеру, который вы сопрягли, внутри зашифрованного канала. Секреты, аккаунты и сайты никогда не отправляются.",
+  "brRelaySetAddressFirst": "Через relay-сервер, который вы размещаете сами. Сначала задайте адрес",
+  "brThroughRelayUrl": "Через {url}",
+  "@brThroughRelayUrl": {
+    "description": "UI string",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "brNotSet": "Не задано",
+  "brEnterInExtension": "Введите их в расширении. Истекает через {seconds} с. Код работает один раз.",
+  "@brEnterInExtension": {
+    "description": "UI string",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "brLinkWebsiteQ": "Привязать сайт?",
+  "brSendCodeQ": "Отправить код?",
+  "brLinkAction": "Привязать",
+  "brSendOnce": "Отправить один раз",
+  "brPortHint": "от 1024 до 65535, по умолчанию 47892",
+  "setNewPin": "Новый PIN",
+  "setRemovePassphraseBody": "Хранилищу больше не будет нужна парольная фраза на этом устройстве. Любой, кто сможет открыть хранилище приложения, сможет открыть и хранилище.",
+  "setRemoveHardwareBody": "Аппаратный ключ больше не будет защищать это хранилище. Нужна будет только парольная фраза.",
+  "setRemoveDuressBody": "PIN принуждения перестанет работать. Хранилище не удаляется.",
+  "setupPinWeakBody": "Любой, кто скопирует файл хранилища, сможет быстро подобрать PIN. Пароль или аппаратный ключ намного надёжнее.",
+  "setupImportReadyCount": "{count, plural, one{# аккаунт готов к импорту} few{# аккаунта готовы к импорту} many{# аккаунтов готовы к импорту} other{# аккаунта готовы к импорту}}",
+  "@setupImportReadyCount": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stfSignInToSteam": "Войти в Steam",
+  "stfSteamGuardCodeLabel": "Код Steam Guard",
+  "stfWaitingForSteam": "Ожидание Steam",
+  "stfConfirmBySms": "Подтвердить по SMS",
+  "stfSteamGuardIsOn": "Steam Guard включён",
+  "stfWebCannotCall": "Браузер не может обратиться к Steam. Используйте приложение на телефоне или компьютере, чтобы включить Steam Guard и разрешить подтверждения. Коды, уже лежащие в хранилище, продолжают работать здесь.",
+  "stfMoveSteamGuardBody": "Steam Guard переносится на это устройство. Steam может запросить код из письма, код из текущего аутентификатора или подтверждение в приложении Steam. Пароль отправляется в Steam и не сохраняется.",
+  "stfSignInLoadBody": "Войдите, чтобы загрузить подтверждения для этого аккаунта. Пароль отправляется в Steam и не сохраняется.",
+  "stfHidePassword": "Скрыть пароль",
+  "stfShowPassword": "Показать пароль",
+  "stfEnterEmailCode": "Введите код, который Steam отправил вам по почте.",
+  "stfEnterAuthCode": "Введите код из аутентификатора, который активен сейчас.",
+  "stfWriteRevocation": "Запишите код отзыва до ввода кода из SMS. Он понадобится Steam, если вы потеряете это устройство. Аутентификатор уже сохранён в хранилище.",
+  "stfSmsCode": "Код из SMS",
+  "stfSteamNoCode": "Steam не вернул код",
+  "stfSetupGone": "Настройки Steam больше нет в хранилище",
+  "stcCannotConfirmYet": "Этот аккаунт умеет создавать коды, но пока не может подтверждать обмены. Включите Steam Guard или импортируйте maFile с identity secret и device id.",
+  "stcConfirmationsForGuard": "Подтверждения предназначены для аккаунтов Steam Guard.",
+  "stcSignInOnceConfirmations": "Войдите один раз, чтобы Sigilbox мог спрашивать у Steam, что ожидает. Сессия остаётся в хранилище.",
+  "stqSignInOnceApprove": "Войдите один раз, чтобы Sigilbox мог подтвердить этот вход.",
+  "stqSharedSecretMissing": "Отсутствует shared secret",
+  "stqSignInLink": "Ссылка для входа",
+  "stqCanFinish": "Steam может завершить вход на том устройстве.",
+  "stqDenied": "Этот вход был отклонён.",
+  "stqLocationMismatch": "Место входа не совпадает с этим устройством.",
+  "stqManyAttempts": "Steam видел много попыток входа по этому запросу.",
+  "stqNetworkNew": "Из этой сети раньше не входили.",
+  "stqSteamSignIn": "Вход в Steam",
+  "stqSteamClient": "Клиент Steam",
+  "stqMobileApp": "Мобильное приложение",
+  "stqUnknownDevice": "Неизвестное устройство",
+  "bioUnlockSigilbox": "Разблокировать Sigilbox"
 }

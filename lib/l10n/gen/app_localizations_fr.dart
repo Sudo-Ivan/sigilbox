@@ -2127,4 +2127,383 @@ class AppLocalizationsFr extends AppLocalizations {
   String syncLastSyncFull(String time, String details) {
     return 'Dernière synchronisation : $time$details';
   }
+
+  @override
+  String synMergeAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# ajoutés',
+      one: '# ajouté',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synMergeUpdated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# mis à jour',
+      one: '# mis à jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synMergeRemoved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# supprimés',
+      one: '# supprimé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get synNoChanges => 'Aucun changement';
+
+  @override
+  String get synJustNow => 'À l\'instant';
+
+  @override
+  String synMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'il y a # min',
+      one: 'il y a # min',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'il y a # h',
+      one: 'il y a # h',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'il y a # j',
+      one: 'il y a # j',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synDeletedAccountsApply(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'L\'autre appareil a supprimé # comptes. Appliquez les mêmes suppressions ici ou ignorez-les.',
+      one: 'L\'autre appareil a supprimé # compte. Appliquez les mêmes suppressions ici ou ignorez-les.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get synPairedDevicesHeader => 'Appareils associés';
+
+  @override
+  String get synAllowedNetworks => 'Réseaux autorisés';
+
+  @override
+  String get synNetworkAlreadyTrusted => 'Ce réseau est déjà approuvé';
+
+  @override
+  String get synAutoSyncOnlyTrusted =>
+      'La synchronisation automatique ne fonctionne que sur les réseaux approuvés';
+
+  @override
+  String get synOnlyWifiEthernet =>
+      'Disponible uniquement en wifi ou ethernet, jamais en cellulaire ou VPN';
+
+  @override
+  String get synNetworkFallback => 'Réseau';
+
+  @override
+  String get synCurrentNetwork => 'Réseau actuel';
+
+  @override
+  String get synTrusted => 'Approuvé';
+
+  @override
+  String get synTurnOffHeader => 'Désactiver';
+
+  @override
+  String get synReady => 'Prêt';
+
+  @override
+  String get synLookingForOther => 'Recherche de l\'autre appareil';
+
+  @override
+  String get synSyncingState => 'Synchronisation';
+
+  @override
+  String get synOnTrustedNetwork => 'Sur un réseau approuvé';
+
+  @override
+  String get synPairingWorksNoTrust =>
+      'L\'association fonctionne sur ce réseau. La synchronisation automatique exige l\'approbation.';
+
+  @override
+  String get synBothDevicesOpen =>
+      'Les deux appareils doivent être ouverts, déverrouillés et sur le même réseau';
+
+  @override
+  String get synRemoveTrustedNetworkQ => 'Retirer le réseau approuvé ?';
+
+  @override
+  String get synAutoSyncNoLongerRuns =>
+      'La synchronisation automatique ne fonctionnera plus sur ce réseau.';
+
+  @override
+  String get synForgetAllDevicesQ => 'Oublier tous les appareils ?';
+
+  @override
+  String get synTurnOffSyncQ => 'Désactiver la synchronisation ?';
+
+  @override
+  String get synEveryPairingRemoved =>
+      'Toutes les associations sont supprimées. Les appareils devront être associés de nouveau.';
+
+  @override
+  String get synSyncStopsPairingsKept =>
+      'La synchronisation s\'arrête. Les associations sont conservées pour la prochaine fois.';
+
+  @override
+  String get synForgetAll => 'Tout oublier';
+
+  @override
+  String get synTurnOffAction => 'Désactiver';
+
+  @override
+  String get synWordsDoNotMatch =>
+      'Ces mots ne correspondent à aucun code d\'association';
+
+  @override
+  String get synEnterAllSixWords =>
+      'Saisissez les six mots séparés par des espaces';
+
+  @override
+  String get synShowPairingCode => 'Afficher le code d\'association';
+
+  @override
+  String get synEnterPairingCode => 'Saisir le code d\'association';
+
+  @override
+  String get synOrTypeSixWords =>
+      'Ou saisissez les six mots séparés par des espaces';
+
+  @override
+  String get synHostPortExample => 'hôte:port, par exemple 192.168.1.20:48312';
+
+  @override
+  String synExpiresInSeconds(int seconds) {
+    return 'Expire dans $seconds s. Le code ne fonctionne qu\'une fois.';
+  }
+
+  @override
+  String get brTurnOnBody =>
+      'Une extension de navigateur associée peut alors demander à cette app les codes des comptes que vous liez à un site web. Seul un code pour un site lié quitte l\'app, vers un navigateur que vous avez associé, dans un canal chiffré. Rien d\'autre n\'est partagé.';
+
+  @override
+  String brWhenMayGetCodes(String name) {
+    return 'Quand $name peut-il obtenir des codes ?';
+  }
+
+  @override
+  String brForgetBrowserQ(String name) {
+    return 'Oublier $name ?';
+  }
+
+  @override
+  String get brBrowserUnpairedBody =>
+      'Le navigateur est dissocié immédiatement et devra être associé de nouveau pour demander des codes.';
+
+  @override
+  String get brBridgeIntroBody =>
+      'L\'extension de navigateur Sigilbox peut demander à cette app le code actuel d\'un compte que vous avez lié à un site web. Seul un code pour un site lié quitte l\'app, uniquement vers un navigateur que vous avez associé, dans un canal chiffré. Les secrets, les comptes et les sites web ne sont jamais envoyés.';
+
+  @override
+  String get brRelaySetAddressFirst =>
+      'Via un serveur relais que vous hébergez. Configurez d\'abord l\'adresse';
+
+  @override
+  String brThroughRelayUrl(String url) {
+    return 'Via $url';
+  }
+
+  @override
+  String get brNotSet => 'Non défini';
+
+  @override
+  String brEnterInExtension(int seconds) {
+    return 'Saisissez-les dans l\'extension. Expire dans $seconds s. Le code ne fonctionne qu\'une fois.';
+  }
+
+  @override
+  String get brLinkWebsiteQ => 'Lier un site web ?';
+
+  @override
+  String get brSendCodeQ => 'Envoyer un code ?';
+
+  @override
+  String get brLinkAction => 'Lier';
+
+  @override
+  String get brSendOnce => 'Envoyer une fois';
+
+  @override
+  String get brPortHint => '1024 à 65535, 47892 par défaut';
+
+  @override
+  String get setNewPin => 'Nouveau PIN';
+
+  @override
+  String get setRemovePassphraseBody =>
+      'Le coffre n\'aura plus besoin d\'une phrase secrète sur cet appareil. Quiconque peut ouvrir le stockage de l\'app pourrait ouvrir le coffre.';
+
+  @override
+  String get setRemoveHardwareBody =>
+      'La clé matérielle ne protégera plus ce coffre. Seule la phrase secrète sera nécessaire.';
+
+  @override
+  String get setRemoveDuressBody =>
+      'Le PIN de contrainte cessera de fonctionner. Cela ne supprime pas le coffre.';
+
+  @override
+  String get setupPinWeakBody =>
+      'Quiconque copie le fichier du coffre peut deviner un PIN rapidement. Un mot de passe ou une clé matérielle est bien plus solide.';
+
+  @override
+  String setupImportReadyCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# comptes prêts à importer',
+      one: '# compte prêt à importer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stfSignInToSteam => 'Se connecter à Steam';
+
+  @override
+  String get stfSteamGuardCodeLabel => 'Code Steam Guard';
+
+  @override
+  String get stfWaitingForSteam => 'En attente de Steam';
+
+  @override
+  String get stfConfirmBySms => 'Confirmer par SMS';
+
+  @override
+  String get stfSteamGuardIsOn => 'Steam Guard est activé';
+
+  @override
+  String get stfWebCannotCall =>
+      'Le navigateur ne peut pas joindre Steam. Utilisez l\'app mobile ou de bureau pour activer Steam Guard et autoriser les confirmations. Les codes déjà dans le coffre fonctionnent toujours ici.';
+
+  @override
+  String get stfMoveSteamGuardBody =>
+      'Cela déplace Steam Guard sur cet appareil. Steam peut demander un code reçu par e-mail, un code de l\'authentificateur actuel ou une approbation dans l\'app Steam. Le mot de passe est envoyé à Steam et n\'est pas conservé.';
+
+  @override
+  String get stfSignInLoadBody =>
+      'Connectez-vous pour charger les confirmations de ce compte. Le mot de passe est envoyé à Steam et n\'est pas conservé.';
+
+  @override
+  String get stfHidePassword => 'Masquer le mot de passe';
+
+  @override
+  String get stfShowPassword => 'Afficher le mot de passe';
+
+  @override
+  String get stfEnterEmailCode =>
+      'Saisissez le code que Steam vous a envoyé par e-mail.';
+
+  @override
+  String get stfEnterAuthCode =>
+      'Saisissez le code de l\'authentificateur actuellement actif.';
+
+  @override
+  String get stfWriteRevocation =>
+      'Notez le code de révocation avant de saisir le code SMS. Steam l\'utilise si vous perdez cet appareil. L\'authentificateur est déjà enregistré dans le coffre.';
+
+  @override
+  String get stfSmsCode => 'Code SMS';
+
+  @override
+  String get stfSteamNoCode => 'Steam n\'a pas renvoyé de code';
+
+  @override
+  String get stfSetupGone =>
+      'La configuration Steam n\'est plus dans le coffre';
+
+  @override
+  String get stcCannotConfirmYet =>
+      'Ce compte peut générer des codes, mais ne peut pas encore confirmer les échanges. Activez Steam Guard ou importez un maFile qui inclut l\'identity secret et le device id.';
+
+  @override
+  String get stcConfirmationsForGuard =>
+      'Les confirmations concernent les comptes Steam Guard.';
+
+  @override
+  String get stcSignInOnceConfirmations =>
+      'Connectez-vous une fois pour que Sigilbox puisse demander à Steam ce qui est en attente. La session reste dans le coffre.';
+
+  @override
+  String get stqSignInOnceApprove =>
+      'Connectez-vous une fois pour que Sigilbox puisse approuver cette connexion.';
+
+  @override
+  String get stqSharedSecretMissing => 'Le shared secret est manquant';
+
+  @override
+  String get stqSignInLink => 'Lien de connexion';
+
+  @override
+  String get stqCanFinish =>
+      'Steam peut terminer la connexion sur cet appareil.';
+
+  @override
+  String get stqDenied => 'Cette connexion a été refusée.';
+
+  @override
+  String get stqLocationMismatch =>
+      'Le lieu de connexion ne correspond pas à cet appareil.';
+
+  @override
+  String get stqManyAttempts =>
+      'Steam a vu beaucoup de tentatives de connexion sur cette demande.';
+
+  @override
+  String get stqNetworkNew => 'Ce réseau ne s\'est jamais connecté auparavant.';
+
+  @override
+  String get stqSteamSignIn => 'Connexion Steam';
+
+  @override
+  String get stqSteamClient => 'Client Steam';
+
+  @override
+  String get stqMobileApp => 'App mobile';
+
+  @override
+  String get stqUnknownDevice => 'Appareil inconnu';
+
+  @override
+  String get bioUnlockSigilbox => 'Déverrouiller Sigilbox';
 }

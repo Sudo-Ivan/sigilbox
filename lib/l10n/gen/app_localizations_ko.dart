@@ -2021,4 +2021,357 @@ class AppLocalizationsKo extends AppLocalizations {
   String syncLastSyncFull(String time, String details) {
     return '마지막 동기화: $time$details';
   }
+
+  @override
+  String synMergeAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '#개 추가됨',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synMergeUpdated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '#개 업데이트됨',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synMergeRemoved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '#개 삭제됨',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get synNoChanges => '변경 사항 없음';
+
+  @override
+  String get synJustNow => '방금';
+
+  @override
+  String synMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '#분 전',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '#시간 전',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '#일 전',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synDeletedAccountsApply(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '다른 기기에서 계정 #개를 삭제했습니다. 같은 삭제를 여기에 적용하거나 무시하세요.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get synPairedDevicesHeader => '페어링된 기기';
+
+  @override
+  String get synAllowedNetworks => '허용된 네트워크';
+
+  @override
+  String get synNetworkAlreadyTrusted => '이 네트워크는 이미 신뢰되었습니다';
+
+  @override
+  String get synAutoSyncOnlyTrusted => '자동 동기화는 신뢰된 네트워크에서만 실행됩니다';
+
+  @override
+  String get synOnlyWifiEthernet =>
+      'wifi 또는 이더넷에서만 사용 가능하며 셀룰러나 VPN에서는 사용할 수 없습니다';
+
+  @override
+  String get synNetworkFallback => '네트워크';
+
+  @override
+  String get synCurrentNetwork => '현재 네트워크';
+
+  @override
+  String get synTrusted => '신뢰됨';
+
+  @override
+  String get synTurnOffHeader => '끄기';
+
+  @override
+  String get synReady => '준비됨';
+
+  @override
+  String get synLookingForOther => '다른 기기를 찾는 중';
+
+  @override
+  String get synSyncingState => '동기화 중';
+
+  @override
+  String get synOnTrustedNetwork => '신뢰된 네트워크에서';
+
+  @override
+  String get synPairingWorksNoTrust =>
+      '이 네트워크에서 페어링이 가능합니다. 자동 동기화에는 신뢰가 필요합니다.';
+
+  @override
+  String get synBothDevicesOpen => '두 기기가 모두 열려 있고 잠금 해제되어 같은 네트워크에 있어야 합니다';
+
+  @override
+  String get synRemoveTrustedNetworkQ => '신뢰된 네트워크를 제거할까요?';
+
+  @override
+  String get synAutoSyncNoLongerRuns => '이 네트워크에서 자동 동기화가 더 이상 실행되지 않습니다.';
+
+  @override
+  String get synForgetAllDevicesQ => '모든 기기를 잊을까요?';
+
+  @override
+  String get synTurnOffSyncQ => '동기화를 끌까요?';
+
+  @override
+  String get synEveryPairingRemoved => '모든 페어링이 제거됩니다. 기기를 다시 페어링해야 합니다.';
+
+  @override
+  String get synSyncStopsPairingsKept => '동기화가 중지됩니다. 페어링은 다음을 위해 유지됩니다.';
+
+  @override
+  String get synForgetAll => '모두 잊기';
+
+  @override
+  String get synTurnOffAction => '끄기';
+
+  @override
+  String get synWordsDoNotMatch => '이 단어들은 어떤 페어링 코드와도 일치하지 않습니다';
+
+  @override
+  String get synEnterAllSixWords => '여섯 단어를 모두 공백으로 구분하여 입력하세요';
+
+  @override
+  String get synShowPairingCode => '페어링 코드 표시';
+
+  @override
+  String get synEnterPairingCode => '페어링 코드 입력';
+
+  @override
+  String get synOrTypeSixWords => '또는 여섯 단어를 공백으로 구분하여 입력';
+
+  @override
+  String get synHostPortExample => '호스트:포트, 예 192.168.1.20:48312';
+
+  @override
+  String synExpiresInSeconds(int seconds) {
+    return '$seconds초 후에 만료됩니다. 코드는 한 번만 사용할 수 있습니다.';
+  }
+
+  @override
+  String get brTurnOnBody =>
+      '페어링된 브라우저 확장 프로그램이 웹사이트에 연결한 계정의 코드를 이 앱에 요청할 수 있습니다. 연결된 사이트의 코드만 암호화된 채널을 통해 페어링한 브라우저로만 앱을 떠납니다. 다른 것은 공유되지 않습니다.';
+
+  @override
+  String brWhenMayGetCodes(String name) {
+    return '$name이 언제 코드를 받을 수 있습니까?';
+  }
+
+  @override
+  String brForgetBrowserQ(String name) {
+    return '$name을(를) 잊을까요?';
+  }
+
+  @override
+  String get brBrowserUnpairedBody =>
+      '브라우저는 즉시 페어링 해제되며 코드를 요청하려면 다시 페어링해야 합니다.';
+
+  @override
+  String get brBridgeIntroBody =>
+      'Sigilbox 브라우저 확장 프로그램은 웹사이트에 연결한 계정의 현재 코드를 이 앱에 요청할 수 있습니다. 연결된 사이트의 코드만 암호화된 채널을 통해 페어링한 브라우저로만 앱을 떠납니다. 비밀, 계정, 웹사이트는 절대 전송되지 않습니다.';
+
+  @override
+  String get brRelaySetAddressFirst => '직접 호스팅하는 relay 서버를 통해. 먼저 주소를 설정하세요';
+
+  @override
+  String brThroughRelayUrl(String url) {
+    return '$url을(를) 통해';
+  }
+
+  @override
+  String get brNotSet => '설정되지 않음';
+
+  @override
+  String brEnterInExtension(int seconds) {
+    return '확장 프로그램에 입력하세요. $seconds초 후에 만료됩니다. 코드는 한 번만 사용할 수 있습니다.';
+  }
+
+  @override
+  String get brLinkWebsiteQ => '웹사이트를 연결할까요?';
+
+  @override
+  String get brSendCodeQ => '코드를 보낼까요?';
+
+  @override
+  String get brLinkAction => '연결';
+
+  @override
+  String get brSendOnce => '한 번 보내기';
+
+  @override
+  String get brPortHint => '1024에서 65535까지, 기본값 47892';
+
+  @override
+  String get setNewPin => '새 PIN';
+
+  @override
+  String get setRemovePassphraseBody =>
+      '이 기기에서 금고에 더 이상 암호 문구가 필요하지 않습니다. 앱 저장소를 열 수 있는 사람은 누구나 금고를 열 수 있습니다.';
+
+  @override
+  String get setRemoveHardwareBody =>
+      '하드웨어 키가 더 이상 이 금고를 보호하지 않습니다. 암호 문구만 필요합니다.';
+
+  @override
+  String get setRemoveDuressBody => '협박 PIN이 작동을 멈춥니다. 금고가 삭제되지는 않습니다.';
+
+  @override
+  String get setupPinWeakBody =>
+      '금고 파일을 복사한 사람은 PIN을 빠르게 알아낼 수 있습니다. 비밀번호나 하드웨어 키가 훨씬 강력합니다.';
+
+  @override
+  String setupImportReadyCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '계정 #개를 가져올 수 있습니다',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stfSignInToSteam => 'Steam에 로그인';
+
+  @override
+  String get stfSteamGuardCodeLabel => 'Steam Guard 코드';
+
+  @override
+  String get stfWaitingForSteam => 'Steam을 기다리는 중';
+
+  @override
+  String get stfConfirmBySms => 'SMS로 확인';
+
+  @override
+  String get stfSteamGuardIsOn => 'Steam Guard가 켜져 있습니다';
+
+  @override
+  String get stfWebCannotCall =>
+      '브라우저는 Steam에 접근할 수 없습니다. Steam Guard를 등록하고 확인을 허용하려면 휴대폰이나 데스크톱 앱을 사용하세요. 금고에 있는 코드는 여기서 계속 사용할 수 있습니다.';
+
+  @override
+  String get stfMoveSteamGuardBody =>
+      'Steam Guard가 이 기기로 옮겨집니다. Steam은 이메일 코드, 현재 인증기의 코드 또는 Steam 앱의 승인을 요청할 수 있습니다. 비밀번호는 Steam으로 전송되며 저장되지 않습니다.';
+
+  @override
+  String get stfSignInLoadBody =>
+      '로그인하여 이 계정의 확인을 불러옵니다. 비밀번호는 Steam으로 전송되며 저장되지 않습니다.';
+
+  @override
+  String get stfHidePassword => '비밀번호 숨기기';
+
+  @override
+  String get stfShowPassword => '비밀번호 표시';
+
+  @override
+  String get stfEnterEmailCode => 'Steam이 이메일로 보낸 코드를 입력하세요.';
+
+  @override
+  String get stfEnterAuthCode => '현재 활성화된 인증기의 코드를 입력하세요.';
+
+  @override
+  String get stfWriteRevocation =>
+      'SMS 코드를 입력하기 전에 해지 코드를 적어 두세요. 이 기기를 잃어버리면 Steam이 사용합니다. 인증기는 이미 금고에 저장되어 있습니다.';
+
+  @override
+  String get stfSmsCode => 'SMS 코드';
+
+  @override
+  String get stfSteamNoCode => 'Steam이 코드를 반환하지 않았습니다';
+
+  @override
+  String get stfSetupGone => 'Steam 설정이 더 이상 금고에 없습니다';
+
+  @override
+  String get stcCannotConfirmYet =>
+      '이 계정은 코드를 만들 수 있지만 아직 거래를 확인할 수 없습니다. Steam Guard를 등록하거나 identity secret과 device id가 포함된 maFile을 가져오세요.';
+
+  @override
+  String get stcConfirmationsForGuard => '확인은 Steam Guard 계정용입니다.';
+
+  @override
+  String get stcSignInOnceConfirmations =>
+      '한 번 로그인하면 Sigilbox가 Steam에 대기 중인 항목을 물어볼 수 있습니다. 세션은 금고에 남습니다.';
+
+  @override
+  String get stqSignInOnceApprove => '한 번 로그인하면 Sigilbox가 이 로그인을 승인할 수 있습니다.';
+
+  @override
+  String get stqSharedSecretMissing => 'shared secret이 없습니다';
+
+  @override
+  String get stqSignInLink => '로그인 링크';
+
+  @override
+  String get stqCanFinish => 'Steam이 해당 기기에서 로그인을 완료할 수 있습니다.';
+
+  @override
+  String get stqDenied => '해당 로그인이 거부되었습니다.';
+
+  @override
+  String get stqLocationMismatch => '로그인 위치가 이 기기와 일치하지 않습니다.';
+
+  @override
+  String get stqManyAttempts => 'Steam이 이 요청에서 많은 로그인 시도를 감지했습니다.';
+
+  @override
+  String get stqNetworkNew => '이 네트워크는 이전에 로그인한 적이 없습니다.';
+
+  @override
+  String get stqSteamSignIn => 'Steam 로그인';
+
+  @override
+  String get stqSteamClient => 'Steam 클라이언트';
+
+  @override
+  String get stqMobileApp => '모바일 앱';
+
+  @override
+  String get stqUnknownDevice => '알 수 없는 기기';
+
+  @override
+  String get bioUnlockSigilbox => 'Sigilbox 잠금 해제';
 }

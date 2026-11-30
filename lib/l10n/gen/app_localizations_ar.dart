@@ -2109,4 +2109,407 @@ class AppLocalizationsAr extends AppLocalizations {
   String syncLastSyncFull(String time, String details) {
     return 'آخر مزامنة: $time$details';
   }
+
+  @override
+  String synMergeAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'أضيف #',
+      many: 'أضيف #',
+      few: 'أضيف #',
+      two: 'أضيف اثنان',
+      one: 'أضيف واحد',
+      zero: 'لا إضافات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synMergeUpdated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حدّث #',
+      many: 'حدّث #',
+      few: 'حدّث #',
+      two: 'حدّث اثنان',
+      one: 'حدّث واحد',
+      zero: 'لا تحديثات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synMergeRemoved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حذف #',
+      many: 'حذف #',
+      few: 'حذف #',
+      two: 'حذف اثنان',
+      one: 'حذف واحد',
+      zero: 'لا حذف',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get synNoChanges => 'لا تغييرات';
+
+  @override
+  String get synJustNow => 'الآن';
+
+  @override
+  String synMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'قبل # د',
+      many: 'قبل # د',
+      few: 'قبل # د',
+      two: 'قبل # د',
+      one: 'قبل # د',
+      zero: 'قبل # د',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'قبل # س',
+      many: 'قبل # س',
+      few: 'قبل # س',
+      two: 'قبل # س',
+      one: 'قبل # س',
+      zero: 'قبل # س',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'قبل # ي',
+      many: 'قبل # ي',
+      few: 'قبل # ي',
+      two: 'قبل # ي',
+      one: 'قبل # ي',
+      zero: 'قبل # ي',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synDeletedAccountsApply(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'الجهاز الآخر حذف # حسابا. طبّق عمليات الحذف نفسها هنا أو تجاهلها.',
+      many: 'الجهاز الآخر حذف # حسابا. طبّق عمليات الحذف نفسها هنا أو تجاهلها.',
+      few: 'الجهاز الآخر حذف # حسابات. طبّق عمليات الحذف نفسها هنا أو تجاهلها.',
+      two: 'الجهاز الآخر حذف حسابين. طبّق عمليات الحذف نفسها هنا أو تجاهلها.',
+      one: 'الجهاز الآخر حذف حسابا واحدا. طبّق عمليات الحذف نفسها هنا أو تجاهلها.',
+      zero: 'الجهاز الآخر حذف # حسابا. طبّق عمليات الحذف نفسها هنا أو تجاهلها.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get synPairedDevicesHeader => 'الأجهزة المقترنة';
+
+  @override
+  String get synAllowedNetworks => 'الشبكات المسموح بها';
+
+  @override
+  String get synNetworkAlreadyTrusted => 'هذه الشبكة موثوقة بالفعل';
+
+  @override
+  String get synAutoSyncOnlyTrusted =>
+      'المزامنة التلقائية تعمل في الشبكات الموثوقة فقط';
+
+  @override
+  String get synOnlyWifiEthernet =>
+      'متاح عبر wifi أو ethernet فقط، وليس عبر الشبكة الخلوية أو VPN أبدا';
+
+  @override
+  String get synNetworkFallback => 'شبكة';
+
+  @override
+  String get synCurrentNetwork => 'الشبكة الحالية';
+
+  @override
+  String get synTrusted => 'موثوقة';
+
+  @override
+  String get synTurnOffHeader => 'إيقاف';
+
+  @override
+  String get synReady => 'جاهز';
+
+  @override
+  String get synLookingForOther => 'يجري البحث عن الجهاز الآخر';
+
+  @override
+  String get synSyncingState => 'تجري المزامنة';
+
+  @override
+  String get synOnTrustedNetwork => 'على شبكة موثوقة';
+
+  @override
+  String get synPairingWorksNoTrust =>
+      'الاقتران يعمل على هذه الشبكة. المزامنة التلقائية تحتاج إلى الثقة.';
+
+  @override
+  String get synBothDevicesOpen =>
+      'يجب أن يكون الجهازان مفتوحين ومفتوحي القفل وعلى الشبكة نفسها';
+
+  @override
+  String get synRemoveTrustedNetworkQ => 'إزالة الشبكة الموثوقة؟';
+
+  @override
+  String get synAutoSyncNoLongerRuns =>
+      'لن تعمل المزامنة التلقائية على هذه الشبكة بعد الآن.';
+
+  @override
+  String get synForgetAllDevicesQ => 'نسيان كل الأجهزة؟';
+
+  @override
+  String get synTurnOffSyncQ => 'إيقاف المزامنة؟';
+
+  @override
+  String get synEveryPairingRemoved =>
+      'تزال كل الاقترانات. ستحتاج الأجهزة إلى الاقتران من جديد.';
+
+  @override
+  String get synSyncStopsPairingsKept =>
+      'تتوقف المزامنة. تحفظ الاقترانات للمرة القادمة.';
+
+  @override
+  String get synForgetAll => 'نسيان الكل';
+
+  @override
+  String get synTurnOffAction => 'إيقاف';
+
+  @override
+  String get synWordsDoNotMatch => 'هذه الكلمات لا تطابق أي رمز اقتران';
+
+  @override
+  String get synEnterAllSixWords => 'أدخل الكلمات الست كلها مفصولة بمسافات';
+
+  @override
+  String get synShowPairingCode => 'إظهار رمز الاقتران';
+
+  @override
+  String get synEnterPairingCode => 'إدخال رمز الاقتران';
+
+  @override
+  String get synOrTypeSixWords => 'أو اكتب الكلمات الست مفصولة بمسافات';
+
+  @override
+  String get synHostPortExample => 'host:port مثل 192.168.1.20:48312';
+
+  @override
+  String synExpiresInSeconds(int seconds) {
+    return 'تنتهي الصلاحية بعد $seconds ث. الرمز يعمل مرة واحدة.';
+  }
+
+  @override
+  String get brTurnOnBody =>
+      'يمكن لإضافة متصفح مقترنة أن تطلب من هذا التطبيق رموز الحسابات التي تربطها بموقع. لا يغادر التطبيق إلا رمز موقع مربوط، إلى متصفح اقترنت به، داخل قناة مشفرة. لا يشارك أي شيء آخر.';
+
+  @override
+  String brWhenMayGetCodes(String name) {
+    return 'متى يمكن لـ $name الحصول على الرموز؟';
+  }
+
+  @override
+  String brForgetBrowserQ(String name) {
+    return 'نسيان $name؟';
+  }
+
+  @override
+  String get brBrowserUnpairedBody =>
+      'يلغى اقتران المتصفح فورا ويجب إعادة اقترانه لطلب الرموز.';
+
+  @override
+  String get brBridgeIntroBody =>
+      'يمكن لإضافة Sigilbox للمتصفح أن تطلب من هذا التطبيق الرمز الحالي لحساب ربطته بموقع. لا يغادر التطبيق إلا رمز موقع مربوط، وإلى متصفح اقترنت به فقط، داخل قناة مشفرة. لا ترسل الأسرار والحسابات والمواقع أبدا.';
+
+  @override
+  String get brRelaySetAddressFirst =>
+      'عبر خادم relay تستضيفه بنفسك. عيّن العنوان أولا';
+
+  @override
+  String brThroughRelayUrl(String url) {
+    return 'عبر $url';
+  }
+
+  @override
+  String get brNotSet => 'غير معين';
+
+  @override
+  String brEnterInExtension(int seconds) {
+    return 'أدخلها في الإضافة. تنتهي الصلاحية بعد $seconds ث. الرمز يعمل مرة واحدة.';
+  }
+
+  @override
+  String get brLinkWebsiteQ => 'ربط موقع؟';
+
+  @override
+  String get brSendCodeQ => 'إرسال رمز؟';
+
+  @override
+  String get brLinkAction => 'ربط';
+
+  @override
+  String get brSendOnce => 'إرسال مرة واحدة';
+
+  @override
+  String get brPortHint => 'من 1024 إلى 65535، الافتراضي 47892';
+
+  @override
+  String get setNewPin => 'PIN جديد';
+
+  @override
+  String get setRemovePassphraseBody =>
+      'لن تحتاج الخزنة إلى عبارة مرور على هذا الجهاز بعد الآن. كل من يستطيع فتح مخزن التطبيق قد يستطيع فتح الخزنة.';
+
+  @override
+  String get setRemoveHardwareBody =>
+      'لن يحمي مفتاح الأجهزة هذه الخزنة بعد الآن. ستكون عبارة المرور وحدها مطلوبة.';
+
+  @override
+  String get setRemoveDuressBody =>
+      'سيتوقف PIN الإكراه عن العمل. هذا لا يحذف الخزنة.';
+
+  @override
+  String get setupPinWeakBody =>
+      'كل من ينسخ ملف الخزنة يستطيع تخمين PIN بسرعة. كلمة المرور أو مفتاح الأجهزة أقوى بكثير.';
+
+  @override
+  String setupImportReadyCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# حسابا جاهزا للاستيراد',
+      many: '# حسابا جاهزا للاستيراد',
+      few: '# حسابات جاهزة للاستيراد',
+      two: 'حسابان جاهزان للاستيراد',
+      one: 'حساب واحد جاهز للاستيراد',
+      zero: 'لا حسابات جاهزة للاستيراد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stfSignInToSteam => 'تسجيل الدخول إلى Steam';
+
+  @override
+  String get stfSteamGuardCodeLabel => 'رمز Steam Guard';
+
+  @override
+  String get stfWaitingForSteam => 'في انتظار Steam';
+
+  @override
+  String get stfConfirmBySms => 'التأكيد عبر SMS';
+
+  @override
+  String get stfSteamGuardIsOn => 'Steam Guard مفعل';
+
+  @override
+  String get stfWebCannotCall =>
+      'المتصفح لا يستطيع الاتصال بـ Steam. استخدم تطبيق الهاتف أو سطح المكتب لتفعيل Steam Guard والسماح بالتأكيدات. الرموز الموجودة في الخزنة تستمر في العمل هنا.';
+
+  @override
+  String get stfMoveSteamGuardBody =>
+      'هذا ينقل Steam Guard إلى هذا الجهاز. قد يطلب Steam رمزا من البريد أو رمزا من المصادق الحالي أو موافقة في تطبيق Steam. ترسل كلمة المرور إلى Steam ولا تخزن.';
+
+  @override
+  String get stfSignInLoadBody =>
+      'سجل الدخول لتحميل تأكيدات هذا الحساب. ترسل كلمة المرور إلى Steam ولا تخزن.';
+
+  @override
+  String get stfHidePassword => 'إخفاء كلمة المرور';
+
+  @override
+  String get stfShowPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get stfEnterEmailCode => 'أدخل الرمز الذي أرسله Steam إليك بالبريد.';
+
+  @override
+  String get stfEnterAuthCode => 'أدخل الرمز من المصادق النشط الآن.';
+
+  @override
+  String get stfWriteRevocation =>
+      'دوّن رمز الإلغاء قبل إدخال رمز SMS. يستخدمه Steam إذا فقدت هذا الجهاز. المصادق محفوظ في الخزنة بالفعل.';
+
+  @override
+  String get stfSmsCode => 'رمز SMS';
+
+  @override
+  String get stfSteamNoCode => 'لم يرجع Steam أي رمز';
+
+  @override
+  String get stfSetupGone => 'إعداد Steam لم يعد في الخزنة';
+
+  @override
+  String get stcCannotConfirmYet =>
+      'هذا الحساب يستطيع توليد الرموز لكنه لا يستطيع تأكيد المبادلات بعد. فعّل Steam Guard أو استورد maFile يتضمن identity secret و device id.';
+
+  @override
+  String get stcConfirmationsForGuard => 'التأكيدات مخصصة لحسابات Steam Guard.';
+
+  @override
+  String get stcSignInOnceConfirmations =>
+      'سجل الدخول مرة واحدة ليتمكن Sigilbox من سؤال Steam عما هو معلق. تبقى الجلسة في الخزنة.';
+
+  @override
+  String get stqSignInOnceApprove =>
+      'سجل الدخول مرة واحدة ليتمكن Sigilbox من الموافقة على تسجيل الدخول هذا.';
+
+  @override
+  String get stqSharedSecretMissing => 'shared secret مفقود';
+
+  @override
+  String get stqSignInLink => 'رابط تسجيل الدخول';
+
+  @override
+  String get stqCanFinish => 'يمكن لـ Steam إتمام تسجيل الدخول على ذلك الجهاز.';
+
+  @override
+  String get stqDenied => 'رفض تسجيل الدخول هذا.';
+
+  @override
+  String get stqLocationMismatch => 'موقع تسجيل الدخول لا يطابق هذا الجهاز.';
+
+  @override
+  String get stqManyAttempts =>
+      'رأى Steam محاولات تسجيل دخول كثيرة على هذا الطلب.';
+
+  @override
+  String get stqNetworkNew => 'هذه الشبكة لم تسجل الدخول من قبل.';
+
+  @override
+  String get stqSteamSignIn => 'تسجيل الدخول إلى Steam';
+
+  @override
+  String get stqSteamClient => 'عميل Steam';
+
+  @override
+  String get stqMobileApp => 'تطبيق الجوال';
+
+  @override
+  String get stqUnknownDevice => 'جهاز غير معروف';
+
+  @override
+  String get bioUnlockSigilbox => 'فتح قفل Sigilbox';
 }

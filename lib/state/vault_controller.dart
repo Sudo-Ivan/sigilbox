@@ -423,7 +423,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
   }
 
   Future<Uint8List?> _legacyBiometricDek() async {
-    final ok = await _gate.authenticate();
+    final ok = await _gate.authenticate(_l10n.bioUnlockSigilbox);
     if (!ok) return null;
     return await _keys.readBio() ??
         (_header?.hasPassphrase == true ? null : await _keys.readDek());
@@ -915,7 +915,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
   /// biometric re-check for sensitive actions like sharing a qr.
   Future<bool> confirmBiometric() async {
     if (!settings.biometric || !biometricAvailable) return false;
-    return _gate.authenticate();
+    return _gate.authenticate(_l10n.bioUnlockSigilbox);
   }
 
   void _notify() {

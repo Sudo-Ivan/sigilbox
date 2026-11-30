@@ -2018,4 +2018,356 @@ class AppLocalizationsJa extends AppLocalizations {
   String syncLastSyncFull(String time, String details) {
     return '前回の同期:$time$details';
   }
+
+  @override
+  String synMergeAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# 件追加',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synMergeUpdated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# 件更新',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synMergeRemoved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# 件削除',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get synNoChanges => '変更なし';
+
+  @override
+  String get synJustNow => 'たった今';
+
+  @override
+  String synMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# 分前',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# 時間前',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# 日前',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synDeletedAccountsApply(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'もう一方のデバイスで # 件のアカウントが削除されました。同じ削除をここにも適用するか、無視してください。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get synPairedDevicesHeader => 'ペアリング済みデバイス';
+
+  @override
+  String get synAllowedNetworks => '許可されたネットワーク';
+
+  @override
+  String get synNetworkAlreadyTrusted => 'このネットワークはすでに信頼されています';
+
+  @override
+  String get synAutoSyncOnlyTrusted => '自動同期は信頼されたネットワークでのみ動作します';
+
+  @override
+  String get synOnlyWifiEthernet =>
+      'wifi または ethernet のみ利用可能。モバイル回線や VPN では利用できません';
+
+  @override
+  String get synNetworkFallback => 'ネットワーク';
+
+  @override
+  String get synCurrentNetwork => '現在のネットワーク';
+
+  @override
+  String get synTrusted => '信頼済み';
+
+  @override
+  String get synTurnOffHeader => 'オフにする';
+
+  @override
+  String get synReady => '準備完了';
+
+  @override
+  String get synLookingForOther => 'もう一方のデバイスを探しています';
+
+  @override
+  String get synSyncingState => '同期中';
+
+  @override
+  String get synOnTrustedNetwork => '信頼されたネットワーク上';
+
+  @override
+  String get synPairingWorksNoTrust => 'このネットワークではペアリングできます。自動同期には信頼が必要です。';
+
+  @override
+  String get synBothDevicesOpen => '両方のデバイスが開いていて、ロック解除され、同じネットワーク上にある必要があります';
+
+  @override
+  String get synRemoveTrustedNetworkQ => '信頼されたネットワークを削除しますか？';
+
+  @override
+  String get synAutoSyncNoLongerRuns => 'このネットワークでは自動同期が実行されなくなります。';
+
+  @override
+  String get synForgetAllDevicesQ => 'すべてのデバイスを忘れますか？';
+
+  @override
+  String get synTurnOffSyncQ => '同期をオフにしますか？';
+
+  @override
+  String get synEveryPairingRemoved => 'すべてのペアリングが削除されます。デバイスは再度ペアリングが必要です。';
+
+  @override
+  String get synSyncStopsPairingsKept => '同期が停止します。ペアリングは次回のために保持されます。';
+
+  @override
+  String get synForgetAll => 'すべて忘れる';
+
+  @override
+  String get synTurnOffAction => 'オフにする';
+
+  @override
+  String get synWordsDoNotMatch => 'これらの単語はどのペアリングコードとも一致しません';
+
+  @override
+  String get synEnterAllSixWords => '6 つの単語すべてをスペースで区切って入力してください';
+
+  @override
+  String get synShowPairingCode => 'ペアリングコードを表示';
+
+  @override
+  String get synEnterPairingCode => 'ペアリングコードを入力';
+
+  @override
+  String get synOrTypeSixWords => 'または 6 つの単語をスペースで区切って入力';
+
+  @override
+  String get synHostPortExample => 'ホスト:ポート、例 192.168.1.20:48312';
+
+  @override
+  String synExpiresInSeconds(int seconds) {
+    return '$seconds 秒で期限切れになります。コードは一度だけ使えます。';
+  }
+
+  @override
+  String get brTurnOnBody =>
+      'ペアリング済みのブラウザ拡張機能が、ウェブサイトにリンクしたアカウントのコードをこのアプリに要求できるようになります。アプリから出るのはリンクしたサイトのコードだけで、ペアリングしたブラウザへ暗号化されたチャネルで送られます。それ以外は共有されません。';
+
+  @override
+  String brWhenMayGetCodes(String name) {
+    return '$name はいつコードを取得できますか？';
+  }
+
+  @override
+  String brForgetBrowserQ(String name) {
+    return '$name を忘れますか？';
+  }
+
+  @override
+  String get brBrowserUnpairedBody =>
+      'ブラウザのペアリングはすぐに解除され、コードを要求するには再度ペアリングが必要です。';
+
+  @override
+  String get brBridgeIntroBody =>
+      'Sigilbox ブラウザ拡張機能は、ウェブサイトにリンクしたアカウントの現在のコードをこのアプリに要求できます。アプリから出るのはリンクしたサイトのコードだけで、ペアリングしたブラウザにのみ暗号化されたチャネルで送られます。シークレット、アカウント、ウェブサイトが送信されることはありません。';
+
+  @override
+  String get brRelaySetAddressFirst => '自分でホストする relay サーバー経由。先にアドレスを設定してください';
+
+  @override
+  String brThroughRelayUrl(String url) {
+    return '$url 経由';
+  }
+
+  @override
+  String get brNotSet => '未設定';
+
+  @override
+  String brEnterInExtension(int seconds) {
+    return 'これらを拡張機能に入力してください。$seconds 秒で期限切れになります。コードは一度だけ使えます。';
+  }
+
+  @override
+  String get brLinkWebsiteQ => 'ウェブサイトをリンクしますか？';
+
+  @override
+  String get brSendCodeQ => 'コードを送信しますか？';
+
+  @override
+  String get brLinkAction => 'リンク';
+
+  @override
+  String get brSendOnce => '一度だけ送信';
+
+  @override
+  String get brPortHint => '1024 から 65535、デフォルト 47892';
+
+  @override
+  String get setNewPin => '新しい PIN';
+
+  @override
+  String get setRemovePassphraseBody =>
+      'このデバイスで vault にパスフレーズが不要になります。アプリのストレージを開ける人は vault を開ける可能性があります。';
+
+  @override
+  String get setRemoveHardwareBody =>
+      'ハードウェアキーはこの vault を保護しなくなります。パスフレーズだけが必要になります。';
+
+  @override
+  String get setRemoveDuressBody => '強制 PIN は動作しなくなります。vault は削除されません。';
+
+  @override
+  String get setupPinWeakBody =>
+      'vault ファイルをコピーした人は PIN をすぐに推測できます。パスワードやハードウェアキーの方がはるかに強力です。';
+
+  @override
+  String setupImportReadyCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# 件のアカウントをインポートできます',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stfSignInToSteam => 'Steam にサインイン';
+
+  @override
+  String get stfSteamGuardCodeLabel => 'Steam Guard コード';
+
+  @override
+  String get stfWaitingForSteam => 'Steam を待っています';
+
+  @override
+  String get stfConfirmBySms => 'SMS で確認';
+
+  @override
+  String get stfSteamGuardIsOn => 'Steam Guard が有効です';
+
+  @override
+  String get stfWebCannotCall =>
+      'ブラウザは Steam にアクセスできません。Steam Guard の登録と確認の許可にはスマートフォンまたはデスクトップアプリを使ってください。vault にあるコードはここで引き続き使えます。';
+
+  @override
+  String get stfMoveSteamGuardBody =>
+      'Steam Guard がこのデバイスに移行されます。Steam はメールコード、現行の認証アプリのコード、または Steam アプリでの承認を求める場合があります。パスワードは Steam に送信され、保存されません。';
+
+  @override
+  String get stfSignInLoadBody =>
+      'サインインしてこのアカウントの確認を読み込みます。パスワードは Steam に送信され、保存されません。';
+
+  @override
+  String get stfHidePassword => 'パスワードを隠す';
+
+  @override
+  String get stfShowPassword => 'パスワードを表示';
+
+  @override
+  String get stfEnterEmailCode => 'Steam からメールで届いたコードを入力してください。';
+
+  @override
+  String get stfEnterAuthCode => '現在有効な認証アプリのコードを入力してください。';
+
+  @override
+  String get stfWriteRevocation =>
+      'SMS コードを入力する前に失効コードを書き留めてください。このデバイスを紛失したときに Steam が使用します。認証アプリはすでに vault に保存されています。';
+
+  @override
+  String get stfSmsCode => 'SMS コード';
+
+  @override
+  String get stfSteamNoCode => 'Steam からコードが返されませんでした';
+
+  @override
+  String get stfSetupGone => 'Steam の設定は vault にありません';
+
+  @override
+  String get stcCannotConfirmYet =>
+      'このアカウントはコードを生成できますが、まだトレードを確認できません。Steam Guard を登録するか、identity secret と device id を含む maFile をインポートしてください。';
+
+  @override
+  String get stcConfirmationsForGuard => '確認は Steam Guard アカウント向けです。';
+
+  @override
+  String get stcSignInOnceConfirmations =>
+      '一度サインインすると、Sigilbox が Steam に待機中の内容を問い合わせられます。セッションは vault に保持されます。';
+
+  @override
+  String get stqSignInOnceApprove => '一度サインインすると、Sigilbox がこのサインインを承認できます。';
+
+  @override
+  String get stqSharedSecretMissing => 'shared secret がありません';
+
+  @override
+  String get stqSignInLink => 'サインインリンク';
+
+  @override
+  String get stqCanFinish => 'Steam はそのデバイスでサインインを完了できます。';
+
+  @override
+  String get stqDenied => 'そのサインインは拒否されました。';
+
+  @override
+  String get stqLocationMismatch => 'サインインの位置がこのデバイスと一致しません。';
+
+  @override
+  String get stqManyAttempts => 'Steam はこのリクエストで多数のサインイン試行を検出しています。';
+
+  @override
+  String get stqNetworkNew => 'このネットワークからのサインインは初めてです。';
+
+  @override
+  String get stqSteamSignIn => 'Steam サインイン';
+
+  @override
+  String get stqSteamClient => 'Steam クライアント';
+
+  @override
+  String get stqMobileApp => 'モバイルアプリ';
+
+  @override
+  String get stqUnknownDevice => '不明なデバイス';
+
+  @override
+  String get bioUnlockSigilbox => 'Sigilbox のロックを解除';
 }

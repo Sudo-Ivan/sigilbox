@@ -612,5 +612,200 @@
   "brRelayAddress": "リレーアドレス",
   "brPairedBrowsers": "ペアリング済みブラウザ",
   "brRecentRequests": "最近のリクエスト",
-  "syncLastSyncFull": "前回の同期:{time}{details}"
+  "syncLastSyncFull": "前回の同期:{time}{details}",
+  "synMergeAdded": "{count, plural, other{# 件追加}}",
+  "@synMergeAdded": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synMergeUpdated": "{count, plural, other{# 件更新}}",
+  "@synMergeUpdated": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synMergeRemoved": "{count, plural, other{# 件削除}}",
+  "@synMergeRemoved": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synNoChanges": "変更なし",
+  "synJustNow": "たった今",
+  "synMinutesAgo": "{count, plural, other{# 分前}}",
+  "@synMinutesAgo": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synHoursAgo": "{count, plural, other{# 時間前}}",
+  "@synHoursAgo": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synDaysAgo": "{count, plural, other{# 日前}}",
+  "@synDaysAgo": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synDeletedAccountsApply": "{count, plural, other{もう一方のデバイスで # 件のアカウントが削除されました。同じ削除をここにも適用するか、無視してください。}}",
+  "@synDeletedAccountsApply": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synPairedDevicesHeader": "ペアリング済みデバイス",
+  "synAllowedNetworks": "許可されたネットワーク",
+  "synNetworkAlreadyTrusted": "このネットワークはすでに信頼されています",
+  "synAutoSyncOnlyTrusted": "自動同期は信頼されたネットワークでのみ動作します",
+  "synOnlyWifiEthernet": "wifi または ethernet のみ利用可能。モバイル回線や VPN では利用できません",
+  "synNetworkFallback": "ネットワーク",
+  "synCurrentNetwork": "現在のネットワーク",
+  "synTrusted": "信頼済み",
+  "synTurnOffHeader": "オフにする",
+  "synReady": "準備完了",
+  "synLookingForOther": "もう一方のデバイスを探しています",
+  "synSyncingState": "同期中",
+  "synOnTrustedNetwork": "信頼されたネットワーク上",
+  "synPairingWorksNoTrust": "このネットワークではペアリングできます。自動同期には信頼が必要です。",
+  "synBothDevicesOpen": "両方のデバイスが開いていて、ロック解除され、同じネットワーク上にある必要があります",
+  "synRemoveTrustedNetworkQ": "信頼されたネットワークを削除しますか？",
+  "synAutoSyncNoLongerRuns": "このネットワークでは自動同期が実行されなくなります。",
+  "synForgetAllDevicesQ": "すべてのデバイスを忘れますか？",
+  "synTurnOffSyncQ": "同期をオフにしますか？",
+  "synEveryPairingRemoved": "すべてのペアリングが削除されます。デバイスは再度ペアリングが必要です。",
+  "synSyncStopsPairingsKept": "同期が停止します。ペアリングは次回のために保持されます。",
+  "synForgetAll": "すべて忘れる",
+  "synTurnOffAction": "オフにする",
+  "synWordsDoNotMatch": "これらの単語はどのペアリングコードとも一致しません",
+  "synEnterAllSixWords": "6 つの単語すべてをスペースで区切って入力してください",
+  "synShowPairingCode": "ペアリングコードを表示",
+  "synEnterPairingCode": "ペアリングコードを入力",
+  "synOrTypeSixWords": "または 6 つの単語をスペースで区切って入力",
+  "synHostPortExample": "ホスト:ポート、例 192.168.1.20:48312",
+  "synExpiresInSeconds": "{seconds} 秒で期限切れになります。コードは一度だけ使えます。",
+  "@synExpiresInSeconds": {
+    "description": "UI string",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "brTurnOnBody": "ペアリング済みのブラウザ拡張機能が、ウェブサイトにリンクしたアカウントのコードをこのアプリに要求できるようになります。アプリから出るのはリンクしたサイトのコードだけで、ペアリングしたブラウザへ暗号化されたチャネルで送られます。それ以外は共有されません。",
+  "brWhenMayGetCodes": "{name} はいつコードを取得できますか？",
+  "@brWhenMayGetCodes": {
+    "description": "UI string",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brForgetBrowserQ": "{name} を忘れますか？",
+  "@brForgetBrowserQ": {
+    "description": "UI string",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brBrowserUnpairedBody": "ブラウザのペアリングはすぐに解除され、コードを要求するには再度ペアリングが必要です。",
+  "brBridgeIntroBody": "Sigilbox ブラウザ拡張機能は、ウェブサイトにリンクしたアカウントの現在のコードをこのアプリに要求できます。アプリから出るのはリンクしたサイトのコードだけで、ペアリングしたブラウザにのみ暗号化されたチャネルで送られます。シークレット、アカウント、ウェブサイトが送信されることはありません。",
+  "brRelaySetAddressFirst": "自分でホストする relay サーバー経由。先にアドレスを設定してください",
+  "brThroughRelayUrl": "{url} 経由",
+  "@brThroughRelayUrl": {
+    "description": "UI string",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "brNotSet": "未設定",
+  "brEnterInExtension": "これらを拡張機能に入力してください。{seconds} 秒で期限切れになります。コードは一度だけ使えます。",
+  "@brEnterInExtension": {
+    "description": "UI string",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "brLinkWebsiteQ": "ウェブサイトをリンクしますか？",
+  "brSendCodeQ": "コードを送信しますか？",
+  "brLinkAction": "リンク",
+  "brSendOnce": "一度だけ送信",
+  "brPortHint": "1024 から 65535、デフォルト 47892",
+  "setNewPin": "新しい PIN",
+  "setRemovePassphraseBody": "このデバイスで vault にパスフレーズが不要になります。アプリのストレージを開ける人は vault を開ける可能性があります。",
+  "setRemoveHardwareBody": "ハードウェアキーはこの vault を保護しなくなります。パスフレーズだけが必要になります。",
+  "setRemoveDuressBody": "強制 PIN は動作しなくなります。vault は削除されません。",
+  "setupPinWeakBody": "vault ファイルをコピーした人は PIN をすぐに推測できます。パスワードやハードウェアキーの方がはるかに強力です。",
+  "setupImportReadyCount": "{count, plural, other{# 件のアカウントをインポートできます}}",
+  "@setupImportReadyCount": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stfSignInToSteam": "Steam にサインイン",
+  "stfSteamGuardCodeLabel": "Steam Guard コード",
+  "stfWaitingForSteam": "Steam を待っています",
+  "stfConfirmBySms": "SMS で確認",
+  "stfSteamGuardIsOn": "Steam Guard が有効です",
+  "stfWebCannotCall": "ブラウザは Steam にアクセスできません。Steam Guard の登録と確認の許可にはスマートフォンまたはデスクトップアプリを使ってください。vault にあるコードはここで引き続き使えます。",
+  "stfMoveSteamGuardBody": "Steam Guard がこのデバイスに移行されます。Steam はメールコード、現行の認証アプリのコード、または Steam アプリでの承認を求める場合があります。パスワードは Steam に送信され、保存されません。",
+  "stfSignInLoadBody": "サインインしてこのアカウントの確認を読み込みます。パスワードは Steam に送信され、保存されません。",
+  "stfHidePassword": "パスワードを隠す",
+  "stfShowPassword": "パスワードを表示",
+  "stfEnterEmailCode": "Steam からメールで届いたコードを入力してください。",
+  "stfEnterAuthCode": "現在有効な認証アプリのコードを入力してください。",
+  "stfWriteRevocation": "SMS コードを入力する前に失効コードを書き留めてください。このデバイスを紛失したときに Steam が使用します。認証アプリはすでに vault に保存されています。",
+  "stfSmsCode": "SMS コード",
+  "stfSteamNoCode": "Steam からコードが返されませんでした",
+  "stfSetupGone": "Steam の設定は vault にありません",
+  "stcCannotConfirmYet": "このアカウントはコードを生成できますが、まだトレードを確認できません。Steam Guard を登録するか、identity secret と device id を含む maFile をインポートしてください。",
+  "stcConfirmationsForGuard": "確認は Steam Guard アカウント向けです。",
+  "stcSignInOnceConfirmations": "一度サインインすると、Sigilbox が Steam に待機中の内容を問い合わせられます。セッションは vault に保持されます。",
+  "stqSignInOnceApprove": "一度サインインすると、Sigilbox がこのサインインを承認できます。",
+  "stqSharedSecretMissing": "shared secret がありません",
+  "stqSignInLink": "サインインリンク",
+  "stqCanFinish": "Steam はそのデバイスでサインインを完了できます。",
+  "stqDenied": "そのサインインは拒否されました。",
+  "stqLocationMismatch": "サインインの位置がこのデバイスと一致しません。",
+  "stqManyAttempts": "Steam はこのリクエストで多数のサインイン試行を検出しています。",
+  "stqNetworkNew": "このネットワークからのサインインは初めてです。",
+  "stqSteamSignIn": "Steam サインイン",
+  "stqSteamClient": "Steam クライアント",
+  "stqMobileApp": "モバイルアプリ",
+  "stqUnknownDevice": "不明なデバイス",
+  "bioUnlockSigilbox": "Sigilbox のロックを解除"
 }

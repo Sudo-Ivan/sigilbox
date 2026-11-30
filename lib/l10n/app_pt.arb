@@ -612,5 +612,200 @@
   "brRelayAddress": "Endereço do relay",
   "brPairedBrowsers": "Navegadores vinculados",
   "brRecentRequests": "Pedidos recentes",
-  "syncLastSyncFull": "Última sincronização: {time}{details}"
+  "syncLastSyncFull": "Última sincronização: {time}{details}",
+  "synMergeAdded": "{count, plural, one{# adicionado} other{# adicionados}}",
+  "@synMergeAdded": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synMergeUpdated": "{count, plural, one{# atualizado} other{# atualizados}}",
+  "@synMergeUpdated": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synMergeRemoved": "{count, plural, one{# removido} other{# removidos}}",
+  "@synMergeRemoved": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synNoChanges": "Sem alterações",
+  "synJustNow": "Agora mesmo",
+  "synMinutesAgo": "{count, plural, one{há # min} other{há # min}}",
+  "@synMinutesAgo": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synHoursAgo": "{count, plural, one{há # h} other{há # h}}",
+  "@synHoursAgo": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synDaysAgo": "{count, plural, one{há # d} other{há # d}}",
+  "@synDaysAgo": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synDeletedAccountsApply": "{count, plural, one{O outro dispositivo apagou # conta. Aplique as mesmas exclusões aqui ou ignore-as.} other{O outro dispositivo apagou # contas. Aplique as mesmas exclusões aqui ou ignore-as.}}",
+  "@synDeletedAccountsApply": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synPairedDevicesHeader": "Dispositivos emparelhados",
+  "synAllowedNetworks": "Redes permitidas",
+  "synNetworkAlreadyTrusted": "Esta rede já é confiável",
+  "synAutoSyncOnlyTrusted": "A sincronização automática só funciona em redes confiáveis",
+  "synOnlyWifiEthernet": "Disponível apenas em wifi ou ethernet, nunca em dados móveis ou VPN",
+  "synNetworkFallback": "Rede",
+  "synCurrentNetwork": "Rede atual",
+  "synTrusted": "Confiável",
+  "synTurnOffHeader": "Desativar",
+  "synReady": "Pronto",
+  "synLookingForOther": "Procurando o outro dispositivo",
+  "synSyncingState": "Sincronizando",
+  "synOnTrustedNetwork": "Em uma rede confiável",
+  "synPairingWorksNoTrust": "O emparelhamento funciona nesta rede. A sincronização automática precisa de confiança.",
+  "synBothDevicesOpen": "Os dois dispositivos devem estar abertos, desbloqueados e na mesma rede",
+  "synRemoveTrustedNetworkQ": "Remover a rede confiável?",
+  "synAutoSyncNoLongerRuns": "A sincronização automática deixará de funcionar nesta rede.",
+  "synForgetAllDevicesQ": "Esquecer todos os dispositivos?",
+  "synTurnOffSyncQ": "Desativar a sincronização?",
+  "synEveryPairingRemoved": "Todos os emparelhamentos são removidos. Os dispositivos precisarão emparelhar de novo.",
+  "synSyncStopsPairingsKept": "A sincronização para. Os emparelhamentos ficam guardados para a próxima vez.",
+  "synForgetAll": "Esquecer tudo",
+  "synTurnOffAction": "Desativar",
+  "synWordsDoNotMatch": "Essas palavras não correspondem a nenhum código de emparelhamento",
+  "synEnterAllSixWords": "Digite as seis palavras separadas por espaços",
+  "synShowPairingCode": "Mostrar código de emparelhamento",
+  "synEnterPairingCode": "Digitar código de emparelhamento",
+  "synOrTypeSixWords": "Ou digite as seis palavras separadas por espaços",
+  "synHostPortExample": "host:porta, por exemplo 192.168.1.20:48312",
+  "synExpiresInSeconds": "Expira em {seconds} s. O código funciona uma única vez.",
+  "@synExpiresInSeconds": {
+    "description": "UI string",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "brTurnOnBody": "Uma extensão de navegador emparelhada pode então pedir a este app os códigos das contas que você vincular a um site. Apenas um código de um site vinculado sai do app, para um navegador que você emparelhou, dentro de um canal criptografado. Nada mais é compartilhado.",
+  "brWhenMayGetCodes": "Quando {name} pode obter códigos?",
+  "@brWhenMayGetCodes": {
+    "description": "UI string",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brForgetBrowserQ": "Esquecer {name}?",
+  "@brForgetBrowserQ": {
+    "description": "UI string",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brBrowserUnpairedBody": "O navegador é desemparelhado imediatamente e precisa emparelhar de novo para pedir códigos.",
+  "brBridgeIntroBody": "A extensão de navegador do Sigilbox pode pedir a este app o código atual de uma conta que você vinculou a um site. Apenas um código de um site vinculado sai do app, somente para um navegador que você emparelhou, dentro de um canal criptografado. Segredos, contas e sites nunca são enviados.",
+  "brRelaySetAddressFirst": "Através de um servidor relay que você hospeda. Configure primeiro o endereço",
+  "brThroughRelayUrl": "Através de {url}",
+  "@brThroughRelayUrl": {
+    "description": "UI string",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "brNotSet": "Não definido",
+  "brEnterInExtension": "Digite-os na extensão. Expira em {seconds} s. O código funciona uma única vez.",
+  "@brEnterInExtension": {
+    "description": "UI string",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "brLinkWebsiteQ": "Vincular um site?",
+  "brSendCodeQ": "Enviar um código?",
+  "brLinkAction": "Vincular",
+  "brSendOnce": "Enviar uma vez",
+  "brPortHint": "1024 a 65535, padrão 47892",
+  "setNewPin": "Novo PIN",
+  "setRemovePassphraseBody": "O cofre não vai mais precisar de uma frase-senha neste dispositivo. Quem conseguir abrir o armazenamento do app pode conseguir abrir o cofre.",
+  "setRemoveHardwareBody": "A chave de hardware não vai mais proteger este cofre. Apenas a frase-senha será necessária.",
+  "setRemoveDuressBody": "O PIN de coação vai deixar de funcionar. Isso não apaga o cofre.",
+  "setupPinWeakBody": "Quem copiar o arquivo do cofre pode adivinhar um PIN rapidamente. Uma senha ou uma chave de hardware é muito mais forte.",
+  "setupImportReadyCount": "{count, plural, one{# conta pronta para importar} other{# contas prontas para importar}}",
+  "@setupImportReadyCount": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stfSignInToSteam": "Entrar no Steam",
+  "stfSteamGuardCodeLabel": "Código do Steam Guard",
+  "stfWaitingForSteam": "Aguardando o Steam",
+  "stfConfirmBySms": "Confirmar por SMS",
+  "stfSteamGuardIsOn": "O Steam Guard está ativado",
+  "stfWebCannotCall": "O navegador não consegue chamar o Steam. Use o app de celular ou de desktop para ativar o Steam Guard e permitir confirmações. Os códigos que já estão no cofre continuam funcionando aqui.",
+  "stfMoveSteamGuardBody": "Isso move o Steam Guard para este dispositivo. O Steam pode pedir um código de e-mail, um código do autenticador atual ou uma aprovação no app do Steam. A senha é enviada ao Steam e não é guardada.",
+  "stfSignInLoadBody": "Entre para carregar as confirmações desta conta. A senha é enviada ao Steam e não é guardada.",
+  "stfHidePassword": "Ocultar senha",
+  "stfShowPassword": "Mostrar senha",
+  "stfEnterEmailCode": "Digite o código que o Steam enviou por e-mail.",
+  "stfEnterAuthCode": "Digite o código do autenticador que está ativo agora.",
+  "stfWriteRevocation": "Anote o código de revogação antes de digitar o código SMS. O Steam o usa se você perder este dispositivo. O autenticador já está guardado no cofre.",
+  "stfSmsCode": "Código SMS",
+  "stfSteamNoCode": "O Steam não devolveu um código",
+  "stfSetupGone": "A configuração do Steam não está mais no cofre",
+  "stcCannotConfirmYet": "Esta conta pode gerar códigos, mas ainda não pode confirmar trocas. Ative o Steam Guard ou importe um maFile que inclua o identity secret e o device id.",
+  "stcConfirmationsForGuard": "As confirmações são para contas do Steam Guard.",
+  "stcSignInOnceConfirmations": "Entre uma vez para que o Sigilbox possa perguntar ao Steam o que está pendente. A sessão fica no cofre.",
+  "stqSignInOnceApprove": "Entre uma vez para que o Sigilbox possa aprovar este login.",
+  "stqSharedSecretMissing": "O shared secret está faltando",
+  "stqSignInLink": "Link de login",
+  "stqCanFinish": "O Steam pode concluir o login nesse dispositivo.",
+  "stqDenied": "Esse login foi negado.",
+  "stqLocationMismatch": "O local do login não corresponde a este dispositivo.",
+  "stqManyAttempts": "O Steam viu muitas tentativas de login neste pedido.",
+  "stqNetworkNew": "Esta rede nunca fez login antes.",
+  "stqSteamSignIn": "Login no Steam",
+  "stqSteamClient": "Cliente Steam",
+  "stqMobileApp": "App móvel",
+  "stqUnknownDevice": "Dispositivo desconhecido",
+  "bioUnlockSigilbox": "Desbloquear o Sigilbox"
 }

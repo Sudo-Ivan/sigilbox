@@ -54,7 +54,7 @@ class _SteamQrScreenState extends State<SteamQrScreen> {
     if ((account.accessToken ?? '').isEmpty ||
         (account.steamId ?? '').isEmpty) {
       setState(() {
-        _error = 'Sign in once so Sigilbox can approve this sign-in.';
+        _error = context.l10n.stqSignInOnceApprove;
       });
       return;
     }
@@ -117,7 +117,7 @@ class _SteamQrScreenState extends State<SteamQrScreen> {
       setState(() => _error = error.message.resolve(context.l10n));
     } on FormatException {
       if (!mounted) return;
-      setState(() => _error = 'Shared secret is missing');
+      setState(() => _error = context.l10n.stqSharedSecretMissing);
     } catch (_) {
       if (!mounted) return;
       setState(() => _error = context.l10n.steamUnreachable);
@@ -191,7 +191,7 @@ class _SteamQrScreenState extends State<SteamQrScreen> {
           controller: _link,
           autocorrect: false,
           enableSuggestions: false,
-          decoration: const InputDecoration(labelText: 'Sign-in link'),
+          decoration: InputDecoration(labelText: context.l10n.stqSignInLink),
           onSubmitted: (_) => _busy ? null : _lookup(_link.text),
         ),
         const SizedBox(height: 12),
@@ -218,9 +218,7 @@ class _SteamQrScreenState extends State<SteamQrScreen> {
       if (_login != null) ...[const SizedBox(height: 16), _review(_login!)],
       if (done) ...[
         Text(
-          _result == true
-              ? 'Steam can finish signing in on that device.'
-              : 'That sign-in was denied.',
+          _result == true ? context.l10n.stqCanFinish : context.l10n.stqDenied,
         ),
         const SizedBox(height: 20),
         FilledButton(
@@ -243,11 +241,9 @@ class _SteamQrScreenState extends State<SteamQrScreen> {
       details.country,
     ].where((part) => part.isNotEmpty).join(', ');
     final warnings = <String>[
-      if (details.locationMismatch)
-        'The sign-in location does not match this device.',
-      if (details.highUsage)
-        'Steam has seen a lot of sign-in attempts on this request.',
-      if (details.history == 2) 'This network has not signed in before.',
+      if (details.locationMismatch) context.l10n.stqLocationMismatch,
+      if (details.highUsage) context.l10n.stqManyAttempts,
+      if (details.history == 2) context.l10n.stqNetworkNew,
     ];
     return Container(
       padding: const EdgeInsets.all(16),
@@ -260,7 +256,9 @@ class _SteamQrScreenState extends State<SteamQrScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            details.device.isEmpty ? 'Steam sign-in' : details.device,
+            details.device.isEmpty
+                ? context.l10n.stqSteamSignIn
+                : details.device,
             style: const TextStyle(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 8),
@@ -302,10 +300,10 @@ class _SteamQrScreenState extends State<SteamQrScreen> {
 
   String _platform(int platform) {
     return switch (platform) {
-      1 => 'Steam client',
+      1 => context.l10n.stqSteamClient,
       2 => 'Browser',
-      3 => 'Mobile app',
-      _ => 'Unknown device',
+      3 => context.l10n.stqMobileApp,
+      _ => context.l10n.stqUnknownDevice,
     };
   }
 }

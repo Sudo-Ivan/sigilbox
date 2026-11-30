@@ -1997,4 +1997,351 @@ class AppLocalizationsZh extends AppLocalizations {
   String syncLastSyncFull(String time, String details) {
     return '上次同步:$time$details';
   }
+
+  @override
+  String synMergeAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已添加 # 项',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synMergeUpdated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已更新 # 项',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synMergeRemoved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已删除 # 项',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get synNoChanges => '没有变化';
+
+  @override
+  String get synJustNow => '刚刚';
+
+  @override
+  String synMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# 分钟前',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# 小时前',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# 天前',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synDeletedAccountsApply(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '另一台设备删除了 # 个账户。在此应用相同的删除，或忽略。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get synPairedDevicesHeader => '已配对的设备';
+
+  @override
+  String get synAllowedNetworks => '允许的网络';
+
+  @override
+  String get synNetworkAlreadyTrusted => '此网络已受信任';
+
+  @override
+  String get synAutoSyncOnlyTrusted => '自动同步仅在受信任的网络中运行';
+
+  @override
+  String get synOnlyWifiEthernet => '仅在 wifi 或以太网下可用，绝不在蜂窝网络或 VPN 下';
+
+  @override
+  String get synNetworkFallback => '网络';
+
+  @override
+  String get synCurrentNetwork => '当前网络';
+
+  @override
+  String get synTrusted => '受信任';
+
+  @override
+  String get synTurnOffHeader => '关闭';
+
+  @override
+  String get synReady => '就绪';
+
+  @override
+  String get synLookingForOther => '正在寻找另一台设备';
+
+  @override
+  String get synSyncingState => '正在同步';
+
+  @override
+  String get synOnTrustedNetwork => '在受信任的网络中';
+
+  @override
+  String get synPairingWorksNoTrust => '配对可在此网络中进行。自动同步需要信任。';
+
+  @override
+  String get synBothDevicesOpen => '两台设备都必须打开、解锁并处于同一网络';
+
+  @override
+  String get synRemoveTrustedNetworkQ => '移除受信任的网络？';
+
+  @override
+  String get synAutoSyncNoLongerRuns => '自动同步将不再在此网络中运行。';
+
+  @override
+  String get synForgetAllDevicesQ => '忘记所有设备？';
+
+  @override
+  String get synTurnOffSyncQ => '关闭同步？';
+
+  @override
+  String get synEveryPairingRemoved => '所有配对都会被移除。设备需要重新配对。';
+
+  @override
+  String get synSyncStopsPairingsKept => '同步停止。配对会保留到下次。';
+
+  @override
+  String get synForgetAll => '全部忘记';
+
+  @override
+  String get synTurnOffAction => '关闭';
+
+  @override
+  String get synWordsDoNotMatch => '这些词与任何配对码都不匹配';
+
+  @override
+  String get synEnterAllSixWords => '输入全部六个词，用空格分隔';
+
+  @override
+  String get synShowPairingCode => '显示配对码';
+
+  @override
+  String get synEnterPairingCode => '输入配对码';
+
+  @override
+  String get synOrTypeSixWords => '或输入六个词，用空格分隔';
+
+  @override
+  String get synHostPortExample => '主机:端口，例如 192.168.1.20:48312';
+
+  @override
+  String synExpiresInSeconds(int seconds) {
+    return '$seconds 秒后过期。该码只能使用一次。';
+  }
+
+  @override
+  String get brTurnOnBody =>
+      '已配对的浏览器扩展随后可以向此应用请求你链接到网站的账户验证码。只有已链接网站的验证码才会离开应用，发送到你配对的浏览器，并经过加密通道。不会共享任何其他内容。';
+
+  @override
+  String brWhenMayGetCodes(String name) {
+    return '$name 何时可以获取验证码？';
+  }
+
+  @override
+  String brForgetBrowserQ(String name) {
+    return '忘记 $name？';
+  }
+
+  @override
+  String get brBrowserUnpairedBody => '浏览器会立即解除配对，必须重新配对才能请求验证码。';
+
+  @override
+  String get brBridgeIntroBody =>
+      'Sigilbox 浏览器扩展可以向此应用请求你链接到网站的账户当前验证码。只有已链接网站的验证码才会离开应用，只发送到你配对的浏览器，并经过加密通道。密钥、账户和网站绝不会被发送。';
+
+  @override
+  String get brRelaySetAddressFirst => '通过你自己托管的 relay 服务器。请先设置地址';
+
+  @override
+  String brThroughRelayUrl(String url) {
+    return '通过 $url';
+  }
+
+  @override
+  String get brNotSet => '未设置';
+
+  @override
+  String brEnterInExtension(int seconds) {
+    return '在扩展中输入这些内容。$seconds 秒后过期。该码只能使用一次。';
+  }
+
+  @override
+  String get brLinkWebsiteQ => '链接网站？';
+
+  @override
+  String get brSendCodeQ => '发送验证码？';
+
+  @override
+  String get brLinkAction => '链接';
+
+  @override
+  String get brSendOnce => '发送一次';
+
+  @override
+  String get brPortHint => '1024 到 65535，默认 47892';
+
+  @override
+  String get setNewPin => '新 PIN';
+
+  @override
+  String get setRemovePassphraseBody =>
+      '此设备上的保险库将不再需要密码短语。任何能打开应用存储的人都可能打开保险库。';
+
+  @override
+  String get setRemoveHardwareBody => '硬件密钥将不再保护此保险库。只需要密码短语。';
+
+  @override
+  String get setRemoveDuressBody => '胁迫 PIN 将停止工作。这不会删除保险库。';
+
+  @override
+  String get setupPinWeakBody => '任何复制保险库文件的人都能很快猜出 PIN。密码或硬件密钥要强大得多。';
+
+  @override
+  String setupImportReadyCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# 个账户可以导入',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stfSignInToSteam => '登录 Steam';
+
+  @override
+  String get stfSteamGuardCodeLabel => 'Steam Guard 验证码';
+
+  @override
+  String get stfWaitingForSteam => '正在等待 Steam';
+
+  @override
+  String get stfConfirmBySms => '通过短信确认';
+
+  @override
+  String get stfSteamGuardIsOn => 'Steam Guard 已开启';
+
+  @override
+  String get stfWebCannotCall =>
+      '浏览器无法访问 Steam。请使用手机或桌面应用来启用 Steam Guard 并允许确认。保险库中已有的验证码仍可在此使用。';
+
+  @override
+  String get stfMoveSteamGuardBody =>
+      '这会将 Steam Guard 转移到此设备。Steam 可能会要求邮箱验证码、当前验证器的验证码或 Steam 应用中的批准。密码会发送给 Steam，不会被存储。';
+
+  @override
+  String get stfSignInLoadBody => '登录以加载此账户的确认。密码会发送给 Steam，不会被存储。';
+
+  @override
+  String get stfHidePassword => '隐藏密码';
+
+  @override
+  String get stfShowPassword => '显示密码';
+
+  @override
+  String get stfEnterEmailCode => '输入 Steam 通过邮件发给你的验证码。';
+
+  @override
+  String get stfEnterAuthCode => '输入当前启用的验证器中的验证码。';
+
+  @override
+  String get stfWriteRevocation =>
+      '输入短信验证码前，先记下撤销码。如果你丢失此设备，Steam 会用到它。验证器已保存在保险库中。';
+
+  @override
+  String get stfSmsCode => '短信验证码';
+
+  @override
+  String get stfSteamNoCode => 'Steam 没有返回验证码';
+
+  @override
+  String get stfSetupGone => 'Steam 设置已不在保险库中';
+
+  @override
+  String get stcCannotConfirmYet =>
+      '此账户可以生成验证码，但还不能确认交易。请启用 Steam Guard，或导入包含 identity secret 和 device id 的 maFile。';
+
+  @override
+  String get stcConfirmationsForGuard => '确认功能适用于 Steam Guard 账户。';
+
+  @override
+  String get stcSignInOnceConfirmations =>
+      '登录一次，Sigilbox 就能向 Steam 查询待处理事项。会话保存在保险库中。';
+
+  @override
+  String get stqSignInOnceApprove => '登录一次，Sigilbox 就能批准此次登录。';
+
+  @override
+  String get stqSharedSecretMissing => '缺少 shared secret';
+
+  @override
+  String get stqSignInLink => '登录链接';
+
+  @override
+  String get stqCanFinish => 'Steam 可以在那台设备上完成登录。';
+
+  @override
+  String get stqDenied => '该登录已被拒绝。';
+
+  @override
+  String get stqLocationMismatch => '登录位置与此设备不符。';
+
+  @override
+  String get stqManyAttempts => 'Steam 在此请求上检测到大量登录尝试。';
+
+  @override
+  String get stqNetworkNew => '此网络以前从未登录过。';
+
+  @override
+  String get stqSteamSignIn => 'Steam 登录';
+
+  @override
+  String get stqSteamClient => 'Steam 客户端';
+
+  @override
+  String get stqMobileApp => '移动应用';
+
+  @override
+  String get stqUnknownDevice => '未知设备';
+
+  @override
+  String get bioUnlockSigilbox => '解锁 Sigilbox';
 }

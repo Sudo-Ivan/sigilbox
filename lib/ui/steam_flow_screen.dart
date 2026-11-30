@@ -132,7 +132,7 @@ class _SteamFlowScreenState extends State<SteamFlowScreen> {
         steamId == null ||
         steamId.isEmpty ||
         shared == null) {
-      setState(() => _error = 'The Steam setup is no longer in the vault');
+      setState(() => _error = context.l10n.stfSetupGone);
       return;
     }
     final sms = _sms.text;
@@ -249,11 +249,14 @@ class _SteamFlowScreenState extends State<SteamFlowScreen> {
   Widget build(BuildContext context) {
     final palette = context.palette;
     final title = switch (_step) {
-      _Step.login => _enroll ? 'Set up Steam Guard' : 'Sign in to Steam',
-      _Step.code => 'Steam Guard code',
-      _Step.wait => 'Waiting for Steam',
-      _Step.sms => 'Confirm by SMS',
-      _Step.done => 'Steam Guard is on',
+      _Step.login =>
+        _enroll
+            ? context.l10n.stcSetUpSteamGuard
+            : context.l10n.stfSignInToSteam,
+      _Step.code => context.l10n.stfSteamGuardCodeLabel,
+      _Step.wait => context.l10n.stfWaitingForSteam,
+      _Step.sms => context.l10n.stfConfirmBySms,
+      _Step.done => context.l10n.stfSteamGuardIsOn,
     };
     return Scaffold(
       appBar: AppBar(title: Text(title)),
@@ -263,9 +266,7 @@ class _SteamFlowScreenState extends State<SteamFlowScreen> {
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
           children: [
             if (kIsWeb) ...[
-              const Text(
-                'The browser cannot call Steam. Use the phone or desktop app to enroll Steam Guard and to allow confirmations. Codes already in the vault still work here.',
-              ),
+              Text(context.l10n.stfWebCannotCall),
             ] else ...[
               ..._body(),
               if (_error != null) ...[
@@ -284,8 +285,8 @@ class _SteamFlowScreenState extends State<SteamFlowScreen> {
       _Step.login => [
         Text(
           _enroll
-              ? 'This moves Steam Guard onto this device. Steam may ask for an email code, a code from the current authenticator, or an approval in the Steam app. The password is sent to Steam and is not stored.'
-              : 'Sign in to load confirmations for this account. The password is sent to Steam and is not stored.',
+              ? context.l10n.stfMoveSteamGuardBody
+              : context.l10n.stfSignInLoadBody,
         ),
         const SizedBox(height: 20),
         TextField(
@@ -308,7 +309,9 @@ class _SteamFlowScreenState extends State<SteamFlowScreen> {
           decoration: InputDecoration(
             labelText: 'Password',
             suffixIcon: IconButton(
-              tooltip: _showPassword ? 'Hide password' : 'Show password',
+              tooltip: _showPassword
+                  ? context.l10n.stfHidePassword
+                  : context.l10n.stfShowPassword,
               onPressed: () => setState(() => _showPassword = !_showPassword),
               icon: Icon(
                 _showPassword
@@ -324,8 +327,8 @@ class _SteamFlowScreenState extends State<SteamFlowScreen> {
       _Step.code => [
         Text(
           _guard == SteamGuardKind.email
-              ? 'Enter the code Steam emailed you.'
-              : 'Enter the code from the authenticator that is active now.',
+              ? context.l10n.stfEnterEmailCode
+              : context.l10n.stfEnterAuthCode,
         ),
         const SizedBox(height: 20),
         TextField(
@@ -346,9 +349,7 @@ class _SteamFlowScreenState extends State<SteamFlowScreen> {
         const Center(child: CircularProgressIndicator()),
       ],
       _Step.sms => [
-        const Text(
-          'Write down the revocation code before you enter the SMS code. Steam uses it if you lose this device. The authenticator is already saved in the vault.',
-        ),
+        Text(context.l10n.stfWriteRevocation),
         const SizedBox(height: 16),
         _revocation(_revocationCode()),
         const SizedBox(height: 20),
@@ -356,11 +357,11 @@ class _SteamFlowScreenState extends State<SteamFlowScreen> {
           controller: _sms,
           autofocus: true,
           keyboardType: TextInputType.number,
-          decoration: const InputDecoration(labelText: 'SMS code'),
+          decoration: InputDecoration(labelText: context.l10n.stfSmsCode),
           onSubmitted: (_) => _busy ? null : _finalize(),
         ),
         const SizedBox(height: 20),
-        _action('Finish setup', _finalize),
+        _action(context.l10n.stcFinishSetup, _finalize),
       ],
       _Step.done => [
         Text(context.l10n.stfSteamGuardNowLivesIn),
@@ -405,7 +406,7 @@ class _SteamFlowScreenState extends State<SteamFlowScreen> {
           ),
           const SizedBox(height: 6),
           SelectableText(
-            code.isEmpty ? 'Steam did not return a code' : code,
+            code.isEmpty ? context.l10n.stfSteamNoCode : code,
             style: const TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.w700,

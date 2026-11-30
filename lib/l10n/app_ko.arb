@@ -612,5 +612,200 @@
   "brRelayAddress": "릴레이 주소",
   "brPairedBrowsers": "페어링된 브라우저",
   "brRecentRequests": "최근 요청",
-  "syncLastSyncFull": "마지막 동기화: {time}{details}"
+  "syncLastSyncFull": "마지막 동기화: {time}{details}",
+  "synMergeAdded": "{count, plural, other{#개 추가됨}}",
+  "@synMergeAdded": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synMergeUpdated": "{count, plural, other{#개 업데이트됨}}",
+  "@synMergeUpdated": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synMergeRemoved": "{count, plural, other{#개 삭제됨}}",
+  "@synMergeRemoved": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synNoChanges": "변경 사항 없음",
+  "synJustNow": "방금",
+  "synMinutesAgo": "{count, plural, other{#분 전}}",
+  "@synMinutesAgo": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synHoursAgo": "{count, plural, other{#시간 전}}",
+  "@synHoursAgo": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synDaysAgo": "{count, plural, other{#일 전}}",
+  "@synDaysAgo": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synDeletedAccountsApply": "{count, plural, other{다른 기기에서 계정 #개를 삭제했습니다. 같은 삭제를 여기에 적용하거나 무시하세요.}}",
+  "@synDeletedAccountsApply": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synPairedDevicesHeader": "페어링된 기기",
+  "synAllowedNetworks": "허용된 네트워크",
+  "synNetworkAlreadyTrusted": "이 네트워크는 이미 신뢰되었습니다",
+  "synAutoSyncOnlyTrusted": "자동 동기화는 신뢰된 네트워크에서만 실행됩니다",
+  "synOnlyWifiEthernet": "wifi 또는 이더넷에서만 사용 가능하며 셀룰러나 VPN에서는 사용할 수 없습니다",
+  "synNetworkFallback": "네트워크",
+  "synCurrentNetwork": "현재 네트워크",
+  "synTrusted": "신뢰됨",
+  "synTurnOffHeader": "끄기",
+  "synReady": "준비됨",
+  "synLookingForOther": "다른 기기를 찾는 중",
+  "synSyncingState": "동기화 중",
+  "synOnTrustedNetwork": "신뢰된 네트워크에서",
+  "synPairingWorksNoTrust": "이 네트워크에서 페어링이 가능합니다. 자동 동기화에는 신뢰가 필요합니다.",
+  "synBothDevicesOpen": "두 기기가 모두 열려 있고 잠금 해제되어 같은 네트워크에 있어야 합니다",
+  "synRemoveTrustedNetworkQ": "신뢰된 네트워크를 제거할까요?",
+  "synAutoSyncNoLongerRuns": "이 네트워크에서 자동 동기화가 더 이상 실행되지 않습니다.",
+  "synForgetAllDevicesQ": "모든 기기를 잊을까요?",
+  "synTurnOffSyncQ": "동기화를 끌까요?",
+  "synEveryPairingRemoved": "모든 페어링이 제거됩니다. 기기를 다시 페어링해야 합니다.",
+  "synSyncStopsPairingsKept": "동기화가 중지됩니다. 페어링은 다음을 위해 유지됩니다.",
+  "synForgetAll": "모두 잊기",
+  "synTurnOffAction": "끄기",
+  "synWordsDoNotMatch": "이 단어들은 어떤 페어링 코드와도 일치하지 않습니다",
+  "synEnterAllSixWords": "여섯 단어를 모두 공백으로 구분하여 입력하세요",
+  "synShowPairingCode": "페어링 코드 표시",
+  "synEnterPairingCode": "페어링 코드 입력",
+  "synOrTypeSixWords": "또는 여섯 단어를 공백으로 구분하여 입력",
+  "synHostPortExample": "호스트:포트, 예 192.168.1.20:48312",
+  "synExpiresInSeconds": "{seconds}초 후에 만료됩니다. 코드는 한 번만 사용할 수 있습니다.",
+  "@synExpiresInSeconds": {
+    "description": "UI string",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "brTurnOnBody": "페어링된 브라우저 확장 프로그램이 웹사이트에 연결한 계정의 코드를 이 앱에 요청할 수 있습니다. 연결된 사이트의 코드만 암호화된 채널을 통해 페어링한 브라우저로만 앱을 떠납니다. 다른 것은 공유되지 않습니다.",
+  "brWhenMayGetCodes": "{name}이 언제 코드를 받을 수 있습니까?",
+  "@brWhenMayGetCodes": {
+    "description": "UI string",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brForgetBrowserQ": "{name}을(를) 잊을까요?",
+  "@brForgetBrowserQ": {
+    "description": "UI string",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brBrowserUnpairedBody": "브라우저는 즉시 페어링 해제되며 코드를 요청하려면 다시 페어링해야 합니다.",
+  "brBridgeIntroBody": "Sigilbox 브라우저 확장 프로그램은 웹사이트에 연결한 계정의 현재 코드를 이 앱에 요청할 수 있습니다. 연결된 사이트의 코드만 암호화된 채널을 통해 페어링한 브라우저로만 앱을 떠납니다. 비밀, 계정, 웹사이트는 절대 전송되지 않습니다.",
+  "brRelaySetAddressFirst": "직접 호스팅하는 relay 서버를 통해. 먼저 주소를 설정하세요",
+  "brThroughRelayUrl": "{url}을(를) 통해",
+  "@brThroughRelayUrl": {
+    "description": "UI string",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "brNotSet": "설정되지 않음",
+  "brEnterInExtension": "확장 프로그램에 입력하세요. {seconds}초 후에 만료됩니다. 코드는 한 번만 사용할 수 있습니다.",
+  "@brEnterInExtension": {
+    "description": "UI string",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "brLinkWebsiteQ": "웹사이트를 연결할까요?",
+  "brSendCodeQ": "코드를 보낼까요?",
+  "brLinkAction": "연결",
+  "brSendOnce": "한 번 보내기",
+  "brPortHint": "1024에서 65535까지, 기본값 47892",
+  "setNewPin": "새 PIN",
+  "setRemovePassphraseBody": "이 기기에서 금고에 더 이상 암호 문구가 필요하지 않습니다. 앱 저장소를 열 수 있는 사람은 누구나 금고를 열 수 있습니다.",
+  "setRemoveHardwareBody": "하드웨어 키가 더 이상 이 금고를 보호하지 않습니다. 암호 문구만 필요합니다.",
+  "setRemoveDuressBody": "협박 PIN이 작동을 멈춥니다. 금고가 삭제되지는 않습니다.",
+  "setupPinWeakBody": "금고 파일을 복사한 사람은 PIN을 빠르게 알아낼 수 있습니다. 비밀번호나 하드웨어 키가 훨씬 강력합니다.",
+  "setupImportReadyCount": "{count, plural, other{계정 #개를 가져올 수 있습니다}}",
+  "@setupImportReadyCount": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stfSignInToSteam": "Steam에 로그인",
+  "stfSteamGuardCodeLabel": "Steam Guard 코드",
+  "stfWaitingForSteam": "Steam을 기다리는 중",
+  "stfConfirmBySms": "SMS로 확인",
+  "stfSteamGuardIsOn": "Steam Guard가 켜져 있습니다",
+  "stfWebCannotCall": "브라우저는 Steam에 접근할 수 없습니다. Steam Guard를 등록하고 확인을 허용하려면 휴대폰이나 데스크톱 앱을 사용하세요. 금고에 있는 코드는 여기서 계속 사용할 수 있습니다.",
+  "stfMoveSteamGuardBody": "Steam Guard가 이 기기로 옮겨집니다. Steam은 이메일 코드, 현재 인증기의 코드 또는 Steam 앱의 승인을 요청할 수 있습니다. 비밀번호는 Steam으로 전송되며 저장되지 않습니다.",
+  "stfSignInLoadBody": "로그인하여 이 계정의 확인을 불러옵니다. 비밀번호는 Steam으로 전송되며 저장되지 않습니다.",
+  "stfHidePassword": "비밀번호 숨기기",
+  "stfShowPassword": "비밀번호 표시",
+  "stfEnterEmailCode": "Steam이 이메일로 보낸 코드를 입력하세요.",
+  "stfEnterAuthCode": "현재 활성화된 인증기의 코드를 입력하세요.",
+  "stfWriteRevocation": "SMS 코드를 입력하기 전에 해지 코드를 적어 두세요. 이 기기를 잃어버리면 Steam이 사용합니다. 인증기는 이미 금고에 저장되어 있습니다.",
+  "stfSmsCode": "SMS 코드",
+  "stfSteamNoCode": "Steam이 코드를 반환하지 않았습니다",
+  "stfSetupGone": "Steam 설정이 더 이상 금고에 없습니다",
+  "stcCannotConfirmYet": "이 계정은 코드를 만들 수 있지만 아직 거래를 확인할 수 없습니다. Steam Guard를 등록하거나 identity secret과 device id가 포함된 maFile을 가져오세요.",
+  "stcConfirmationsForGuard": "확인은 Steam Guard 계정용입니다.",
+  "stcSignInOnceConfirmations": "한 번 로그인하면 Sigilbox가 Steam에 대기 중인 항목을 물어볼 수 있습니다. 세션은 금고에 남습니다.",
+  "stqSignInOnceApprove": "한 번 로그인하면 Sigilbox가 이 로그인을 승인할 수 있습니다.",
+  "stqSharedSecretMissing": "shared secret이 없습니다",
+  "stqSignInLink": "로그인 링크",
+  "stqCanFinish": "Steam이 해당 기기에서 로그인을 완료할 수 있습니다.",
+  "stqDenied": "해당 로그인이 거부되었습니다.",
+  "stqLocationMismatch": "로그인 위치가 이 기기와 일치하지 않습니다.",
+  "stqManyAttempts": "Steam이 이 요청에서 많은 로그인 시도를 감지했습니다.",
+  "stqNetworkNew": "이 네트워크는 이전에 로그인한 적이 없습니다.",
+  "stqSteamSignIn": "Steam 로그인",
+  "stqSteamClient": "Steam 클라이언트",
+  "stqMobileApp": "모바일 앱",
+  "stqUnknownDevice": "알 수 없는 기기",
+  "bioUnlockSigilbox": "Sigilbox 잠금 해제"
 }

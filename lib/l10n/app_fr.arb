@@ -1118,5 +1118,200 @@
   "brRelayAddress": "Adresse du relais",
   "brPairedBrowsers": "Navigateurs associés",
   "brRecentRequests": "Demandes récentes",
-  "syncLastSyncFull": "Dernière synchronisation : {time}{details}"
+  "syncLastSyncFull": "Dernière synchronisation : {time}{details}",
+  "synMergeAdded": "{count, plural, one{# ajouté} other{# ajoutés}}",
+  "@synMergeAdded": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synMergeUpdated": "{count, plural, one{# mis à jour} other{# mis à jour}}",
+  "@synMergeUpdated": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synMergeRemoved": "{count, plural, one{# supprimé} other{# supprimés}}",
+  "@synMergeRemoved": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synNoChanges": "Aucun changement",
+  "synJustNow": "À l'instant",
+  "synMinutesAgo": "{count, plural, one{il y a # min} other{il y a # min}}",
+  "@synMinutesAgo": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synHoursAgo": "{count, plural, one{il y a # h} other{il y a # h}}",
+  "@synHoursAgo": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synDaysAgo": "{count, plural, one{il y a # j} other{il y a # j}}",
+  "@synDaysAgo": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synDeletedAccountsApply": "{count, plural, one{L'autre appareil a supprimé # compte. Appliquez les mêmes suppressions ici ou ignorez-les.} other{L'autre appareil a supprimé # comptes. Appliquez les mêmes suppressions ici ou ignorez-les.}}",
+  "@synDeletedAccountsApply": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synPairedDevicesHeader": "Appareils associés",
+  "synAllowedNetworks": "Réseaux autorisés",
+  "synNetworkAlreadyTrusted": "Ce réseau est déjà approuvé",
+  "synAutoSyncOnlyTrusted": "La synchronisation automatique ne fonctionne que sur les réseaux approuvés",
+  "synOnlyWifiEthernet": "Disponible uniquement en wifi ou ethernet, jamais en cellulaire ou VPN",
+  "synNetworkFallback": "Réseau",
+  "synCurrentNetwork": "Réseau actuel",
+  "synTrusted": "Approuvé",
+  "synTurnOffHeader": "Désactiver",
+  "synReady": "Prêt",
+  "synLookingForOther": "Recherche de l'autre appareil",
+  "synSyncingState": "Synchronisation",
+  "synOnTrustedNetwork": "Sur un réseau approuvé",
+  "synPairingWorksNoTrust": "L'association fonctionne sur ce réseau. La synchronisation automatique exige l'approbation.",
+  "synBothDevicesOpen": "Les deux appareils doivent être ouverts, déverrouillés et sur le même réseau",
+  "synRemoveTrustedNetworkQ": "Retirer le réseau approuvé ?",
+  "synAutoSyncNoLongerRuns": "La synchronisation automatique ne fonctionnera plus sur ce réseau.",
+  "synForgetAllDevicesQ": "Oublier tous les appareils ?",
+  "synTurnOffSyncQ": "Désactiver la synchronisation ?",
+  "synEveryPairingRemoved": "Toutes les associations sont supprimées. Les appareils devront être associés de nouveau.",
+  "synSyncStopsPairingsKept": "La synchronisation s'arrête. Les associations sont conservées pour la prochaine fois.",
+  "synForgetAll": "Tout oublier",
+  "synTurnOffAction": "Désactiver",
+  "synWordsDoNotMatch": "Ces mots ne correspondent à aucun code d'association",
+  "synEnterAllSixWords": "Saisissez les six mots séparés par des espaces",
+  "synShowPairingCode": "Afficher le code d'association",
+  "synEnterPairingCode": "Saisir le code d'association",
+  "synOrTypeSixWords": "Ou saisissez les six mots séparés par des espaces",
+  "synHostPortExample": "hôte:port, par exemple 192.168.1.20:48312",
+  "synExpiresInSeconds": "Expire dans {seconds} s. Le code ne fonctionne qu'une fois.",
+  "@synExpiresInSeconds": {
+    "description": "UI string",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "brTurnOnBody": "Une extension de navigateur associée peut alors demander à cette app les codes des comptes que vous liez à un site web. Seul un code pour un site lié quitte l'app, vers un navigateur que vous avez associé, dans un canal chiffré. Rien d'autre n'est partagé.",
+  "brWhenMayGetCodes": "Quand {name} peut-il obtenir des codes ?",
+  "@brWhenMayGetCodes": {
+    "description": "UI string",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brForgetBrowserQ": "Oublier {name} ?",
+  "@brForgetBrowserQ": {
+    "description": "UI string",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brBrowserUnpairedBody": "Le navigateur est dissocié immédiatement et devra être associé de nouveau pour demander des codes.",
+  "brBridgeIntroBody": "L'extension de navigateur Sigilbox peut demander à cette app le code actuel d'un compte que vous avez lié à un site web. Seul un code pour un site lié quitte l'app, uniquement vers un navigateur que vous avez associé, dans un canal chiffré. Les secrets, les comptes et les sites web ne sont jamais envoyés.",
+  "brRelaySetAddressFirst": "Via un serveur relais que vous hébergez. Configurez d'abord l'adresse",
+  "brThroughRelayUrl": "Via {url}",
+  "@brThroughRelayUrl": {
+    "description": "UI string",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "brNotSet": "Non défini",
+  "brEnterInExtension": "Saisissez-les dans l'extension. Expire dans {seconds} s. Le code ne fonctionne qu'une fois.",
+  "@brEnterInExtension": {
+    "description": "UI string",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "brLinkWebsiteQ": "Lier un site web ?",
+  "brSendCodeQ": "Envoyer un code ?",
+  "brLinkAction": "Lier",
+  "brSendOnce": "Envoyer une fois",
+  "brPortHint": "1024 à 65535, 47892 par défaut",
+  "setNewPin": "Nouveau PIN",
+  "setRemovePassphraseBody": "Le coffre n'aura plus besoin d'une phrase secrète sur cet appareil. Quiconque peut ouvrir le stockage de l'app pourrait ouvrir le coffre.",
+  "setRemoveHardwareBody": "La clé matérielle ne protégera plus ce coffre. Seule la phrase secrète sera nécessaire.",
+  "setRemoveDuressBody": "Le PIN de contrainte cessera de fonctionner. Cela ne supprime pas le coffre.",
+  "setupPinWeakBody": "Quiconque copie le fichier du coffre peut deviner un PIN rapidement. Un mot de passe ou une clé matérielle est bien plus solide.",
+  "setupImportReadyCount": "{count, plural, one{# compte prêt à importer} other{# comptes prêts à importer}}",
+  "@setupImportReadyCount": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stfSignInToSteam": "Se connecter à Steam",
+  "stfSteamGuardCodeLabel": "Code Steam Guard",
+  "stfWaitingForSteam": "En attente de Steam",
+  "stfConfirmBySms": "Confirmer par SMS",
+  "stfSteamGuardIsOn": "Steam Guard est activé",
+  "stfWebCannotCall": "Le navigateur ne peut pas joindre Steam. Utilisez l'app mobile ou de bureau pour activer Steam Guard et autoriser les confirmations. Les codes déjà dans le coffre fonctionnent toujours ici.",
+  "stfMoveSteamGuardBody": "Cela déplace Steam Guard sur cet appareil. Steam peut demander un code reçu par e-mail, un code de l'authentificateur actuel ou une approbation dans l'app Steam. Le mot de passe est envoyé à Steam et n'est pas conservé.",
+  "stfSignInLoadBody": "Connectez-vous pour charger les confirmations de ce compte. Le mot de passe est envoyé à Steam et n'est pas conservé.",
+  "stfHidePassword": "Masquer le mot de passe",
+  "stfShowPassword": "Afficher le mot de passe",
+  "stfEnterEmailCode": "Saisissez le code que Steam vous a envoyé par e-mail.",
+  "stfEnterAuthCode": "Saisissez le code de l'authentificateur actuellement actif.",
+  "stfWriteRevocation": "Notez le code de révocation avant de saisir le code SMS. Steam l'utilise si vous perdez cet appareil. L'authentificateur est déjà enregistré dans le coffre.",
+  "stfSmsCode": "Code SMS",
+  "stfSteamNoCode": "Steam n'a pas renvoyé de code",
+  "stfSetupGone": "La configuration Steam n'est plus dans le coffre",
+  "stcCannotConfirmYet": "Ce compte peut générer des codes, mais ne peut pas encore confirmer les échanges. Activez Steam Guard ou importez un maFile qui inclut l'identity secret et le device id.",
+  "stcConfirmationsForGuard": "Les confirmations concernent les comptes Steam Guard.",
+  "stcSignInOnceConfirmations": "Connectez-vous une fois pour que Sigilbox puisse demander à Steam ce qui est en attente. La session reste dans le coffre.",
+  "stqSignInOnceApprove": "Connectez-vous une fois pour que Sigilbox puisse approuver cette connexion.",
+  "stqSharedSecretMissing": "Le shared secret est manquant",
+  "stqSignInLink": "Lien de connexion",
+  "stqCanFinish": "Steam peut terminer la connexion sur cet appareil.",
+  "stqDenied": "Cette connexion a été refusée.",
+  "stqLocationMismatch": "Le lieu de connexion ne correspond pas à cet appareil.",
+  "stqManyAttempts": "Steam a vu beaucoup de tentatives de connexion sur cette demande.",
+  "stqNetworkNew": "Ce réseau ne s'est jamais connecté auparavant.",
+  "stqSteamSignIn": "Connexion Steam",
+  "stqSteamClient": "Client Steam",
+  "stqMobileApp": "App mobile",
+  "stqUnknownDevice": "Appareil inconnu",
+  "bioUnlockSigilbox": "Déverrouiller Sigilbox"
 }

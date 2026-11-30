@@ -63,7 +63,7 @@ class SteamConfirmWatcher {
   }
 
   Future<void> _pollConfirms() async {
-    if (_confirmBusy || kIsWeb || !_vaultOpen() || !confirmAlertsEnabled()) {
+    if (_confirmBusy || kIsWeb || !vaultOpen() || !confirmAlertsEnabled()) {
       return;
     }
     _confirmBusy = true;
@@ -83,7 +83,7 @@ class SteamConfirmWatcher {
           if (previous != null) counts[account.id] = previous;
           continue;
         }
-        if (!_vaultOpen()) return;
+        if (!vaultOpen()) return;
         counts[account.id] = items.length;
         final ids = items.map((item) => item.id).toSet();
         final prior = _seenConfirms[account.id];
@@ -94,24 +94,22 @@ class SteamConfirmWatcher {
         }
         _seenConfirms[account.id] = ids;
       }
-      if (!_vaultOpen()) return;
+      if (!vaultOpen()) return;
       confirmCounts = counts;
       notify();
-      if (added == 0 || !_vaultOpen()) return;
+      if (added == 0 || !vaultOpen()) return;
       final granted = await _ensureAlerts();
-      if (!granted || !_vaultOpen()) return;
+      if (!granted || !vaultOpen()) return;
       final who = names.first.trim().isEmpty ? 'Steam' : names.first.trim();
-      final l10nResolve = l10n();
+      final strings = l10n();
       final body = added == 1
-          ? l10nResolve.steamConfirmationWaiting(who)
-          : l10nResolve.steamConfirmationsWaiting(added);
-      await showAlert(title: l10nResolve.steamConfirmationTitle, body: body);
+          ? strings.steamConfirmationWaiting(who)
+          : strings.steamConfirmationsWaiting(added);
+      await showAlert(title: strings.steamConfirmationTitle, body: body);
     } finally {
       _confirmBusy = false;
     }
   }
-
-  bool _vaultOpen() => vaultOpen();
 
   Future<bool> _ensureAlerts() async {
     if (_alertsAsked) return _alertsGranted;

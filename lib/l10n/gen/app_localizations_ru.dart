@@ -2124,4 +2124,395 @@ class AppLocalizationsRu extends AppLocalizations {
   String syncLastSyncFull(String time, String details) {
     return 'Последняя синхронизация: $time$details';
   }
+
+  @override
+  String synMergeAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'добавлено: #',
+      many: 'добавлено: #',
+      few: 'добавлено: #',
+      one: 'добавлен: #',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synMergeUpdated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'обновлено: #',
+      many: 'обновлено: #',
+      few: 'обновлено: #',
+      one: 'обновлён: #',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synMergeRemoved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'удалено: #',
+      many: 'удалено: #',
+      few: 'удалено: #',
+      one: 'удалён: #',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get synNoChanges => 'Нет изменений';
+
+  @override
+  String get synJustNow => 'Только что';
+
+  @override
+  String synMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# мин назад',
+      many: '# мин назад',
+      few: '# мин назад',
+      one: '# мин назад',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# ч назад',
+      many: '# ч назад',
+      few: '# ч назад',
+      one: '# ч назад',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# дн назад',
+      many: '# дн назад',
+      few: '# дн назад',
+      one: '# дн назад',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String synDeletedAccountsApply(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Другое устройство удалило # аккаунта. Применить те же удаления здесь или проигнорировать их.',
+      many: 'Другое устройство удалило # аккаунтов. Применить те же удаления здесь или проигнорировать их.',
+      few: 'Другое устройство удалило # аккаунта. Применить те же удаления здесь или проигнорировать их.',
+      one: 'Другое устройство удалило # аккаунт. Применить те же удаления здесь или проигнорировать их.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get synPairedDevicesHeader => 'Сопряжённые устройства';
+
+  @override
+  String get synAllowedNetworks => 'Разрешённые сети';
+
+  @override
+  String get synNetworkAlreadyTrusted => 'Эта сеть уже доверенная';
+
+  @override
+  String get synAutoSyncOnlyTrusted =>
+      'Автосинхронизация работает только в доверенных сетях';
+
+  @override
+  String get synOnlyWifiEthernet =>
+      'Доступно только в wifi или ethernet, никогда в сотовой сети или VPN';
+
+  @override
+  String get synNetworkFallback => 'Сеть';
+
+  @override
+  String get synCurrentNetwork => 'Текущая сеть';
+
+  @override
+  String get synTrusted => 'Доверенная';
+
+  @override
+  String get synTurnOffHeader => 'Выключить';
+
+  @override
+  String get synReady => 'Готово';
+
+  @override
+  String get synLookingForOther => 'Поиск другого устройства';
+
+  @override
+  String get synSyncingState => 'Синхронизация';
+
+  @override
+  String get synOnTrustedNetwork => 'В доверенной сети';
+
+  @override
+  String get synPairingWorksNoTrust =>
+      'Сопряжение работает в этой сети. Автосинхронизации нужно доверие.';
+
+  @override
+  String get synBothDevicesOpen =>
+      'Оба устройства должны быть открыты, разблокированы и в одной сети';
+
+  @override
+  String get synRemoveTrustedNetworkQ => 'Убрать доверенную сеть?';
+
+  @override
+  String get synAutoSyncNoLongerRuns =>
+      'Автосинхронизация больше не будет работать в этой сети.';
+
+  @override
+  String get synForgetAllDevicesQ => 'Забыть все устройства?';
+
+  @override
+  String get synTurnOffSyncQ => 'Выключить синхронизацию?';
+
+  @override
+  String get synEveryPairingRemoved =>
+      'Все сопряжения удаляются. Устройствам нужно будет сопрягаться заново.';
+
+  @override
+  String get synSyncStopsPairingsKept =>
+      'Синхронизация останавливается. Сопряжения сохраняются на следующий раз.';
+
+  @override
+  String get synForgetAll => 'Забыть все';
+
+  @override
+  String get synTurnOffAction => 'Выключить';
+
+  @override
+  String get synWordsDoNotMatch =>
+      'Эти слова не подходят ни к одному коду сопряжения';
+
+  @override
+  String get synEnterAllSixWords => 'Введите все шесть слов через пробелы';
+
+  @override
+  String get synShowPairingCode => 'Показать код сопряжения';
+
+  @override
+  String get synEnterPairingCode => 'Ввести код сопряжения';
+
+  @override
+  String get synOrTypeSixWords => 'Или введите шесть слов через пробелы';
+
+  @override
+  String get synHostPortExample => 'хост:порт, например 192.168.1.20:48312';
+
+  @override
+  String synExpiresInSeconds(int seconds) {
+    return 'Истекает через $seconds с. Код работает один раз.';
+  }
+
+  @override
+  String get brTurnOnBody =>
+      'Сопряжённое расширение браузера сможет запрашивать у этого приложения коды аккаунтов, которые вы привяжете к сайту. Приложение отдаёт только код для привязанного сайта, только браузеру, который вы сопрягли, внутри зашифрованного канала. Больше ничего не передаётся.';
+
+  @override
+  String brWhenMayGetCodes(String name) {
+    return 'Когда $name может получать коды?';
+  }
+
+  @override
+  String brForgetBrowserQ(String name) {
+    return 'Забыть $name?';
+  }
+
+  @override
+  String get brBrowserUnpairedBody =>
+      'Сопряжение браузера снимается сразу, и для запроса кодов его нужно будет сопрячь заново.';
+
+  @override
+  String get brBridgeIntroBody =>
+      'Расширение Sigilbox для браузера может запрашивать у этого приложения текущий код аккаунта, который вы привязали к сайту. Приложение отдаёт только код для привязанного сайта, только браузеру, который вы сопрягли, внутри зашифрованного канала. Секреты, аккаунты и сайты никогда не отправляются.';
+
+  @override
+  String get brRelaySetAddressFirst =>
+      'Через relay-сервер, который вы размещаете сами. Сначала задайте адрес';
+
+  @override
+  String brThroughRelayUrl(String url) {
+    return 'Через $url';
+  }
+
+  @override
+  String get brNotSet => 'Не задано';
+
+  @override
+  String brEnterInExtension(int seconds) {
+    return 'Введите их в расширении. Истекает через $seconds с. Код работает один раз.';
+  }
+
+  @override
+  String get brLinkWebsiteQ => 'Привязать сайт?';
+
+  @override
+  String get brSendCodeQ => 'Отправить код?';
+
+  @override
+  String get brLinkAction => 'Привязать';
+
+  @override
+  String get brSendOnce => 'Отправить один раз';
+
+  @override
+  String get brPortHint => 'от 1024 до 65535, по умолчанию 47892';
+
+  @override
+  String get setNewPin => 'Новый PIN';
+
+  @override
+  String get setRemovePassphraseBody =>
+      'Хранилищу больше не будет нужна парольная фраза на этом устройстве. Любой, кто сможет открыть хранилище приложения, сможет открыть и хранилище.';
+
+  @override
+  String get setRemoveHardwareBody =>
+      'Аппаратный ключ больше не будет защищать это хранилище. Нужна будет только парольная фраза.';
+
+  @override
+  String get setRemoveDuressBody =>
+      'PIN принуждения перестанет работать. Хранилище не удаляется.';
+
+  @override
+  String get setupPinWeakBody =>
+      'Любой, кто скопирует файл хранилища, сможет быстро подобрать PIN. Пароль или аппаратный ключ намного надёжнее.';
+
+  @override
+  String setupImportReadyCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# аккаунта готовы к импорту',
+      many: '# аккаунтов готовы к импорту',
+      few: '# аккаунта готовы к импорту',
+      one: '# аккаунт готов к импорту',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stfSignInToSteam => 'Войти в Steam';
+
+  @override
+  String get stfSteamGuardCodeLabel => 'Код Steam Guard';
+
+  @override
+  String get stfWaitingForSteam => 'Ожидание Steam';
+
+  @override
+  String get stfConfirmBySms => 'Подтвердить по SMS';
+
+  @override
+  String get stfSteamGuardIsOn => 'Steam Guard включён';
+
+  @override
+  String get stfWebCannotCall =>
+      'Браузер не может обратиться к Steam. Используйте приложение на телефоне или компьютере, чтобы включить Steam Guard и разрешить подтверждения. Коды, уже лежащие в хранилище, продолжают работать здесь.';
+
+  @override
+  String get stfMoveSteamGuardBody =>
+      'Steam Guard переносится на это устройство. Steam может запросить код из письма, код из текущего аутентификатора или подтверждение в приложении Steam. Пароль отправляется в Steam и не сохраняется.';
+
+  @override
+  String get stfSignInLoadBody =>
+      'Войдите, чтобы загрузить подтверждения для этого аккаунта. Пароль отправляется в Steam и не сохраняется.';
+
+  @override
+  String get stfHidePassword => 'Скрыть пароль';
+
+  @override
+  String get stfShowPassword => 'Показать пароль';
+
+  @override
+  String get stfEnterEmailCode =>
+      'Введите код, который Steam отправил вам по почте.';
+
+  @override
+  String get stfEnterAuthCode =>
+      'Введите код из аутентификатора, который активен сейчас.';
+
+  @override
+  String get stfWriteRevocation =>
+      'Запишите код отзыва до ввода кода из SMS. Он понадобится Steam, если вы потеряете это устройство. Аутентификатор уже сохранён в хранилище.';
+
+  @override
+  String get stfSmsCode => 'Код из SMS';
+
+  @override
+  String get stfSteamNoCode => 'Steam не вернул код';
+
+  @override
+  String get stfSetupGone => 'Настройки Steam больше нет в хранилище';
+
+  @override
+  String get stcCannotConfirmYet =>
+      'Этот аккаунт умеет создавать коды, но пока не может подтверждать обмены. Включите Steam Guard или импортируйте maFile с identity secret и device id.';
+
+  @override
+  String get stcConfirmationsForGuard =>
+      'Подтверждения предназначены для аккаунтов Steam Guard.';
+
+  @override
+  String get stcSignInOnceConfirmations =>
+      'Войдите один раз, чтобы Sigilbox мог спрашивать у Steam, что ожидает. Сессия остаётся в хранилище.';
+
+  @override
+  String get stqSignInOnceApprove =>
+      'Войдите один раз, чтобы Sigilbox мог подтвердить этот вход.';
+
+  @override
+  String get stqSharedSecretMissing => 'Отсутствует shared secret';
+
+  @override
+  String get stqSignInLink => 'Ссылка для входа';
+
+  @override
+  String get stqCanFinish => 'Steam может завершить вход на том устройстве.';
+
+  @override
+  String get stqDenied => 'Этот вход был отклонён.';
+
+  @override
+  String get stqLocationMismatch =>
+      'Место входа не совпадает с этим устройством.';
+
+  @override
+  String get stqManyAttempts =>
+      'Steam видел много попыток входа по этому запросу.';
+
+  @override
+  String get stqNetworkNew => 'Из этой сети раньше не входили.';
+
+  @override
+  String get stqSteamSignIn => 'Вход в Steam';
+
+  @override
+  String get stqSteamClient => 'Клиент Steam';
+
+  @override
+  String get stqMobileApp => 'Мобильное приложение';
+
+  @override
+  String get stqUnknownDevice => 'Неизвестное устройство';
+
+  @override
+  String get bioUnlockSigilbox => 'Разблокировать Sigilbox';
 }

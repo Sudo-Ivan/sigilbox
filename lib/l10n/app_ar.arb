@@ -612,5 +612,200 @@
   "brRelayAddress": "عنوان المرحل",
   "brPairedBrowsers": "المتصفحات المرتبطة",
   "brRecentRequests": "الطلبات الأخيرة",
-  "syncLastSyncFull": "آخر مزامنة: {time}{details}"
+  "syncLastSyncFull": "آخر مزامنة: {time}{details}",
+  "synMergeAdded": "{count, plural, zero{لا إضافات} one{أضيف واحد} two{أضيف اثنان} few{أضيف #} many{أضيف #} other{أضيف #}}",
+  "@synMergeAdded": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synMergeUpdated": "{count, plural, zero{لا تحديثات} one{حدّث واحد} two{حدّث اثنان} few{حدّث #} many{حدّث #} other{حدّث #}}",
+  "@synMergeUpdated": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synMergeRemoved": "{count, plural, zero{لا حذف} one{حذف واحد} two{حذف اثنان} few{حذف #} many{حذف #} other{حذف #}}",
+  "@synMergeRemoved": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synNoChanges": "لا تغييرات",
+  "synJustNow": "الآن",
+  "synMinutesAgo": "{count, plural, zero{قبل # د} one{قبل # د} two{قبل # د} few{قبل # د} many{قبل # د} other{قبل # د}}",
+  "@synMinutesAgo": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synHoursAgo": "{count, plural, zero{قبل # س} one{قبل # س} two{قبل # س} few{قبل # س} many{قبل # س} other{قبل # س}}",
+  "@synHoursAgo": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synDaysAgo": "{count, plural, zero{قبل # ي} one{قبل # ي} two{قبل # ي} few{قبل # ي} many{قبل # ي} other{قبل # ي}}",
+  "@synDaysAgo": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synDeletedAccountsApply": "{count, plural, zero{الجهاز الآخر حذف # حسابا. طبّق عمليات الحذف نفسها هنا أو تجاهلها.} one{الجهاز الآخر حذف حسابا واحدا. طبّق عمليات الحذف نفسها هنا أو تجاهلها.} two{الجهاز الآخر حذف حسابين. طبّق عمليات الحذف نفسها هنا أو تجاهلها.} few{الجهاز الآخر حذف # حسابات. طبّق عمليات الحذف نفسها هنا أو تجاهلها.} many{الجهاز الآخر حذف # حسابا. طبّق عمليات الحذف نفسها هنا أو تجاهلها.} other{الجهاز الآخر حذف # حسابا. طبّق عمليات الحذف نفسها هنا أو تجاهلها.}}",
+  "@synDeletedAccountsApply": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synPairedDevicesHeader": "الأجهزة المقترنة",
+  "synAllowedNetworks": "الشبكات المسموح بها",
+  "synNetworkAlreadyTrusted": "هذه الشبكة موثوقة بالفعل",
+  "synAutoSyncOnlyTrusted": "المزامنة التلقائية تعمل في الشبكات الموثوقة فقط",
+  "synOnlyWifiEthernet": "متاح عبر wifi أو ethernet فقط، وليس عبر الشبكة الخلوية أو VPN أبدا",
+  "synNetworkFallback": "شبكة",
+  "synCurrentNetwork": "الشبكة الحالية",
+  "synTrusted": "موثوقة",
+  "synTurnOffHeader": "إيقاف",
+  "synReady": "جاهز",
+  "synLookingForOther": "يجري البحث عن الجهاز الآخر",
+  "synSyncingState": "تجري المزامنة",
+  "synOnTrustedNetwork": "على شبكة موثوقة",
+  "synPairingWorksNoTrust": "الاقتران يعمل على هذه الشبكة. المزامنة التلقائية تحتاج إلى الثقة.",
+  "synBothDevicesOpen": "يجب أن يكون الجهازان مفتوحين ومفتوحي القفل وعلى الشبكة نفسها",
+  "synRemoveTrustedNetworkQ": "إزالة الشبكة الموثوقة؟",
+  "synAutoSyncNoLongerRuns": "لن تعمل المزامنة التلقائية على هذه الشبكة بعد الآن.",
+  "synForgetAllDevicesQ": "نسيان كل الأجهزة؟",
+  "synTurnOffSyncQ": "إيقاف المزامنة؟",
+  "synEveryPairingRemoved": "تزال كل الاقترانات. ستحتاج الأجهزة إلى الاقتران من جديد.",
+  "synSyncStopsPairingsKept": "تتوقف المزامنة. تحفظ الاقترانات للمرة القادمة.",
+  "synForgetAll": "نسيان الكل",
+  "synTurnOffAction": "إيقاف",
+  "synWordsDoNotMatch": "هذه الكلمات لا تطابق أي رمز اقتران",
+  "synEnterAllSixWords": "أدخل الكلمات الست كلها مفصولة بمسافات",
+  "synShowPairingCode": "إظهار رمز الاقتران",
+  "synEnterPairingCode": "إدخال رمز الاقتران",
+  "synOrTypeSixWords": "أو اكتب الكلمات الست مفصولة بمسافات",
+  "synHostPortExample": "host:port مثل 192.168.1.20:48312",
+  "synExpiresInSeconds": "تنتهي الصلاحية بعد {seconds} ث. الرمز يعمل مرة واحدة.",
+  "@synExpiresInSeconds": {
+    "description": "UI string",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "brTurnOnBody": "يمكن لإضافة متصفح مقترنة أن تطلب من هذا التطبيق رموز الحسابات التي تربطها بموقع. لا يغادر التطبيق إلا رمز موقع مربوط، إلى متصفح اقترنت به، داخل قناة مشفرة. لا يشارك أي شيء آخر.",
+  "brWhenMayGetCodes": "متى يمكن لـ {name} الحصول على الرموز؟",
+  "@brWhenMayGetCodes": {
+    "description": "UI string",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brForgetBrowserQ": "نسيان {name}؟",
+  "@brForgetBrowserQ": {
+    "description": "UI string",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brBrowserUnpairedBody": "يلغى اقتران المتصفح فورا ويجب إعادة اقترانه لطلب الرموز.",
+  "brBridgeIntroBody": "يمكن لإضافة Sigilbox للمتصفح أن تطلب من هذا التطبيق الرمز الحالي لحساب ربطته بموقع. لا يغادر التطبيق إلا رمز موقع مربوط، وإلى متصفح اقترنت به فقط، داخل قناة مشفرة. لا ترسل الأسرار والحسابات والمواقع أبدا.",
+  "brRelaySetAddressFirst": "عبر خادم relay تستضيفه بنفسك. عيّن العنوان أولا",
+  "brThroughRelayUrl": "عبر {url}",
+  "@brThroughRelayUrl": {
+    "description": "UI string",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "brNotSet": "غير معين",
+  "brEnterInExtension": "أدخلها في الإضافة. تنتهي الصلاحية بعد {seconds} ث. الرمز يعمل مرة واحدة.",
+  "@brEnterInExtension": {
+    "description": "UI string",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "brLinkWebsiteQ": "ربط موقع؟",
+  "brSendCodeQ": "إرسال رمز؟",
+  "brLinkAction": "ربط",
+  "brSendOnce": "إرسال مرة واحدة",
+  "brPortHint": "من 1024 إلى 65535، الافتراضي 47892",
+  "setNewPin": "PIN جديد",
+  "setRemovePassphraseBody": "لن تحتاج الخزنة إلى عبارة مرور على هذا الجهاز بعد الآن. كل من يستطيع فتح مخزن التطبيق قد يستطيع فتح الخزنة.",
+  "setRemoveHardwareBody": "لن يحمي مفتاح الأجهزة هذه الخزنة بعد الآن. ستكون عبارة المرور وحدها مطلوبة.",
+  "setRemoveDuressBody": "سيتوقف PIN الإكراه عن العمل. هذا لا يحذف الخزنة.",
+  "setupPinWeakBody": "كل من ينسخ ملف الخزنة يستطيع تخمين PIN بسرعة. كلمة المرور أو مفتاح الأجهزة أقوى بكثير.",
+  "setupImportReadyCount": "{count, plural, zero{لا حسابات جاهزة للاستيراد} one{حساب واحد جاهز للاستيراد} two{حسابان جاهزان للاستيراد} few{# حسابات جاهزة للاستيراد} many{# حسابا جاهزا للاستيراد} other{# حسابا جاهزا للاستيراد}}",
+  "@setupImportReadyCount": {
+    "description": "UI string",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stfSignInToSteam": "تسجيل الدخول إلى Steam",
+  "stfSteamGuardCodeLabel": "رمز Steam Guard",
+  "stfWaitingForSteam": "في انتظار Steam",
+  "stfConfirmBySms": "التأكيد عبر SMS",
+  "stfSteamGuardIsOn": "Steam Guard مفعل",
+  "stfWebCannotCall": "المتصفح لا يستطيع الاتصال بـ Steam. استخدم تطبيق الهاتف أو سطح المكتب لتفعيل Steam Guard والسماح بالتأكيدات. الرموز الموجودة في الخزنة تستمر في العمل هنا.",
+  "stfMoveSteamGuardBody": "هذا ينقل Steam Guard إلى هذا الجهاز. قد يطلب Steam رمزا من البريد أو رمزا من المصادق الحالي أو موافقة في تطبيق Steam. ترسل كلمة المرور إلى Steam ولا تخزن.",
+  "stfSignInLoadBody": "سجل الدخول لتحميل تأكيدات هذا الحساب. ترسل كلمة المرور إلى Steam ولا تخزن.",
+  "stfHidePassword": "إخفاء كلمة المرور",
+  "stfShowPassword": "إظهار كلمة المرور",
+  "stfEnterEmailCode": "أدخل الرمز الذي أرسله Steam إليك بالبريد.",
+  "stfEnterAuthCode": "أدخل الرمز من المصادق النشط الآن.",
+  "stfWriteRevocation": "دوّن رمز الإلغاء قبل إدخال رمز SMS. يستخدمه Steam إذا فقدت هذا الجهاز. المصادق محفوظ في الخزنة بالفعل.",
+  "stfSmsCode": "رمز SMS",
+  "stfSteamNoCode": "لم يرجع Steam أي رمز",
+  "stfSetupGone": "إعداد Steam لم يعد في الخزنة",
+  "stcCannotConfirmYet": "هذا الحساب يستطيع توليد الرموز لكنه لا يستطيع تأكيد المبادلات بعد. فعّل Steam Guard أو استورد maFile يتضمن identity secret و device id.",
+  "stcConfirmationsForGuard": "التأكيدات مخصصة لحسابات Steam Guard.",
+  "stcSignInOnceConfirmations": "سجل الدخول مرة واحدة ليتمكن Sigilbox من سؤال Steam عما هو معلق. تبقى الجلسة في الخزنة.",
+  "stqSignInOnceApprove": "سجل الدخول مرة واحدة ليتمكن Sigilbox من الموافقة على تسجيل الدخول هذا.",
+  "stqSharedSecretMissing": "shared secret مفقود",
+  "stqSignInLink": "رابط تسجيل الدخول",
+  "stqCanFinish": "يمكن لـ Steam إتمام تسجيل الدخول على ذلك الجهاز.",
+  "stqDenied": "رفض تسجيل الدخول هذا.",
+  "stqLocationMismatch": "موقع تسجيل الدخول لا يطابق هذا الجهاز.",
+  "stqManyAttempts": "رأى Steam محاولات تسجيل دخول كثيرة على هذا الطلب.",
+  "stqNetworkNew": "هذه الشبكة لم تسجل الدخول من قبل.",
+  "stqSteamSignIn": "تسجيل الدخول إلى Steam",
+  "stqSteamClient": "عميل Steam",
+  "stqMobileApp": "تطبيق الجوال",
+  "stqUnknownDevice": "جهاز غير معروف",
+  "bioUnlockSigilbox": "فتح قفل Sigilbox"
 }

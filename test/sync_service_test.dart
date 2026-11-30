@@ -145,6 +145,9 @@ class _Probe implements NetworkProbe {
     state = next;
     controller.add(next);
   }
+
+  @override
+  void dispose() {}
 }
 
 class _Timer implements SyncTimer {

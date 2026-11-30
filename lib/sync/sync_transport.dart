@@ -63,6 +63,7 @@ class NetworkState {
 abstract class NetworkProbe {
   Future<NetworkState> current();
   Stream<NetworkState> get changes;
+  void dispose() {}
 }
 
 abstract class SyncTimer {

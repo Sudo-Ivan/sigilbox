@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:collection';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -335,7 +336,39 @@ class SyncService extends ChangeNotifier {
     );
   }
 
-  Future<void> _evaluate() async {
+  final Queue<Completer<void>> _evaluationQueue = Queue();
+  bool _evaluating = false;
+
+  Future<void> _evaluate() {
+    final done = Completer<void>();
+    _evaluationQueue.add(done);
+    if (!_evaluating) unawaited(_drainEvaluations());
+    return done.future;
+  }
+
+  Future<void> _drainEvaluations() async {
+    if (_evaluating) return;
+    _evaluating = true;
+    while (_evaluationQueue.isNotEmpty) {
+      final waiters = <Completer<void>>[];
+      while (_evaluationQueue.isNotEmpty) {
+        waiters.add(_evaluationQueue.removeFirst());
+      }
+      try {
+        await _evaluateNow();
+        for (final waiter in waiters) {
+          waiter.complete();
+        }
+      } catch (error, stack) {
+        for (final waiter in waiters) {
+          waiter.completeError(error, stack);
+        }
+      }
+    }
+    _evaluating = false;
+  }
+
+  Future<void> _evaluateNow() async {
     if (!_started || _paused) return;
     if (!host.isUnlocked || !host.syncConfig.enabled) {
       await _teardown();
@@ -667,6 +700,8 @@ class SyncService extends ChangeNotifier {
       return;
     }
     final now = clock.nowMs();
+    _bannedIps.removeWhere((_, until) => until <= now);
+    _trimInsertionOrder(_bannedIps, 512);
     if ((_bannedIps[conn.sourceAddress] ?? 0) > now) {
       unawaited(conn.pipe.close());
       return;
@@ -732,8 +767,9 @@ class SyncService extends ChangeNotifier {
     list.removeWhere((t) => now - t > 60000);
     if (list.length >= 5) {
       _bannedIps[ip] = now + 60000;
-      list.clear();
+      _failuresByIp.remove(ip);
     }
+    _trimInsertionOrder(_failuresByIp, 256);
   }
 
   Future<void> trustCurrentNetwork(String label) async {
@@ -1087,6 +1123,13 @@ class SyncService extends ChangeNotifier {
   @override
   Future<void> dispose() async {
     await stop();
+    probe.dispose();
     super.dispose();
+  }
+}
+
+void _trimInsertionOrder<K, V>(Map<K, V> map, int maximum) {
+  while (map.length > maximum) {
+    map.remove(map.keys.first);
   }
 }

@@ -59,6 +59,9 @@ class _Probe implements NetworkProbe {
   Future<NetworkState> current() async => NetworkState.none;
   @override
   Stream<NetworkState> get changes => const Stream.empty();
+
+  @override
+  void dispose() {}
 }
 
 void main() {

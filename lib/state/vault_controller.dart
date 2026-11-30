@@ -981,7 +981,8 @@ class VaultController extends ChangeNotifier implements SyncHost {
 
   @override
   void dispose() {
-    _bridgeBacking?.dispose();
+    unawaited(_bridgeBacking?.dispose());
+    unawaited(_sync?.dispose());
     _backup?.dispose();
     _disposed = true;
     _stopClock();

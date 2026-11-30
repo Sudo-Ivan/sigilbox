@@ -86,6 +86,9 @@ class _Probe implements NetworkProbe {
   );
   @override
   Stream<NetworkState> get changes => const Stream.empty();
+
+  @override
+  void dispose() {}
 }
 
 SyncService fakeService(SyncConfig config) {

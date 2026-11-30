@@ -29,4 +29,7 @@ class _StubProbe implements NetworkProbe {
   Stream<NetworkState> get changes => const Stream.empty();
   @override
   Future<NetworkState> current() async => NetworkState.none;
+
+  @override
+  void dispose() {}
 }

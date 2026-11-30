@@ -252,6 +252,7 @@ class IoNetworkProbe implements NetworkProbe {
   @override
   Stream<NetworkState> get changes => _changes.stream;
 
+  @override
   void dispose() {
     _poll?.cancel();
     unawaited(_changes.close());
@@ -313,6 +314,7 @@ class ChannelNetworkProbe implements NetworkProbe {
   @override
   Stream<NetworkState> get changes => _changes.stream;
 
+  @override
   void dispose() {
     _poll?.cancel();
     unawaited(_changes.close());

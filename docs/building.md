@@ -62,8 +62,8 @@ The extension and relay are TypeScript. The extension builds with pnpm and the r
 The container serves the web app and does not store vaults. Codes stay in the browser that opens the page.
 
 ```sh
-podman build -t sigilbox:0.4.0 .
-podman run --rm --read-only --cap-drop=ALL --security-opt=no-new-privileges --user 65532:65532 --tmpfs /tmp:rw,nosuid,nodev,noexec,size=32m -p 127.0.0.1:8080:8080 sigilbox:0.4.0
+podman build -t sigilbox:0.4.1 .
+podman run --rm --read-only --cap-drop=ALL --security-opt=no-new-privileges --user 65532:65532 --tmpfs /tmp:rw,nosuid,nodev,noexec,size=32m -p 127.0.0.1:8080:8080 sigilbox:0.4.1
 ```
 
 To use the same limits through compose:

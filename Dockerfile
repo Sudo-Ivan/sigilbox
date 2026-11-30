@@ -27,7 +27,7 @@ RUN flutter build web --release --csp --no-web-resources-cdn --no-source-maps --
 
 FROM cgr.dev/chainguard/nginx:latest@sha256:d239032a6d1b60f24b60dc3366fcd4130e27b1a8f6c0c112c234b88db09755b9
 
-ARG VERSION=0.4.0
+ARG VERSION=0.4.1
 LABEL org.opencontainers.image.title="Sigilbox" \
       org.opencontainers.image.source="https://github.com/Sudo-Ivan/sigilbox" \
       org.opencontainers.image.licenses="Apache-2.0" \

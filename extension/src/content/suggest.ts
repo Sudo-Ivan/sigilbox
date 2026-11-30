@@ -34,6 +34,7 @@ function attach() {
       button.style.insetInlineStart = `${window.scrollX + rect.left}px`;
       button.addEventListener('click', (event) => {
         event.preventDefault();
+        if (!event.isTrusted) return;
         void chrome.runtime.sendMessage({ t: 'sigilbox-suggest-fill' });
         button.remove();
       });

@@ -2,6 +2,7 @@
 """Fail when a platform manifest asks for more access than Sigilbox uses."""
 
 from pathlib import Path
+import plistlib
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -81,13 +82,21 @@ def main() -> int:
             print(f"iOS is missing {key}")
             return 1
     for name in ("Release", "DebugProfile"):
-        entitlements = (ROOT / f"macos/Runner/{name}.entitlements").read_text()
+        path = ROOT / f"macos/Runner/{name}.entitlements"
+        try:
+            entitlements = plistlib.loads(path.read_bytes())
+        except Exception as error:
+            print(f"macOS {name} entitlements are not a valid plist: {error}")
+            return 1
         for key in (
+            "com.apple.security.app-sandbox",
+            "com.apple.security.device.camera",
             "com.apple.security.network.client",
             "com.apple.security.network.server",
+            "com.apple.security.files.user-selected.read-write",
         ):
-            if f"<key>{key}</key>" not in entitlements:
-                print(f"macOS {name} entitlements missing {key}")
+            if entitlements.get(key) is not True:
+                print(f"macOS {name} entitlements must set {key} to true")
                 return 1
     print("permission surface matches the allow list")
     return 0

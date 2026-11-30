@@ -51,7 +51,7 @@ class _FrameReader {
 
   void _onData(Uint8List data) {
     if (_done || _failed) return;
-    _buf = [..._buf, ...data];
+    _buf.addAll(data);
     while (_buf.length >= 4) {
       final length =
           (_buf[0] << 24) | (_buf[1] << 16) | (_buf[2] << 8) | _buf[3];
@@ -207,21 +207,37 @@ class SyncChannel {
   int _sendCounter;
   int _recvCounter;
   bool _closed = false;
+  Future<void> _sendChain = Future<void>.value();
   final _messages = StreamController<Uint8List>();
 
   Stream<Uint8List> get messages => _messages.stream;
 
   bool get isClosed => _closed;
 
-  Future<void> send(Uint8List plaintext) async {
+  Future<void> send(Uint8List plaintext) {
     if (_closed) throw const SyncChannelException();
     if (_sendCounter < 0) {
-      await close();
+      unawaited(close());
       throw const SyncChannelException();
     }
-    final body = await _seal(_sendKey, _sendCounter, plaintext, _sendDirection);
-    _sendCounter++;
-    pipe.add(_frame(body));
+    final counter = _sendCounter++;
+    final key = Uint8List.fromList(_sendKey);
+    final data = Uint8List.fromList(plaintext);
+    final direction = _sendDirection;
+    final task = _sendChain.then((_) async {
+      if (_closed) return;
+      try {
+        final body = await _seal(key, counter, data, direction);
+        if (!_closed) pipe.add(_frame(body));
+      } catch (_) {
+        unawaited(close());
+        rethrow;
+      } finally {
+        wipeKey(key);
+      }
+    });
+    _sendChain = task.catchError((_) {});
+    return task;
   }
 
   Future<void> _loop() async {

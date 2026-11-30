@@ -114,6 +114,27 @@ void main() {
     await b.close();
   });
 
+  test('concurrent sends keep frame order', () async {
+    final idA = await newIdentity();
+    final idB = await newIdentity();
+    final pubA = await pubOf(idA);
+    final pubB = await pubOf(idB);
+    final (a, b, _, _) = await openPair(idA, idB, pubA, pubB);
+    final incoming = StreamIterator(b.messages);
+    final sends = Future.wait([
+      a.send(Uint8List.fromList(utf8.encode('one'))),
+      a.send(Uint8List.fromList(utf8.encode('two'))),
+    ]);
+    expect(await incoming.moveNext(), isTrue);
+    expect(utf8.decode(incoming.current), 'one');
+    expect(await incoming.moveNext(), isTrue);
+    expect(utf8.decode(incoming.current), 'two');
+    await sends;
+    await incoming.cancel();
+    await a.close();
+    await b.close();
+  });
+
   test('pairing mode pins the key and shows matching confirmation', () async {
     final idA = await newIdentity();
     final idB = await newIdentity();

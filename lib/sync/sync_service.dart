@@ -417,14 +417,18 @@ class SyncService extends ChangeNotifier {
   }
 
   void _scheduleRepeating(Duration period, void Function() run) {
+    late SyncTimer timer;
     void fire() {
+      _timers.remove(timer);
       run();
       if (_started && !_paused && _running) {
-        _timers.add(clock.timer(period, fire));
+        timer = clock.timer(period, fire);
+        _timers.add(timer);
       }
     }
 
-    _timers.add(clock.timer(period, fire));
+    timer = clock.timer(period, fire);
+    _timers.add(timer);
   }
 
   Future<void> _sendBeacons() async {

@@ -12,6 +12,7 @@ import { randomBytes, hex, unhex } from './crypto/primitives';
 import { storageGet, storageSet } from './storage';
 import { decryptKey, encryptKey, newSalt } from './passcode';
 import { lockState } from './lockout';
+import { idleExpired } from './idle';
 
 interface Conn {
   client: BridgeClient;
@@ -24,6 +25,7 @@ let conn: Conn | null = null;
 const passcodeLock = lockState();
 let sessionKey: Uint8Array | null = null;
 let connecting: Promise<Conn> | null = null;
+let lastUse = Date.now();
 
 function browserName(): string {
   return typeof navigator !== 'undefined' && /firefox/i.test(navigator.userAgent) ? 'firefox' : 'chrome';
@@ -46,6 +48,7 @@ async function identity(): Promise<{ priv: Uint8Array; created: boolean }> {
 }
 
 async function connect(): Promise<Conn> {
+  lastUse = Date.now();
   if (conn) return conn;
   if (connecting) return connecting;
   connecting = (async () => {
@@ -74,6 +77,10 @@ async function connect(): Promise<Conn> {
       name: `${browserName()} extension`,
     });
     const pingTimer = setInterval(() => {
+      if (idleExpired(lastUse, Date.now())) {
+        drop();
+        return;
+      }
       void client.ping().catch(() => drop());
     }, 25000);
     const next: Conn = { client, socket, pingTimer, url };
@@ -119,6 +126,13 @@ async function activeTab(): Promise<chrome.tabs.Tab | undefined> {
 async function status() {
   const stored = await storageGet(['pinnedAppPub']);
   if (!stored.pinnedAppPub) return { status: 'unpaired' };
+  if (!conn) {
+    try {
+      await connect();
+    } catch {
+      return { status: 'disconnected' };
+    }
+  }
   if (!conn) return { status: 'disconnected' };
   return { status: conn.client.hello.state === 'unlocked' ? 'ready' : 'locked', comfort: conn.client.hello.comfort };
 }

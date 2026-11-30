@@ -159,14 +159,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Enable pnpm
+        run: corepack enable
       - name: Build and package
         working-directory: extension
         run: |
-          npm ci
-          npm run typecheck
-          npm run lint
-          npm test
-          npm run package
+          pnpm install --frozen-lockfile
+          pnpm run typecheck
+          pnpm run lint
+          pnpm test
+          pnpm run package
       - uses: actions/upload-artifact@v4
         with:
           name: extension

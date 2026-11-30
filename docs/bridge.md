@@ -81,11 +81,12 @@ The temporary install disappears when Firefox restarts. Signed builds are not cu
 
 ```
 cd extension
-npm ci
-npm test
-npm run lint
-npm run typecheck
-npm run package
+corepack enable
+pnpm install --frozen-lockfile
+pnpm test
+pnpm run lint
+pnpm run typecheck
+pnpm run package
 ```
 
-`npm run package` writes `dist/chrome`, `dist/firefox`, and the two zips. `npm run smoke` launches headless Chromium with the built extension and captures screenshots of the popup and options pages for review.
+`pnpm run package` writes `dist/chrome`, `dist/firefox`, and the two zips. `pnpm run smoke` launches headless Chromium with the built extension and captures screenshots of the popup and options pages for review.

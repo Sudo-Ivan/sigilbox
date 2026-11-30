@@ -32,16 +32,17 @@ The extension talks to the app over a websocket on your machine or network, or t
 ## Build and test
 
 ```
-npm ci
-npm test
-npm run lint
-npm run typecheck
-npm run package
+corepack enable
+pnpm install --frozen-lockfile
+pnpm test
+pnpm run lint
+pnpm run typecheck
+pnpm run package
 ```
 
-`npm run package` writes `dist/chrome`, `dist/firefox`, `dist/node/interop.mjs`, and the two zips. `npm run build` builds without packaging. `npm run build:chrome` and `npm run build:firefox` build one target.
+`pnpm run package` writes `dist/chrome`, `dist/firefox`, `dist/node/interop.mjs`, and the two zips. `pnpm run build` builds without packaging. `pnpm run build:chrome` and `pnpm run build:firefox` build one target.
 
-`npm run smoke` launches headless Chromium with the built extension, finds the extension id from its service worker, and captures screenshots of the popup and options pages into `/tmp/ext_review` or a directory you pass. Use it after changing the popup or options styling.
+`pnpm run smoke` launches headless Chromium with the built extension, finds the extension id from its service worker, and captures screenshots of the popup and options pages into `/tmp/ext_review` or a directory you pass. Use it after changing the popup or options styling.
 
 ## Security notes
 

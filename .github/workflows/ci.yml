@@ -12,14 +12,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Enable pnpm
+        run: corepack enable
       - name: Install and verify
         working-directory: extension
         run: |
-          npm ci
-          npm run typecheck
-          npm run lint
-          npm test
-          npm run package
+          pnpm install --frozen-lockfile
+          pnpm run typecheck
+          pnpm run lint
+          pnpm test
+          pnpm run package
       - uses: actions/upload-artifact@v4
         with:
           name: extension-zips
@@ -57,10 +59,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Enable pnpm
+        run: corepack enable
       - name: interop build
         working-directory: extension
         run: |
-          npm ci
+          pnpm install --frozen-lockfile
           node build.mjs
       - name: relay install
         working-directory: relay

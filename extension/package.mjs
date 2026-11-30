@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 
 for (const target of ['chrome', 'firefox']) {
   if (!existsSync(`dist/${target}/manifest.json`)) {
-    console.error(`dist/${target} missing, run npm run build first`);
+    console.error(`dist/${target} missing, run pnpm run build first`);
     process.exit(1);
   }
   execSync(`cd dist/${target} && zip -q -r ../../sigilbox-bridge-${target}.zip . && cd ../..`);

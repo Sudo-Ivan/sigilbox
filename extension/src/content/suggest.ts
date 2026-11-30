@@ -42,7 +42,15 @@ function attach() {
     }
   };
   scan();
-  const observer = new MutationObserver(() => scan());
+  let scheduled = false;
+  const observer = new MutationObserver(() => {
+    if (scheduled) return;
+    scheduled = true;
+    setTimeout(() => {
+      scheduled = false;
+      scan();
+    }, 150);
+  });
   observer.observe(document.documentElement, { childList: true, subtree: true });
 }
 

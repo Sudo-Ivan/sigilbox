@@ -492,8 +492,15 @@ class BridgeService extends ChangeNotifier {
     final handle = BridgePairingOffer();
     handle.words = words;
     final config = host.bridgeConfig;
-    final port = _localListener?.port ?? config.port;
-    handle.qrPayload = buildBridgePairingUri(words, 'ws://127.0.0.1:$port');
+    final lanListener = _lanListener;
+    final useLan =
+        config.lan && lanListener != null && network.address.isNotEmpty;
+    final address = useLan ? network.address : '127.0.0.1';
+    final port = useLan
+        ? lanListener.port
+        : (_localListener?.port ?? config.port);
+    final printable = address.contains(':') ? '[$address]' : address;
+    handle.qrPayload = buildBridgePairingUri(words, 'ws://$printable:$port');
     handle.expiresAt = _nowMs() + pairingLifetime.inMilliseconds;
     _pairing = handle;
     handle.onCancel = () async {
@@ -943,7 +950,8 @@ class _BridgeSession {
       await deny(BridgeDenyReason.unlinked);
       return;
     }
-    final suggested = decoded['id']?.toString() ?? '';
+    final suggested =
+        decoded['account']?.toString() ?? decoded['id']?.toString() ?? '';
     final accounts = host.accountsForBridge();
     if (accounts.isEmpty) {
       await deny(BridgeDenyReason.unsupported);
@@ -977,7 +985,12 @@ class _BridgeSession {
         ? ascii
         : normalizeHost(origin.host);
     if (account.domains.contains(linkHost)) {
-      await send({'t': 'linked'});
+      await send({
+        't': 'linked',
+        'account': account.id,
+        'issuer': account.issuer,
+        'name': account.name,
+      });
       service.addAudit(browserName, linkHost, 'linked');
       return;
     }
@@ -988,7 +1001,12 @@ class _BridgeSession {
     await host.saveBridgeAccount(
       account.copyWith(domains: [...account.domains, linkHost]),
     );
-    await send({'t': 'linked'});
+    await send({
+      't': 'linked',
+      'account': account.id,
+      'issuer': account.issuer,
+      'name': account.name,
+    });
     service.addAudit(browserName, linkHost, 'linked');
   }
 }

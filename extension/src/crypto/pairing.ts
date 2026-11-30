@@ -82,6 +82,14 @@ export function parsePairingUri(raw: string): PairingPayload {
   const where = uri.searchParams.get('a') ?? '';
   if (where.length > 0) {
     for (const part of where.split(',')) {
+      if (/^wss?:\/\//.test(part)) {
+        const parsed = new URL(part);
+        if (parsed.protocol !== 'ws:' && parsed.protocol !== 'wss:') throw new Error('bad pairing address');
+        const port = parseInt(parsed.port || (parsed.protocol === 'wss:' ? '443' : '80'), 10);
+        if (!parsed.hostname || port < 1 || port > 65535) throw new Error('bad pairing address');
+        addresses.push({ host: parsed.hostname, port });
+        continue;
+      }
       const match = /^([A-Za-z0-9.-]+):([0-9]{1,5})$/.exec(part);
       if (!match) throw new Error('bad pairing address');
       const port = parseInt(match[2]!, 10);

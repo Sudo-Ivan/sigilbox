@@ -57,6 +57,12 @@ describe('bridge client against scripted peer', () => {
     expect(found.items).toHaveLength(1);
     const answer = await client.code('x1', 'https://github.com');
     expect(answer.code).toBe('424242');
+    const [againFound, againCode] = await Promise.all([
+      client.find('https://github.com'),
+      client.code('x1', 'https://github.com'),
+    ]);
+    expect(againFound.items).toHaveLength(1);
+    expect(againCode.code).toBe('424242');
     await client.ping();
     client.close();
     socket.close();
@@ -77,7 +83,7 @@ describe('bridge client against scripted peer', () => {
         if (frame === null) return;
         const message = parseMessage(frame);
         if (message?.t === 'hello') channel.send(encodeMessage({ t: 'hello', ver: 1, state: 'locked', comfort: 'ask' }));
-        else if (message?.t === 'code') channel.send(encodeMessage({ t: 'denied', reason: 'locked' }));
+        else if (message?.t === 'code') channel.send(encodeMessage({ t: 'denied', reason: 'unlinked' }));
       }
     });
     await new Promise<void>((resolve) => http.listen(0, '127.0.0.1', resolve));
@@ -90,7 +96,7 @@ describe('bridge client against scripted peer', () => {
       browser: 'test',
       name: 'test',
     });
-    await expect(client.code('x', 'https://x.com')).rejects.toMatchObject({ kind: 'denied', reason: 'locked' });
+    await expect(client.code('x', 'https://x.com')).rejects.toMatchObject({ kind: 'denied', reason: 'notLinked' });
     client.close();
     socket.close();
     http.close();

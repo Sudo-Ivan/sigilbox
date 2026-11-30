@@ -647,7 +647,11 @@ void main() {
       comfort: Comfort.unlocked,
     );
     unawaited(
-      client.sendMsg({'t': 'link', 'id': 'a1', 'origin': 'https://github.com'}),
+      client.sendMsg({
+        't': 'link',
+        'account': 'a1',
+        'origin': 'https://github.com',
+      }),
     );
     final deadline = DateTime.now().add(const Duration(seconds: 3));
     while (service.pendingPrompt == null && DateTime.now().isBefore(deadline)) {
@@ -659,6 +663,8 @@ void main() {
     prompt.approve('a1');
     final reply = await client.next();
     expect(reply['t'], 'linked');
+    expect(reply['account'], 'a1');
+    expect(reply['issuer'], isNotNull);
     expect(host.bridgeAccount('a1')!.domains, ['github.com']);
     await client.close();
   });

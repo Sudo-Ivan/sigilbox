@@ -10,6 +10,15 @@ export type DeniedReason =
   | 'unknownAccount'
   | 'badRequest';
 
+const wireReasons: Record<string, DeniedReason> = {
+  locked: 'locked',
+  unlinked: 'notLinked',
+  rate: 'rateLimited',
+  declined: 'rejected',
+  inactive: 'rejected',
+  unsupported: 'badRequest',
+};
+
 export interface Candidate {
   id: string;
   issuer: string;
@@ -92,7 +101,8 @@ export function parseMessage(raw: Uint8Array): BridgeMessage | null {
       return { t: 'linked', account };
     }
     case 'denied': {
-      const reason = str(obj.reason, 32) as DeniedReason | null;
+      const wire = str(obj.reason, 32);
+      const reason = wire ? wireReasons[wire] : null;
       if (!reason) return null;
       return { t: 'denied', reason };
     }

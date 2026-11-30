@@ -59,7 +59,10 @@ async function connect(): Promise<Conn> {
     const socket = new WebSocket(url);
     socket.binaryType = 'arraybuffer';
     await new Promise<void>((resolve, reject) => {
-      const timer = setTimeout(() => reject(new BridgeError('connect timeout', 'connect')), 8000);
+      const timer = setTimeout(() => {
+        try { socket.close(); } catch { /* closed */ }
+        reject(new BridgeError('connect timeout', 'connect'));
+      }, 8000);
       socket.addEventListener('open', () => { clearTimeout(timer); resolve(); });
       socket.addEventListener('error', () => { clearTimeout(timer); reject(new BridgeError('cannot reach the app', 'connect')); });
     });
@@ -145,7 +148,7 @@ async function handleFill(tab: chrome.tabs.Tab | undefined, accountId?: string) 
   }
 }
 
-async function handlePair(wordsJoined: string): Promise<{ confirmation?: string | null; error?: string }> {
+async function handlePair(wordsJoined: string, address?: string): Promise<{ confirmation?: string | null; error?: string }> {
   let secret: Uint8Array;
   try {
     secret = decodePairingWords(wordsJoined.trim().toLowerCase().split(/[-\s]+/));
@@ -155,12 +158,20 @@ async function handlePair(wordsJoined: string): Promise<{ confirmation?: string 
   const psk = pairingPsk(secret);
   const { priv } = await identity();
   const stored = await storageGet(['bridgeUrl']);
-  const url = stored.bridgeUrl || defaultBridgeUrl;
+  let url = stored.bridgeUrl || defaultBridgeUrl;
+  if (address) {
+    url = /^wss?:\/\//.test(address) ? address : `ws://${address}`;
+  } else if (/^wss:/.test(url)) {
+    url = relayRoomUrl(url, bridgeRoomId(psk));
+  }
   const socket = new WebSocket(url);
   socket.binaryType = 'arraybuffer';
   try {
     await new Promise<void>((resolve, reject) => {
-      const timer = setTimeout(() => reject(new Error('timeout')), 8000);
+      const timer = setTimeout(() => {
+        try { socket.close(); } catch { /* closed */ }
+        reject(new Error('timeout'));
+      }, 8000);
       socket.addEventListener('open', () => { clearTimeout(timer); resolve(); });
       socket.addEventListener('error', () => { clearTimeout(timer); reject(new Error('connect')); });
     });
@@ -180,6 +191,35 @@ async function handlePair(wordsJoined: string): Promise<{ confirmation?: string 
     return { error: 'pairingFailed' };
   }
 }
+
+const suggestScriptId = 'sigilbox-suggest';
+
+async function updateSuggestRegistration(enabled: boolean): Promise<void> {
+  if (!chrome.scripting?.registerContentScripts) return;
+  try {
+    const existing = await chrome.scripting.getRegisteredContentScripts({ ids: [suggestScriptId] });
+    if (existing.length > 0) {
+      await chrome.scripting.unregisterContentScripts({ ids: [suggestScriptId] });
+    }
+    if (enabled) {
+      await chrome.scripting.registerContentScripts([
+        {
+          id: suggestScriptId,
+          js: ['content/suggest.js'],
+          matches: ['<all_urls>'],
+          runAt: 'document_idle',
+        },
+      ]);
+    }
+  } catch {
+    await storageSet({ suggestOnLoad: false });
+  }
+}
+
+void (async () => {
+  const stored = await storageGet(['suggestOnLoad']);
+  if (stored.suggestOnLoad === true) await updateSuggestRegistration(true);
+})();
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   const respond = (promise: Promise<unknown>) => {
@@ -235,11 +275,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         }
       })());
     case 'pair':
-      return respond(handlePair(message.words ?? ''));
+      return respond(handlePair(message.words ?? '', typeof message.address === 'string' ? message.address : undefined));
     case 'forget':
       return respond((async () => {
         drop();
-        await chrome.storage.local.remove(['pinnedAppPub']);
+        await chrome.storage.local.remove(['pinnedAppPub', 'beaconRoom']);
         return { ok: true };
       })());
     case 'set-settings':
@@ -251,6 +291,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         }
         if (typeof message.suggestOnLoad === 'boolean') {
           await storageSet({ suggestOnLoad: message.suggestOnLoad });
+          await updateSuggestRegistration(message.suggestOnLoad);
         }
         return { ok: true };
       })());

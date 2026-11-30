@@ -8,6 +8,7 @@ import {
   pairingPsk,
   peerBeaconKey,
   bridgeRoomId,
+  parsePairingUri,
 } from '../src/crypto/pairing';
 
 const vectors = JSON.parse(
@@ -193,6 +194,14 @@ describe('pairing code vectors', () => {
     );
     expect(hex(beacon)).toBe(code.beaconKey);
     expect(bridgeRoomId(beacon)).toBe(code.roomId);
+  });
+
+  it('parses websocket pairing links from qr payloads', () => {
+    const words = vectors.pairingCode.words.join('-');
+    const payload = `sigilbox-pair://v1?w=${words}&a=${encodeURIComponent('ws://192.168.1.20:47892')}`;
+    const parsed = parsePairingUri(payload);
+    expect(parsed.words).toEqual(vectors.pairingCode.words);
+    expect(parsed.addresses).toEqual([{ host: '192.168.1.20', port: 47892 }]);
   });
 
   it('rejects unknown words and wrong counts', () => {

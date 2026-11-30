@@ -27,6 +27,8 @@ const confirmBox = document.getElementById('confirm')!;
 const confirmNum = document.getElementById('confirmnum')!;
 const qrPaste = document.getElementById('qrpaste') as HTMLInputElement;
 
+let pastedAddress: string | null = null;
+
 for (const word of wordlist) {
   const option = document.createElement('option');
   option.value = word;
@@ -37,6 +39,7 @@ const wordSet = new Set(wordlist);
 for (const input of wordInputs) {
   input.addEventListener('input', () => {
     const value = input.value.trim().toLowerCase();
+    pastedAddress = null;
     input.classList.toggle('invalid', value.length > 0 && !wordSet.has(value));
   });
 }
@@ -64,7 +67,7 @@ urlInput.addEventListener('change', async () => {
 suggestBox.addEventListener('change', async () => {
   if (suggestBox.checked) {
     try {
-      const granted = await chrome.permissions.request({ permissions: ['scripting'], origins: ['<all_urls>'] });
+      const granted = await chrome.permissions.request({ origins: ['<all_urls>'] });
       if (!granted) {
         suggestBox.checked = false;
         return;
@@ -80,6 +83,8 @@ suggestBox.addEventListener('change', async () => {
 qrPaste.addEventListener('change', () => {
   try {
     const payload = parsePairingUri(qrPaste.value.trim());
+    const first = payload.addresses[0];
+    pastedAddress = first ? `${first.host}:${first.port}` : null;
     wordInputs.forEach((input, index) => {
       input.value = payload.words[index] ?? '';
       input.classList.remove('invalid');
@@ -99,7 +104,8 @@ pairBtn.addEventListener('click', async () => {
   }
   pairBtn.disabled = true;
   pairState.textContent = msg('pairWaiting');
-  const result = await send({ t: 'pair', words: words.join('-') });
+  const result = await send({ t: 'pair', words: words.join('-'), address: pastedAddress ?? undefined });
+  pastedAddress = null;
   pairBtn.disabled = false;
   if (result?.error) {
     pairState.textContent = msg(result.error === 'badWords' ? 'badWords' : 'pairingFailed');

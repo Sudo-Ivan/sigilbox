@@ -73,7 +73,11 @@ export class BridgeClient {
     return { client, confirmation: channel.confirmation, peerPub: channel.peerPub };
   }
 
-  async find(origin: string, timeoutMs = 5000): Promise<{ items: Candidate[]; canLink: boolean }> {
+  find(origin: string, timeoutMs = 5000): Promise<{ items: Candidate[]; canLink: boolean }> {
+    return this.enqueue(() => this.findNow(origin, timeoutMs));
+  }
+
+  private async findNow(origin: string, timeoutMs = 5000): Promise<{ items: Candidate[]; canLink: boolean }> {
     this.channel.send(encodeMessage({ t: 'find', origin }));
     const reply = await this.readAny(timeoutMs);
     if (reply.t === 'denied') throw new BridgeError('denied', 'denied', reply.reason);
@@ -83,7 +87,11 @@ export class BridgeClient {
     throw new BridgeError('unexpected reply', 'protocol');
   }
 
-  async code(id: string, origin: string, timeoutMs = 30000): Promise<{ code: string; validFor: number }> {
+  code(id: string, origin: string, timeoutMs = 30000): Promise<{ code: string; validFor: number }> {
+    return this.enqueue(() => this.codeNow(id, origin, timeoutMs));
+  }
+
+  private async codeNow(id: string, origin: string, timeoutMs = 30000): Promise<{ code: string; validFor: number }> {
     this.channel.send(encodeMessage({ t: 'code', id, origin }));
     const reply = await this.readAny(timeoutMs);
     if (reply.t === 'code' && reply.code) {
@@ -95,7 +103,11 @@ export class BridgeClient {
     throw new BridgeError('unexpected reply', 'protocol');
   }
 
-  async link(origin: string, account?: string, timeoutMs = 120000): Promise<string> {
+  link(origin: string, account?: string, timeoutMs = 120000): Promise<string> {
+    return this.enqueue(() => this.linkNow(origin, account, timeoutMs));
+  }
+
+  private async linkNow(origin: string, account?: string, timeoutMs = 120000): Promise<string> {
     this.channel.send(encodeMessage(account ? { t: 'link', origin, account } : { t: 'link', origin }));
     const reply = await this.readAny(timeoutMs);
     if (reply.t === 'linked' && reply.account) return reply.account;
@@ -105,10 +117,25 @@ export class BridgeClient {
     throw new BridgeError('unexpected reply', 'protocol');
   }
 
-  async ping(timeoutMs = 3000): Promise<void> {
+  ping(timeoutMs = 3000): Promise<void> {
+    return this.enqueue(() => this.pingNow(timeoutMs));
+  }
+
+  private async pingNow(timeoutMs = 3000): Promise<void> {
     this.channel.send(encodeMessage({ t: 'ping' }));
     const reply = await this.readAny(timeoutMs);
     if (reply.t !== 'pong') throw new BridgeError('no pong', 'protocol');
+  }
+
+  private queue: Promise<unknown> = Promise.resolve();
+
+  private enqueue<T>(operation: () => Promise<T>): Promise<T> {
+    const run = this.queue.then(operation);
+    this.queue = run.then(
+      () => undefined,
+      () => undefined,
+    );
+    return run;
   }
 
   private reading = false;

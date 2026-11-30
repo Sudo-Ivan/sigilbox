@@ -4,6 +4,10 @@ All notable changes to Sigilbox are recorded here. Versions follow Semantic Vers
 
 ## 0.4.1 - Unreleased
 
+### Changed
+
+- Battery use drops while the app is hidden. The code clock stops, Steam confirmation polling slows from 30 seconds to 2 minutes, and network probes slow from 5 to 30 seconds. The browser extension closes an unused connection after 2 minutes instead of pinging forever. See docs/architecture.md for the timer table
+
 ### Fixed
 
 - The macOS entitlements files were not valid property lists since 0.2.0, so a macOS build could not be signed. They are valid again, and now include the network client and server entitlements and file access for import and export. The surface audit parses them

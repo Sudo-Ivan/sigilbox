@@ -43,6 +43,19 @@ A `part` file shares the private names of its parent, so moving code into one ne
 
 `lib/util/coalescing_runner.dart` serializes the sync and bridge "re-evaluate what should be running" step. Calls that arrive during a run share the next run.
 
+## Timers and battery
+
+Nothing runs in the background while the vault is locked, and sync and the bridge only run when you turn them on. While the vault is unlocked, these timers exist:
+
+| Timer | Visible | App hidden |
+| --- | --- | --- |
+| Code clock (`CodeTicker`) | every second | stopped |
+| Steam confirmation poll | every 30 seconds | every 2 minutes |
+| Network probe, only with sync or the bridge on | every 5 seconds | every 30 seconds |
+| Sync beacons, only while sync runs | every 5 seconds | sync is paused |
+
+`VaultController.setVisible` switches them. `main.dart` calls it with false for the paused and hidden lifecycle states and true otherwise, so a window that only lost focus keeps its codes updating. The browser extension closes its connection after 2 minutes without use and reconnects on the next fill, so it stops waking the browser worker and the app with keepalive pings. Auto lock stops all of it.
+
 ## Tests
 
 `flutter test` runs everything in `test/`. A few things to know:

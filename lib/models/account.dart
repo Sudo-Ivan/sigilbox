@@ -38,6 +38,7 @@ class Account {
     this.sessionId,
     this.activationPending = false,
     this.icon,
+    this.domains = const [],
   });
 
   final String id;
@@ -65,6 +66,7 @@ class Account {
   final String? sessionId;
   final bool activationPending;
   final String? icon;
+  final List<String> domains;
 
   bool get canConfirm =>
       kind == OtpKind.steam &&
@@ -108,6 +110,7 @@ class Account {
     String? sessionId,
     bool? activationPending,
     String? icon,
+    List<String>? domains,
     bool clearSteamId = false,
     bool clearRevocation = false,
     bool clearIdentity = false,
@@ -143,6 +146,7 @@ class Account {
       sessionId: clearSession ? null : (sessionId ?? this.sessionId),
       activationPending: activationPending ?? this.activationPending,
       icon: icon ?? this.icon,
+      domains: domains ?? this.domains,
     );
   }
 
@@ -173,6 +177,7 @@ class Account {
       if (sessionId != null) 'sessionId': sessionId,
       if (activationPending) 'activationPending': true,
       if (icon != null) 'icon': icon,
+      if (domains.isNotEmpty) 'domains': domains,
     };
   }
 
@@ -216,8 +221,26 @@ class Account {
       sessionId: _lenient(_sessionId, json['sessionId']),
       activationPending: json['activationPending'] == true,
       icon: storedIcon(_optional(json['icon'])),
+      domains: sanitizeDomains(json['domains']),
     );
   }
+}
+
+List<String> sanitizeDomains(Object? raw) {
+  if (raw is! List) return const [];
+  final out = <String>[];
+  for (final item in raw) {
+    if (out.length >= 5) break;
+    if (item is! String) continue;
+    final host = item.trim().toLowerCase();
+    if (host.isEmpty || host.length > 100) continue;
+    if (!RegExp(r'^[a-z0-9.\-]+(:[0-9a-f.]*)?$').hasMatch(host)) continue;
+    if (host.contains('..') || host.startsWith('.') || host.startsWith('-')) {
+      continue;
+    }
+    if (!out.contains(host)) out.add(host);
+  }
+  return out;
 }
 
 String newAccountId() {
@@ -285,6 +308,7 @@ Account normalizeDraft({
   String? sessionId,
   bool activationPending = false,
   String? icon,
+  List<String> domains = const [],
 }) {
   final trimmedIssuer = issuer.trim();
   final trimmedName = name.trim();
@@ -315,6 +339,7 @@ Account normalizeDraft({
       sessionId: _sessionId(sessionId),
       activationPending: activationPending,
       icon: storedIcon(icon),
+      domains: sanitizeDomains(domains),
     );
   }
   final raw = decodeBase32(secret);
@@ -334,6 +359,7 @@ Account normalizeDraft({
     note: note.trim(),
     favorite: favorite,
     icon: storedIcon(icon),
+    domains: sanitizeDomains(domains),
   );
 }
 

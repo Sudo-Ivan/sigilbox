@@ -149,8 +149,7 @@ class AppearanceSettings {
     return AppearanceSettings(
       themeMode: themeMode ?? this.themeMode,
       accent: accent ?? this.accent,
-      customAccent:
-          customAccent != null ? customAccent() : this.customAccent,
+      customAccent: customAccent != null ? customAccent() : this.customAccent,
       uiFont: uiFont ?? this.uiFont,
       codeFont: codeFont ?? this.codeFont,
       textScale: textScale ?? this.textScale,
@@ -184,11 +183,7 @@ class AppearanceSettings {
     'reduceMotion': reduceMotion.name,
   };
 
-  static T _enum<T extends Enum>(
-    List<T> values,
-    Object? raw,
-    T fallback,
-  ) {
+  static T _enum<T extends Enum>(List<T> values, Object? raw, T fallback) {
     for (final value in values) {
       if (value.name == raw) return value;
     }

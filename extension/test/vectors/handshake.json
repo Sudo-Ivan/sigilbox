@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "label": "sigilbox-bridge-v1",
+  "notes": "Generated from the real Dart channel code in lib/sync/sync_channel.dart. Frames are the WebSocket binary message bodies (the 4-byte length prefix of the raw socket transport is stripped). Nonce for frame counter n is 12 zero bytes except uint32 big-endian at offset 4 (high) and offset 8 (low).",
+  "pairingCode": {
+    "words": [
+      "abandon",
+      "ability",
+      "able",
+      "about",
+      "above",
+      "absent"
+    ],
+    "secret": "000000100400c02005",
+    "psk": "96248ef4797c97671c2684446ac76a189c12b624a2d46d63a580ef54b3e53e4a",
+    "beaconKey": "bab983ae24925458be31591275f8161dea6f8fd88b6019c5119722469165120f",
+    "beaconKeyPubs": [
+      "5c9c6df261c9cb840475776aaefcd944b405328fab28f9b3a95ef40490d3de84",
+      "4ed32f63bf35f0eeefcb25f28a2e1fbdc873ae2835671b0c9460f5f12e4556a8"
+    ],
+    "roomId": "807ec1c41155114cef8be43da82c86b6"
+  },
+  "pinned": {
+    "initiatorEphemeralPriv": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "initiatorEphemeralPub": "8f40c5adb68f25624ae5b214ea767a6ec94d829d3d7b5e1ad1ba6f3e2138285f",
+    "responderEphemeralPriv": "f0e1d2c3b4a5968778695a4b3c2d1e0f00112233445566778899aabbccddeeff",
+    "responderEphemeralPub": "ed99ba8df1a6a8c6396beafc3a42b8212fde389a7663217e170e82b68377e858",
+    "initiatorNonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "responderNonce": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "initiatorStaticPriv": "1010101010101010101010101010101010101010101010101010101010101010",
+    "initiatorStaticPub": "5c9c6df261c9cb840475776aaefcd944b405328fab28f9b3a95ef40490d3de84",
+    "responderStaticPriv": "2020202020202020202020202020202020202020202020202020202020202020",
+    "responderStaticPub": "4ed32f63bf35f0eeefcb25f28a2e1fbdc873ae2835671b0c9460f5f12e4556a8",
+    "transcript": "b3d03b9de40e0805b84de0bc445da001cc198581c9a308dc41344caad7a72fb6",
+    "keyI2R": "cac500932c7af2b5592858f2af841f72c34d6190d0870850a78a324bceac3938",
+    "keyR2I": "d093be95a723cbf0cb03fb134c7b9037853d52a7a3ac2654d2c2c770e61509d5",
+    "helloFrame": "018f40c5adb68f25624ae5b214ea767a6ec94d829d3d7b5e1ad1ba6f3e2138285faaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "replyFrame": "ed99ba8df1a6a8c6396beafc3a42b8212fde389a7663217e170e82b68377e858bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "authInitiator": {
+      "plain": "5c9c6df261c9cb840475776aaefcd944b405328fab28f9b3a95ef40490d3de84149075290d57fd76ed7aa05cd95e1bf6cc67ea48836db44f68daafffb9995d989b03cde968c7f92109ea7c20d7d4561de5445a2bf6e5c1e56dea242fcb330a05",
+      "frame": "b68de7010b7b9773794191779e3d61f34b90a6ffa5ea806c6263acfce236b4b7c9d241de54f5aeee27a73cc34392095ac8bc0fc6d93215a9b5955463a41e3d554a7237b56ce6e03165e47ed8bc54c249d460ffd7d8e8f5e43aea8dca5e4f90cc714f6b1067ce01eb3e4bdd2a94a24336"
+    },
+    "authResponder": {
+      "plain": "4ed32f63bf35f0eeefcb25f28a2e1fbdc873ae2835671b0c9460f5f12e4556a8717d48157d0b8d4879cab75fdae6a551624cbe01e984dacaafbb3947dc40e23d721bd9c0ed17e6216e8a9294bed1c0e38bbfe91ea22b7b4c208b68f716f88606",
+      "frame": "a01f1f353f5fc6560415579362d296c4985982e9d014cf9e6913bfa1956fe64a1e0badb34f52bdaf18e9f4ed93ce2a71cbcadefa44aacb7ce3e2bc3036eaa4b55c20dab9b1e36b6e52e3de2708d0f90544402463ae87b40751364dfed483631fa854d05f7f23e0292663aa1e94ac8f7b"
+    },
+    "badSignatureAuth": "5c9c6df261c9cb840475776aaefcd944b405328fab28f9b3a95ef40490d3de84149075290d57fd76ec7aa05cd95e1bf6cc67ea48836db44f68daafffb9995d989b03cde968c7f92109ea7c20d7d4561de5445a2bf6e5c1e56dea242fcb330a05",
+    "dataI2R": [
+      {
+        "plain": "{\"t\":\"hello\",\"ver\":1}",
+        "frame": "57e6995f4187f953937e2c7a43fc528c2d0627c31bfaae6f7e5ebc028082279f75496a20e9"
+      },
+      {
+        "plain": "{\"t\":\"ping\"}",
+        "frame": "231f16d87b8e2ee7654bfcce13c8c4f6b0936bb70f2e40d35da3861e"
+      }
+    ],
+    "dataR2I": [
+      {
+        "plain": "{\"t\":\"hello\",\"ver\":1,\"state\":\"unlocked\"}",
+        "frame": "64a0b6a6a794d8d55d7014755292c3a5245747c05b53805cc774defaea943fef61bea507fc3a6898f994a281748dfa53227912e9bbb6e7c8"
+      },
+      {
+        "plain": "{\"t\":\"pong\"}",
+        "frame": "5241238a7eb4b684a79510c5ab8ed1ab27be64d239934b0c71c53509"
+      }
+    ]
+  },
+  "pairing": {
+    "initiatorEphemeralPriv": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "initiatorEphemeralPub": "8f40c5adb68f25624ae5b214ea767a6ec94d829d3d7b5e1ad1ba6f3e2138285f",
+    "responderEphemeralPriv": "f0e1d2c3b4a5968778695a4b3c2d1e0f00112233445566778899aabbccddeeff",
+    "responderEphemeralPub": "ed99ba8df1a6a8c6396beafc3a42b8212fde389a7663217e170e82b68377e858",
+    "initiatorNonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "responderNonce": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "initiatorStaticPriv": "1010101010101010101010101010101010101010101010101010101010101010",
+    "initiatorStaticPub": "5c9c6df261c9cb840475776aaefcd944b405328fab28f9b3a95ef40490d3de84",
+    "responderStaticPriv": "2020202020202020202020202020202020202020202020202020202020202020",
+    "responderStaticPub": "4ed32f63bf35f0eeefcb25f28a2e1fbdc873ae2835671b0c9460f5f12e4556a8",
+    "psk": "96248ef4797c97671c2684446ac76a189c12b624a2d46d63a580ef54b3e53e4a",
+    "transcript": "b3d03b9de40e0805b84de0bc445da001cc198581c9a308dc41344caad7a72fb6",
+    "keyI2R": "1988ddc36a25f942e19f26177639a99bbcf518ba0d96d5be232f0e14fd868826",
+    "keyR2I": "8fb57b775d7c58dcbac9ddc7ce3a78a31ebfd664ef07900b1549c300b01ba47a",
+    "confirmation": "1631",
+    "helloFrame": "018f40c5adb68f25624ae5b214ea767a6ec94d829d3d7b5e1ad1ba6f3e2138285faaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "replyFrame": "ed99ba8df1a6a8c6396beafc3a42b8212fde389a7663217e170e82b68377e858bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "authInitiator": {
+      "plain": "5c9c6df261c9cb840475776aaefcd944b405328fab28f9b3a95ef40490d3de84149075290d57fd76ed7aa05cd95e1bf6cc67ea48836db44f68daafffb9995d989b03cde968c7f92109ea7c20d7d4561de5445a2bf6e5c1e56dea242fcb330a0532693082057bae6a976400b05d73f83aff43fa6175d019ae889536bbef1e97b1",
+      "frame": "4a3f8ae6850639f19a9d23411aeda0d999ce9de81b399550fd1d3426a09f8df2bb9d98b0da6cc0ed40bbaf0f36fb0e5a0c1c6a294ab4ff7f364dba1c0daabba2f1aaad6a28e5d15cee9c7cbbaac09da2757eb1e736bd68fd39d435bef22f6282211be01a0b71bd4c84a347e90998df66a7efaf660f96a7e52cfb8632bcffd220e1e1323f758cb85332d03a047d48fd25"
+    },
+    "authResponder": {
+      "plain": "4ed32f63bf35f0eeefcb25f28a2e1fbdc873ae2835671b0c9460f5f12e4556a8717d48157d0b8d4879cab75fdae6a551624cbe01e984dacaafbb3947dc40e23d721bd9c0ed17e6216e8a9294bed1c0e38bbfe91ea22b7b4c208b68f716f88606d2217dc73da9f0eaa8e1fa45af27ceaee5ad5b6d3e52eddc9590c8d1572687a4",
+      "frame": "5f85805cf0a53a64a35afb286c2347f17ce8730b373efca136b7a1cb817a810fd0f5d851a2759ad17bd64db4d0343105ab26db9f8cd4538dbed2d36f37daf2797d60f67c1e81aa4d00084a79857d63eccc8ecb6e6fbf51270ac5b1cf21df908ee414a37394ed46ac992244a979702fbc55c34839f22e1d7d3420776418405444e29d3cbdb35191aa3f11f9bab6f98ed4"
+    },
+    "badSignatureAuth": "5c9c6df261c9cb840475776aaefcd944b405328fab28f9b3a95ef40490d3de84149075290d57fd76ec7aa05cd95e1bf6cc67ea48836db44f68daafffb9995d989b03cde968c7f92109ea7c20d7d4561de5445a2bf6e5c1e56dea242fcb330a0532693082057bae6a976400b05d73f83aff43fa6175d019ae889536bbef1e97b1",
+    "dataI2R": [
+      {
+        "plain": "{\"t\":\"hello\",\"ver\":1}",
+        "frame": "f6a866389febb52f7cd642a258847dc344c08a37d2c99428adbc9194c96e9d4559af66996a"
+      },
+      {
+        "plain": "{\"t\":\"ping\"}",
+        "frame": "57d8f9c4c4c67110b84ea31389db4a2239980929af1e48af4ad920e1"
+      }
+    ],
+    "dataR2I": [
+      {
+        "plain": "{\"t\":\"hello\",\"ver\":1,\"state\":\"unlocked\"}",
+        "frame": "96836b431a070bc5997e792934c1d291ddbdb6436707bb792bc0728864e43ec906dc0f8262a8ca24c3d161d5c8a912a0525e56c93d37abaf"
+      },
+      {
+        "plain": "{\"t\":\"pong\"}",
+        "frame": "d050d3564a25124755b785ef9a82f93f70b190934f5d2fdf43a463b6"
+      }
+    ]
+  },
+  "messages": {
+    "helloExt": {
+      "t": "hello",
+      "ver": 1,
+      "browser": "firefox",
+      "name": "Firefox on thinkpad"
+    },
+    "helloApp": {
+      "t": "hello",
+      "ver": 1,
+      "state": "unlocked",
+      "comfort": "ask"
+    },
+    "find": {
+      "t": "find",
+      "origin": "https://github.com"
+    },
+    "candidates": {
+      "t": "candidates",
+      "items": [
+        {
+          "id": "ab12cd34ef56ab78",
+          "issuer": "GitHub",
+          "name": "ivan",
+          "linked": true
+        }
+      ]
+    },
+    "candidatesEmpty": {
+      "t": "candidates",
+      "items": [],
+      "canLink": true
+    },
+    "codeRequest": {
+      "t": "code",
+      "id": "ab12cd34ef56ab78",
+      "origin": "https://github.com"
+    },
+    "codeResponse": {
+      "t": "code",
+      "code": "123456",
+      "validFor": 17
+    },
+    "denied": {
+      "t": "denied",
+      "reason": "locked"
+    },
+    "link": {
+      "t": "link",
+      "id": "ab12cd34ef56ab78",
+      "origin": "https://github.com"
+    },
+    "linked": {
+      "t": "linked"
+    },
+    "ping": {
+      "t": "ping"
+    }
+  }
+}

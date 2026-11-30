@@ -14,6 +14,7 @@ import 'package:sigilbox/state/appearance_controller.dart';
 import 'package:sigilbox/state/vault_controller.dart';
 import 'package:sigilbox/theme.dart';
 import 'package:sigilbox/ui/palette.dart';
+import 'package:sigilbox/ui/bridge_screen.dart';
 import 'package:sigilbox/ui/root_screen.dart';
 
 void main() {
@@ -171,6 +172,7 @@ class _SigilboxAppState extends State<SigilboxApp> with WidgetsBindingObserver {
               builder: (context) => Stack(
                 children: [
                   const RootScreen(),
+                  const BridgePromptWatcher(),
                   if (_covered) ColoredBox(color: context.palette.ink),
                 ],
               ),

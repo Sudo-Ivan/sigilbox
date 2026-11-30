@@ -19,7 +19,7 @@ jobs:
       - run: flutter analyze
       - run: flutter test
       - name: Web regression tests
-        run: flutter test --platform chrome test/otp_test.dart test/vault_codec_test.dart test/account_test.dart test/import_test.dart test/sync_merge_test.dart test/import_fuzz_test.dart test/vault_codec_property_test.dart test/scrypt_test.dart test/import_formats_test.dart test/auto_backup_test.dart test/qr_image_test.dart
+        run: flutter test --platform chrome test/otp_test.dart test/vault_codec_test.dart test/account_test.dart test/import_test.dart test/sync_merge_test.dart test/import_fuzz_test.dart test/vault_codec_property_test.dart test/scrypt_test.dart test/import_formats_test.dart test/auto_backup_test.dart test/qr_image_test.dart test/bridge_policy_test.dart
         env:
           CHROME_EXECUTABLE: /usr/bin/google-chrome
       - run: python3 tool/audit_surface.py

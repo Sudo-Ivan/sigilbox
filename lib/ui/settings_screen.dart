@@ -11,6 +11,7 @@ import 'package:sigilbox/ui/appearance_screen.dart';
 import 'package:sigilbox/ui/palette.dart';
 import 'package:sigilbox/ui/dialogs.dart';
 import 'package:sigilbox/ui/frame.dart';
+import 'package:sigilbox/ui/bridge_screen.dart';
 import 'package:sigilbox/ui/sync_screen.dart';
 import 'package:sigilbox/ui/widgets/app_dialog.dart';
 import 'package:sigilbox/ui/widgets/pick_option.dart';
@@ -229,6 +230,30 @@ class SettingsScreen extends StatelessWidget {
                       : () => Navigator.of(context).push(
                           MaterialPageRoute<void>(
                             builder: (context) => const SyncScreen(),
+                          ),
+                        ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            SectionCard(
+              title: 'Browser extension',
+              icon: Icons.extension_outlined,
+              children: [
+                ListTile(
+                  title: const Text('Browser bridge'),
+                  subtitle: Text(
+                    kIsWeb
+                        ? 'Not available in the browser'
+                        : controller.bridgeConfig.enabled
+                        ? 'On. Paired browsers can ask for linked codes'
+                        : 'Off. Let a paired browser ask for codes',
+                  ),
+                  onTap: kIsWeb
+                      ? null
+                      : () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (context) => const BridgeScreen(),
                           ),
                         ),
                 ),

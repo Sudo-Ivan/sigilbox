@@ -985,6 +985,12 @@ class _AccountTileState extends State<AccountTile> {
         label: 'Show QR code',
         icon: Icons.qr_code_2,
       ),
+      if (account.domains.isNotEmpty)
+        const PopupEntry(
+          value: 'websites',
+          label: 'Linked websites',
+          icon: Icons.language,
+        ),
       if (account.activationPending)
         const PopupEntry(
           value: 'finish',
@@ -1053,6 +1059,24 @@ class _AccountTileState extends State<AccountTile> {
     }
     if (choice == 'share') {
       await _shareQr(context, controller);
+      return;
+    }
+    if (choice == 'websites') {
+      await showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Linked websites'),
+          content: Text(
+            'A paired browser can ask for this account\'s code on:\n\n${account.domains.join('\n')}',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Close'),
+            ),
+          ],
+        ),
+      );
       return;
     }
     if (choice == 'edit') {

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:sigilbox/bridge/bridge_policy.dart';
 import 'package:sigilbox/models/account.dart';
 import 'package:sigilbox/models/service_icons.dart';
 import 'package:sigilbox/state/vault_controller.dart';
@@ -26,6 +27,9 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
   final _identity = TextEditingController();
   final _device = TextEditingController();
   final _counter = TextEditingController(text: '0');
+  final _website = TextEditingController();
+  final List<String> _domains = [];
+  String? _websiteError;
   OtpKind _kind = OtpKind.totp;
   OtpAlgorithm _algorithm = OtpAlgorithm.sha1;
   int _digits = 6;
@@ -69,6 +73,7 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
     _session = existing.sessionId;
     _activationPending = existing.activationPending;
     _counter.text = '${existing.counter}';
+    _domains.addAll(existing.domains);
     _kind = existing.kind;
     _algorithm = existing.algorithm;
     _digits = existing.digits;
@@ -114,7 +119,30 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
     _identity.dispose();
     _device.dispose();
     _counter.dispose();
+    _website.dispose();
     super.dispose();
+  }
+
+  void _addWebsite() {
+    final raw = hostToAscii(_website.text);
+    final host = raw.isEmpty ? '' : normalizeHost(raw);
+    if (!isValidLinkedHost(host)) {
+      setState(() => _websiteError = 'That is not a valid host name');
+      return;
+    }
+    if (_domains.contains(host)) {
+      setState(() => _websiteError = 'Already listed');
+      return;
+    }
+    if (_domains.length >= 5) {
+      setState(() => _websiteError = 'At most 5 websites per account');
+      return;
+    }
+    setState(() {
+      _websiteError = null;
+      _domains.add(host);
+      _website.clear();
+    });
   }
 
   Future<void> _save() async {
@@ -158,6 +186,7 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
         refreshToken: _refresh,
         sessionId: _session,
         activationPending: _kind == OtpKind.steam && _activationPending,
+        domains: _domains,
       );
     } on FormatException catch (error) {
       setState(() => _error = error.message);
@@ -342,6 +371,52 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
                 ),
               ),
             ],
+            const SizedBox(height: 12),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _website,
+                    enableSuggestions: false,
+                    autocorrect: false,
+                    decoration: InputDecoration(
+                      labelText: 'Websites',
+                      helperText:
+                          'Hosts a paired browser may use, like example.com',
+                      errorText: _websiteError,
+                    ),
+                    onSubmitted: (_) => _addWebsite(),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: IconButton(
+                    onPressed: _addWebsite,
+                    icon: const Icon(Icons.add_circle_outline),
+                    tooltip: 'Add website',
+                  ),
+                ),
+              ],
+            ),
+            if (_domains.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  children: [
+                    for (final domain in _domains)
+                      InputChip(
+                        label: Text(domain),
+                        onDeleted: () {
+                          setState(() => _domains.remove(domain));
+                        },
+                      ),
+                  ],
+                ),
+              ),
             if (_error != null) ...[
               const SizedBox(height: 12),
               Text(

@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:cryptography/cryptography.dart';
+import 'package:flutter/foundation.dart';
 import 'package:sigilbox/crypto/vault_codec.dart';
 import 'package:sigilbox/sync/sync_merge.dart';
 
@@ -266,9 +266,12 @@ Future<SyncChannel> syncHandshake({
   Uint8List? pinnedPeerPub,
   List<Uint8List>? pinnedPeerPubs,
   Uint8List? psk,
+  String label = syncChannelLabel,
   Duration handshakeTimeout = const Duration(seconds: 10),
   Duration idleTimeout = const Duration(seconds: 30),
   Duration sessionTimeout = const Duration(minutes: 2),
+  @visibleForTesting SimpleKeyPair? fixedEphemeral,
+  @visibleForTesting Uint8List? fixedNonce,
 }) async {
   final reader = _FrameReader(pipe);
   final pinned = <Uint8List>[?pinnedPeerPub, ...?pinnedPeerPubs];
@@ -280,8 +283,11 @@ Future<SyncChannel> syncHandshake({
       identity,
       pinned,
       psk,
+      label,
       idleTimeout,
       sessionTimeout,
+      fixedEphemeral,
+      fixedNonce,
     ).timeout(
       handshakeTimeout,
       onTimeout: () => throw const SyncChannelException(),
@@ -302,14 +308,17 @@ Future<SyncChannel> _handshake(
   SimpleKeyPair identity,
   List<Uint8List> pinnedPeerPubs,
   Uint8List? psk,
+  String channelLabel,
   Duration idleTimeout,
   Duration sessionTimeout,
+  SimpleKeyPair? fixedEphemeral,
+  Uint8List? fixedNonce,
 ) async {
-  final label = utf8.encode(syncChannelLabel);
+  final label = utf8.encode(channelLabel);
   final x = X25519();
-  final ephemeral = await x.newKeyPair();
+  final ephemeral = fixedEphemeral ?? await x.newKeyPair();
   final ephemeralPub = (await ephemeral.extractPublicKey()).bytes;
-  final nonce = randomBytes(16);
+  final nonce = fixedNonce ?? randomBytes(16);
   late final Uint8List eI;
   late final Uint8List nI;
   late final Uint8List eR;
@@ -374,8 +383,8 @@ Future<SyncChannel> _handshake(
     return Uint8List.fromList(await key.extractBytes());
   }
 
-  final kIR = await expand('$syncChannelLabel|i2r');
-  final kRI = await expand('$syncChannelLabel|r2i');
+  final kIR = await expand('$channelLabel|i2r');
+  final kRI = await expand('$channelLabel|r2i');
   String? confirmation;
   if (psk != null) {
     final confirmKey = await hkdf.deriveKey(
@@ -496,7 +505,10 @@ class PairingSession {
 
   Future<SyncChannel> accept(
     SyncPipe pipe, {
+    String label = syncChannelLabel,
     Duration handshakeTimeout = const Duration(seconds: 10),
+    Duration idleTimeout = const Duration(seconds: 30),
+    Duration sessionTimeout = const Duration(minutes: 2),
   }) async {
     if (_used || expired) {
       throw const SyncChannelException();
@@ -507,7 +519,10 @@ class PairingSession {
       initiator: false,
       identity: identity,
       psk: psk,
+      label: label,
       handshakeTimeout: handshakeTimeout,
+      idleTimeout: idleTimeout,
+      sessionTimeout: sessionTimeout,
     );
   }
 }

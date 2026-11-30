@@ -17,6 +17,8 @@ import 'package:sigilbox/services/auto_backup.dart';
 import 'package:sigilbox/services/backup_sink.dart';
 import 'package:sigilbox/services/clipboard_guard.dart';
 import 'package:sigilbox/services/platform_guard.dart';
+import 'package:sigilbox/bridge/bridge_model.dart';
+import 'package:sigilbox/bridge/bridge_service.dart';
 import 'package:sigilbox/services/secure_keys.dart';
 import 'package:sigilbox/services/vault_file.dart';
 import 'package:sigilbox/sync/sync_merge.dart';
@@ -67,6 +69,8 @@ class VaultController extends ChangeNotifier implements SyncHost {
   List<Account> _accounts = [];
   Map<String, int> _tombstones = {};
   SyncConfig _syncConfig = SyncConfig.empty;
+  BridgeConfig _bridgeConfig = BridgeConfig.empty;
+  bool _appActive = true;
   final Map<String, String> _codes = {};
   Timer? _clock;
   Timer? _confirmTimer;
@@ -408,6 +412,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
   }
 
   void onBackground() {
+    _appActive = false;
     _pausedAt = DateTime.now();
     if (_sync != null) unawaited(_sync!.pause());
     if (session == Session.unlocked &&
@@ -417,6 +422,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
   }
 
   void onForeground() {
+    _appActive = true;
     if (_sync != null) unawaited(_sync!.resume());
     final paused = _pausedAt;
     _pausedAt = null;
@@ -431,6 +437,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
     if (session != Session.unlocked) return;
     if (!hasPassphrase && !settings.biometric) return;
     if (saveFailed) await retrySave();
+    unawaited(_stopBridge());
     unawaited(backup.onLock().whenComplete(backup.stop));
     _stopClock();
     _stopConfirms();
@@ -755,6 +762,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
   }
 
   Future<String?> eraseVault(String confirmation) async {
+    unawaited(_stopBridge());
     if (session != Session.unlocked || _dek == null) {
       return 'Unlock the vault first';
     }
@@ -819,7 +827,12 @@ class VaultController extends ChangeNotifier implements SyncHost {
       final ok = await confirmPassphrase(current ?? '');
       if (!ok) return 'Current passphrase did not match';
     }
-    final payload = _encodeVault(_accounts, _tombstones, _syncConfig);
+    final payload = _encodeVault(
+      _accounts,
+      _tombstones,
+      _syncConfig,
+      _bridgeConfig,
+    );
     try {
       final sealed = await sealVault(
         dek: dek,
@@ -853,7 +866,12 @@ class VaultController extends ChangeNotifier implements SyncHost {
     if (header.hardware != null) return 'Remove the hardware key first';
     final ok = await confirmPassphrase(current);
     if (!ok) return 'Current passphrase did not match';
-    final payload = _encodeVault(_accounts, _tombstones, _syncConfig);
+    final payload = _encodeVault(
+      _accounts,
+      _tombstones,
+      _syncConfig,
+      _bridgeConfig,
+    );
     try {
       final sealed = await sealVault(
         dek: dek,
@@ -952,6 +970,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
 
   @override
   void dispose() {
+    _bridgeBacking?.dispose();
     _backup?.dispose();
     _disposed = true;
     _stopClock();
@@ -992,6 +1011,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
     _accounts = decoded.accounts;
     _tombstones = decoded.tombstones;
     _syncConfig = decoded.sync;
+    _bridgeConfig = decoded.bridge;
     wipeBytes(payload);
     session = Session.unlocked;
     if (backup.config.enabled) backup.start();
@@ -999,6 +1019,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
     _startClock();
     _startConfirms();
     unawaited(_startSync());
+    unawaited(_startBridge());
     if (_pendingWrite != null) unawaited(retrySave());
   }
 
@@ -1087,6 +1108,36 @@ class VaultController extends ChangeNotifier implements SyncHost {
     _notify();
   }
 
+  BridgeService? _bridgeBacking;
+
+  BridgeConfig get bridgeConfig => _bridgeConfig;
+
+  BridgeService get bridgeService {
+    return _bridgeBacking ??= BridgeService(
+      host: _BridgeHostImpl(this),
+      probeFactory: newNetworkProbe,
+    );
+  }
+
+  BridgeService? get bridgeServiceOrNull => bridgeService;
+
+  Future<void> updateBridgeConfig(BridgeConfig config) async {
+    _bridgeConfig = config;
+    await _persist();
+    _notify();
+    if (_bridgeBacking != null) unawaited(_bridgeBacking!.reload());
+  }
+
+  Future<void> _startBridge() async {
+    if (session != Session.unlocked) return;
+    if (!_bridgeConfig.enabled) return;
+    await bridgeService.start();
+  }
+
+  Future<void> _stopBridge() async {
+    if (_bridgeBacking != null) await _bridgeBacking!.stop();
+  }
+
   Future<void> _syncKeys() async {
     final dek = _dek;
     if (dek == null || !_keys.canHoldKey) return;
@@ -1141,7 +1192,12 @@ class VaultController extends ChangeNotifier implements SyncHost {
         DateTime.now().millisecondsSinceEpoch -
         const Duration(days: 90).inMilliseconds;
     _tombstones.removeWhere((_, deletedAt) => deletedAt < cutoff);
-    final payload = _encodeVault(_accounts, _tombstones, _syncConfig);
+    final payload = _encodeVault(
+      _accounts,
+      _tombstones,
+      _syncConfig,
+      _bridgeConfig,
+    );
     final Uint8List sealed;
     try {
       sealed = await resealPayload(bytes, dek, payload);
@@ -1206,6 +1262,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
       _accounts = decoded.accounts;
       _tombstones = decoded.tombstones;
       _syncConfig = decoded.sync;
+      _bridgeConfig = decoded.bridge;
       _recompute(force: true);
     } catch (_) {
       // a failed reload keeps the in-memory state, which retrySave will
@@ -1239,6 +1296,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
     _accounts = [];
     _tombstones = {};
     _syncConfig = SyncConfig.empty;
+    _bridgeConfig = BridgeConfig.empty;
     _codes.clear();
     _codeStep.clear();
     revealedId = null;
@@ -1575,20 +1633,27 @@ Uint8List _encode(List<Account> accounts) {
 Uint8List _encodeVault(
   List<Account> accounts,
   Map<String, int> tombstones,
-  SyncConfig sync,
-) {
+  SyncConfig sync, [
+  BridgeConfig bridge = BridgeConfig.empty,
+]) {
   return Uint8List.fromList(
     utf8.encode(
       jsonEncode({
         'accounts': accounts.map((account) => account.toJson()).toList(),
         if (tombstones.isNotEmpty) 'tombstones': tombstones,
         if (sync.enabled || sync.identity != null) 'sync': sync.toJson(),
+        if (bridge.enabled || bridge.hasIdentity) 'bridge': bridge.toJson(),
       }),
     ),
   );
 }
 
-({List<Account> accounts, Map<String, int> tombstones, SyncConfig sync})
+({
+  List<Account> accounts,
+  Map<String, int> tombstones,
+  SyncConfig sync,
+  BridgeConfig bridge,
+})
 _decodeVault(Uint8List payload) {
   final decoded = jsonDecode(utf8.decode(payload));
   if (decoded is! Map || decoded['accounts'] is! List) {
@@ -1596,6 +1661,7 @@ _decodeVault(Uint8List payload) {
       accounts: <Account>[],
       tombstones: <String, int>{},
       sync: SyncConfig.empty,
+      bridge: BridgeConfig.empty,
     );
   }
   final tombstones = <String, int>{};
@@ -1617,7 +1683,88 @@ _decodeVault(Uint8List payload) {
     ],
     tombstones: tombstones,
     sync: SyncConfig.fromJson(decoded['sync']),
+    bridge: BridgeConfig.fromJson(decoded['bridge']),
   );
+}
+
+class _BridgeHostImpl implements BridgeHost {
+  _BridgeHostImpl(this.controller);
+  final VaultController controller;
+
+  @override
+  bool get isUnlocked => controller.session == Session.unlocked;
+
+  // Flutter exposes the app lifecycle but not desktop window focus without a
+  // platform plugin, so 'active' comfort treats a resumed app as active even
+  // if its window is buried behind others. Documented in docs/bridge.md.
+  @override
+  bool get appActive => controller._appActive;
+
+  @override
+  BridgeConfig get bridgeConfig => controller._bridgeConfig;
+
+  @override
+  Future<void> updateBridgeConfig(BridgeConfig config) =>
+      controller.updateBridgeConfig(config);
+
+  @override
+  Account? bridgeAccount(String id) {
+    for (final account in controller._accounts) {
+      if (account.id == id) return account;
+    }
+    return null;
+  }
+
+  @override
+  List<Account> accountsForBridge() => List.unmodifiable(controller._accounts);
+
+  @override
+  String? bridgeCodeFor(String id) {
+    final account = bridgeAccount(id);
+    if (account == null) return null;
+    try {
+      return codeForAccount(
+        account,
+        unixSeconds: DateTime.now().millisecondsSinceEpoch ~/ 1000,
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+
+  @override
+  int bridgeValidFor(String id) {
+    final account = bridgeAccount(id);
+    if (account == null || account.kind == OtpKind.hotp) return 0;
+    return remainingSeconds(
+      DateTime.now().millisecondsSinceEpoch ~/ 1000,
+      account.period,
+    );
+  }
+
+  @override
+  Future<void> advanceBridgeHotp(String id) => controller.advanceHotp(id);
+
+  @override
+  Future<void> saveBridgeAccount(Account account) async {
+    await controller.saveAccount(account);
+  }
+
+  @override
+  bool lanNetworkTrusted(String fingerprint) {
+    return controller._syncConfig.networks.any((n) => n.fp == fingerprint);
+  }
+
+  @override
+  void bridgePromptAlert() {
+    if (controller._appActive) return;
+    unawaited(
+      showAlert(
+        title: 'Sigilbox',
+        body: 'A paired browser is asking for approval',
+      ),
+    );
+  }
 }
 
 T _enum<T extends Enum>(List<T> values, String? raw, T fallback) {

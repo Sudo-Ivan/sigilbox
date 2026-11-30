@@ -230,7 +230,7 @@ void main() {
         tester,
         const SettingsScreen(),
         controller,
-        size: const Size(390, 2600),
+        size: const Size(390, 3100),
       );
       for (final title in [
         'Lock',
@@ -238,6 +238,7 @@ void main() {
         'Clipboard',
         'Backup and import',
         'Sync',
+        'Browser extension',
         'Disguise',
         'Security',
         'About',

@@ -662,8 +662,9 @@ class SettingsScreen extends StatelessWidget {
     );
     if (choice == null || !context.mounted) return;
     final error = await controller.setLauncher(choice);
-    if (error != null && context.mounted)
+    if (error != null && context.mounted) {
       _toast(context, error.resolve(context.l10n));
+    }
   }
 
   Future<void> _hardware(BuildContext context, {required bool enroll}) async {

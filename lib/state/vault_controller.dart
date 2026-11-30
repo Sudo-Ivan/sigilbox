@@ -903,8 +903,9 @@ class VaultController extends ChangeNotifier implements SyncHost {
 
   Future<UiMessage?> enableDuress(String pin) async {
     final header = _header;
-    if (header == null || !header.hasPassphrase)
+    if (header == null || !header.hasPassphrase) {
       return UiMessage('setVaultPinFirst');
+    }
     if (!RegExp(r'^\d{4,12}$').hasMatch(pin)) {
       return UiMessage('duressPinLength');
     }

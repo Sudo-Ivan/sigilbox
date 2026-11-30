@@ -1,0 +1,11 @@
+services:
+  relay:
+    build: .
+    ports:
+      - "8788:8788"
+    environment:
+      IDLE_MS: "90000"
+      MAX_ROOMS: "10000"
+      MAX_PER_IP: "20"
+    read_only: true
+    restart: unless-stopped

@@ -50,7 +50,7 @@ Every release lists SHA-256 sums for each file. Check them before you install.
 3. Tap the add button. Choose Scan QR and point the camera at the code a website shows when you turn on two factor login. You can also paste the setup link, type the secret by hand, or import a file.
 4. Tap a code to copy it.
 
-Already use another app? Import from Google Authenticator, Aegis, 2FAS, Bitwarden, or a Steam maFile. Use Import in Settings, or Import a file from the add menu.
+Already use another app? Import from Aegis, andOTP, 2FAS, Stratum (Authenticator Pro), Proton Authenticator, Bitwarden, FreeOTP+, Raivo, Google Authenticator, ente Auth, or a Steam maFile, including the encrypted backups of the apps that offer one. Use Import in Settings, or Import a file from the add menu.
 
 Write down your PIN or password and make an encrypted backup. If you forget the passphrase, nobody can recover your codes.
 

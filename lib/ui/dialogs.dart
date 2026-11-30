@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:sigilbox/import/formats.dart';
 import 'package:sigilbox/import/importers.dart';
 import 'package:sigilbox/state/vault_controller.dart';
 import 'package:sigilbox/ui/palette.dart';
@@ -106,10 +107,70 @@ class _PromptDialogState extends State<_PromptDialog> {
   }
 }
 
+Future<bool> _confirmImport(BuildContext context) async {
+  final palette = context.palette;
+  final go = await showAppDialog<bool>(
+    context: context,
+    child: AppDialogFrame(
+      title: 'Import accounts',
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context, false),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(context, true),
+          child: const Text('Choose file'),
+        ),
+      ],
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Pick an export file from another app. Encrypted files ask for their backup password.',
+              style: TextStyle(color: palette.mist),
+            ),
+            const SizedBox(height: 8),
+            ExpansionTile(
+              title: const Text('Supported formats'),
+              tilePadding: EdgeInsets.zero,
+              childrenPadding: const EdgeInsets.only(bottom: 8),
+              children: [
+                for (final line in supportedImportApps)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 2),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('  •  ', style: TextStyle(color: palette.mist)),
+                        Expanded(
+                          child: Text(
+                            line,
+                            style: TextStyle(color: palette.mist, fontSize: 13),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+  return go == true;
+}
+
 Future<ImportBatch?> pickImport(
   BuildContext context,
   VaultController controller,
 ) async {
+  if (!await _confirmImport(context)) return null;
+  if (!context.mounted) return null;
   final bytes = await controller.pickFile();
   if (bytes == null) {
     final error = controller.fileError;
@@ -140,13 +201,15 @@ Future<ImportBatch?> _parse(
 ) async {
   try {
     return await controller.readImport(bytes);
-  } on BackupPasswordRequired {
+  } on BackupPasswordRequired catch (needed) {
     if (!context.mounted) return null;
     final password = await promptText(
       context: context,
-      title: 'Backup password',
+      title: needed.app != null
+          ? 'Enter the ${needed.app} backup password'
+          : 'Backup password',
       label: 'Password',
-      minLength: 8,
+      minLength: 1,
     );
     if (password == null || !context.mounted) return null;
     try {

@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:math';
-import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sigilbox/import/importers.dart';
 
@@ -119,6 +119,72 @@ void main() {
         // fine
       } catch (e) {
         fail('$shape threw $e (${e.runtimeType})');
+      }
+    }
+  });
+
+  test('random encrypted-format structures never escape type errors', () async {
+    final rng = Random(99);
+    for (var round = 0; round < 200; round++) {
+      final junk = randomJson(rng, 2);
+      final junk2 = randomJson(rng, 2);
+      final doc = switch (rng.nextInt(6)) {
+        0 => {'servicesEncrypted': junk, 'reference': junk2},
+        1 => {'db': junk, 'header': junk2},
+        2 => {'salt': junk, 'content': junk2, 'version': rng.nextInt(4)},
+        3 => {
+          'encrypted': true,
+          'passwordProtected': true,
+          'salt': junk,
+          'kdfType': rng.nextInt(3),
+          'kdfIterations': rng.nextInt(100),
+          'data': junk2,
+        },
+        4 => {'Authenticators': junk, 'Categories': junk2},
+        _ => {'tokens': junk, 'tokenOrder': junk2},
+      };
+      final bytes = utf8.encode(jsonEncode(doc));
+      for (final password in <String?>[null, 'fuzz-pass']) {
+        try {
+          await parseImport(Uint8List.fromList(bytes), password: password);
+        } on ImportException {
+          // expected path
+        } on BackupPasswordRequired {
+          // expected path
+        } catch (e) {
+          fail(
+            'round $round password=$password threw $e (${e.runtimeType}) for $doc',
+          );
+        }
+      }
+    }
+  });
+
+  test('binary files with stratum magic never escape type errors', () async {
+    final rng = Random(31);
+    // the strong format runs a fixed-cost memory-hard argon2 before it can
+    // reject bad input. in the browser that derivation costs up to a minute,
+    // so the strong magic is fuzzed on the vm only; the legacy magic fails
+    // fast and is fuzzed everywhere.
+    final magics = kIsWeb
+        ? const ['AuthenticatorPro']
+        : const ['AUTHENTICATORPRO', 'AuthenticatorPro'];
+    for (final magic in magics) {
+      final rounds = magic == 'AUTHENTICATORPRO' ? 2 : 40;
+      for (var round = 0; round < rounds; round++) {
+        final bytes = Uint8List.fromList([
+          ...ascii.encode(magic),
+          ...List.generate(rng.nextInt(200), (_) => rng.nextInt(256)),
+        ]);
+        try {
+          await parseImport(bytes, password: 'fuzz');
+        } on ImportException {
+          // expected path
+        } on BackupPasswordRequired {
+          // expected path
+        } catch (e) {
+          fail('$magic round $round threw $e (${e.runtimeType})');
+        }
       }
     }
   });

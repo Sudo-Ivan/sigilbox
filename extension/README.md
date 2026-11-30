@@ -31,7 +31,7 @@ The extension talks to the app over a websocket on your machine or network, or t
 
 ## Build and test
 
-```
+```sh
 corepack enable
 pnpm install --frozen-lockfile
 pnpm test

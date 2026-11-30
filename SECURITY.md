@@ -44,7 +44,14 @@ Every release ships:
 - `SHA256SUMS`, with the SHA-256 of every file. The same sums are printed in the release notes
 - `signing-cert.txt`, the SHA-256 of the Android signing certificate. Obtainium and App Verifier use it to check updates
 - A CycloneDX SBOM (`sigilbox.cdx.json`) and an OpenVEX document (`sigilbox.openvex.json`)
-- GitHub build provenance attestations and SBOM attestations on the release artifacts. Verify with `gh attestation verify`
+- GitHub build provenance attestations and SBOM attestations on the release artifacts
+
+Check the sums and an attestation like this:
+
+```sh
+sha256sum -c --ignore-missing SHA256SUMS
+gh attestation verify <downloaded file> --repo Sudo-Ivan/sigilbox
+```
 
 The Android signing certificate is the upload key. Release builds fail without it, so a release APK is always signed by that key.
 

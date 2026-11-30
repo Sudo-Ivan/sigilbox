@@ -6,13 +6,12 @@ pair with your app, because pairing keys never pass through it in the clear.
 
 ## Run
 
-```
+```sh
 npm install
 npm start
 ```
 
 Listens on port 8788. `/healthz` answers with counts only.
-
 
 ## Room behavior
 
@@ -29,7 +28,7 @@ closed.
 
 Put it behind a TLS terminator. Caddy example:
 
-```
+```caddyfile
 relay.example.com {
   reverse_proxy 127.0.0.1:8788
 }
@@ -37,7 +36,7 @@ relay.example.com {
 
 nginx example:
 
-```
+```nginx
 server {
   listen 443 ssl;
   server_name relay.example.com;
@@ -54,12 +53,23 @@ server {
 If you run it behind a proxy and want per-IP limits to see real addresses,
 set `TRUST_PROXY=1` and make sure the proxy sets `X-Forwarded-For`.
 
-Environment: `PORT`, `HOST`, `IDLE_MS`, `MAX_ROOMS`, `MAX_PER_IP`,
-`CONNECTS_PER_MIN`, `TRUST_PROXY`, `LOG_IPS`. Access logs contain counts and
-truncated room ids only, unless `LOG_IPS=1`.
+Settings come from environment variables:
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `PORT` | `8788` | Listen port |
+| `HOST` | `0.0.0.0` | Listen address |
+| `IDLE_MS` | `90000` | Close a room after this many idle milliseconds |
+| `MAX_ROOMS` | `10000` | Open rooms allowed at once |
+| `MAX_PER_IP` | `20` | Simultaneous connections per address |
+| `CONNECTS_PER_MIN` | `60` | New connections per address per minute |
+| `TRUST_PROXY` | off | Set to `1` to read the client address from `X-Forwarded-For` |
+| `LOG_IPS` | off | Set to `1` to put addresses in the access log |
+
+Access logs contain counts and truncated room ids only, unless `LOG_IPS=1`.
 
 ## Docker
 
-```
+```sh
 docker compose up --build
 ```

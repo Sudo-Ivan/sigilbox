@@ -41,7 +41,11 @@ It handles the usual code types (TOTP and HOTP) and Steam Guard, including appro
 - iOS: releases ship an unsigned `.ipa`. You need your own signing to install it.
 - Browser: you can self host the web app. See [docs/building.md](docs/building.md).
 
-Every release lists SHA-256 sums for each file. Check them before you install.
+Every release lists SHA-256 sums for each file. Check them before you install. Put the files you downloaded next to `SHA256SUMS` and run:
+
+```sh
+sha256sum -c --ignore-missing SHA256SUMS
+```
 
 ## Getting started
 

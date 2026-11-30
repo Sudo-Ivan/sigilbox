@@ -17,7 +17,12 @@ Password-protected exports ask for the export password during import.
 - Raivo JSON. In Raivo: Settings, Export
 - Google Authenticator migration links. Google Authenticator exports accounts as a QR code meant for its own transfer feature. Scan that QR with the Sigilbox scanner, or import a screenshot of it as a QR image. Large exports produce several QR codes, scan or import each one
 - Steam maFiles. The `maFile` produced when Steam Guard is set up by other tooling. Imports the shared secret, identity secret, account name, Steam ID, device id, and revocation code. Session cookies are not imported
-- otpauth links and plain text lists. The `otpauth://` links used by ente Auth, WinAuth, and others, one per line, pasted or in a text file
+- otpauth links and plain text lists. The `otpauth://` links used by ente Auth, WinAuth, and others, one per line, pasted or in a text file. A link looks like this:
+
+  ```
+  otpauth://totp/GitHub:ivan?secret=JBSWY3DPEHPK3PXP&issuer=GitHub
+  ```
+
 - QR code images. A screenshot or photo of a setup QR code, imported as an image file
 
 ## Limits

@@ -4,12 +4,13 @@ The app is translated into English, Spanish, French, German, Portuguese, Italian
 
 ## How it works
 
-Translations live in `lib/l10n/app_<lang>.arb` files, one per language. The English file `app_en.arb` is the template and the only one with `@key` metadata descriptions. The workflow:
+Translations live in `lib/l10n/app_<lang>.arb` files, one per language. The English file `app_en.arb` is the template and the only one with `@key` metadata descriptions. The workflow is to edit the ARB files, regenerate the Dart localizations, check the structure, and run the tests:
 
-1. Edit or create the ARB files
-2. Run `sh tool/gen_l10n.sh` to regenerate the Dart localizations
-3. Run `python3 tool/l10n_check.py` to verify structure
-4. Run the tests
+```sh
+sh tool/gen_l10n.sh
+python3 tool/l10n_check.py
+flutter test
+```
 
 `tool/l10n_check.py` enforces: every language has exactly the English keys, no empty values, placeholder sets identical to English, and the right CLDR plural categories per language. For languages already translated it also errors on strings identical to English, except keys listed in `tool/l10n_allow.txt` (brand names, pure format strings, and a few genuinely identical words).
 
@@ -28,6 +29,26 @@ Android launcher labels, the Linux desktop file, and iOS permission texts have t
 ## Improving a translation
 
 Edit the ARB file, regenerate, and open a pull request. Read the `@key` description in the English file for context before changing a string. Buttons should stay short. The typed confirmation words EXPORT, ERASE, and WIPE stay in English ASCII because the confirmation logic compares against those exact words.
+
+## Placeholders and plurals
+
+A plural string from `app_en.arb`:
+
+```json
+"accountsCount": "{count, plural, one{# account} other{# accounts}}",
+"@accountsCount": {
+  "description": "Title of the import confirmation dialog, the number of accounts found in the file",
+  "placeholders": {
+    "count": { "type": "int" }
+  }
+}
+```
+
+The same key in `app_ru.arb`. Russian needs more plural categories, and the placeholder stays as it is:
+
+```json
+"accountsCount": "{count, plural, one{# аккаунт} few{# аккаунта} many{# аккаунтов} other{# аккаунта}}",
+```
 
 ## Rules that bite
 

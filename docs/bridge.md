@@ -79,7 +79,7 @@ The temporary install disappears when Firefox restarts. Signed builds are not cu
 
 ## Building from source
 
-```
+```sh
 cd extension
 corepack enable
 pnpm install --frozen-lockfile

@@ -48,6 +48,12 @@ A `part` file shares the private names of its parent, so moving code into one ne
 `flutter test` runs everything in `test/`. A few things to know:
 
 - `test/l10n_guard_test.dart` fails on English string literals in user-facing positions. Put new text in `lib/l10n/app_en.arb`, add every language, then run `sh tool/gen_l10n.sh` and `python3 tool/l10n_check.py`.
-- The bridge interop tests talk to the built extension in `extension/dist/node/interop.mjs` and the relay in `relay/`. Run `pnpm install && node build.mjs` in `extension/` and `npm ci` in `relay/` first.
+- The bridge interop tests talk to the built extension in `extension/dist/node/interop.mjs` and the relay in `relay/`. Build both first:
+
+  ```sh
+  (cd extension && pnpm install --frozen-lockfile && node build.mjs)
+  (cd relay && npm ci)
+  ```
+
 - Web-only behavior is covered by `flutter test --platform chrome` on the files listed in the CI workflow.
 - `flutter analyze` must stay clean. CI fails on infos too.

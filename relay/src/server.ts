@@ -123,8 +123,13 @@ server.on('upgrade', (req, socket, head) => {
         other.send(data, { binary: isBinary });
       }
     });
+    let left = false;
     const leave = () => {
-      perIp.set(ip, Math.max(0, (perIp.get(ip) ?? 1) - 1));
+      if (left) return;
+      left = true;
+      const count = Math.max(0, (perIp.get(ip) ?? 1) - 1);
+      if (count === 0) perIp.delete(ip);
+      else perIp.set(ip, count);
       if (!rooms.has(roomId)) return;
       room![side] = null;
       // When either side leaves, the room closes: a half-open pipe is never

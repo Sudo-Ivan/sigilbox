@@ -607,7 +607,6 @@ class BridgePromptWatcher extends StatefulWidget {
 class _BridgePromptWatcherState extends State<BridgePromptWatcher> {
   BridgeService? _service;
   BridgePrompt? _shown;
-  bool _dialogOpen = false;
 
   void _attach(VaultController controller) {
     final service = controller.bridgeServiceOrNull;
@@ -621,11 +620,7 @@ class _BridgePromptWatcherState extends State<BridgePromptWatcher> {
     final prompt = _service?.pendingPrompt;
     if (prompt != null && prompt != _shown && mounted) {
       _shown = prompt;
-      _dialogOpen = true;
       unawaited(_showDialog(prompt));
-    } else if (prompt == null && _dialogOpen && mounted) {
-      _dialogOpen = false;
-      Navigator.of(context, rootNavigator: true).maybePop();
     }
   }
 
@@ -637,10 +632,8 @@ class _BridgePromptWatcherState extends State<BridgePromptWatcher> {
       maxWidth: 480,
       child: _PromptDialog(prompt: prompt),
     );
-    if (mounted) {
-      _dialogOpen = false;
-      if (_shown == prompt) _shown = null;
-    }
+    if (_service?.pendingPrompt == prompt) prompt.decline();
+    if (mounted && _shown == prompt) _shown = null;
   }
 
   @override
@@ -668,6 +661,30 @@ class _PromptDialog extends StatefulWidget {
 
 class _PromptDialogState extends State<_PromptDialog> {
   late String _accountId = widget.prompt.accountId;
+  bool _acted = false;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(
+      widget.prompt.decision.then((_) {
+        if (!mounted || _acted) return;
+        Navigator.pop(context);
+      }),
+    );
+  }
+
+  void _approve() {
+    _acted = true;
+    widget.prompt.approve(_accountId);
+    Navigator.pop(context);
+  }
+
+  void _decline() {
+    _acted = true;
+    widget.prompt.decline();
+    Navigator.pop(context);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -677,19 +694,10 @@ class _PromptDialogState extends State<_PromptDialog> {
     return AppDialogFrame(
       title: link ? 'Link a website?' : 'Send a code?',
       actions: [
-        TextButton(
-          onPressed: () {
-            prompt.decline();
-            Navigator.pop(context);
-          },
-          child: Text(context.l10n.brsDecline),
-        ),
+        TextButton(onPressed: _decline, child: Text(context.l10n.brsDecline)),
         const SizedBox(width: 8),
         FilledButton(
-          onPressed: () {
-            prompt.approve(_accountId);
-            Navigator.pop(context);
-          },
+          onPressed: _approve,
           child: Text(link ? 'Link' : 'Send once'),
         ),
       ],

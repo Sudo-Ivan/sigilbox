@@ -474,8 +474,9 @@ class _VaultScreenState extends State<VaultScreen> {
 
   String _sectionTitle(VaultController controller) {
     if (controller.groupFilter.isEmpty) return context.l10n.vaultAllAccounts;
-    if (controller.groupFilter == '\u0000fav')
+    if (controller.groupFilter == '\u0000fav') {
       return context.l10n.vaultFavorites;
+    }
     return controller.groupFilter;
   }
 

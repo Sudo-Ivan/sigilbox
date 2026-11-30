@@ -10,7 +10,12 @@ void main() {
   testWidgets('calculator adds and a digit token can unlock', (tester) async {
     String? secret;
     await tester.pumpWidget(
-      MaterialApp(localizationsDelegates: [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate], supportedLocales: AppLocalizations.supportedLocales, 
+      MaterialApp(
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
         home: CalculatorView(
           acceptSecret: true,
           onSecret: (value) async {
@@ -41,7 +46,14 @@ void main() {
 
   testWidgets('calendar shows the current month', (tester) async {
     await tester.pumpWidget(
-      const MaterialApp(localizationsDelegates: [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate], supportedLocales: AppLocalizations.supportedLocales, home: CalendarView(acceptSecret: false)),
+      const MaterialApp(
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: CalendarView(acceptSecret: false),
+      ),
     );
     expect(find.byIcon(Icons.search), findsOneWidget);
     expect(find.text('No events', skipOffstage: false), findsOneWidget);
@@ -94,6 +106,13 @@ void main() {
 Widget _setupApp({bool restore = false}) {
   return ChangeNotifierProvider(
     create: (_) => VaultController(),
-    child: MaterialApp(localizationsDelegates: [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate], supportedLocales: AppLocalizations.supportedLocales, home: SetupScreen(restore: restore)),
+    child: MaterialApp(
+      localizationsDelegates: [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: SetupScreen(restore: restore),
+    ),
   );
 }

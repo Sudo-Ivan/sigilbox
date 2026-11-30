@@ -144,16 +144,13 @@ void main() {
       // relay too: pass the relay base URL as the address.
       final relayBase = 'ws://127.0.0.1:$relayPort';
       final localPort = service.localPort!;
-      final result = await Process.run(
-        'node',
-        [
-          'extension/dist/node/interop.mjs',
-          '$localPort',
-          offer.words.join('-'),
-          'relay',
-          relayBase,
-        ],
-      ).timeout(const Duration(seconds: 45));
+      final result = await Process.run('node', [
+        'extension/dist/node/interop.mjs',
+        '$localPort',
+        offer.words.join('-'),
+        'relay',
+        relayBase,
+      ]).timeout(const Duration(seconds: 45));
       final line = (result.stdout as String).trim();
       final out = jsonDecode(line.isEmpty ? '{}' : line) as Map;
       expect(out['error'], isNull, reason: '$line stderr: ${result.stderr}');

@@ -72,7 +72,19 @@ void main() {
       File('lib/l10n/app_en.arb').readAsStringSync(),
     ) as Map<String, dynamic>;
 
-    for (final loc in ['es', 'fr', 'de', 'pt', 'it', 'tr', 'zh', 'ja', 'ko', 'ru', 'ar']) {
+    for (final loc in [
+      'es',
+      'fr',
+      'de',
+      'pt',
+      'it',
+      'tr',
+      'zh',
+      'ja',
+      'ko',
+      'ru',
+      'ar',
+    ]) {
       test('$loc keys non-empty with matching placeholders', () {
         final data = jsonDecode(
           File('lib/l10n/app_$loc.arb').readAsStringSync(),
@@ -146,7 +158,19 @@ void main() {
       return controller!;
     }
 
-    for (final loc in ['es', 'fr', 'de', 'pt', 'it', 'tr', 'zh', 'ja', 'ko', 'ru', 'ar']) {
+    for (final loc in [
+      'es',
+      'fr',
+      'de',
+      'pt',
+      'it',
+      'tr',
+      'zh',
+      'ja',
+      'ko',
+      'ru',
+      'ar',
+    ]) {
       testWidgets('lock screen renders in $loc at 360x640', (tester) async {
         tester.view.physicalSize = const Size(360, 640);
         tester.view.devicePixelRatio = 1.0;

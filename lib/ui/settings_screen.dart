@@ -629,7 +629,10 @@ class SettingsScreen extends StatelessWidget {
     }
     final error = await controller.changePassphrase(current, next, factor);
     if (!context.mounted) return;
-    _toast(context, error?.resolve(context.l10n) ?? context.l10n.passphraseUpdated);
+    _toast(
+      context,
+      error?.resolve(context.l10n) ?? context.l10n.passphraseUpdated,
+    );
   }
 
   Future<void> _removePassphrase(BuildContext context) async {
@@ -642,7 +645,10 @@ class SettingsScreen extends StatelessWidget {
     if (current == null || !context.mounted) return;
     final error = await controller.removePassphrase(current);
     if (!context.mounted) return;
-    _toast(context, error?.resolve(context.l10n) ?? context.l10n.passphraseRemoved);
+    _toast(
+      context,
+      error?.resolve(context.l10n) ?? context.l10n.passphraseRemoved,
+    );
   }
 
   Future<void> _launcher(BuildContext context) async {
@@ -656,7 +662,8 @@ class SettingsScreen extends StatelessWidget {
     );
     if (choice == null || !context.mounted) return;
     final error = await controller.setLauncher(choice);
-    if (error != null && context.mounted) _toast(context, error.resolve(context.l10n));
+    if (error != null && context.mounted)
+      _toast(context, error.resolve(context.l10n));
   }
 
   Future<void> _hardware(BuildContext context, {required bool enroll}) async {
@@ -693,7 +700,10 @@ class SettingsScreen extends StatelessWidget {
     if (pin == null || !context.mounted) return;
     final error = await controller.enableDuress(pin);
     if (!context.mounted) return;
-    _toast(context, error?.resolve(context.l10n) ?? context.l10n.duressPinSaved);
+    _toast(
+      context,
+      error?.resolve(context.l10n) ?? context.l10n.duressPinSaved,
+    );
   }
 
   Future<void> _wipeToggle(BuildContext context, bool value) async {

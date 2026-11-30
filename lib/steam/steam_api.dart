@@ -366,8 +366,9 @@ class SteamSession {
 
   Future<void> submit(SteamApi api, String code) async {
     final begun = beginResult;
-    if (begun == null)
+    if (begun == null) {
       throw const SteamException(UiMessage('steamSigninNotStarted'));
+    }
     await api.submitGuard(
       clientId: begun.clientId,
       steamId: begun.steamId,
@@ -378,8 +379,9 @@ class SteamSession {
 
   Future<void> wait(SteamApi api) async {
     final begun = beginResult;
-    if (begun == null)
+    if (begun == null) {
       throw const SteamException(UiMessage('steamSigninNotStarted'));
+    }
     final attempts = begun.guard == SteamGuardKind.approve ? 30 : 6;
     for (var i = 0; i < attempts; i++) {
       if (i > 0) await Future.delayed(begun.interval);
@@ -461,8 +463,9 @@ String steamConfirmKey(List<int> secret, int unixSeconds, String tag) {
   if (secret.isEmpty || secret.length > 128) {
     throw const SteamException(UiMessage('steamIdentitySecretMissing'));
   }
-  if (unixSeconds < 0)
+  if (unixSeconds < 0) {
     throw const SteamException(UiMessage('steamTimeInvalid'));
+  }
   final tagBytes = utf8.encode(tag);
   final clipped = tagBytes.length > 32 ? tagBytes.sublist(0, 32) : tagBytes;
   final payload = Uint8List(8 + clipped.length);
@@ -747,9 +750,7 @@ Future<Uint8List> _send({
   );
   final result = response.headers['x-eresult'];
   if (result != null && result.isNotEmpty && result != '1') {
-    throw SteamException(
-      UiMessage('steamRequestRejected', {'detail': '$result'}),
-    );
+    throw SteamException(UiMessage('steamRequestRejected', {'detail': result}));
   }
   if (response.status != 200) {
     throw SteamException(

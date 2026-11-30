@@ -110,7 +110,14 @@ Future<void> pumpScreen(
   await tester.pumpWidget(
     ChangeNotifierProvider<VaultController>.value(
       value: controller,
-      child: MaterialApp(localizationsDelegates: [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate], supportedLocales: AppLocalizations.supportedLocales, home: SyncScreen(service: service)),
+      child: MaterialApp(
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SyncScreen(service: service),
+      ),
     ),
   );
   await tester.pumpAndSettle();

@@ -314,7 +314,6 @@ class _CalendarViewState extends State<CalendarView> {
   bool _searching = false;
   final _search = TextEditingController();
 
-
   @override
   void initState() {
     super.initState();

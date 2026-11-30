@@ -429,8 +429,9 @@ List<_Field> _read(Uint8List data) {
     offset = key.$2;
     final number = (key.$1 >> 3).toInt();
     final wire = (key.$1 & BigInt.from(7)).toInt();
-    if (number <= 0)
+    if (number <= 0) {
       throw const SteamException(UiMessage('steamResponseRejected'));
+    }
     switch (wire) {
       case 0:
         final value = _uvarint(data, offset);

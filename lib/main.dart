@@ -159,7 +159,9 @@ class _SigilboxAppState extends State<SigilboxApp> with WidgetsBindingObserver {
             platform: platform,
             // Per-glyph fallback does not reach bundled fonts on web,
             // so Arabic needs Noto Sans Arabic as the primary family.
-            fontOverride: appLocale.languageCode == 'ar' ? 'NotoSansArabic' : null,
+            fontOverride: appLocale.languageCode == 'ar'
+                ? 'NotoSansArabic'
+                : null,
           );
           return MaterialApp(
             title: appName,

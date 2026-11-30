@@ -233,10 +233,10 @@ class _SyncScreenState extends State<SyncScreen> {
                 context.l10n.syncLastSyncFull(
                   _timeLine(peer.lastSync),
                   (result?.error != null
-                          ? '. ' + syncErrorMessage(context.l10n, result!.error!)
+                          ? '. ${syncErrorMessage(context.l10n, result!.error!)}'
                           : '') +
                       (result?.report != null
-                          ? '. ' + _mergeSummary(result!.report!)
+                          ? '. ${_mergeSummary(result!.report!)}'
                           : ''),
                 ),
               ),

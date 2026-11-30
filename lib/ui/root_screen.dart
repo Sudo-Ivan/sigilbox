@@ -56,7 +56,8 @@ class RootScreen extends StatelessWidget {
                   const BrandMark(size: 72),
                   const SizedBox(height: 16),
                   Text(
-                    controller.lastError?.resolve(context.l10n) ?? context.l10n.vaultOpenError,
+                    controller.lastError?.resolve(context.l10n) ??
+                        context.l10n.vaultOpenError,
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 16),

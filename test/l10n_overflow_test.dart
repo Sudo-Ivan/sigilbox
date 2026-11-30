@@ -1,4 +1,3 @@
-
 import 'package:flutter/services.dart';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -127,9 +126,8 @@ void main() {
           builder: (context, child) => Directionality(
             textDirection: textDirectionForLocale(Locale(loc)),
             child: MediaQuery(
-              data: MediaQuery.of(
-                context,
-              ).copyWith(textScaler: const TextScaler.linear(1.3)),
+              data: MediaQuery.of(context)
+                  .copyWith(textScaler: const TextScaler.linear(1.3)),
               child: child!,
             ),
           ),
@@ -167,13 +165,7 @@ void main() {
       ) async {
         final controller = await seeded();
         addTearDown(controller.dispose);
-        await pumpScreen(
-          tester,
-          controller,
-          const AddAccountPage(),
-          loc,
-          size,
-        );
+        await pumpScreen(tester, controller, const AddAccountPage(), loc, size);
         expect(tester.takeException(), isNull);
       });
     }

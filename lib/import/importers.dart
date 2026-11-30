@@ -208,8 +208,9 @@ Future<ImportBatch> _decryptBinary(
 
 ImportBatch _accountsFromPayload(Uint8List payload) {
   final decoded = jsonDecode(utf8.decode(payload));
-  if (decoded is! Map)
+  if (decoded is! Map) {
     throw const ImportException(UiMessage('importBackupNoAccounts'));
+  }
   return _fromJson(decoded);
 }
 
@@ -246,15 +247,17 @@ ImportBatch _fromJson(Object? decoded) {
         accounts.addAll(_fromMap(Map<String, Object?>.from(item)));
       }
     }
-    if (accounts.isEmpty)
+    if (accounts.isEmpty) {
       throw const ImportException(UiMessage('importNoAccounts'));
+    }
     return ImportBatch(accounts, const []);
   }
   if (decoded is Map) {
     final map = Map<String, Object?>.from(decoded);
     final accounts = _fromMap(map);
-    if (accounts.isEmpty)
+    if (accounts.isEmpty) {
       throw const ImportException(UiMessage('importNoAccounts'));
+    }
     return ImportBatch(accounts, const []);
   }
   throw const ImportException(UiMessage('importNoAccounts'));
@@ -527,8 +530,9 @@ List<Account> _fromUri(String raw) {
   final uri = Uri.parse(raw.trim());
   if (uri.scheme.toLowerCase() == 'otpauth-migration') {
     final data = uri.queryParameters['data'] ?? '';
-    if (data.isEmpty)
+    if (data.isEmpty) {
       throw const ImportException(UiMessage('importMigrationNoData'));
+    }
     return _migration(decodeBase64Loose(data));
   }
   if (uri.scheme.toLowerCase() != 'otpauth') {

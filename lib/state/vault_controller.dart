@@ -903,7 +903,8 @@ class VaultController extends ChangeNotifier implements SyncHost {
 
   Future<UiMessage?> enableDuress(String pin) async {
     final header = _header;
-    if (header == null || !header.hasPassphrase) return UiMessage('setVaultPinFirst');
+    if (header == null || !header.hasPassphrase)
+      return UiMessage('setVaultPinFirst');
     if (!RegExp(r'^\d{4,12}$').hasMatch(pin)) {
       return UiMessage('duressPinLength');
     }
@@ -1763,10 +1764,7 @@ class _BridgeHostImpl implements BridgeHost {
   void bridgePromptAlert() {
     if (controller._appActive) return;
     unawaited(
-      showAlert(
-        title: 'Sigilbox',
-        body: controller._l10n.browserApprovalAlert,
-      ),
+      showAlert(title: 'Sigilbox', body: controller._l10n.browserApprovalAlert),
     );
   }
 }

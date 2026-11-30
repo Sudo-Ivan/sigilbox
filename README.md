@@ -100,6 +100,7 @@ What you should know:
 - [docs/sync.md](docs/sync.md): pairing, handshake, merge rules, errors
 - [docs/bridge.md](docs/bridge.md): the browser extension, comfort levels, the relay
 - [docs/importing.md](docs/importing.md): import formats and limits
+- [docs/architecture.md](docs/architecture.md): how the Dart code is laid out
 - [docs/translating.md](docs/translating.md): how translations work and how to help
 - [docs/building.md](docs/building.md): build requirements, packages, self hosting
 - [extension/README.md](extension/README.md): the browser extension

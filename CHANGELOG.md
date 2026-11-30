@@ -21,6 +21,8 @@ All notable changes to Sigilbox are recorded here. Versions follow Semantic Vers
 - On Android, biometric unlock is now bound to the Keystore. The key only works inside a successful biometric prompt, uses StrongBox where available, and dies when the enrolled biometrics change. Because the key is new, fingerprint or face unlock has to be turned on again after this update
 - The PIN pad accepts typed digits, numpad keys, and pasted numbers alongside taps
 - The extension uses pnpm 12 with an exact package-manager pin, a frozen lockfile, release-age checks, build-script review, and exotic dependency blocking
+- Internal: the vault controller, sync and bridge services, large screens, and the importers are split into smaller files with no change in behavior. docs/architecture.md describes the layout
+- Dependency updates: material_ui 1.12.0, ws 8.23.1, typescript-eslint 8.74.0, eslint 9.39.4
 
 ### Fixed
 

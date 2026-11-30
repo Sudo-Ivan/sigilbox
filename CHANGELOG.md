@@ -10,6 +10,7 @@ All notable changes to Sigilbox are recorded here. Versions follow Semantic Vers
 
 ### Fixed
 
+- The extension's Settings button failed with "Could not create an options page" because the manifest did not declare the options page. It does now, and a test checks it
 - The macOS entitlements files were not valid property lists since 0.2.0, so a macOS build could not be signed. They are valid again, and now include the network client and server entitlements and file access for import and export. The surface audit parses them
 
 ### Security

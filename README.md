@@ -28,10 +28,6 @@ Sigilbox makes the six digit login codes that many websites and games ask for af
 
 It handles the usual code types (TOTP and HOTP) and Steam Guard, including approving Steam trades and logins. It runs on Android, iOS, Windows, macOS, Linux, and in the browser.
 
-> [!WARNING]
-> Sigilbox is personal software. It is built using LLMs with human direction and supervision. Use it at your own risk.
-> Linting, static analysis, dynamic analysis, and tests are used to check the app. They are not an independent security review.
-
 ## Screenshots
 
 <p align="center"><img src="assets/screenshots/accounts.webp" width="260" alt="Account list on a phone with service logos, countdown rings, and live codes"> <img src="assets/screenshots/add.webp" width="260" alt="Add account page with scan, paste, manual, import, and Steam options"></p>
@@ -110,7 +106,7 @@ Steam enrollment asks for the account password, then an email code, a current au
 
 Steam maFiles import the shared secret, identity secret, account name, Steam ID, device id, and revocation code. Session cookies are dropped.
 
-There is no forgotten-passphrase recovery. This project has not had an independent security review.
+There is no forgotten-passphrase recovery.
 
 ### Linux hardening
 
@@ -166,6 +162,10 @@ Linux builds need GTK 3 and libsecret.
 Windows builds need Visual Studio with the desktop C++ workload. `flutter build windows --release` writes the app under `build/windows/x64/runner/Release`.
 
 Redraw the marks with `python3 tool/render_brand.py`, then `dart run flutter_launcher_icons`.
+
+## AI disclaimer
+
+Sigilbox is written with large language models under human direction. A person plans the work, reviews the changes, and decides what ships. Linting, static analysis, MobSF scans, and the test suite check the result. None of that replaces an independent security review, and the project has not had one.
 
 ## License
 

@@ -6,3 +6,5 @@ strictDepBuilds: true
 verifyDepsBeforeRun: error
 allowBuilds:
   esbuild: true
+overrides:
+  minimatch: 11.0.8

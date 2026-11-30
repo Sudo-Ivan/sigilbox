@@ -3,6 +3,7 @@
 #include <flutter_linux/flutter_linux.h>
 
 #include "tray.h"
+#include "sandbox.h"
 
 #include "flutter/generated_plugin_registrant.h"
 
@@ -24,7 +25,11 @@ static void my_application_activate(GApplication* application) {
 
   GtkWindow* window =
       GTK_WINDOW(gtk_application_window_new(GTK_APPLICATION(application)));
-  gtk_window_set_default_size(window, 1280, 720);
+  gtk_window_set_default_size(window, 1100, 720);
+  GdkGeometry hints;
+  hints.min_width = 800;
+  hints.min_height = 560;
+  gtk_window_set_geometry_hints(window, nullptr, &hints, GDK_HINT_MIN_SIZE);
 
   // If you want to use a header bar, uncomment the following lines.
   // Header bars are commonly used in GNOME based desktop environments and
@@ -58,6 +63,32 @@ static void my_application_activate(GApplication* application) {
 
   fl_register_plugins(FL_PLUGIN_REGISTRY(view));
   sigilbox_tray_attach(window, view);
+
+  g_autoptr(FlStandardMethodCodec) codec = fl_standard_method_codec_new();
+  FlMethodChannel* sandbox_channel = fl_method_channel_new(
+      fl_engine_get_binary_messenger(fl_view_get_engine(view)),
+      "dev.quad4.sigilbox/sandbox", FL_METHOD_CODEC(codec));
+  fl_method_channel_set_method_call_handler(
+      sandbox_channel,
+      [](FlMethodChannel* channel, FlMethodCall* call, gpointer user_data) {
+        if (strcmp(fl_method_call_get_name(call), "status") != 0) {
+          fl_method_call_respond_not_implemented(call, nullptr);
+          return;
+        }
+        const sigilbox::SandboxResult& result = sigilbox::SandboxLastResult();
+        g_autoptr(FlValue) map = fl_value_new_map();
+        fl_value_set_string_take(map, "landlock",
+                                 fl_value_new_bool(result.landlock));
+        fl_value_set_string_take(map, "abi", fl_value_new_int(result.abi));
+        fl_value_set_string_take(map, "noNewPrivs",
+                                 fl_value_new_bool(result.no_new_privs));
+        fl_value_set_string_take(map, "dumpable",
+                                 fl_value_new_bool(!result.dumpable_off));
+        fl_value_set_string_take(
+            map, "reason", fl_value_new_string(result.reason.c_str()));
+        fl_method_call_respond_success(call, map, nullptr);
+      },
+      nullptr, nullptr);
 
   gtk_widget_grab_focus(GTK_WIDGET(view));
 }

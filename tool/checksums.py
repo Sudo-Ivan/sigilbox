@@ -33,9 +33,7 @@ for path in sorted(root.iterdir()):
 lines.extend(
     [
         "",
-        "> [!WARNING]",
-        "> Sigilbox is personal software. It is built using LLMs with human direction and supervision. Use it at your own risk.",
-        "> Linting, static analysis, dynamic analysis, and tests are used to check the app. They are not an independent security review.",
+        "AI disclaimer: Sigilbox is written with large language models under human direction. A person reviews the changes and decides what ships. Linting, static analysis, MobSF scans, and tests check the result. They do not replace an independent security review, and the project has not had one.",
     ]
 )
 sys.stdout.write("\n".join(lines) + "\n")

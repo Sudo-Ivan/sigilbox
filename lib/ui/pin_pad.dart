@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:sigilbox/theme.dart';
+import 'package:sigilbox/ui/palette.dart';
 
 class PinPad extends StatelessWidget {
   const PinPad({
@@ -81,16 +81,17 @@ class _Key extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final primary = label == 'ok';
     final ink = primary
-        ? AppColors.copperDeep
-        : (enabled ? AppColors.paper : AppColors.mist);
+        ? palette.accentDeep
+        : (enabled ? palette.paper : palette.mist);
     return Material(
-      color: primary ? AppColors.copper : Colors.transparent,
+      color: primary ? palette.accent : Colors.transparent,
       shape: CircleBorder(
         side: primary
             ? BorderSide.none
-            : const BorderSide(color: AppColors.line, width: 1.5),
+            : BorderSide(color: palette.line, width: 1.5),
       ),
       child: InkWell(
         customBorder: const CircleBorder(),
@@ -146,6 +147,7 @@ class PinDotsState extends State<PinDots> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return AnimatedBuilder(
       animation: _shake,
       builder: (context, child) {
@@ -165,10 +167,10 @@ class PinDotsState extends State<PinDots> with SingleTickerProviderStateMixin {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: i < widget.length
-                    ? AppColors.copper
+                    ? palette.accent
                     : Colors.transparent,
                 border: Border.all(
-                  color: i < widget.length ? AppColors.copper : AppColors.line,
+                  color: i < widget.length ? palette.accent : palette.line,
                   width: 1.4,
                 ),
               ),

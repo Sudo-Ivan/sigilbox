@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:sigilbox/services/platform_guard.dart';
 import 'package:sigilbox/state/vault_controller.dart';
-import 'package:sigilbox/theme.dart';
+import 'package:sigilbox/ui/palette.dart';
 import 'package:sigilbox/ui/frame.dart';
 import 'package:sigilbox/ui/pin_pad.dart';
 import 'package:sigilbox/ui/root_screen.dart';
@@ -92,6 +92,7 @@ class _LockScreenState extends State<LockScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final controller = context.watch<VaultController>();
     final lockedOut = controller.lockoutSeconds > 0;
     final pinMode = controller.factor == 'pin' || controller.factor == 'none';
@@ -132,8 +133,8 @@ class _LockScreenState extends State<LockScreen> {
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: _status == null
-                          ? AppColors.mist
-                          : AppColors.copper,
+                          ? palette.mist
+                          : palette.accent,
                     ),
                   ),
                   const SizedBox(height: 24),
@@ -183,12 +184,12 @@ class _LockScreenState extends State<LockScreen> {
                     Text(
                       _error!,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(color: AppColors.danger),
+                      style: TextStyle(color: palette.danger),
                     ),
                   ],
                   if (controller.hasHardware) ...[
                     const SizedBox(height: 18),
-                    const Icon(Icons.key_outlined, color: AppColors.copper),
+                    Icon(Icons.key_outlined, color: palette.accent),
                     const SizedBox(height: 6),
                     const Text(
                       'Hardware key required',
@@ -201,7 +202,7 @@ class _LockScreenState extends State<LockScreen> {
                           ? 'USB on Linux and Android. NFC on Android and iOS.'
                           : 'Plug the key into a Linux or Android device, or hold it to an Android or iOS phone.',
                       textAlign: TextAlign.center,
-                      style: const TextStyle(color: AppColors.mist),
+                      style: TextStyle(color: palette.mist),
                     ),
                   ],
                   if (controller.settings.biometric &&

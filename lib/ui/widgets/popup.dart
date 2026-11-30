@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:sigilbox/theme.dart';
+import 'package:sigilbox/ui/palette.dart';
 
 class PopupEntry {
   const PopupEntry({
@@ -24,6 +24,7 @@ Future<T?> showAnchoredPopup<T extends String>(
   BuildContext context,
   List<PopupEntry> entries,
 ) async {
+  final palette = context.palette;
   final renderBox = context.findRenderObject() as RenderBox?;
   final overlay =
       Navigator.of(context).overlay!.context.findRenderObject() as RenderBox;
@@ -48,9 +49,9 @@ Future<T?> showAnchoredPopup<T extends String>(
       position: RelativeRect.fromRect(origin, Offset.zero & overlay.size),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(14),
-        side: const BorderSide(color: AppColors.line),
+        side: BorderSide(color: palette.line),
       ),
-      color: AppColors.raised,
+      color: palette.raised,
       items: [
         for (final entry in entries)
           PopupMenuItem<T>(
@@ -62,7 +63,7 @@ Future<T?> showAnchoredPopup<T extends String>(
                   Icon(
                     entry.icon,
                     size: 20,
-                    color: entry.danger ? AppColors.danger : AppColors.mist,
+                    color: entry.danger ? palette.danger : palette.mist,
                   ),
                   const SizedBox(width: 12),
                 ],
@@ -70,7 +71,7 @@ Future<T?> showAnchoredPopup<T extends String>(
                   child: Text(
                     entry.label,
                     style: TextStyle(
-                      color: entry.danger ? AppColors.danger : AppColors.paper,
+                      color: entry.danger ? palette.danger : palette.paper,
                     ),
                   ),
                 ),

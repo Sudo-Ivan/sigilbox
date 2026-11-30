@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:sigilbox/theme.dart';
+import 'package:sigilbox/ui/palette.dart';
 import 'package:sigilbox/ui/widgets/app_dialog.dart';
 
 // Centered radio-list picker dialog shared by every settings picker.
@@ -10,7 +10,9 @@ Future<T?> pickOption<T>({
   required T current,
   required String Function(T) label,
   String? Function(T)? subtitle,
+  String? Function(T)? fontFamily,
 }) {
+  final palette = context.palette;
   return showAppDialog<T>(
     context: context,
     maxWidth: 440,
@@ -35,21 +37,24 @@ Future<T?> pickOption<T>({
                             ? Icons.radio_button_checked
                             : Icons.radio_button_off,
                         size: 20,
-                        color: value == current
-                            ? AppColors.copper
-                            : AppColors.mist,
+                        color: value == current ? palette.accent : palette.mist,
                       ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(label(value)),
+                            Text(
+                              label(value),
+                              style: fontFamily?.call(value) != null
+                                  ? TextStyle(fontFamily: fontFamily!(value))
+                                  : null,
+                            ),
                             if (subtitle?.call(value) != null)
                               Text(
                                 subtitle!(value)!,
-                                style: const TextStyle(
-                                  color: AppColors.mist,
+                                style: TextStyle(
+                                  color: palette.mist,
                                   fontSize: 12,
                                 ),
                               ),

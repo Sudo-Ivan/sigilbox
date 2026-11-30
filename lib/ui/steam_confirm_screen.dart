@@ -5,7 +5,7 @@ import 'package:sigilbox/models/account.dart';
 import 'package:sigilbox/state/vault_controller.dart';
 import 'package:sigilbox/steam/steam_api.dart';
 import 'package:sigilbox/steam/steam_types.dart';
-import 'package:sigilbox/theme.dart';
+import 'package:sigilbox/ui/palette.dart';
 import 'package:sigilbox/ui/frame.dart';
 import 'package:sigilbox/ui/steam_flow_screen.dart';
 
@@ -183,6 +183,7 @@ class _SteamConfirmScreenState extends State<SteamConfirmScreen> {
   }
 
   List<Widget> _children(Account account) {
+    final palette = context.palette;
     if (kIsWeb) {
       return const [
         Text(
@@ -241,7 +242,7 @@ class _SteamConfirmScreenState extends State<SteamConfirmScreen> {
       ],
       if (_error != null) ...[
         const SizedBox(height: 16),
-        Text(_error!, style: const TextStyle(color: AppColors.danger)),
+        Text(_error!, style: TextStyle(color: palette.danger)),
         if (signedIn) ...[
           const SizedBox(height: 8),
           TextButton(onPressed: _signIn, child: const Text('Sign in again')),
@@ -249,9 +250,9 @@ class _SteamConfirmScreenState extends State<SteamConfirmScreen> {
       ],
       if (!_loading && signedIn && _items.isEmpty && _error == null) ...[
         const SizedBox(height: 16),
-        const Text(
+        Text(
           'Nothing is waiting.',
-          style: TextStyle(color: AppColors.mist),
+          style: TextStyle(color: palette.mist),
         ),
       ],
       for (final item in _items) ...[const SizedBox(height: 12), _card(item)],
@@ -259,14 +260,15 @@ class _SteamConfirmScreenState extends State<SteamConfirmScreen> {
   }
 
   Widget _card(SteamConfirmation item) {
+    final palette = context.palette;
     final busy = _busyId == item.id;
     final title = item.headline.isEmpty ? item.typeName : item.headline;
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.raised,
+        color: palette.raised,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.line),
+        border: Border.all(color: palette.line),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -277,7 +279,7 @@ class _SteamConfirmScreenState extends State<SteamConfirmScreen> {
           ),
           if (item.typeName.isNotEmpty && item.typeName != title) ...[
             const SizedBox(height: 4),
-            Text(item.typeName, style: const TextStyle(color: AppColors.mist)),
+            Text(item.typeName, style: TextStyle(color: palette.mist)),
           ],
           const SizedBox(height: 12),
           Row(

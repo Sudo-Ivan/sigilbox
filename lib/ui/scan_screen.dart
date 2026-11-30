@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
-import 'package:sigilbox/theme.dart';
+import 'package:sigilbox/ui/palette.dart';
 
 class ScanScreen extends StatefulWidget {
   const ScanScreen({super.key});
@@ -38,6 +38,7 @@ class _ScanScreenState extends State<ScanScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Scaffold(
       appBar: AppBar(title: const Text('Scan QR')),
       body: Stack(
@@ -53,7 +54,7 @@ class _ScanScreenState extends State<ScanScreen> {
                   child: Text(
                     'Camera is unavailable. Paste the link instead.',
                     style: Theme.of(context).textTheme.bodyLarge
-                        ?.copyWith(color: AppColors.mist),
+                        ?.copyWith(color: palette.mist),
                     textAlign: TextAlign.center,
                   ),
                 ),
@@ -74,18 +75,22 @@ class _Corners extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CustomPaint(painter: _CornerPainter());
+    return CustomPaint(painter: _CornerPainter(accent: context.palette.accent));
   }
 }
 
 class _CornerPainter extends CustomPainter {
+  _CornerPainter({required this.accent});
+
+  final Color accent;
+
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 3
       ..strokeCap = StrokeCap.round
-      ..color = AppColors.copper;
+      ..color = accent;
     const arm = 26.0;
     const inset = 1.5;
     final w = size.width - inset * 2;
@@ -107,5 +112,5 @@ class _CornerPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_CornerPainter old) => false;
+  bool shouldRepaint(_CornerPainter old) => old.accent != accent;
 }

@@ -7,7 +7,7 @@ import 'package:sigilbox/models/account.dart';
 import 'package:sigilbox/state/vault_controller.dart';
 import 'package:sigilbox/steam/steam_api.dart';
 import 'package:sigilbox/steam/steam_types.dart';
-import 'package:sigilbox/theme.dart';
+import 'package:sigilbox/ui/palette.dart';
 import 'package:sigilbox/ui/frame.dart';
 
 class SteamFlowScreen extends StatefulWidget {
@@ -247,6 +247,7 @@ class _SteamFlowScreenState extends State<SteamFlowScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final title = switch (_step) {
       _Step.login => _enroll ? 'Set up Steam Guard' : 'Sign in to Steam',
       _Step.code => 'Steam Guard code',
@@ -269,7 +270,7 @@ class _SteamFlowScreenState extends State<SteamFlowScreen> {
               ..._body(),
               if (_error != null) ...[
                 const SizedBox(height: 16),
-                Text(_error!, style: const TextStyle(color: AppColors.danger)),
+                Text(_error!, style: TextStyle(color: palette.danger)),
               ],
             ],
           ],
@@ -388,20 +389,21 @@ class _SteamFlowScreenState extends State<SteamFlowScreen> {
   }
 
   Widget _revocation(String code) {
+    final palette = context.palette;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.raised,
+        color: palette.raised,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.line),
+        border: Border.all(color: palette.line),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             'Revocation code',
-            style: TextStyle(color: AppColors.mist),
+            style: TextStyle(color: palette.mist),
           ),
           const SizedBox(height: 6),
           SelectableText(

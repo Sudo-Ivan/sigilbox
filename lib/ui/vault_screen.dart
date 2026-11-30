@@ -7,7 +7,7 @@ import 'package:sigilbox/crypto/otp.dart';
 import 'package:sigilbox/models/account.dart';
 import 'package:sigilbox/models/settings.dart';
 import 'package:sigilbox/state/vault_controller.dart';
-import 'package:sigilbox/theme.dart';
+import 'package:sigilbox/ui/palette.dart';
 import 'package:sigilbox/ui/account_form_screen.dart';
 import 'package:sigilbox/ui/account_mark.dart';
 import 'package:sigilbox/ui/add_flow.dart';
@@ -131,6 +131,7 @@ class _VaultScreenState extends State<VaultScreen> {
   }
 
   Widget _mobile(BuildContext context, VaultController controller) {
+    final palette = context.palette;
     final items = controller.visible;
     return Scaffold(
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
@@ -139,8 +140,8 @@ class _VaultScreenState extends State<VaultScreen> {
         child: FloatingActionButton.extended(
           tooltip: 'Add account',
           heroTag: 'add-account',
-          backgroundColor: AppColors.copper,
-          foregroundColor: AppColors.copperDeep,
+          backgroundColor: palette.accent,
+          foregroundColor: palette.accentDeep,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(30),
           ),
@@ -251,6 +252,7 @@ class _VaultScreenState extends State<VaultScreen> {
   }
 
   Widget _desktop(BuildContext context, VaultController controller) {
+    final palette = context.palette;
     final items = controller.visible;
     final favorites = items.where((a) => a.favorite).length;
     final manual =
@@ -262,9 +264,9 @@ class _VaultScreenState extends State<VaultScreen> {
         children: [
           Container(
             width: 264,
-            decoration: const BoxDecoration(
-              color: AppColors.raised,
-              border: Border(right: BorderSide(color: AppColors.line)),
+            decoration: BoxDecoration(
+              color: palette.raised,
+              border: Border(right: BorderSide(color: palette.line)),
             ),
             child: SafeArea(
               child: Column(
@@ -316,12 +318,12 @@ class _VaultScreenState extends State<VaultScreen> {
                           dimmed: true,
                         ),
                         if (controller.groups.isNotEmpty) ...[
-                          const Padding(
+                          Padding(
                             padding: EdgeInsets.fromLTRB(12, 14, 12, 6),
                             child: Text(
                               'Groups',
                               style: TextStyle(
-                                color: AppColors.mist,
+                                color: palette.mist,
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -346,13 +348,13 @@ class _VaultScreenState extends State<VaultScreen> {
                           icon: Icons.sync,
                           label: 'Sync',
                           labelTrailing: Padding(
-                            padding: const EdgeInsets.only(left: 8),
+                            padding: EdgeInsets.only(left: 8),
                             child: _SyncDot(controller: controller),
                           ),
                           trailing: Text(
                             controller.syncConfig.enabled ? 'On' : 'Off',
-                            style: const TextStyle(
-                              color: AppColors.mist,
+                            style: TextStyle(
+                              color: palette.mist,
                               fontSize: 12,
                             ),
                           ),
@@ -482,10 +484,11 @@ class _VaultScreenState extends State<VaultScreen> {
     Widget? labelTrailing,
     bool dimmed = false,
   }) {
+    final palette = context.palette;
     return Padding(
       padding: const EdgeInsets.only(bottom: 2),
       child: Material(
-        color: selected ? AppColors.hover : Colors.transparent,
+        color: selected ? palette.hover : Colors.transparent,
         borderRadius: BorderRadius.circular(10),
         child: InkWell(
           borderRadius: BorderRadius.circular(10),
@@ -494,7 +497,7 @@ class _VaultScreenState extends State<VaultScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
             child: Row(
               children: [
-                Icon(icon, size: 19, color: AppColors.mist),
+                Icon(icon, size: 19, color: palette.mist),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Row(
@@ -506,7 +509,7 @@ class _VaultScreenState extends State<VaultScreen> {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: 14,
-                            color: dimmed ? AppColors.mist : AppColors.paper,
+                            color: dimmed ? palette.mist : palette.paper,
                             fontWeight: selected
                                 ? FontWeight.w600
                                 : FontWeight.w400,
@@ -521,7 +524,7 @@ class _VaultScreenState extends State<VaultScreen> {
                 if (count != null)
                   Text(
                     '$count',
-                    style: const TextStyle(color: AppColors.mist, fontSize: 12),
+                    style: TextStyle(color: palette.mist, fontSize: 12),
                   ),
               ],
             ),
@@ -539,13 +542,14 @@ class _SyncDot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final service = controller.syncServiceOrNull;
     final on = controller.syncConfig.enabled;
     final color = !on
-        ? AppColors.mist
+        ? palette.mist
         : service == null
-        ? AppColors.mist
-        : AppColors.copper;
+        ? palette.mist
+        : palette.accent;
     return Container(
       width: 8,
       height: 8,
@@ -622,6 +626,7 @@ class EmptyVault extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final controller = context.read<VaultController>();
     final filtered =
         controller.query.isNotEmpty || controller.groupFilter.isNotEmpty;
@@ -641,13 +646,13 @@ class EmptyVault extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              const SizedBox(height: 6),
+              SizedBox(height: 6),
               Text(
                 filtered
                     ? 'Try a different search or group.'
                     : 'Add a TOTP, HOTP, or Steam Guard account.',
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: AppColors.mist),
+                style: TextStyle(color: palette.mist),
               ),
               if (!filtered) ...[
                 const SizedBox(height: 20),
@@ -724,6 +729,7 @@ class _AccountTileState extends State<AccountTile> {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final controller = context.watch<VaultController>();
     final code = controller.codeFor(account.id) ?? '';
     final hidden =
@@ -774,7 +780,7 @@ class _AccountTileState extends State<AccountTile> {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(18),
                       border: focused
-                          ? Border.all(color: AppColors.copper, width: 1.5)
+                          ? Border.all(color: palette.accent, width: 1.5)
                           : null,
                     ),
                     padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
@@ -815,12 +821,12 @@ class _AccountTileState extends State<AccountTile> {
                                     ),
                                   ),
                                   if (account.favorite)
-                                    const Padding(
+                                    Padding(
                                       padding: EdgeInsets.only(left: 4),
                                       child: Icon(
                                         Icons.star,
                                         size: 13,
-                                        color: AppColors.copper,
+                                        color: palette.accent,
                                       ),
                                     ),
                                 ],
@@ -831,20 +837,20 @@ class _AccountTileState extends State<AccountTile> {
                                   account.name,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                    color: AppColors.mist,
+                                  style: TextStyle(
+                                    color: palette.mist,
                                     fontSize: 12,
                                   ),
                                 ),
                               const SizedBox(height: 3),
                               _copied
-                                  ? const Text(
+                                  ? Text(
                                       'Copied',
                                       style: TextStyle(
                                         fontSize: 20,
                                         fontWeight: FontWeight.w600,
                                         letterSpacing: 1,
-                                        color: AppColors.copper,
+                                        color: palette.accent,
                                       ),
                                     )
                                   : CodeText(shown, hidden: hidden, size: 22),
@@ -863,16 +869,16 @@ class _AccountTileState extends State<AccountTile> {
                         if (widget.reorderable && (_hover || !isWide(context)))
                           Draggable<int>(
                             data: widget.index,
-                            feedback: const Icon(
+                            feedback: Icon(
                               Icons.drag_indicator,
-                              color: AppColors.copper,
+                              color: palette.accent,
                             ),
-                            child: const Padding(
+                            child: Padding(
                               padding: EdgeInsets.all(6),
                               child: Icon(
                                 Icons.drag_indicator,
                                 size: 18,
-                                color: AppColors.mist,
+                                color: palette.mist,
                               ),
                             ),
                           ),
@@ -1066,21 +1072,22 @@ class SaveFailedBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final controller = context.read<VaultController>();
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 4, 16, 8),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       decoration: BoxDecoration(
-        color: AppColors.raised,
+        color: palette.raised,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.copper.withValues(alpha: 0.4)),
+        border: Border.all(color: palette.accent.withValues(alpha: 0.4)),
       ),
       child: Row(
         children: [
-          const Icon(
+          Icon(
             Icons.warning_amber_outlined,
             size: 18,
-            color: AppColors.copper,
+            color: palette.accent,
           ),
           const SizedBox(width: 10),
           const Expanded(

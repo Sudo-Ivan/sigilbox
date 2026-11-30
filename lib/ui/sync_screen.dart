@@ -10,7 +10,7 @@ import 'package:sigilbox/sync/sync_merge.dart';
 import 'package:sigilbox/sync/sync_model.dart';
 import 'package:sigilbox/sync/sync_service.dart';
 import 'package:sigilbox/sync/sync_transport.dart';
-import 'package:sigilbox/theme.dart';
+import 'package:sigilbox/ui/palette.dart';
 import 'package:sigilbox/ui/dialogs.dart';
 import 'package:sigilbox/ui/frame.dart';
 import 'package:sigilbox/ui/scan_screen.dart';
@@ -193,6 +193,7 @@ class _SyncScreenState extends State<SyncScreen> {
     VaultController controller,
     SyncService sync,
   ) {
+    final palette = context.palette;
     final config = controller.syncConfig;
     final tiles = <Widget>[
       ListTile(
@@ -233,7 +234,7 @@ class _SyncScreenState extends State<SyncScreen> {
               leading: Icon(
                 Icons.circle,
                 size: 10,
-                color: visible ? AppColors.copper : AppColors.line,
+                color: visible ? palette.accent : palette.line,
               ),
               title: Text(peer.name.isEmpty ? peer.id : peer.name),
               subtitle: Text(
@@ -304,9 +305,9 @@ class _SyncScreenState extends State<SyncScreen> {
     );
     tiles.add(
       ListTile(
-        title: const Text(
+        title: Text(
           'Forget all devices',
-          style: TextStyle(color: AppColors.danger),
+          style: TextStyle(color: palette.danger),
         ),
         subtitle: const Text('Turns off sync and removes every pairing'),
         onTap: () => _disable(context, controller, sync, forget: true),
@@ -478,12 +479,13 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 24, 16, 4),
       child: Text(
         title.toUpperCase(),
-        style: const TextStyle(
-          color: AppColors.mist,
+        style: TextStyle(
+          color: palette.mist,
           fontSize: 12,
           letterSpacing: 1.2,
         ),
@@ -673,6 +675,7 @@ class _PairingScreenState extends State<PairingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -689,7 +692,7 @@ class _PairingScreenState extends State<PairingScreen> {
                 padding: const EdgeInsets.only(bottom: 12),
                 child: Text(
                   _error!,
-                  style: const TextStyle(color: AppColors.danger),
+                  style: TextStyle(color: palette.danger),
                 ),
               ),
             ..._body(),
@@ -700,6 +703,7 @@ class _PairingScreenState extends State<PairingScreen> {
   }
 
   List<Widget> _body() {
+    final palette = context.palette;
     final handle = _handle;
     switch (_stage) {
       case 'start':
@@ -743,9 +747,9 @@ class _PairingScreenState extends State<PairingScreen> {
             Center(
               child: Container(
                 decoration: BoxDecoration(
-                  color: AppColors.paper,
+                  color: palette.paper,
                   borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: AppColors.line),
+                  border: Border.all(color: palette.line),
                 ),
                 padding: const EdgeInsets.all(14),
                 child: ClipRRect(
@@ -770,7 +774,7 @@ class _PairingScreenState extends State<PairingScreen> {
             Center(
               child: Text(
                 'Expires in ${_secondsLeft}s. The code works once.',
-                style: const TextStyle(color: AppColors.mist),
+                style: TextStyle(color: palette.mist),
               ),
             ),
           ] else

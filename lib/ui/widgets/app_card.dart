@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:sigilbox/theme.dart';
+import 'package:sigilbox/ui/palette.dart';
 
 class AppCard extends StatelessWidget {
   const AppCard({
@@ -21,15 +21,16 @@ class AppCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(radius),
-      side: const BorderSide(color: AppColors.line),
+      side: BorderSide(color: palette.line),
     );
     final content = Container(
       decoration: copperEdge
-          ? const BoxDecoration(
+          ? BoxDecoration(
               border: Border(
-                left: BorderSide(color: AppColors.copper, width: 2),
+                left: BorderSide(color: palette.accent, width: 2),
               ),
             )
           : null,
@@ -37,14 +38,14 @@ class AppCard extends StatelessWidget {
       child: child,
     );
     if (onTap == null) {
-      return Material(color: AppColors.raised, shape: shape, child: content);
+      return Material(color: palette.raised, shape: shape, child: content);
     }
     return Material(
-      color: AppColors.raised,
+      color: palette.raised,
       shape: shape,
       child: InkWell(
         borderRadius: BorderRadius.circular(radius),
-        hoverColor: hoverColor ?? AppColors.hover,
+        hoverColor: hoverColor ?? palette.hover,
         onTap: onTap,
         child: content,
       ),

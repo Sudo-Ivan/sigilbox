@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:sigilbox/theme.dart';
+import 'package:sigilbox/ui/palette.dart';
 
 Future<T?> showAppDialog<T>({
   required BuildContext context,
@@ -68,6 +68,7 @@ Future<bool?> confirmDialog(
   String confirm = 'Delete',
   bool danger = true,
 }) {
+  final palette = context.palette;
   return showAppDialog<bool>(
     context: context,
     child: AppDialogFrame(
@@ -83,14 +84,14 @@ Future<bool?> confirmDialog(
           child: Text(
             confirm,
             style: TextStyle(
-              color: danger ? AppColors.danger : AppColors.copper,
+              color: danger ? palette.danger : palette.accent,
             ),
           ),
         ),
       ],
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
-        child: Text(body, style: const TextStyle(color: AppColors.mist)),
+        child: Text(body, style: TextStyle(color: palette.mist)),
       ),
     ),
   );

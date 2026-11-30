@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:sigilbox/theme.dart';
+import 'package:sigilbox/ui/palette.dart';
 
 class SectionCard extends StatelessWidget {
   const SectionCard({
@@ -15,11 +15,12 @@ class SectionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Material(
-      color: AppColors.raised,
+      color: palette.raised,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
-        side: const BorderSide(color: AppColors.line),
+        side: BorderSide(color: palette.line),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -31,7 +32,7 @@ class SectionCard extends StatelessWidget {
             child: Row(
               children: [
                 if (icon != null) ...[
-                  Icon(icon, size: 18, color: AppColors.copper),
+                  Icon(icon, size: 18, color: palette.accent),
                   const SizedBox(width: 8),
                 ],
                 Text(

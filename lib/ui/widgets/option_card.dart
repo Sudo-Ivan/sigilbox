@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:sigilbox/theme.dart';
+import 'package:sigilbox/ui/palette.dart';
 import 'package:sigilbox/ui/widgets/app_card.dart';
 
 class OptionCard extends StatelessWidget {
@@ -18,6 +18,7 @@ class OptionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Semantics(
       button: true,
       label: '$title. $line',
@@ -30,10 +31,10 @@ class OptionCard extends StatelessWidget {
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: AppColors.copper.withValues(alpha: 0.12),
+                color: palette.accent.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(icon, color: AppColors.copper, size: 22),
+              child: Icon(icon, color: palette.accent, size: 22),
             ),
             const SizedBox(width: 14),
             Expanded(
@@ -50,12 +51,12 @@ class OptionCard extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     line,
-                    style: const TextStyle(color: AppColors.mist, fontSize: 13),
+                    style: TextStyle(color: palette.mist, fontSize: 13),
                   ),
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right, color: AppColors.mist),
+            Icon(Icons.chevron_right, color: palette.mist),
           ],
         ),
       ),

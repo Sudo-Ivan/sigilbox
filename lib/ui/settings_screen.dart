@@ -5,7 +5,8 @@ import 'package:sigilbox/models/settings.dart';
 import 'package:sigilbox/services/platform_guard.dart';
 import 'package:sigilbox/services/sandbox_status.dart';
 import 'package:sigilbox/state/vault_controller.dart';
-import 'package:sigilbox/theme.dart';
+import 'package:sigilbox/ui/appearance_screen.dart';
+import 'package:sigilbox/ui/palette.dart';
 import 'package:sigilbox/ui/dialogs.dart';
 import 'package:sigilbox/ui/frame.dart';
 import 'package:sigilbox/ui/sync_screen.dart';
@@ -20,6 +21,7 @@ class SettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final controller = context.watch<VaultController>();
     final settings = controller.settings;
     return Scaffold(
@@ -29,6 +31,24 @@ class SettingsScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
           children: [
+            SectionCard(
+              title: 'Appearance',
+              icon: Icons.palette_outlined,
+              children: [
+                ListTile(
+                  title: const Text('Theme, accent, fonts, and sizes'),
+                  subtitle: const Text('Live preview, applies everywhere'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) => const AppearanceScreen(),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
             SectionCard(
               title: 'Lock',
               icon: Icons.lock_outline,
@@ -308,18 +328,16 @@ class SettingsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 14),
             Material(
-              color: AppColors.danger.withValues(alpha: 0.07),
+              color: palette.danger.withValues(alpha: 0.07),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(18),
-                side: BorderSide(
-                  color: AppColors.danger.withValues(alpha: 0.35),
-                ),
+                side: BorderSide(color: palette.danger.withValues(alpha: 0.35)),
               ),
               clipBehavior: Clip.antiAlias,
               child: ListTile(
-                title: const Text(
+                title: Text(
                   'Erase vault',
-                  style: TextStyle(color: AppColors.danger),
+                  style: TextStyle(color: palette.danger),
                 ),
                 subtitle: const Text(
                   'Deletes every account and shows setup again',

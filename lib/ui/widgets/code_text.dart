@@ -1,15 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:sigilbox/theme.dart';
+import 'package:sigilbox/ui/palette.dart';
 
 class CodeText extends StatelessWidget {
-  const CodeText(this.code, {super.key, this.hidden = false, this.size = 26});
+  const CodeText(this.code, {super.key, this.hidden = false, this.size});
 
   final String code;
   final bool hidden;
-  final double size;
+  final double? size;
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final text = hidden ? '••••••' : code;
     return AnimatedSwitcher(
       duration: reducedMotionOf(context)
@@ -19,16 +21,14 @@ class CodeText extends StatelessWidget {
         text,
         key: ValueKey(text),
         style: TextStyle(
-          fontSize: size,
+          fontSize: size ?? context.sigilStyle.codeSize,
+          fontFamily: context.sigilStyle.codeFontFamily,
           fontWeight: FontWeight.w600,
           letterSpacing: 1,
-          color: hidden ? AppColors.mist : AppColors.paper,
+          color: hidden ? palette.mist : palette.paper,
           fontFeatures: const [FontFeature.tabularFigures()],
         ),
       ),
     );
   }
 }
-
-bool reducedMotionOf(BuildContext context) =>
-    MediaQuery.maybeOf(context)?.disableAnimations ?? false;

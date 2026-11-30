@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:sigilbox/theme.dart';
+import 'package:sigilbox/ui/palette.dart';
 import 'package:sigilbox/ui/layout.dart';
 
 class CountdownRing extends StatefulWidget {
@@ -51,17 +52,22 @@ class CountdownRingState extends State<CountdownRing>
     return AnimatedBuilder(
       animation: _pulse,
       builder: (context, child) {
+        final palette = context.palette;
         final pulse = _pulse.isAnimating
             ? 1 - Curves.easeOut.transform(_pulse.value)
             : 0.0;
         return CustomPaint(
-          foregroundPainter: RingPainter(
-            progress: widget.progress.clamp(0.0, 1.0),
-            color: widget.urgent ? AppColors.danger : AppColors.copper,
-            static: widget.static,
-            pulse: pulse,
-            stroke: isWide(context) ? 3.5 : 3.0,
-          ),
+          foregroundPainter: context.sigilStyle.showRings
+              ? RingPainter(
+                  progress: widget.progress.clamp(0.0, 1.0),
+                  color: widget.urgent ? palette.danger : palette.accent,
+                  trackColor: palette.line,
+                  pulseColor: palette.paper,
+                  static: widget.static,
+                  pulse: pulse,
+                  stroke: isWide(context) ? 3.5 : 3.0,
+                )
+              : null,
           child: Padding(padding: const EdgeInsets.all(5), child: widget.child),
         );
       },
@@ -73,6 +79,8 @@ class RingPainter extends CustomPainter {
   RingPainter({
     required this.progress,
     required this.color,
+    required this.trackColor,
+    required this.pulseColor,
     required this.static,
     required this.pulse,
     this.stroke = 3.0,
@@ -80,6 +88,8 @@ class RingPainter extends CustomPainter {
 
   final double progress;
   final Color color;
+  final Color trackColor;
+  final Color pulseColor;
   final bool static;
   final double pulse;
   final double stroke;
@@ -91,14 +101,14 @@ class RingPainter extends CustomPainter {
     final track = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2
-      ..color = AppColors.line;
+      ..color = trackColor;
     canvas.drawCircle(center, radius, track);
     if (static) return;
     final paint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeWidth = stroke + pulse * 1.5
-      ..color = pulse > 0 ? Color.lerp(color, AppColors.paper, pulse)! : color;
+      ..color = pulse > 0 ? Color.lerp(color, pulseColor, pulse)! : color;
     canvas.drawArc(
       Rect.fromCircle(center: center, radius: radius),
       -math.pi / 2,
@@ -114,5 +124,7 @@ class RingPainter extends CustomPainter {
       old.color != color ||
       old.pulse != pulse ||
       old.stroke != stroke ||
-      old.static != static;
+      old.static != static ||
+      old.trackColor != trackColor ||
+      old.pulseColor != pulseColor;
 }

@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:sigilbox/theme.dart';
+import 'package:sigilbox/ui/palette.dart';
 
 class SigilArt extends StatelessWidget {
   const SigilArt({super.key, this.size = 160, this.glow = true});
@@ -14,15 +14,17 @@ class SigilArt extends StatelessWidget {
     return SizedBox(
       width: size,
       height: size,
-      child: CustomPaint(painter: SigilPainter(glow: glow)),
+      child: CustomPaint(painter: SigilPainter(glow: glow, accent: context.palette.accent, glowAlpha: context.palette.glowAlpha)),
     );
   }
 }
 
 class SigilPainter extends CustomPainter {
-  SigilPainter({required this.glow});
+  SigilPainter({required this.glow, required this.accent, this.glowAlpha = 0.09});
 
   final bool glow;
+  final Color accent;
+  final double glowAlpha;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -32,8 +34,8 @@ class SigilPainter extends CustomPainter {
       final glowPaint = Paint()
         ..shader = RadialGradient(
           colors: [
-            AppColors.copper.withValues(alpha: 0.09),
-            AppColors.copper.withValues(alpha: 0),
+            accent.withValues(alpha: glowAlpha),
+            accent.withValues(alpha: 0),
           ],
         ).createShader(Rect.fromCircle(center: center, radius: unit));
       canvas.drawCircle(center, unit, glowPaint);
@@ -41,11 +43,11 @@ class SigilPainter extends CustomPainter {
     final line = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1
-      ..color = AppColors.copper.withValues(alpha: 0.55);
+      ..color = accent.withValues(alpha: 0.55);
     final faint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1
-      ..color = AppColors.copper.withValues(alpha: 0.28);
+      ..color = accent.withValues(alpha: 0.28);
     canvas.drawCircle(center, unit * 0.62, line);
     canvas.drawCircle(center, unit * 0.82, faint);
     for (var i = 0; i < 6; i++) {
@@ -73,12 +75,13 @@ class SigilPainter extends CustomPainter {
     canvas.drawCircle(
       center + Offset(0, -unit * 0.14),
       unit * 0.05,
-      Paint()..color = AppColors.copper.withValues(alpha: 0.8),
+      Paint()..color = accent.withValues(alpha: 0.8),
     );
   }
 
   @override
-  bool shouldRepaint(SigilPainter old) => old.glow != glow;
+  bool shouldRepaint(SigilPainter old) =>
+      old.glow != glow || old.accent != accent || old.glowAlpha != glowAlpha;
 }
 
 class HeroGlow extends StatelessWidget {
@@ -88,6 +91,7 @@ class HeroGlow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return IgnorePointer(
       child: Container(
         width: size,
@@ -96,8 +100,8 @@ class HeroGlow extends StatelessWidget {
           shape: BoxShape.circle,
           gradient: RadialGradient(
             colors: [
-              AppColors.copper.withValues(alpha: 0.09),
-              AppColors.copper.withValues(alpha: 0),
+              palette.accent.withValues(alpha: palette.glowAlpha),
+              palette.accent.withValues(alpha: 0),
             ],
           ),
         ),

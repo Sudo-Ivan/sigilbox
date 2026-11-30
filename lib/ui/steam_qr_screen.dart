@@ -6,7 +6,7 @@ import 'package:sigilbox/services/platform_guard.dart';
 import 'package:sigilbox/state/vault_controller.dart';
 import 'package:sigilbox/steam/steam_api.dart';
 import 'package:sigilbox/steam/steam_types.dart';
-import 'package:sigilbox/theme.dart';
+import 'package:sigilbox/ui/palette.dart';
 import 'package:sigilbox/ui/frame.dart';
 import 'package:sigilbox/ui/scan_screen.dart';
 import 'package:sigilbox/ui/steam_flow_screen.dart';
@@ -163,6 +163,7 @@ class _SteamQrScreenState extends State<SteamQrScreen> {
   }
 
   List<Widget> _children(Account account) {
+    final palette = context.palette;
     if (kIsWeb) {
       return const [
         Text(
@@ -209,7 +210,7 @@ class _SteamQrScreenState extends State<SteamQrScreen> {
       ],
       if (_error != null) ...[
         const SizedBox(height: 16),
-        Text(_error!, style: const TextStyle(color: AppColors.danger)),
+        Text(_error!, style: TextStyle(color: palette.danger)),
         if (signedIn) ...[
           const SizedBox(height: 8),
           TextButton(onPressed: _signIn, child: const Text('Sign in again')),
@@ -235,6 +236,7 @@ class _SteamQrScreenState extends State<SteamQrScreen> {
   }
 
   Widget _review(SteamQrLogin login) {
+    final palette = context.palette;
     final details = login.details;
     final place = [
       details.city,
@@ -251,9 +253,9 @@ class _SteamQrScreenState extends State<SteamQrScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.raised,
+        color: palette.raised,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.line),
+        border: Border.all(color: palette.line),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -266,15 +268,15 @@ class _SteamQrScreenState extends State<SteamQrScreen> {
           Text(_platform(details.platform)),
           if (place.isNotEmpty) Text(place),
           if (details.ip.isNotEmpty)
-            Text(details.ip, style: const TextStyle(color: AppColors.mist)),
+            Text(details.ip, style: TextStyle(color: palette.mist)),
           if (details.history == 1)
-            const Text(
+            Text(
               'This network has signed in before.',
-              style: TextStyle(color: AppColors.mist),
+              style: TextStyle(color: palette.mist),
             ),
           for (final warning in warnings) ...[
             const SizedBox(height: 8),
-            Text(warning, style: const TextStyle(color: AppColors.danger)),
+            Text(warning, style: TextStyle(color: palette.danger)),
           ],
           const SizedBox(height: 16),
           Row(

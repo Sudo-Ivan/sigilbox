@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:sigilbox/models/account.dart';
 import 'package:sigilbox/state/vault_controller.dart';
-import 'package:sigilbox/theme.dart';
+import 'package:sigilbox/ui/palette.dart';
 import 'package:sigilbox/ui/dialogs.dart';
 import 'package:sigilbox/ui/frame.dart';
 import 'package:sigilbox/ui/pin_pad.dart';
@@ -189,6 +189,7 @@ class _SetupScreenState extends State<SetupScreen> {
   }
 
   Widget _story() {
+    final palette = context.palette;
     final page = _intro[_step];
     return ListView(
       children: [
@@ -212,7 +213,7 @@ class _SetupScreenState extends State<SetupScreen> {
               alignment: Alignment.center,
               children: [
                 const SigilArt(size: 96, glow: false),
-                Icon(page.icon, size: 34, color: AppColors.copper),
+                Icon(page.icon, size: 34, color: palette.accent),
               ],
             ),
           ),
@@ -230,6 +231,7 @@ class _SetupScreenState extends State<SetupScreen> {
   }
 
   Widget _lock(VaultController controller) {
+    final palette = context.palette;
     final pinMode = _factor == 'pin';
     return ListView(
       children: [
@@ -279,13 +281,13 @@ class _SetupScreenState extends State<SetupScreen> {
           Text(
             _firstPin == null ? 'Choose a PIN' : 'Enter the PIN again',
             textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.mist),
+            style: TextStyle(color: palette.mist),
           ),
           const SizedBox(height: 8),
-          const Text(
+          Text(
             'A PIN can be guessed quickly by anyone who copies the vault file. A password or a hardware key is much stronger.',
             textAlign: TextAlign.center,
-            style: TextStyle(color: AppColors.mist, fontSize: 12),
+            style: TextStyle(color: palette.mist, fontSize: 12),
           ),
           const SizedBox(height: 16),
           PinDots(length: _pin.length),
@@ -336,7 +338,7 @@ class _SetupScreenState extends State<SetupScreen> {
           Text(
             _error!,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.danger),
+            style: TextStyle(color: palette.danger),
           ),
         ],
         if (_pending.isNotEmpty) ...[
@@ -344,7 +346,7 @@ class _SetupScreenState extends State<SetupScreen> {
           Text(
             '${_pending.length} accounts ready to import',
             textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.mist),
+            style: TextStyle(color: palette.mist),
           ),
         ],
         const SizedBox(height: 8),
@@ -370,6 +372,7 @@ class _Dots extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -379,7 +382,7 @@ class _Dots extends StatelessWidget {
             height: 7,
             margin: const EdgeInsets.symmetric(horizontal: 4),
             decoration: BoxDecoration(
-              color: i == index ? AppColors.copper : AppColors.line,
+              color: i == index ? palette.accent : palette.line,
               borderRadius: BorderRadius.circular(8),
             ),
           ),

@@ -8,9 +8,12 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:sigilbox/app_info.dart';
 import 'package:sigilbox/services/desktop_tray.dart';
+import 'package:sigilbox/models/appearance.dart';
 import 'package:sigilbox/services/error_sink.dart';
+import 'package:sigilbox/state/appearance_controller.dart';
 import 'package:sigilbox/state/vault_controller.dart';
 import 'package:sigilbox/theme.dart';
+import 'package:sigilbox/ui/palette.dart';
 import 'package:sigilbox/ui/root_screen.dart';
 
 void main() {
@@ -84,12 +87,14 @@ class SigilboxApp extends StatefulWidget {
 
 class _SigilboxAppState extends State<SigilboxApp> with WidgetsBindingObserver {
   final _controller = VaultController();
+  final _appearance = AppearanceController();
   bool _covered = false;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _appearance.load();
     _controller.boot();
     DesktopTray.attach(_controller);
   }
@@ -98,7 +103,15 @@ class _SigilboxAppState extends State<SigilboxApp> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _controller.dispose();
+    _appearance.dispose();
     super.dispose();
+  }
+
+  @override
+  void didChangePlatformBrightness() {
+    if (_appearance.settings.themeMode == AppThemeMode.system) {
+      setState(() {});
+    }
   }
 
   @override
@@ -121,18 +134,49 @@ class _SigilboxAppState extends State<SigilboxApp> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider.value(
-      value: _controller,
-      child: MaterialApp(
-        title: appName,
-        theme: AppTheme.dark,
-        debugShowCheckedModeBanner: false,
-        home: Stack(
-          children: [
-            const RootScreen(),
-            if (_covered) const ColoredBox(color: AppColors.ink),
-          ],
-        ),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: _controller),
+        ChangeNotifierProvider.value(value: _appearance),
+      ],
+      child: Builder(
+        builder: (context) {
+          final appearance = context.watch<AppearanceController>().settings;
+          final platform = View.of(context)
+              .platformDispatcher
+              .platformBrightness;
+          final theme = AppTheme.build(appearance, platform: platform);
+          return MaterialApp(
+            title: appName,
+            theme: theme,
+            debugShowCheckedModeBanner: false,
+            builder: (context, child) {
+              final query = MediaQuery.of(context);
+              final osScale = query.textScaler.scale(1.0);
+              final scale = appearance.clampedTextScale(osScale);
+              final reduceMotion = appearance.reduceMotion;
+              return MediaQuery(
+                data: query.copyWith(
+                  textScaler: TextScaler.linear(scale),
+                  disableAnimations: switch (reduceMotion) {
+                    MotionOverride.on => true,
+                    MotionOverride.off => false,
+                    MotionOverride.system => query.disableAnimations,
+                  },
+                ),
+                child: child ?? const SizedBox.shrink(),
+              );
+            },
+            home: Builder(
+              builder: (context) => Stack(
+                children: [
+                  const RootScreen(),
+                  if (_covered) ColoredBox(color: context.palette.ink),
+                ],
+              ),
+            ),
+          );
+        },
       ),
     );
   }

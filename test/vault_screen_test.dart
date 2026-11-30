@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sigilbox/models/account.dart';
+import 'package:sigilbox/models/appearance.dart';
 import 'package:sigilbox/services/secure_keys.dart';
 import 'package:sigilbox/services/vault_backend.dart';
 import 'package:sigilbox/state/vault_controller.dart';
@@ -103,6 +104,7 @@ Future<void> pumpVault(
   Size size = const Size(390, 844),
   double textScale = 1.0,
   bool reduceMotion = false,
+  ThemeData? theme,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1.0;
@@ -112,7 +114,7 @@ Future<void> pumpVault(
     ChangeNotifierProvider.value(
       value: controller,
       child: MaterialApp(
-        theme: AppTheme.dark,
+        theme: theme ?? AppTheme.dark,
         builder: (context, child) => MediaQuery(
           data: MediaQuery.of(context).copyWith(
             textScaler: TextScaler.linear(textScale),
@@ -400,5 +402,43 @@ void main() {
     await pumpVault(tester, controller, reduceMotion: true);
     expect(find.text('GitHub'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('vault renders without overflow in every theme at scale 1.5', (
+    tester,
+  ) async {
+    for (final mode in AppThemeMode.values) {
+      final controller = await seededController(
+        accounts: [
+          draftAccount('GitHub', 'alex'),
+          draftAccount('Steam', 'morgan'),
+        ],
+      );
+      await pumpVault(
+        tester,
+        controller,
+        size: const Size(360, 640),
+        textScale: 1.5,
+        theme: AppTheme.build(AppearanceSettings(themeMode: mode)),
+      );
+      expect(
+        tester.takeException(),
+        isNull,
+        reason: 'small phone ${mode.name}',
+      );
+    }
+    for (final mode in AppThemeMode.values) {
+      final controller = await seededController(
+        accounts: [draftAccount('GitHub', 'alex')],
+      );
+      await pumpVault(
+        tester,
+        controller,
+        size: const Size(1280, 800),
+        textScale: 1.5,
+        theme: AppTheme.build(AppearanceSettings(themeMode: mode)),
+      );
+      expect(tester.takeException(), isNull, reason: 'desktop ${mode.name}');
+    }
   });
 }

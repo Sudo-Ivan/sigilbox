@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:sigilbox/import/importers.dart';
 import 'package:sigilbox/state/vault_controller.dart';
-import 'package:sigilbox/theme.dart';
+import 'package:sigilbox/ui/palette.dart';
 import 'package:sigilbox/ui/widgets/app_dialog.dart';
 
 Future<String?> promptText({
@@ -67,6 +67,7 @@ class _PromptDialogState extends State<_PromptDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return AppDialogFrame(
       title: widget.title,
       actions: [
@@ -95,7 +96,7 @@ class _PromptDialogState extends State<_PromptDialog> {
               const SizedBox(height: 12),
               Text(
                 widget.note!,
-                style: const TextStyle(fontSize: 12, color: AppColors.mist),
+                style: TextStyle(fontSize: 12, color: palette.mist),
               ),
             ],
           ],
@@ -171,6 +172,7 @@ Future<void> commitImport(
   VaultController controller,
   ImportBatch batch,
 ) async {
+  final palette = context.palette;
   final replace = await showAppDialog<bool>(
     context: context,
     child: AppDialogFrame(
@@ -189,11 +191,11 @@ Future<void> commitImport(
           child: const Text('Replace'),
         ),
       ],
-      child: const Padding(
+      child: Padding(
         padding: EdgeInsets.fromLTRB(20, 4, 20, 12),
         child: Text(
           'Add them to the vault, or replace every account already stored.',
-          style: TextStyle(color: AppColors.mist),
+          style: TextStyle(color: palette.mist),
         ),
       ),
     ),

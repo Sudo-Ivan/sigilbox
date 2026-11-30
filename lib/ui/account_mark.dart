@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:sigilbox/models/account.dart';
 import 'package:sigilbox/models/service_icons.dart';
 import 'package:sigilbox/theme.dart';
+import 'package:sigilbox/ui/palette.dart';
 import 'package:sigilbox/ui/layout.dart';
 import 'package:sigilbox/ui/widgets/app_dialog.dart';
 
@@ -161,6 +162,7 @@ class _IconPickerContentState extends State<IconPickerContent> {
     String label,
     bool selected,
   ) {
+    final palette = context.palette;
     return InkWell(
       borderRadius: BorderRadius.circular(12),
       onTap: () => Navigator.pop(context, id ?? 'auto'),
@@ -180,7 +182,7 @@ class _IconPickerContentState extends State<IconPickerContent> {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: 12,
-              color: selected ? AppColors.copper : AppColors.paper,
+              color: selected ? palette.accent : palette.paper,
             ),
           ),
         ],
@@ -195,5 +197,7 @@ String _letter(String source) {
 }
 
 Color _ink(Color color) {
-  return color.computeLuminance() > 0.45 ? AppColors.ink : AppColors.paper;
+  return color.computeLuminance() > 0.45
+      ? const Color(0xFF121214)
+      : const Color(0xFFFAFAFA);
 }

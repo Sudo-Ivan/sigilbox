@@ -171,4 +171,4 @@ Sigilbox is written with large language models under human direction. A person p
 
 Apache License 2.0. See [LICENSE](LICENSE).
 
-Inter is bundled under the SIL Open Font License. See [assets/fonts/OFL.txt](assets/fonts/OFL.txt).
+Inter, Atkinson Hyperlegible, IBM Plex Sans, IBM Plex Mono, and JetBrains Mono are bundled under the SIL Open Font License. See [assets/fonts/OFL.txt](assets/fonts/OFL.txt) and the per-family license files next to it.

@@ -2,6 +2,19 @@
 
 All notable changes to Sigilbox are recorded here. Versions follow Semantic Versioning.
 
+## 0.4.1 - Unreleased
+
+### Fixed
+
+- The macOS entitlements files were not valid property lists since 0.2.0, so a macOS build could not be signed. They are valid again, and now include the network client and server entitlements and file access for import and export. The surface audit parses them
+
+### Security
+
+- The inline fill button in the browser extension ignores clicks made by page scripts, so a page can no longer trigger a fill without a real click
+- Bridge approval prompts show the browser name stored at pairing, not the name a connecting browser sends
+- The release workflow runs with read-only tokens except in the publish job. All workflow actions are pinned to commit hashes, and Dependabot watches actions, pub, npm, and Docker
+- The Docker base images are pinned by digest and the Flutter version is pinned to 3.50.1 in CI and the Dockerfile
+
 ## 0.4.0 - 2026-11-30
 
 ### Added

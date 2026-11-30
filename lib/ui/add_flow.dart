@@ -46,6 +46,12 @@ List<AddChoice> addChoices() => [
     'Bring accounts in from another app',
   ),
   const AddChoice(
+    'qrimage',
+    Icons.image_outlined,
+    'Import a QR image',
+    'Read setup codes from a screenshot or photo',
+  ),
+  const AddChoice(
     'steam',
     Icons.shield_outlined,
     'Set up Steam Guard',
@@ -98,7 +104,11 @@ Future<void> runAddChoice(BuildContext context, String choice) async {
     await commitImport(context, controller, batch);
     return;
   }
-  final batch = await pickImport(context, controller);
+  final batch = await pickImport(
+    context,
+    controller,
+    imageOnly: choice == 'qrimage',
+  );
   if (batch == null || !context.mounted) return;
   await commitImport(context, controller, batch);
 }

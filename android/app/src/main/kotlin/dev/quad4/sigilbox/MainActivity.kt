@@ -8,8 +8,11 @@ import android.app.PendingIntent
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.ComponentName
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.ConnectivityManager
+import android.net.Uri
+import android.provider.DocumentsContract
 import android.net.NetworkCapabilities
 import android.os.Build
 import android.os.Bundle
@@ -31,6 +34,28 @@ class MainActivity : FlutterFragmentActivity() {
     ) { granted ->
         notifyPermissionResult?.success(granted)
         notifyPermissionResult = null
+    }
+    private var pickFolderResult: MethodChannel.Result? = null
+    private val openBackupTree = registerForActivityResult(
+        ActivityResultContracts.OpenDocumentTree(),
+    ) { uri ->
+        val pending = pickFolderResult
+        pickFolderResult = null
+        if (pending == null) return@registerForActivityResult
+        if (uri == null) {
+            pending.success(null)
+            return@registerForActivityResult
+        }
+        val flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or
+            Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+        try {
+            contentResolver.takePersistableUriPermission(uri, flags)
+        } catch (error: Exception) {
+            // some providers do not offer persistable permissions; the
+            // folder still works until reboot
+        }
+        val name = treeDisplayName(uri) ?: "Backup folder"
+        pending.success(mapOf("uri" to uri.toString(), "name" to name))
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
@@ -126,6 +151,46 @@ class MainActivity : FlutterFragmentActivity() {
                         }.start()
                     }
                 }
+                "pickBackupFolder" -> {
+                    if (pickFolderResult != null) {
+                        result.error("busy", "A folder pick is already open", null)
+                    } else {
+                        pickFolderResult = result
+                        openBackupTree.launch(null)
+                    }
+                }
+                "writeBackup" -> {
+                    val treeUri = call.argument<String>("treeUri") ?: ""
+                    val fileName = call.argument<String>("fileName") ?: ""
+                    val bytes = call.argument<ByteArray>("bytes")
+                    if (treeUri.isEmpty() || fileName.isEmpty() || bytes == null) {
+                        result.error("writeFailed", "Bad backup write call", null)
+                    } else {
+                        runBackupIo(result) {
+                            writeBackupFile(treeUri, fileName, bytes)
+                            null
+                        }
+                    }
+                }
+                "readBackup" -> {
+                    val docUri = call.argument<String>("docUri") ?: ""
+                    runBackupIo(result) { readBackupFile(docUri) }
+                }
+                "listBackups" -> {
+                    val treeUri = call.argument<String>("treeUri") ?: ""
+                    runBackupIo(result) { listBackupFiles(treeUri) }
+                }
+                "deleteBackup" -> {
+                    val docUri = call.argument<String>("docUri") ?: ""
+                    runBackupIo(result) {
+                        deleteBackupFile(docUri)
+                        null
+                    }
+                }
+                "checkBackupFolder" -> {
+                    val treeUri = call.argument<String>("treeUri") ?: ""
+                    runBackupIo(result) { backupFolderWritable(treeUri) }
+                }
                 else -> result.notImplemented()
             }
         }
@@ -219,6 +284,140 @@ class MainActivity : FlutterFragmentActivity() {
                 PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
                 PackageManager.DONT_KILL_APP,
             )
+        }
+    }
+
+    private fun runBackupIo(result: MethodChannel.Result, work: () -> Any?) {
+        Thread {
+            try {
+                val value = work()
+                runOnUiThread { result.success(value) }
+            } catch (error: SecurityException) {
+                runOnUiThread {
+                    result.error("permissionLost", error.message, null)
+                }
+            } catch (error: java.io.FileNotFoundException) {
+                runOnUiThread {
+                    result.error("folderMissing", error.message, null)
+                }
+            } catch (error: Exception) {
+                runOnUiThread {
+                    result.error("writeFailed", error.message, null)
+                }
+            }
+        }.start()
+    }
+
+    private fun treeDisplayName(tree: Uri): String? {
+        return try {
+            val docId = DocumentsContract.getTreeDocumentId(tree)
+            val docUri = DocumentsContract.buildDocumentUriUsingTree(tree, docId)
+            contentResolver.query(
+                docUri,
+                arrayOf(DocumentsContract.Document.COLUMN_DISPLAY_NAME),
+                null,
+                null,
+                null,
+            )?.use { cursor ->
+                if (cursor.moveToFirst()) cursor.getString(0) else null
+            }
+        } catch (error: Exception) {
+            null
+        }
+    }
+
+    private fun writeBackupFile(treeUri: String, fileName: String, bytes: ByteArray) {
+        val tree = Uri.parse(treeUri)
+        val docId = DocumentsContract.getTreeDocumentId(tree)
+        val parent = DocumentsContract.buildDocumentUriUsingTree(tree, docId)
+        val children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, docId)
+        var target: Uri? = null
+        contentResolver.query(
+            children,
+            arrayOf(
+                DocumentsContract.Document.COLUMN_DOCUMENT_ID,
+                DocumentsContract.Document.COLUMN_DISPLAY_NAME,
+            ),
+            null,
+            null,
+            null,
+        )?.use { cursor ->
+            while (cursor.moveToNext()) {
+                if (cursor.getString(1) == fileName) {
+                    target = DocumentsContract.buildDocumentUriUsingTree(tree, cursor.getString(0))
+                    break
+                }
+            }
+        }
+        var doc = target
+        if (doc == null) {
+            doc = DocumentsContract.createDocument(
+                contentResolver,
+                parent,
+                "application/octet-stream",
+                fileName,
+            ) ?: throw java.io.IOException("the folder refused the new file")
+        }
+        val stream = contentResolver.openOutputStream(doc, "wt")
+            ?: throw java.io.IOException("the backup file could not be opened")
+        stream.use { it.write(bytes) }
+    }
+
+    private fun readBackupFile(docUri: String): ByteArray {
+        val stream = contentResolver.openInputStream(Uri.parse(docUri))
+            ?: throw java.io.FileNotFoundException("the backup file is gone")
+        return stream.use { it.readBytes() }
+    }
+
+    private fun listBackupFiles(treeUri: String): List<Map<String, Any>> {
+        val tree = Uri.parse(treeUri)
+        val docId = DocumentsContract.getTreeDocumentId(tree)
+        val children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, docId)
+        val out = mutableListOf<Map<String, Any>>()
+        contentResolver.query(
+            children,
+            arrayOf(
+                DocumentsContract.Document.COLUMN_DOCUMENT_ID,
+                DocumentsContract.Document.COLUMN_DISPLAY_NAME,
+                DocumentsContract.Document.COLUMN_SIZE,
+                DocumentsContract.Document.COLUMN_MIME_TYPE,
+            ),
+            null,
+            null,
+            null,
+        )?.use { cursor ->
+            while (cursor.moveToNext()) {
+                val mime = cursor.getString(3) ?: ""
+                if (mime == DocumentsContract.Document.MIME_TYPE_DIR) continue
+                val name = cursor.getString(1) ?: continue
+                val uri = DocumentsContract.buildDocumentUriUsingTree(tree, cursor.getString(0))
+                out.add(
+                    mapOf(
+                        "name" to name,
+                        "uri" to uri.toString(),
+                        "size" to cursor.getLong(2),
+                    ),
+                )
+            }
+        } ?: throw java.io.FileNotFoundException("the backup folder is gone")
+        return out
+    }
+
+    private fun deleteBackupFile(docUri: String) {
+        DocumentsContract.deleteDocument(contentResolver, Uri.parse(docUri))
+    }
+
+    private fun backupFolderWritable(treeUri: String): Boolean {
+        val tree = Uri.parse(treeUri)
+        val persisted = contentResolver.persistedUriPermissions.any {
+            it.uri == tree && it.isWritePermission
+        }
+        if (!persisted) return false
+        return try {
+            listBackupFiles(treeUri)
+            true
+        } catch (error: Exception) {
+            false
         }
     }
 

@@ -13,4 +13,5 @@ const supportedImportApps = [
   'Google Authenticator migration links',
   'Steam maFiles',
   'otpauth links and plain text lists (ente Auth, WinAuth and others)',
+  'QR code images (screenshots and photos of setup codes)',
 ];

@@ -5,6 +5,7 @@ import 'package:cryptography/cryptography.dart';
 import 'package:sigilbox/crypto/base32.dart';
 import 'package:sigilbox/crypto/vault_codec.dart';
 import 'package:sigilbox/import/external_crypto.dart';
+import 'package:sigilbox/import/qr_image.dart';
 import 'package:sigilbox/import/scrypt.dart';
 import 'package:sigilbox/models/account.dart';
 
@@ -27,9 +28,21 @@ class ImportBatch {
   final List<String> notes;
 }
 
-Future<ImportBatch> parseImport(Uint8List bytes, {String? password}) async {
+/// [hardwareMacProvider] is only needed for sigilbox vault or backup files
+/// protected by a hardware key: it receives the challenge and slot and must
+/// return the key's HMAC response, like unlock does.
+Future<ImportBatch> parseImport(
+  Uint8List bytes, {
+  String? password,
+  Future<Uint8List?> Function(Uint8List challenge, int slot)?
+  hardwareMacProvider,
+}) async {
   try {
-    final batch = await _parseImport(bytes, password: password);
+    final batch = await _parseImport(
+      bytes,
+      password: password,
+      hardwareMacProvider: hardwareMacProvider,
+    );
     if (batch.accounts.length > 2000) {
       throw const ImportException('That file has too many accounts');
     }
@@ -51,15 +64,35 @@ Future<ImportBatch> parseImport(Uint8List bytes, {String? password}) async {
   }
 }
 
-Future<ImportBatch> _parseImport(Uint8List bytes, {String? password}) async {
-  if (bytes.length > maxVaultBytes) {
+Future<ImportBatch> _parseImport(
+  Uint8List bytes, {
+  String? password,
+  Future<Uint8List?> Function(Uint8List challenge, int slot)?
+  hardwareMacProvider,
+}) async {
+  final imageInput = looksLikeImage(bytes);
+  if (bytes.length > maxVaultBytes &&
+      !(imageInput && bytes.length <= maxImageBytes)) {
     throw const ImportException('That file is too large');
   }
   if (looksLikeVault(bytes)) {
     if (password == null || password.isEmpty) {
       throw const BackupPasswordRequired();
     }
-    final opened = await openWithPassphrase(bytes, password);
+    var opened = await openWithPassphrase(bytes, password);
+    if (opened is OpenNeedsHardware) {
+      final hardware = opened.header.hardware;
+      Uint8List? mac;
+      if (hardware != null && hardwareMacProvider != null) {
+        mac = await hardwareMacProvider(hardware.challenge, hardware.slot);
+      }
+      if (mac == null) {
+        throw const ImportException(
+          'That backup needs the hardware key it was written with',
+        );
+      }
+      opened = await openWithPassphrase(bytes, password, hardwareMac: mac);
+    }
     if (opened is! OpenOk) {
       throw const ImportException('That password did not open the backup');
     }
@@ -69,6 +102,9 @@ Future<ImportBatch> _parseImport(Uint8List bytes, {String? password}) async {
       wipeBytes(opened.dek);
       wipeBytes(opened.payload);
     }
+  }
+  if (imageInput) {
+    return _fromQrImage(bytes);
   }
   final binary = _binaryKind(bytes);
   if (binary != null) {
@@ -112,6 +148,35 @@ String? _binaryKind(Uint8List bytes) {
     if (bytes.sublist(0, 32).contains(0)) return 'andOTP';
   }
   return null;
+}
+
+Future<ImportBatch> _fromQrImage(Uint8List bytes) async {
+  if (bytes.length > maxImageBytes) {
+    throw const ImportException('That image is too large');
+  }
+  final strings = await decodeQrStrings(bytes);
+  if (strings.isEmpty) {
+    throw const ImportException('No QR code was found in that image');
+  }
+  final accounts = <Account>[];
+  final notes = <String>[];
+  for (final text in strings) {
+    final trimmed = text.trim();
+    if (!trimmed.startsWith('otpauth')) continue;
+    try {
+      final batch = await _parseImport(
+        Uint8List.fromList(utf8.encode(trimmed)),
+      );
+      accounts.addAll(batch.accounts);
+      notes.addAll(batch.notes);
+    } catch (_) {
+      // a single unreadable qr in a multi-code image is skipped
+    }
+  }
+  if (accounts.isEmpty) {
+    throw const ImportException('That QR code is not an account link');
+  }
+  return ImportBatch(accounts, notes);
 }
 
 Future<ImportBatch> _decryptBinary(

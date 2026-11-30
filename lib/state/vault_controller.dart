@@ -13,6 +13,8 @@ import 'package:sigilbox/import/importers.dart';
 import 'package:sigilbox/models/account.dart';
 import 'package:sigilbox/models/settings.dart';
 import 'package:sigilbox/services/alerts.dart';
+import 'package:sigilbox/services/auto_backup.dart';
+import 'package:sigilbox/services/backup_sink.dart';
 import 'package:sigilbox/services/clipboard_guard.dart';
 import 'package:sigilbox/services/platform_guard.dart';
 import 'package:sigilbox/services/secure_keys.dart';
@@ -43,12 +45,14 @@ class VaultController extends ChangeNotifier implements SyncHost {
     LocalAuthentication? auth,
     this.hardwareTimeout = const Duration(seconds: 45),
     this.authTimeout = const Duration(seconds: 60),
+    this._backup,
   }) : _file = file ?? openVaultFile(),
        _keys = keys ?? SecureKeys(),
        _clipboard = clipboard ?? ClipboardGuard(),
        _auth = auth ?? LocalAuthentication();
 
   final VaultFile _file;
+  AutoBackup? _backup;
   final SecureKeys _keys;
   final ClipboardGuard _clipboard;
   final LocalAuthentication _auth;
@@ -400,6 +404,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
     if (session != Session.unlocked) return;
     if (!hasPassphrase && !settings.biometric) return;
     if (saveFailed) await retrySave();
+    unawaited(backup.onLock().whenComplete(backup.stop));
     _stopClock();
     _stopConfirms();
     _clearMemory();
@@ -491,7 +496,21 @@ class VaultController extends ChangeNotifier implements SyncHost {
   }
 
   Future<ImportBatch> readImport(Uint8List bytes, {String? password}) {
-    return parseImport(bytes, password: password);
+    return parseImport(
+      bytes,
+      password: password,
+      hardwareMacProvider: (challenge, slot) async {
+        try {
+          final mac = await PlatformGuard.hardwareHmac(
+            challenge,
+            slot: slot,
+          ).timeout(hardwareTimeout);
+          return mac;
+        } catch (_) {
+          return null;
+        }
+      },
+    );
   }
 
   Future<void> commitImport(
@@ -514,9 +533,11 @@ class VaultController extends ChangeNotifier implements SyncHost {
     _syncLocalChange();
   }
 
-  Future<Uint8List?> pickFile() async {
+  Future<Uint8List?> pickFile({bool imageOnly = false}) async {
     try {
-      final files = await FilePicker.pickFiles(type: FileType.any);
+      final files = await FilePicker.pickFiles(
+        type: imageOnly ? FileType.image : FileType.any,
+      );
       if (files.isEmpty) return null;
       return await files.single.readAsBytes();
     } catch (_) {
@@ -718,6 +739,8 @@ class VaultController extends ChangeNotifier implements SyncHost {
     }
     await _file.delete();
     await _keys.deleteAll();
+    backup.stop();
+    await backup.configure(const AutoBackupConfig());
     _stopClock();
     _clearMemory();
     _header = null;
@@ -900,6 +923,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
 
   @override
   void dispose() {
+    _backup?.dispose();
     _disposed = true;
     _stopClock();
     _stopConfirms();
@@ -941,6 +965,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
     _syncConfig = decoded.sync;
     wipeBytes(payload);
     session = Session.unlocked;
+    if (backup.config.enabled) backup.start();
     await _syncKeys();
     _startClock();
     _startConfirms();
@@ -1080,6 +1105,7 @@ class VaultController extends ChangeNotifier implements SyncHost {
       if (saveFailed) {
         saveFailed = false;
       }
+      backup.noteChanged();
       return true;
     } catch (_) {
       _pendingWrite = sealed;
@@ -1137,6 +1163,8 @@ class VaultController extends ChangeNotifier implements SyncHost {
 
   Future<void> _wipeKeepingDisguise() async {
     _clearMemory();
+    backup.stop();
+    await backup.configure(const AutoBackupConfig());
     await _file.delete();
     await _keys.deleteAll();
     _header = null;
@@ -1333,9 +1361,20 @@ class VaultController extends ChangeNotifier implements SyncHost {
     return unix ~/ period;
   }
 
+  @visibleForTesting
+  set backupOverride(AutoBackup value) => _backup = value;
+
+  AutoBackup get backup {
+    return _backup ??= AutoBackup(
+      sink: openBackupSink(),
+      readVaultBytes: () => _file.read(),
+    );
+  }
+
   Future<void> _loadSettings() async {
     final prefs = await SharedPreferences.getInstance();
     _prefs = prefs;
+    await backup.load();
     _fails = prefs.getInt('lock_fails') ?? 0;
     _lockUntil = prefs.getInt('lock_until') ?? 0;
     settings = AppSettings(
@@ -1412,6 +1451,12 @@ class VaultController extends ChangeNotifier implements SyncHost {
     } catch (_) {
       return false;
     }
+  }
+
+  /// biometric re-check for sensitive actions like sharing a qr.
+  Future<bool> confirmBiometric() async {
+    if (!settings.biometric || !biometricAvailable) return false;
+    return _authenticate();
   }
 
   Future<bool> _authenticate() async {

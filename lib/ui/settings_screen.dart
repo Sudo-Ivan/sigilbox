@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:sigilbox/app_info.dart';
 import 'package:sigilbox/models/settings.dart';
+import 'package:sigilbox/services/auto_backup.dart';
+import 'package:sigilbox/services/backup_sink.dart';
 import 'package:sigilbox/services/platform_guard.dart';
 import 'package:sigilbox/services/sandbox_status.dart';
 import 'package:sigilbox/state/vault_controller.dart';
@@ -201,6 +203,7 @@ class SettingsScreen extends StatelessWidget {
                     await commitImport(context, controller, batch);
                   },
                 ),
+                ..._automaticBackupTiles(context, controller),
               ],
             ),
             const SizedBox(height: 14),
@@ -349,6 +352,198 @@ class SettingsScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  List<Widget> _automaticBackupTiles(
+    BuildContext context,
+    VaultController controller,
+  ) {
+    final backup = controller.backup;
+    final sink = backup.sink;
+    if (kIsWeb || sink == null || !sink.supported) {
+      return [
+        const ListTile(
+          title: Text('Automatic backups'),
+          subtitle: Text(
+            'Automatic backups need a folder the app can write to. Use Export on this platform.',
+          ),
+        ),
+      ];
+    }
+    return [
+      ListenableBuilder(
+        listenable: backup,
+        builder: (context, _) {
+          final config = backup.config;
+          if (!controller.hasPassphrase && !config.enabled) {
+            return Column(
+              children: [
+                const ListTile(
+                  title: Text('Automatic backups'),
+                  subtitle: Text(
+                    'Backups copy the encrypted vault, so they are only readable with a passphrase. This vault has none.',
+                  ),
+                ),
+                ListTile(
+                  title: const Text('Set a PIN or password first'),
+                  onTap: () => _changePassphrase(context),
+                ),
+              ],
+            );
+          }
+          final result = backup.lastResult;
+          final status = result == null
+              ? 'No backup written yet'
+              : result.ok
+              ? 'Last backup ${result.fileName}, ${_sizeLabel(result.size)}'
+              : backup.describeError();
+          return Column(
+            children: [
+              SwitchListTile(
+                title: const Text('Automatic backups'),
+                subtitle: Text(
+                  config.enabled && config.folderName.isNotEmpty
+                      ? config.folderName
+                      : 'Copies of the encrypted vault, protected by your passphrase',
+                ),
+                value: config.enabled,
+                onChanged: (value) => _toggleBackup(context, controller, value),
+              ),
+              if (config.enabled) ...[
+                ListTile(
+                  title: const Text('Folder'),
+                  subtitle: Text(
+                    config.folderName.isEmpty
+                        ? 'Not chosen'
+                        : config.folderName,
+                  ),
+                  onTap: () => _pickBackupFolder(context, controller),
+                ),
+                ListTile(
+                  title: const Text('Frequency'),
+                  subtitle: Text(_frequencyLabel(config.frequency)),
+                  onTap: () => _pick<BackupFrequency>(
+                    context,
+                    'Frequency',
+                    BackupFrequency.values,
+                    config.frequency,
+                    _frequencyLabel,
+                    (value) async {
+                      await controller.backup.configure(
+                        config.copyWith(frequency: value),
+                      );
+                    },
+                  ),
+                ),
+                ListTile(
+                  title: const Text('Backups to keep'),
+                  subtitle: Text('${config.keepCount}'),
+                  onTap: () => _pick<int>(
+                    context,
+                    'Backups to keep',
+                    AutoBackupConfig.keepOptions,
+                    config.keepCount,
+                    (value) => '$value',
+                    (value) async {
+                      await controller.backup.configure(
+                        config.copyWith(keepCount: value),
+                      );
+                    },
+                  ),
+                ),
+                ListTile(
+                  title: const Text('Back up now'),
+                  onTap: () async {
+                    final ok = await controller.backup.backupNow();
+                    if (!context.mounted) return;
+                    _toast(
+                      context,
+                      ok
+                          ? 'Backup written and verified'
+                          : controller.backup.describeError(),
+                    );
+                  },
+                ),
+                ListTile(
+                  title: const Text('Last backup'),
+                  subtitle: Text(status),
+                  enabled: false,
+                ),
+              ],
+            ],
+          );
+        },
+      ),
+    ];
+  }
+
+  String _sizeLabel(int size) {
+    if (size < 1024) return '$size bytes';
+    return '${(size / 1024).toStringAsFixed(1)} KB';
+  }
+
+  String _frequencyLabel(BackupFrequency frequency) {
+    switch (frequency) {
+      case BackupFrequency.onChange:
+        return 'After every change';
+      case BackupFrequency.daily:
+        return 'Daily';
+      case BackupFrequency.weekly:
+        return 'Weekly';
+    }
+  }
+
+  Future<void> _toggleBackup(
+    BuildContext context,
+    VaultController controller,
+    bool value,
+  ) async {
+    final backup = controller.backup;
+    if (!value) {
+      await backup.configure(backup.config.copyWith(enabled: false));
+      return;
+    }
+    if (!controller.hasPassphrase) {
+      _toast(context, 'Set a PIN or password first');
+      return;
+    }
+    if (backup.config.folder.isEmpty) {
+      await _pickBackupFolder(context, controller);
+      if (backup.config.folder.isEmpty) return;
+    }
+    await backup.configure(backup.config.copyWith(enabled: true));
+    backup.start();
+    if (!backup.config.enabled) return;
+    await backup.backupNow();
+  }
+
+  Future<void> _pickBackupFolder(
+    BuildContext context,
+    VaultController controller,
+  ) async {
+    final backup = controller.backup;
+    final sink = backup.sink;
+    if (sink == null) return;
+    try {
+      final picked = await sink.pickFolder();
+      if (picked == null) return;
+      await backup.configure(
+        backup.config.copyWith(
+          folder: picked.ref,
+          folderName: picked.displayName,
+        ),
+      );
+    } on BackupException catch (error) {
+      if (!context.mounted) return;
+      if (error.detail == 'sandboxed-folder') {
+        _toast(
+          context,
+          'Choose a folder under Documents, Downloads or Desktop because of the sandbox',
+        );
+      } else {
+        _toast(context, 'That folder could not be used');
+      }
+    }
   }
 
   Future<void> _pick<T>(

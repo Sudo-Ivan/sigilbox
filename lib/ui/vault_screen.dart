@@ -14,6 +14,7 @@ import 'package:sigilbox/ui/add_flow.dart';
 import 'package:sigilbox/ui/layout.dart';
 import 'package:sigilbox/ui/root_screen.dart';
 import 'package:sigilbox/ui/settings_screen.dart';
+import 'package:sigilbox/ui/dialogs.dart' show promptText;
 import 'package:sigilbox/ui/steam_confirm_screen.dart';
 import 'package:sigilbox/ui/steam_flow_screen.dart';
 import 'package:sigilbox/ui/steam_qr_screen.dart';
@@ -22,6 +23,7 @@ import 'package:sigilbox/ui/widgets/app_card.dart';
 import 'package:sigilbox/ui/widgets/app_dialog.dart';
 import 'package:sigilbox/ui/widgets/code_text.dart';
 import 'package:sigilbox/ui/widgets/countdown_ring.dart';
+import 'package:sigilbox/ui/share_qr_screen.dart';
 import 'package:sigilbox/ui/widgets/popup.dart';
 import 'package:sigilbox/ui/widgets/sigil_art.dart';
 
@@ -192,6 +194,7 @@ class _VaultScreenState extends State<VaultScreen> {
               ),
             ),
             if (controller.saveFailed) const SaveFailedBanner(),
+            const BackupFailedBanner(),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
               child: _searchField(controller),
@@ -353,10 +356,7 @@ class _VaultScreenState extends State<VaultScreen> {
                           ),
                           trailing: Text(
                             controller.syncConfig.enabled ? 'On' : 'Off',
-                            style: TextStyle(
-                              color: palette.mist,
-                              fontSize: 12,
-                            ),
+                            style: TextStyle(color: palette.mist, fontSize: 12),
                           ),
                           selected: false,
                           onTap: () => Navigator.push(
@@ -433,6 +433,7 @@ class _VaultScreenState extends State<VaultScreen> {
                     ),
                   ),
                   if (controller.saveFailed) const SaveFailedBanner(),
+                  const BackupFailedBanner(),
                   Expanded(
                     child: items.isEmpty
                         ? EmptyVault(onAdd: () => openAddFlow(context))
@@ -979,6 +980,11 @@ class _AccountTileState extends State<AccountTile> {
         icon: Icons.push_pin_outlined,
       ),
       const PopupEntry(value: 'edit', label: 'Edit', icon: Icons.edit_outlined),
+      const PopupEntry(
+        value: 'share',
+        label: 'Show QR code',
+        icon: Icons.qr_code_2,
+      ),
       if (account.activationPending)
         const PopupEntry(
           value: 'finish',
@@ -1045,6 +1051,10 @@ class _AccountTileState extends State<AccountTile> {
       );
       return;
     }
+    if (choice == 'share') {
+      await _shareQr(context, controller);
+      return;
+    }
     if (choice == 'edit') {
       await Navigator.push(
         context,
@@ -1060,6 +1070,36 @@ class _AccountTileState extends State<AccountTile> {
       body: 'This removes the secret from the vault.',
     );
     if (yes == true) await controller.deleteAccount(account.id);
+  }
+
+  Future<void> _shareQr(
+    BuildContext context,
+    VaultController controller,
+  ) async {
+    var allowed = false;
+    if (controller.hasPassphrase) {
+      final secret = await promptText(
+        context: context,
+        title: 'Confirm passphrase',
+        label: 'Passphrase',
+      );
+      if (secret == null || !context.mounted) return;
+      allowed = await controller.confirmPassphrase(secret);
+    } else if (controller.settings.biometric && controller.biometricAvailable) {
+      allowed = await controller.confirmBiometric();
+    } else {
+      final yes = await confirmDialog(
+        context,
+        title: 'Share this account',
+        body: 'The QR code carries the account secret. Anyone who scans it can generate your codes.',
+      );
+      allowed = yes == true;
+    }
+    if (!allowed || !context.mounted) return;
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => ShareQrScreen(accountId: account.id)),
+    );
   }
 }
 
@@ -1084,11 +1124,7 @@ class SaveFailedBanner extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(
-            Icons.warning_amber_outlined,
-            size: 18,
-            color: palette.accent,
-          ),
+          Icon(Icons.warning_amber_outlined, size: 18, color: palette.accent),
           const SizedBox(width: 10),
           const Expanded(
             child: Text(
@@ -1103,6 +1139,49 @@ class SaveFailedBanner extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class BackupFailedBanner extends StatelessWidget {
+  const BackupFailedBanner({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    final controller = context.read<VaultController>();
+    final backup = controller.backup;
+    return ListenableBuilder(
+      listenable: backup,
+      builder: (context, _) {
+        if (backup.consecutiveFailures < 3) return const SizedBox.shrink();
+        return Container(
+          margin: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          decoration: BoxDecoration(
+            color: palette.raised,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: palette.accent.withValues(alpha: 0.4)),
+          ),
+          child: Row(
+            children: [
+              Icon(Icons.backup_outlined, size: 18, color: palette.accent),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  'Automatic backups are failing. ${backup.describeError()}',
+                  style: const TextStyle(fontSize: 13),
+                ),
+              ),
+              const SizedBox(width: 8),
+              TextButton(
+                onPressed: backup.backupNow,
+                child: const Text('Retry'),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

@@ -130,7 +130,7 @@ Future<bool> _confirmImport(BuildContext context) async {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Pick an export file from another app. Encrypted files ask for their backup password.',
+              'Pick an export file from another app. Encrypted files ask for their backup password. Sigilbox vault copies and backups open with the passphrase that was current when they were written.',
               style: TextStyle(color: palette.mist),
             ),
             const SizedBox(height: 8),
@@ -167,11 +167,12 @@ Future<bool> _confirmImport(BuildContext context) async {
 
 Future<ImportBatch?> pickImport(
   BuildContext context,
-  VaultController controller,
-) async {
+  VaultController controller, {
+  bool imageOnly = false,
+}) async {
   if (!await _confirmImport(context)) return null;
   if (!context.mounted) return null;
-  final bytes = await controller.pickFile();
+  final bytes = await controller.pickFile(imageOnly: imageOnly);
   if (bytes == null) {
     final error = controller.fileError;
     controller.fileError = null;

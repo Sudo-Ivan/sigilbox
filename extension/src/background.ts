@@ -1,0 +1,269 @@
+// Owns the single bridge connection. Runs as an MV3 service worker on
+// Chrome and an event page background on Firefox, so everything is lazy:
+// the socket connects on demand and state survives worker restarts through
+// storage.local. The page origin always comes from tab.url, never from
+// content.
+import { pipeFromWebSocket } from './protocol/ws_pipe';
+import { BridgeClient, BridgeError } from './protocol/client';
+import { decodePairingWords, pairingPsk, peerBeaconKey, bridgeRoomId } from './crypto/pairing';
+import { relayRoomUrl, validateBridgeUrl, defaultBridgeUrl } from './protocol/url';
+import { ed25519 } from '@noble/curves/ed25519';
+import { randomBytes, hex, unhex } from './crypto/primitives';
+import { storageGet, storageSet } from './storage';
+
+interface Conn {
+  client: BridgeClient;
+  socket: WebSocket;
+  pingTimer: ReturnType<typeof setInterval> | null;
+  url: string;
+}
+
+let conn: Conn | null = null;
+let connecting: Promise<Conn> | null = null;
+
+function browserName(): string {
+  return typeof navigator !== 'undefined' && /firefox/i.test(navigator.userAgent) ? 'firefox' : 'chrome';
+}
+
+async function identity(): Promise<{ priv: Uint8Array; created: boolean }> {
+  const stored = await storageGet(['identityPriv']);
+  if (stored.identityPriv) return { priv: unhex(stored.identityPriv), created: false };
+  const priv = randomBytes(32);
+  await storageSet({ identityPriv: hex(priv) });
+  return { priv, created: true };
+}
+
+async function connect(): Promise<Conn> {
+  if (conn) return conn;
+  if (connecting) return connecting;
+  connecting = (async () => {
+    const stored = await storageGet(['pinnedAppPub', 'bridgeUrl', 'beaconRoom']);
+    if (!stored.pinnedAppPub) throw new BridgeError('not paired', 'connect');
+    const { priv } = await identity();
+    let url = stored.bridgeUrl || defaultBridgeUrl;
+    if (/^wss:/.test(url) && stored.beaconRoom) {
+      url = relayRoomUrl(url, stored.beaconRoom);
+    }
+    const socket = new WebSocket(url);
+    socket.binaryType = 'arraybuffer';
+    await new Promise<void>((resolve, reject) => {
+      const timer = setTimeout(() => reject(new BridgeError('connect timeout', 'connect')), 8000);
+      socket.addEventListener('open', () => { clearTimeout(timer); resolve(); });
+      socket.addEventListener('error', () => { clearTimeout(timer); reject(new BridgeError('cannot reach the app', 'connect')); });
+    });
+    const pipe = pipeFromWebSocket(socket as never);
+    const { client } = await BridgeClient.connect(pipe, {
+      identityPriv: priv,
+      pinnedAppPub: unhex(stored.pinnedAppPub),
+      browser: browserName(),
+      name: `${browserName()} extension`,
+    });
+    const pingTimer = setInterval(() => {
+      void client.ping().catch(() => drop());
+    }, 25000);
+    const next: Conn = { client, socket, pingTimer, url };
+    conn = next;
+    socket.addEventListener('close', () => {
+      if (conn === next) drop();
+    });
+    return next;
+  })();
+  try {
+    return await connecting;
+  } finally {
+    connecting = null;
+  }
+}
+
+function drop() {
+  if (!conn) return;
+  const old = conn;
+  conn = null;
+  if (old.pingTimer) clearInterval(old.pingTimer);
+  try { old.client.close(); } catch { /* closed */ }
+  try { old.socket.close(); } catch { /* closed */ }
+}
+
+function originFromTab(tab?: chrome.tabs.Tab): string | null {
+  const raw = tab?.url;
+  if (!raw) return null;
+  try {
+    const url = new URL(raw);
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+    return url.origin;
+  } catch {
+    return null;
+  }
+}
+
+async function activeTab(): Promise<chrome.tabs.Tab | undefined> {
+  const tabs = await chrome.tabs.query({ active: true, currentWindow: true });
+  return tabs[0];
+}
+
+async function status() {
+  const stored = await storageGet(['pinnedAppPub']);
+  if (!stored.pinnedAppPub) return { status: 'unpaired' };
+  if (!conn) return { status: 'disconnected' };
+  return { status: conn.client.hello.state === 'unlocked' ? 'ready' : 'locked', comfort: conn.client.hello.comfort };
+}
+
+async function fillTab(tabId: number, code: string): Promise<{ filled: boolean; count: number }> {
+  await chrome.scripting.executeScript({ target: { tabId }, files: ['content/fill.js'] });
+  return chrome.tabs.sendMessage(tabId, { t: 'sigilbox-fill', code });
+}
+
+async function handleFill(tab: chrome.tabs.Tab | undefined, accountId?: string) {
+  const origin = originFromTab(tab);
+  if (!origin || !tab?.id) return { error: 'noOrigin' };
+  const connection = await connect();
+  const found = await connection.client.find(origin);
+  const linked = found.items.filter((item) => item.linked);
+  const target = accountId
+    ? found.items.find((item) => item.id === accountId)
+    : linked[0] ?? found.items[0];
+  if (!target) return { error: 'noMatch' };
+  try {
+    const answer = await connection.client.code(target.id, origin);
+    const result = await fillTab(tab.id, answer.code);
+    return { ...result, validFor: answer.validFor };
+  } catch (error) {
+    if (error instanceof BridgeError && error.kind === 'denied') return { error: 'denied', reason: error.reason };
+    throw error;
+  }
+}
+
+async function handlePair(wordsJoined: string): Promise<{ confirmation?: string | null; error?: string }> {
+  let secret: Uint8Array;
+  try {
+    secret = decodePairingWords(wordsJoined.trim().toLowerCase().split(/[-\s]+/));
+  } catch {
+    return { error: 'badWords' };
+  }
+  const psk = pairingPsk(secret);
+  const { priv } = await identity();
+  const stored = await storageGet(['bridgeUrl']);
+  const url = stored.bridgeUrl || defaultBridgeUrl;
+  const socket = new WebSocket(url);
+  socket.binaryType = 'arraybuffer';
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error('timeout')), 8000);
+      socket.addEventListener('open', () => { clearTimeout(timer); resolve(); });
+      socket.addEventListener('error', () => { clearTimeout(timer); reject(new Error('connect')); });
+    });
+    const pipe = pipeFromWebSocket(socket as never);
+    const { client, confirmation, peerPub } = await BridgeClient.connect(pipe, {
+      identityPriv: priv,
+      psk,
+      browser: browserName(),
+      name: `${browserName()} extension`,
+    });
+    client.close();
+    const beacon = peerBeaconKey(psk, ed25519.getPublicKey(priv), peerPub);
+    await storageSet({ pinnedAppPub: hex(peerPub), beaconRoom: bridgeRoomId(beacon) });
+    return { confirmation };
+  } catch {
+    try { socket.close(); } catch { /* ignore */ }
+    return { error: 'pairingFailed' };
+  }
+}
+
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  const respond = (promise: Promise<unknown>) => {
+    promise.then(sendResponse, (error) => sendResponse({ error: 'internal', detail: String(error?.message ?? error) }));
+    return true;
+  };
+  switch (message?.t) {
+    case 'get-status':
+      return respond(status());
+    case 'find': {
+      return respond((async () => {
+        const tab = await activeTab();
+        const origin = originFromTab(tab);
+        if (!origin) return { error: 'noOrigin' };
+        const connection = await connect();
+        try {
+          const found = await connection.client.find(origin);
+          return { origin, ...found, state: connection.client.hello.state };
+        } catch (error) {
+          if (error instanceof BridgeError && error.kind === 'denied') return { error: 'denied', reason: error.reason, origin };
+          throw error;
+        }
+      })());
+    }
+    case 'fill':
+      return respond((async () => handleFill(await activeTab(), message.accountId))());
+    case 'copy-code': {
+      return respond((async () => {
+        const tab = await activeTab();
+        const origin = originFromTab(tab);
+        if (!origin) return { error: 'noOrigin' };
+        const connection = await connect();
+        try {
+          return await connection.client.code(message.accountId, origin);
+        } catch (error) {
+          if (error instanceof BridgeError && error.kind === 'denied') return { error: 'denied', reason: error.reason };
+          throw error;
+        }
+      })());
+    }
+    case 'link':
+      return respond((async () => {
+        const tab = await activeTab();
+        const origin = originFromTab(tab);
+        if (!origin) return { error: 'noOrigin' };
+        const connection = await connect();
+        try {
+          const account = await connection.client.link(origin, message.accountId);
+          return { account };
+        } catch (error) {
+          if (error instanceof BridgeError && error.kind === 'denied') return { error: 'denied', reason: error.reason };
+          throw error;
+        }
+      })());
+    case 'pair':
+      return respond(handlePair(message.words ?? ''));
+    case 'forget':
+      return respond((async () => {
+        drop();
+        await chrome.storage.local.remove(['pinnedAppPub']);
+        return { ok: true };
+      })());
+    case 'set-settings':
+      return respond((async () => {
+        if (typeof message.bridgeUrl === 'string') {
+          validateBridgeUrl(message.bridgeUrl);
+          await storageSet({ bridgeUrl: message.bridgeUrl });
+          drop();
+        }
+        if (typeof message.suggestOnLoad === 'boolean') {
+          await storageSet({ suggestOnLoad: message.suggestOnLoad });
+        }
+        return { ok: true };
+      })());
+    case 'get-settings':
+      return respond((async () => {
+        const stored = await storageGet(['bridgeUrl', 'suggestOnLoad', 'pinnedAppPub']);
+        return {
+          bridgeUrl: stored.bridgeUrl || defaultBridgeUrl,
+          suggestOnLoad: stored.suggestOnLoad === true,
+          paired: !!stored.pinnedAppPub,
+        };
+      })());
+    case 'sigilbox-suggest-fill':
+      return respond((async () => handleFill(sender.tab))());
+    default:
+      return undefined;
+  }
+});
+
+chrome.commands?.onCommand.addListener((command) => {
+  if (command !== 'fill-code') return;
+  void (async () => {
+    const tab = await activeTab();
+    await handleFill(tab);
+  })();
+});
+
+export {};

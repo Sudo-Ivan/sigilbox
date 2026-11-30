@@ -152,6 +152,28 @@ jobs:
           name: debug-symbols-windows
           path: build/symbols/
 
+  extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build and package
+        working-directory: extension
+        run: |
+          npm ci
+          npm run typecheck
+          npm run lint
+          npm test
+          npm run package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extension
+          path: |
+            extension/sigilbox-bridge-chrome.zip
+            extension/sigilbox-bridge-firefox.zip
+
   container:
     runs-on: ubuntu-latest
     permissions:
@@ -176,7 +198,7 @@ jobs:
 
   publish:
     if: startsWith(github.ref, 'refs/tags/')
-    needs: [android, ios, linux, windows]
+    needs: [android, ios, linux, windows, extension]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

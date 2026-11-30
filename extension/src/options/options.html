@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<main class="options">
+  <h1 data-i18n="extName"></h1>
+  <h2 data-i18n="bridgeUrlTitle"></h2>
+  <label>
+    <span data-i18n="bridgeUrlLabel"></span>
+    <input type="text" id="url" spellcheck="false">
+  </label>
+  <p id="urlnote" class="note"></p>
+  <h2 data-i18n="pairingTitle"></h2>
+  <p id="pairstate" class="note"></p>
+  <div id="pairform">
+    <p class="note" data-i18n="pairExplain"></p>
+    <div class="words">
+      <input type="text" class="word" list="wordlist" autocomplete="off" spellcheck="false">
+      <input type="text" class="word" list="wordlist" autocomplete="off" spellcheck="false">
+      <input type="text" class="word" list="wordlist" autocomplete="off" spellcheck="false">
+      <input type="text" class="word" list="wordlist" autocomplete="off" spellcheck="false">
+      <input type="text" class="word" list="wordlist" autocomplete="off" spellcheck="false">
+      <input type="text" class="word" list="wordlist" autocomplete="off" spellcheck="false">
+    </div>
+    <datalist id="wordlist"></datalist>
+    <p class="note" data-i18n="pairQrHint"></p>
+    <label>
+      <span data-i18n="pairPaste"></span>
+      <input type="text" id="qrpaste" spellcheck="false">
+    </label>
+    <div class="row">
+      <button id="pair" type="button" data-i18n="pairStart"></button>
+    </div>
+  </div>
+  <div id="confirm" hidden>
+    <p data-i18n="pairConfirmExplain"></p>
+    <p class="confirmnum" id="confirmnum"></p>
+  </div>
+  <div class="row" style="margin-block-start: 12px">
+    <button id="forget" type="button" class="ghost" data-i18n="forget"></button>
+  </div>
+  <h2 data-i18n="optionsTitle"></h2>
+  <label class="row">
+    <input type="checkbox" id="suggest">
+    <span data-i18n="suggestLabel"></span>
+  </label>
+  <p class="note" data-i18n="languageNote"></p>
+</main>
+<script type="module" src="options.js"></script>
+</body>
+</html>

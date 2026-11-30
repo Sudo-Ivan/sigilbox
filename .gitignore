@@ -56,3 +56,9 @@ android/build/
 
 # Widget Preview related
 .widget_preview/
+node_modules/
+extension/dist/
+extension/sigilbox-bridge-*.zip
+relay/dist/
+relay/sigilbox-bridge-*.zip
+**/.vitest-cache/

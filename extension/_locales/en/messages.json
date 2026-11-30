@@ -1,0 +1,149 @@
+{
+  "extName": {
+    "message": "Sigilbox Bridge"
+  },
+  "extDescription": {
+    "message": "Fills one-time codes from Sigilbox into the page, with your approval."
+  },
+  "commandFill": {
+    "message": "Fill the one-time code"
+  },
+  "statusUnpaired": {
+    "message": "Not paired"
+  },
+  "statusDisconnected": {
+    "message": "Not connected"
+  },
+  "statusConnecting": {
+    "message": "Connecting"
+  },
+  "statusLocked": {
+    "message": "Sigilbox is locked"
+  },
+  "statusReady": {
+    "message": "Ready"
+  },
+  "fill": {
+    "message": "Fill"
+  },
+  "copy": {
+    "message": "Copy"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "copyNote": {
+    "message": "The code goes to the clipboard and stays there until you copy something else."
+  },
+  "linkSite": {
+    "message": "Link this site"
+  },
+  "linkExplain": {
+    "message": "Sigilbox will ask you which account to link."
+  },
+  "noAccounts": {
+    "message": "No accounts match this site."
+  },
+  "noField": {
+    "message": "No code field was found on this page."
+  },
+  "noOrigin": {
+    "message": "This page cannot receive codes."
+  },
+  "pairFirst": {
+    "message": "Pair this browser with Sigilbox first. Open the settings page."
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "fillFailed": {
+    "message": "The code could not be filled."
+  },
+  "errorConnect": {
+    "message": "Cannot reach Sigilbox. Is it running and unlocked?"
+  },
+  "errorInternal": {
+    "message": "Something went wrong."
+  },
+  "deniedLocked": {
+    "message": "Sigilbox is locked."
+  },
+  "deniedNoMatch": {
+    "message": "No account matches this site."
+  },
+  "deniedNotLinked": {
+    "message": "This account is not linked to this site."
+  },
+  "deniedRateLimited": {
+    "message": "Too many requests. Wait a moment."
+  },
+  "deniedRejected": {
+    "message": "The request was declined in Sigilbox."
+  },
+  "deniedUnknownAccount": {
+    "message": "That account no longer exists."
+  },
+  "deniedBadRequest": {
+    "message": "The request was not understood."
+  },
+  "bridgeUrlTitle": {
+    "message": "Sigilbox address"
+  },
+  "bridgeUrlLabel": {
+    "message": "Bridge address"
+  },
+  "urlSaved": {
+    "message": "Saved."
+  },
+  "pairingTitle": {
+    "message": "Pairing"
+  },
+  "pairExplain": {
+    "message": "In Sigilbox, open the browser extension settings and start pairing. Type the six words it shows."
+  },
+  "pairPaste": {
+    "message": "Or paste the pairing link"
+  },
+  "pairQrHint": {
+    "message": "The QR code in Sigilbox contains a link you can paste here as text."
+  },
+  "pairStart": {
+    "message": "Pair"
+  },
+  "pairWaiting": {
+    "message": "Pairing, look at Sigilbox."
+  },
+  "pairDone": {
+    "message": "Paired. Compare the number with the one in Sigilbox."
+  },
+  "pairConfirmExplain": {
+    "message": "Confirm in Sigilbox that this number matches:"
+  },
+  "pairingFailed": {
+    "message": "Pairing failed. Check the words and try again."
+  },
+  "badWords": {
+    "message": "One of the words is not in the list."
+  },
+  "pairedYes": {
+    "message": "This browser is paired."
+  },
+  "pairedNo": {
+    "message": "This browser is not paired."
+  },
+  "forget": {
+    "message": "Forget pairing"
+  },
+  "optionsTitle": {
+    "message": "Options"
+  },
+  "suggestLabel": {
+    "message": "Show a fill button near code fields on pages"
+  },
+  "suggestButton": {
+    "message": "Fill code"
+  },
+  "languageNote": {
+    "message": "The extension follows the browser language."
+  }
+}

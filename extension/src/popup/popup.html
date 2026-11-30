@@ -4,12 +4,17 @@
 <meta charset="utf-8">
 <link rel="stylesheet" href="popup.css">
 </head>
-<body>
+<body class="popup">
 <header>
   <span id="dot" class="dot"></span>
   <span id="status"></span>
 </header>
 <main>
+  <div id="unlockbox" hidden>
+    <label><span id="unlocklabel"></span><input type="password" id="unlockpw" autocomplete="current-password"></label>
+    <div class="row"><button id="unlock" type="button"></button></div>
+    <p id="unlocknote" class="note error"></p>
+  </div>
   <p id="host" class="host"></p>
   <ul id="accounts"></ul>
   <p id="empty" hidden></p>

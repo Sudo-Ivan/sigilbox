@@ -145,5 +145,53 @@
   },
   "languageNote": {
     "message": "The extension follows the browser language."
+  },
+  "passcodeTitle": {
+    "message": "Passcode"
+  },
+  "passcodeExplain": {
+    "message": "Protects the extension's identity key on this computer. The app pairing itself is not secret, and this does not protect your accounts."
+  },
+  "passcodeSetLabel": {
+    "message": "New passcode, at least 8 characters"
+  },
+  "passcodeConfirm": {
+    "message": "Repeat the passcode"
+  },
+  "passcodeSet": {
+    "message": "Set passcode"
+  },
+  "passcodeRemove": {
+    "message": "Remove passcode"
+  },
+  "passcodeChange": {
+    "message": "Change passcode"
+  },
+  "passcodeChangeHint": {
+    "message": "Type the new passcode twice and press Set passcode."
+  },
+  "passcodeTooShort": {
+    "message": "The passcode needs at least 8 characters."
+  },
+  "passcodeMismatch": {
+    "message": "The two passcodes do not match."
+  },
+  "passcodeWrong": {
+    "message": "Wrong passcode."
+  },
+  "passcodeLockedOut": {
+    "message": "Too many tries. Wait half a minute."
+  },
+  "passcodeDone": {
+    "message": "Done."
+  },
+  "passcodeCurrent": {
+    "message": "Current passcode"
+  },
+  "passcodeUnlockLabel": {
+    "message": "Passcode"
+  },
+  "passcodeUnlock": {
+    "message": "Unlock"
   }
 }

@@ -5,7 +5,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sigilbox/bridge/bridge_relay_client.dart';
-import 'package:sigilbox/bridge/ws_pipe_io.dart';
+import 'package:sigilbox/sync/sync_channel.dart';
 
 // In-process fake relay: first socket in a room waits, the second gets
 // piped both ways, the room closes when either side closes.
@@ -73,65 +73,83 @@ class FakeRelay {
 }
 
 void main() {
-  test('waiting socket accepts the second joiner and pipes bytes', () async {
-    final relay = await FakeRelay.start();
-    final url = 'ws://127.0.0.1:${relay.server.port}';
-    final accepted = <WsPipe>[];
-    final client = RelayRoomClient(
-      relayUrl: url,
-      roomId: 'aa' * 16,
-      onAccepted: (pipe) => accepted.add(pipe as WsPipe),
-    );
-    client.start();
-    final deadline = DateTime.now().add(const Duration(seconds: 3));
-    while (accepted.isEmpty && DateTime.now().isBefore(deadline)) {
+  Future<void> until(bool Function() done, {int seconds = 4}) async {
+    final deadline = DateTime.now().add(Duration(seconds: seconds));
+    while (!done() && DateTime.now().isBefore(deadline)) {
       await Future<void>.delayed(const Duration(milliseconds: 20));
     }
-    expect(accepted, hasLength(1));
+  }
 
-    // extension joins the room
-    final ext = await WebSocket.connect('$url/r/${'aa' * 16}');
-    ext.add(Uint8List.fromList([1, 2, 3]));
+  test(
+    'a waiting socket hands over only once a peer sends the first frame',
+    () async {
+      final relay = await FakeRelay.start();
+      final url = 'ws://127.0.0.1:${relay.server.port}';
+      final room = 'aa' * 16;
+      final accepted = <SyncPipe>[];
+      final client = RelayRoomClient(
+        relayUrl: url,
+        roomId: room,
+        onAccepted: accepted.add,
+      );
+      client.start();
+      await until(() => (relay.rooms[room] ?? []).isNotEmpty);
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+      expect(accepted, isEmpty);
 
-    // the app's waiting pipe receives framed bytes (length prefix added)
-    final frame = await accepted.single.stream.first.timeout(
-      const Duration(seconds: 3),
-    );
-    expect(frame.length, 7);
-    expect(ByteData.sublistView(frame).getUint32(0), 3);
-    expect(frame.sublist(4), [1, 2, 3]);
-    await client.stop();
-    await ext.close();
-    await relay.close();
-  });
+      final ext = await WebSocket.connect('$url/r/$room');
+      ext.add(Uint8List.fromList([1, 2, 3]));
+      await until(() => accepted.isNotEmpty);
+      expect(accepted, hasLength(1));
 
-  test('reconnects after the socket drops', () async {
+      final frame = await accepted.single.stream.first.timeout(
+        const Duration(seconds: 3),
+      );
+      expect(frame.length, 7);
+      expect(ByteData.sublistView(frame).getUint32(0), 3);
+      expect(frame.sublist(4), [1, 2, 3]);
+
+      final reply = ext.first;
+      accepted.single.add(Uint8List.fromList([0, 0, 0, 2, 9, 8]));
+      expect(await reply.timeout(const Duration(seconds: 3)), [9, 8]);
+      await client.stop();
+      await ext.close();
+      await relay.close();
+    },
+  );
+
+  test('reconnects a fresh waiting socket after a session ends', () async {
     final relay = await FakeRelay.start();
     final url = 'ws://127.0.0.1:${relay.server.port}';
-    final accepted = <WsPipe>[];
+    final room = 'bb' * 16;
+    final accepted = <SyncPipe>[];
     final client = RelayRoomClient(
       relayUrl: url,
-      roomId: 'bb' * 16,
-      onAccepted: (pipe) => accepted.add(pipe as WsPipe),
+      roomId: room,
+      onAccepted: accepted.add,
       minBackoff: const Duration(milliseconds: 50),
     );
     client.start();
-    final deadline = DateTime.now().add(const Duration(seconds: 3));
-    while (accepted.isEmpty && DateTime.now().isBefore(deadline)) {
-      await Future<void>.delayed(const Duration(milliseconds: 20));
-    }
+    await until(() => (relay.rooms[room] ?? []).isNotEmpty);
+    final ext = await WebSocket.connect('$url/r/$room');
+    ext.add(Uint8List.fromList([1]));
+    await until(() => accepted.length == 1);
     expect(accepted, hasLength(1));
-    // server side kills the room
-    for (final socket in relay.rooms['bb' * 16] ?? <WebSocket>[]) {
-      unawaited(socket.close());
-    }
-    relay.rooms.remove('bb' * 16);
-    final deadline2 = DateTime.now().add(const Duration(seconds: 4));
-    while (accepted.length < 2 && DateTime.now().isBefore(deadline2)) {
-      await Future<void>.delayed(const Duration(milliseconds: 20));
-    }
-    expect(accepted.length, greaterThanOrEqualTo(2));
+
+    await ext.close();
+    await until(
+      () => (relay.rooms[room] ?? []).every((s) => s.closeCode != null),
+    );
+    relay.rooms.remove(room);
+    await until(() => (relay.rooms[room] ?? []).isNotEmpty, seconds: 5);
+    expect(relay.rooms[room], isNotEmpty);
+
+    final ext2 = await WebSocket.connect('$url/r/$room');
+    ext2.add(Uint8List.fromList([2]));
+    await until(() => accepted.length == 2);
+    expect(accepted, hasLength(2));
     await client.stop();
+    await ext2.close();
     await relay.close();
   });
 

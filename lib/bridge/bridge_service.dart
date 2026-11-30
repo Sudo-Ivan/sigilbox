@@ -179,7 +179,9 @@ class BridgeService extends ChangeNotifier {
   StreamSubscription<BridgeInbound>? _localSub;
   StreamSubscription<BridgeInbound>? _lanSub;
   StreamSubscription<NetworkState>? _probeSub;
-  final List<RelayRoomClient> _relays = [];
+  final _relays = <String, RelayRoomClient>{};
+  String? _relayUrlInUse;
+  RelayRoomClient? _pairingRelay;
   final List<_BridgeSession> _sessions = [];
   final Map<String, List<int>> _handshakeFailures = {};
   BridgePrompt? pendingPrompt;
@@ -233,10 +235,12 @@ class BridgeService extends ChangeNotifier {
     _localListener = null;
     await _lanListener?.close();
     _lanListener = null;
-    for (final relay in _relays) {
+    for (final relay in _relays.values) {
       await relay.stop();
     }
     _relays.clear();
+    await _pairingRelay?.stop();
+    _pairingRelay = null;
     for (final session in List<_BridgeSession>.of(_sessions)) {
       unawaited(session.close());
     }
@@ -296,31 +300,70 @@ class BridgeService extends ChangeNotifier {
       await _lanListener?.close();
       _lanListener = null;
     }
-    if (config.relay && config.relayUrl.isNotEmpty && _relays.isEmpty) {
+    await _reconcileRelays(config);
+    _changed();
+  }
+
+  // Keeps exactly one waiting relay socket per paired browser with a
+  // beacon key, keyed by browser id, plus one on the pairing room while a
+  // pairing offer is live. Called on every config evaluation so browsers
+  // paired after start get their room and forgotten browsers lose theirs.
+  Future<void> _reconcileRelays(BridgeConfig config) async {
+    final wanted = <String, String>{};
+    if (config.relay && config.relayUrl.isNotEmpty) {
       for (final browser in config.browsers) {
         if (browser.beaconKey.isEmpty) continue;
         try {
-          final room = await bridgeRoomId(
+          wanted[browser.id] = await bridgeRoomId(
             Uint8List.fromList(base64Decode(browser.beaconKey)),
           );
-          final relay = RelayRoomClient(
-            relayUrl: config.relayUrl,
-            roomId: room,
-            onAccepted: (pipe) =>
-                unawaited(_onInbound(BridgeInbound(pipe, 'relay'))),
-          );
-          relay.start();
-          _relays.add(relay);
         } catch (_) {}
       }
     }
-    if (!config.relay && _relays.isNotEmpty) {
-      for (final relay in _relays) {
-        await relay.stop();
+    final urlChanged =
+        _relayUrlInUse != null && _relayUrlInUse != config.relayUrl;
+    for (final id in _relays.keys.toList()) {
+      if (!wanted.containsKey(id) || urlChanged) {
+        await _relays.remove(id)?.stop();
       }
-      _relays.clear();
     }
-    _changed();
+    for (final entry in wanted.entries) {
+      if (_relays.containsKey(entry.key)) continue;
+      final relay = RelayRoomClient(
+        relayUrl: config.relayUrl,
+        roomId: entry.value,
+        onAccepted: (pipe) =>
+            unawaited(_onInbound(BridgeInbound(pipe, 'relay'))),
+      );
+      relay.start();
+      _relays[entry.key] = relay;
+    }
+    _relayUrlInUse = config.relay ? config.relayUrl : null;
+    // Pairing room: while an offer is live, hold a waiting socket keyed by
+    // the pairing psk so the browser can pair through the relay.
+    final offer = _pairing;
+    final pairingSession = _pairingSession;
+    if (config.relay &&
+        config.relayUrl.isNotEmpty &&
+        offer != null &&
+        pairingSession != null &&
+        _pairingRelay == null) {
+      try {
+        final room = await bridgeRoomId(pairingSession.psk);
+        _pairingRelay = RelayRoomClient(
+          relayUrl: config.relayUrl,
+          roomId: room,
+          onAccepted: (pipe) =>
+              unawaited(_onInbound(BridgeInbound(pipe, 'relay'))),
+        );
+        _pairingRelay!.start();
+      } catch (_) {}
+    }
+    if ((offer == null || !config.relay || config.relayUrl.isEmpty) &&
+        _pairingRelay != null) {
+      await _pairingRelay!.stop();
+      _pairingRelay = null;
+    }
   }
 
   bool get _lanAllowed {
@@ -547,6 +590,7 @@ class BridgeService extends ChangeNotifier {
     _pairingExpiry?.cancel();
     _pairingExpiry = null;
     handle.close();
+    unawaited(_evaluate());
     _changed();
   }
 
@@ -561,6 +605,7 @@ class BridgeService extends ChangeNotifier {
       if (session.browser?.id == id) unawaited(session.close());
     }
     _rateLimiter.clear(id);
+    unawaited(_evaluate());
     _changed();
   }
 

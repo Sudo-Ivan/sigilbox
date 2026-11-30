@@ -3,7 +3,7 @@ import js from '@eslint/js';
 import ts from 'typescript-eslint';
 
 export default ts.config(
-  { files: ['*.mjs'], languageOptions: { globals: { ...globals.node } } },
+  { files: ['**/*.mjs'], languageOptions: { globals: { ...globals.node } } },
   js.configs.recommended,
   ...ts.configs.strict,
   {

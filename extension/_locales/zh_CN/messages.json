@@ -145,5 +145,53 @@
   },
   "languageNote": {
     "message": "The extension follows the browser language."
+  },
+  "passcodeTitle": {
+    "message": "\\u5bc6\\u7801"
+  },
+  "passcodeExplain": {
+    "message": "\\u4fdd\\u62a4\\u6b64\\u8bbe\\u5907\\u4e0a\\u6269\\u5c55\\u7684\\u8eab\\u4efd\\u5bc6\\u94a5\\u3002"
+  },
+  "passcodeSetLabel": {
+    "message": "\\u65b0\\u5bc6\\u7801\\uff0c\\u81f3\\u5c118\\u4e2a\\u5b57\\u7b26"
+  },
+  "passcodeConfirm": {
+    "message": "\\u518d\\u6b21\\u8f93\\u5165\\u5bc6\\u7801"
+  },
+  "passcodeSet": {
+    "message": "\\u8bbe\\u7f6e\\u5bc6\\u7801"
+  },
+  "passcodeRemove": {
+    "message": "\\u5220\\u9664\\u5bc6\\u7801"
+  },
+  "passcodeChange": {
+    "message": "\\u66f4\\u6539\\u5bc6\\u7801"
+  },
+  "passcodeChangeHint": {
+    "message": "\\u8f93\\u5165\\u65b0\\u5bc6\\u7801\\u4e24\\u6b21\\u3002"
+  },
+  "passcodeTooShort": {
+    "message": "\\u5bc6\\u7801\\u81f3\\u5c11\\u9700\\u89818\\u4e2a\\u5b57\\u7b26\\u3002"
+  },
+  "passcodeMismatch": {
+    "message": "\\u4e24\\u6b21\\u5bc6\\u7801\\u4e0d\\u4e00\\u81f4\\u3002"
+  },
+  "passcodeWrong": {
+    "message": "\\u5bc6\\u7801\\u9519\\u8bef\\u3002"
+  },
+  "passcodeLockedOut": {
+    "message": "\\u5c1d\\u8bd5\\u6b21\\u6570\\u8fc7\\u591a\\uff0c\\u8bf7\\u7a0d\\u5019\\u3002"
+  },
+  "passcodeDone": {
+    "message": "\\u5b8c\\u6210\\u3002"
+  },
+  "passcodeCurrent": {
+    "message": "\\u5f53\\u524d\\u5bc6\\u7801"
+  },
+  "passcodeUnlockLabel": {
+    "message": "\\u5bc6\\u7801"
+  },
+  "passcodeUnlock": {
+    "message": "\\u89e3\\u9501"
   }
 }

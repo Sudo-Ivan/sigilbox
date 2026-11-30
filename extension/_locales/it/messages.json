@@ -145,5 +145,53 @@
   },
   "languageNote": {
     "message": "The extension follows the browser language."
+  },
+  "passcodeTitle": {
+    "message": "Passcode"
+  },
+  "passcodeExplain": {
+    "message": "Protegge la chiave di identità dell'estensione su questo computer."
+  },
+  "passcodeSetLabel": {
+    "message": "Nuovo passcode, almeno 8 caratteri"
+  },
+  "passcodeConfirm": {
+    "message": "Ripeti il passcode"
+  },
+  "passcodeSet": {
+    "message": "Imposta passcode"
+  },
+  "passcodeRemove": {
+    "message": "Rimuovi passcode"
+  },
+  "passcodeChange": {
+    "message": "Cambia passcode"
+  },
+  "passcodeChangeHint": {
+    "message": "Scrivi il nuovo passcode due volte."
+  },
+  "passcodeTooShort": {
+    "message": "Il passcode deve avere almeno 8 caratteri."
+  },
+  "passcodeMismatch": {
+    "message": "I due passcode non coincidono."
+  },
+  "passcodeWrong": {
+    "message": "Passcode errato."
+  },
+  "passcodeLockedOut": {
+    "message": "Troppi tentativi. Attendi trenta secondi."
+  },
+  "passcodeDone": {
+    "message": "Fatto."
+  },
+  "passcodeCurrent": {
+    "message": "Passcode attuale"
+  },
+  "passcodeUnlockLabel": {
+    "message": "Passcode"
+  },
+  "passcodeUnlock": {
+    "message": "Sblocca"
   }
 }

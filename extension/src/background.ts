@@ -10,6 +10,8 @@ import { relayRoomUrl, validateBridgeUrl, defaultBridgeUrl } from './protocol/ur
 import { ed25519 } from '@noble/curves/ed25519';
 import { randomBytes, hex, unhex } from './crypto/primitives';
 import { storageGet, storageSet } from './storage';
+import { decryptKey, encryptKey, newSalt } from './passcode';
+import { lockState } from './lockout';
 
 interface Conn {
   client: BridgeClient;
@@ -19,6 +21,8 @@ interface Conn {
 }
 
 let conn: Conn | null = null;
+const passcodeLock = lockState();
+let sessionKey: Uint8Array | null = null;
 let connecting: Promise<Conn> | null = null;
 
 function browserName(): string {
@@ -26,7 +30,15 @@ function browserName(): string {
 }
 
 async function identity(): Promise<{ priv: Uint8Array; created: boolean }> {
-  const stored = await storageGet(['identityPriv']);
+  const stored = await storageGet(['identityPriv', 'passcodeProtected', 'passcodeSalt', 'encryptedIdentity']);
+  if (stored.passcodeProtected) {
+    if (!sessionKey && typeof chrome.storage.session !== 'undefined') {
+      const session = await chrome.storage.session.get(['identityKey']);
+      if (typeof session.identityKey === 'string') sessionKey = unhex(session.identityKey);
+    }
+    if (!sessionKey) throw new BridgeError('passcode locked', 'connect');
+    return { priv: sessionKey, created: false };
+  }
   if (stored.identityPriv) return { priv: unhex(stored.identityPriv), created: false };
   const priv = randomBytes(32);
   await storageSet({ identityPriv: hex(priv) });
@@ -240,6 +252,65 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         if (typeof message.suggestOnLoad === 'boolean') {
           await storageSet({ suggestOnLoad: message.suggestOnLoad });
         }
+        return { ok: true };
+      })());
+    case 'passcode-protect':
+      return respond((async () => {
+        const stored = await storageGet(['identityPriv', 'passcodeProtected']);
+        if (stored.passcodeProtected) return { error: 'already' };
+        const passcode = typeof message.passcode === 'string' ? message.passcode : '';
+        if (passcode.length < 8) return { error: 'tooShort' };
+        let key: Uint8Array;
+        if (stored.identityPriv) key = unhex(stored.identityPriv);
+        else { key = randomBytes(32); }
+        const salt = newSalt();
+        const blob = await encryptKey(passcode, salt, key);
+        await storageSet({ passcodeProtected: true, passcodeSalt: salt, encryptedIdentity: blob });
+        await chrome.storage.local.remove(['identityPriv']);
+        sessionKey = key;
+        if (typeof chrome.storage.session !== 'undefined') {
+          await chrome.storage.session.set({ identityKey: hex(key) });
+        }
+        return { ok: true };
+      })());
+    case 'passcode-unprotect':
+      return respond((async () => {
+        const stored = await storageGet(['passcodeSalt', 'encryptedIdentity', 'passcodeProtected']);
+        if (!stored.passcodeProtected || !stored.passcodeSalt || !stored.encryptedIdentity) return { error: 'notProtected' };
+        const key = await decryptKey(typeof message.passcode === 'string' ? message.passcode : '', stored.passcodeSalt, stored.encryptedIdentity);
+        if (!key) return { error: 'wrongPasscode' };
+        await storageSet({ identityPriv: hex(key) });
+        await chrome.storage.local.remove(['passcodeProtected', 'passcodeSalt', 'encryptedIdentity']);
+        sessionKey = key;
+        return { ok: true };
+      })());
+    case 'passcode-status':
+      return respond((async () => {
+        const stored = await storageGet(['passcodeProtected']);
+        return { protected: stored.passcodeProtected === true, unlocked: sessionKey !== null || stored.passcodeProtected !== true, lockedOut: passcodeLock.locked(), lockoutMs: passcodeLock.remainingMs() };
+      })());
+    case 'passcode-unlock':
+      return respond((async () => {
+        if (passcodeLock.locked()) return { error: 'lockedOut', ms: passcodeLock.remainingMs() };
+        const stored = await storageGet(['passcodeSalt', 'encryptedIdentity']);
+        if (!stored.passcodeSalt || !stored.encryptedIdentity) return { error: 'notProtected' };
+        const key = await decryptKey(message.passcode ?? '', stored.passcodeSalt, stored.encryptedIdentity);
+        if (!key) {
+          passcodeLock.failure();
+          return { error: passcodeLock.locked() ? 'lockedOut' : 'wrongPasscode', ms: passcodeLock.remainingMs() };
+        }
+        passcodeLock.success();
+        sessionKey = key;
+        if (typeof chrome.storage.session !== 'undefined') {
+          await chrome.storage.session.set({ identityKey: hex(key) });
+        }
+        return { ok: true };
+      })());
+    case 'passcode-lock':
+      return respond((async () => {
+        sessionKey = null;
+        if (typeof chrome.storage.session !== 'undefined') await chrome.storage.session.remove(['identityKey']);
+        drop();
         return { ok: true };
       })());
     case 'get-settings':

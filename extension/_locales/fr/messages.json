@@ -145,5 +145,53 @@
   },
   "languageNote": {
     "message": "The extension follows the browser language."
+  },
+  "passcodeTitle": {
+    "message": "Code secret"
+  },
+  "passcodeExplain": {
+    "message": "Protège la clé d'identité de l'extension sur cet ordinateur."
+  },
+  "passcodeSetLabel": {
+    "message": "Nouveau code, au moins 8 caractères"
+  },
+  "passcodeConfirm": {
+    "message": "Répétez le code"
+  },
+  "passcodeSet": {
+    "message": "Définir le code"
+  },
+  "passcodeRemove": {
+    "message": "Retirer le code"
+  },
+  "passcodeChange": {
+    "message": "Changer le code"
+  },
+  "passcodeChangeHint": {
+    "message": "Tapez le nouveau code deux fois."
+  },
+  "passcodeTooShort": {
+    "message": "Le code doit avoir au moins 8 caractères."
+  },
+  "passcodeMismatch": {
+    "message": "Les deux codes ne correspondent pas."
+  },
+  "passcodeWrong": {
+    "message": "Mauvais code."
+  },
+  "passcodeLockedOut": {
+    "message": "Trop d'essais. Attendez trente secondes."
+  },
+  "passcodeDone": {
+    "message": "Terminé."
+  },
+  "passcodeCurrent": {
+    "message": "Code actuel"
+  },
+  "passcodeUnlockLabel": {
+    "message": "Code secret"
+  },
+  "passcodeUnlock": {
+    "message": "Déverrouiller"
   }
 }

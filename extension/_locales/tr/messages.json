@@ -145,5 +145,53 @@
   },
   "languageNote": {
     "message": "The extension follows the browser language."
+  },
+  "passcodeTitle": {
+    "message": "Parola"
+  },
+  "passcodeExplain": {
+    "message": "Bu bilgisayarda uzantının kimlik anahtarını korur."
+  },
+  "passcodeSetLabel": {
+    "message": "Yeni parola, en az 8 karakter"
+  },
+  "passcodeConfirm": {
+    "message": "Parolayı tekrarla"
+  },
+  "passcodeSet": {
+    "message": "Parola belirle"
+  },
+  "passcodeRemove": {
+    "message": "Parolayı kaldır"
+  },
+  "passcodeChange": {
+    "message": "Parolayı değiştir"
+  },
+  "passcodeChangeHint": {
+    "message": "Yeni parolayı iki kez yazın."
+  },
+  "passcodeTooShort": {
+    "message": "Parola en az 8 karakter olmalı."
+  },
+  "passcodeMismatch": {
+    "message": "Parolalar eşleşmiyor."
+  },
+  "passcodeWrong": {
+    "message": "Yanlış parola."
+  },
+  "passcodeLockedOut": {
+    "message": "Çok fazla deneme. Otuz saniye bekleyin."
+  },
+  "passcodeDone": {
+    "message": "Tamam."
+  },
+  "passcodeCurrent": {
+    "message": "Mevcut parola"
+  },
+  "passcodeUnlockLabel": {
+    "message": "Parola"
+  },
+  "passcodeUnlock": {
+    "message": "Kilidi aç"
   }
 }

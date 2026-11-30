@@ -145,5 +145,53 @@
   },
   "languageNote": {
     "message": "The extension follows the browser language."
+  },
+  "passcodeTitle": {
+    "message": "암호"
+  },
+  "passcodeExplain": {
+    "message": "이 컴퓨터에서 확장 프로그램의 신원 키를 보호합니다."
+  },
+  "passcodeSetLabel": {
+    "message": "새 암호, 8자 이상"
+  },
+  "passcodeConfirm": {
+    "message": "암호 다시 입력"
+  },
+  "passcodeSet": {
+    "message": "암호 설정"
+  },
+  "passcodeRemove": {
+    "message": "암호 제거"
+  },
+  "passcodeChange": {
+    "message": "암호 변경"
+  },
+  "passcodeChangeHint": {
+    "message": "새 암호를 두 번 입력하세요."
+  },
+  "passcodeTooShort": {
+    "message": "암호는 8자 이상이어야 합니다."
+  },
+  "passcodeMismatch": {
+    "message": "두 암호가 일치하지 않습니다."
+  },
+  "passcodeWrong": {
+    "message": "암호가 틀렸습니다."
+  },
+  "passcodeLockedOut": {
+    "message": "시도가 너무 많습니다. 30초 기다리세요."
+  },
+  "passcodeDone": {
+    "message": "완료."
+  },
+  "passcodeCurrent": {
+    "message": "현재 암호"
+  },
+  "passcodeUnlockLabel": {
+    "message": "암호"
+  },
+  "passcodeUnlock": {
+    "message": "잠금 해제"
   }
 }

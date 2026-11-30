@@ -6,6 +6,7 @@ function send(message: object): Promise<any> {
   return chrome.runtime.sendMessage(message);
 }
 
+document.documentElement.dir = /^(ar|he|fa|ur)/.test(chrome.i18n.getUILanguage()) ? 'rtl' : 'ltr';
 const dot = document.getElementById('dot')!;
 const statusEl = document.getElementById('status')!;
 const hostEl = document.getElementById('host')!;
@@ -22,7 +23,33 @@ function deniedText(reason?: string): string {
   return msg(key);
 }
 
+async function maybeLocked(): Promise<boolean> {
+  const state = await send({ t: 'passcode-status' });
+  const box = document.getElementById('unlockbox')!;
+  if (!state.protected || state.unlocked) {
+    box.hidden = true;
+    return false;
+  }
+  box.hidden = false;
+  document.getElementById('unlocklabel')!.textContent = msg('passcodeUnlockLabel');
+  (document.getElementById('unlock') as HTMLButtonElement).textContent = msg('passcodeUnlock');
+  const note = document.getElementById('unlocknote')!;
+  if (state.lockedOut) note.textContent = msg('passcodeLockedOut');
+  (document.getElementById('unlock') as HTMLButtonElement).onclick = async () => {
+    const passcode = (document.getElementById('unlockpw') as HTMLInputElement).value;
+    const result = await send({ t: 'passcode-unlock', passcode });
+    if (result?.ok) {
+      note.textContent = '';
+      void render();
+    } else {
+      note.textContent = msg(result?.error === 'lockedOut' ? 'passcodeLockedOut' : 'passcodeWrong');
+    }
+  };
+  return true;
+}
+
 async function render() {
+  if (await maybeLocked()) return;
   optionsBtn.textContent = msg('settings');
   const state = await send({ t: 'get-status' });
   const status: string = state.status ?? 'disconnected';

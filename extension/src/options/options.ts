@@ -10,6 +10,7 @@ function send(message: object): Promise<any> {
   return chrome.runtime.sendMessage(message);
 }
 
+document.documentElement.dir = /^(ar|he|fa|ur)/.test(chrome.i18n.getUILanguage()) ? 'rtl' : 'ltr';
 for (const el of Array.from(document.querySelectorAll('[data-i18n]'))) {
   el.textContent = msg((el as HTMLElement).dataset.i18n!);
 }
@@ -120,3 +121,47 @@ forgetBtn.addEventListener('click', async () => {
 void refresh();
 
 export {};
+
+
+const pcOff = document.getElementById('pc-off')!;
+const pcOn = document.getElementById('pc-on')!;
+const pcNote = document.getElementById('pc-note')!;
+const pcNew = document.getElementById('pc-new') as HTMLInputElement;
+const pcNew2 = document.getElementById('pc-new2') as HTMLInputElement;
+
+async function pcRefresh() {
+  const state = await send({ t: 'passcode-status' });
+  pcOff.hidden = state.protected === true;
+  pcOn.hidden = state.protected !== true;
+}
+
+function pcSay(text: string, bad = false) {
+  pcNote.textContent = text;
+  pcNote.className = bad ? 'note error' : 'note ok';
+}
+
+document.getElementById('pc-set')!.addEventListener('click', async () => {
+  if (pcNew.value.length < 8) {
+    pcSay(msg('passcodeTooShort'), true);
+    return;
+  }
+  if (pcNew.value !== pcNew2.value) {
+    pcSay(msg('passcodeMismatch'), true);
+    return;
+  }
+  const result = await send({ t: 'passcode-protect', passcode: pcNew.value });
+  pcNew.value = '';
+  pcNew2.value = '';
+  pcSay(msg(result?.error ? 'errorInternal' : 'passcodeDone'), !!result?.error);
+  void pcRefresh();
+});
+
+document.getElementById('pc-remove')!.addEventListener('click', async () => {
+  const current = window.prompt(msg('passcodeCurrent'));
+  if (!current) return;
+  const result = await send({ t: 'passcode-unprotect', passcode: current });
+  pcSay(msg(result?.error ? 'passcodeWrong' : 'passcodeDone'), !!result?.error);
+  void pcRefresh();
+});
+
+void pcRefresh();

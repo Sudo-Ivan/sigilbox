@@ -145,5 +145,53 @@
   },
   "languageNote": {
     "message": "The extension follows the browser language."
+  },
+  "passcodeTitle": {
+    "message": "Contraseña"
+  },
+  "passcodeExplain": {
+    "message": "Protege la clave de identidad de la extensión en este equipo."
+  },
+  "passcodeSetLabel": {
+    "message": "Nueva contraseña, al menos 8 caracteres"
+  },
+  "passcodeConfirm": {
+    "message": "Repite la contraseña"
+  },
+  "passcodeSet": {
+    "message": "Establecer contraseña"
+  },
+  "passcodeRemove": {
+    "message": "Quitar contraseña"
+  },
+  "passcodeChange": {
+    "message": "Cambiar contraseña"
+  },
+  "passcodeChangeHint": {
+    "message": "Escribe la nueva contraseña dos veces y pulsa Establecer."
+  },
+  "passcodeTooShort": {
+    "message": "La contraseña necesita al menos 8 caracteres."
+  },
+  "passcodeMismatch": {
+    "message": "Las contraseñas no coinciden."
+  },
+  "passcodeWrong": {
+    "message": "Contraseña incorrecta."
+  },
+  "passcodeLockedOut": {
+    "message": "Demasiados intentos. Espera medio minuto."
+  },
+  "passcodeDone": {
+    "message": "Hecho."
+  },
+  "passcodeCurrent": {
+    "message": "Contraseña actual"
+  },
+  "passcodeUnlockLabel": {
+    "message": "Contraseña"
+  },
+  "passcodeUnlock": {
+    "message": "Desbloquear"
   }
 }

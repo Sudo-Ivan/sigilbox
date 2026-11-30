@@ -145,5 +145,53 @@
   },
   "languageNote": {
     "message": "The extension follows the browser language."
+  },
+  "passcodeTitle": {
+    "message": "Passcode"
+  },
+  "passcodeExplain": {
+    "message": "Schützt den Identitätsschlüssel der Erweiterung auf diesem Rechner."
+  },
+  "passcodeSetLabel": {
+    "message": "Neuer Passcode, mindestens 8 Zeichen"
+  },
+  "passcodeConfirm": {
+    "message": "Passcode wiederholen"
+  },
+  "passcodeSet": {
+    "message": "Passcode setzen"
+  },
+  "passcodeRemove": {
+    "message": "Passcode entfernen"
+  },
+  "passcodeChange": {
+    "message": "Passcode ändern"
+  },
+  "passcodeChangeHint": {
+    "message": "Neuen Passcode zweimal eingeben."
+  },
+  "passcodeTooShort": {
+    "message": "Der Passcode braucht mindestens 8 Zeichen."
+  },
+  "passcodeMismatch": {
+    "message": "Die Passcodes stimmen nicht überein."
+  },
+  "passcodeWrong": {
+    "message": "Falscher Passcode."
+  },
+  "passcodeLockedOut": {
+    "message": "Zu viele Versuche. Warten Sie dreißig Sekunden."
+  },
+  "passcodeDone": {
+    "message": "Fertig."
+  },
+  "passcodeCurrent": {
+    "message": "Aktueller Passcode"
+  },
+  "passcodeUnlockLabel": {
+    "message": "Passcode"
+  },
+  "passcodeUnlock": {
+    "message": "Entsperren"
   }
 }

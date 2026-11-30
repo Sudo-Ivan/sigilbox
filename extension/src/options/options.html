@@ -2,52 +2,78 @@
 <html>
 <head>
 <meta charset="utf-8">
+<title>Sigilbox Bridge</title>
 <link rel="stylesheet" href="options.css">
 </head>
-<body>
+<body class="options-page">
 <main class="options">
   <h1 data-i18n="extName"></h1>
-  <h2 data-i18n="bridgeUrlTitle"></h2>
-  <label>
-    <span data-i18n="bridgeUrlLabel"></span>
-    <input type="text" id="url" spellcheck="false">
-  </label>
-  <p id="urlnote" class="note"></p>
-  <h2 data-i18n="pairingTitle"></h2>
-  <p id="pairstate" class="note"></p>
-  <div id="pairform">
-    <p class="note" data-i18n="pairExplain"></p>
-    <div class="words">
-      <input type="text" class="word" list="wordlist" autocomplete="off" spellcheck="false">
-      <input type="text" class="word" list="wordlist" autocomplete="off" spellcheck="false">
-      <input type="text" class="word" list="wordlist" autocomplete="off" spellcheck="false">
-      <input type="text" class="word" list="wordlist" autocomplete="off" spellcheck="false">
-      <input type="text" class="word" list="wordlist" autocomplete="off" spellcheck="false">
-      <input type="text" class="word" list="wordlist" autocomplete="off" spellcheck="false">
-    </div>
-    <datalist id="wordlist"></datalist>
-    <p class="note" data-i18n="pairQrHint"></p>
+
+  <section class="card">
+    <h2 data-i18n="bridgeUrlTitle"></h2>
     <label>
-      <span data-i18n="pairPaste"></span>
-      <input type="text" id="qrpaste" spellcheck="false">
+      <span data-i18n="bridgeUrlLabel"></span>
+      <input type="text" id="url" spellcheck="false">
     </label>
-    <div class="row">
-      <button id="pair" type="button" data-i18n="pairStart"></button>
+    <p id="urlnote" class="note"></p>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="pairingTitle"></h2>
+    <p id="pairstate" class="note statusline"></p>
+    <div id="pairform">
+      <p class="note" data-i18n="pairExplain"></p>
+      <div class="words">
+        <label>1<input type="text" class="word" list="wordlist" autocomplete="off" spellcheck="false"></label>
+        <label>2<input type="text" class="word" list="wordlist" autocomplete="off" spellcheck="false"></label>
+        <label>3<input type="text" class="word" list="wordlist" autocomplete="off" spellcheck="false"></label>
+        <label>4<input type="text" class="word" list="wordlist" autocomplete="off" spellcheck="false"></label>
+        <label>5<input type="text" class="word" list="wordlist" autocomplete="off" spellcheck="false"></label>
+        <label>6<input type="text" class="word" list="wordlist" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <datalist id="wordlist"></datalist>
+      <p class="note" data-i18n="pairQrHint"></p>
+      <label>
+        <span data-i18n="pairPaste"></span>
+        <input type="text" id="qrpaste" spellcheck="false">
+      </label>
+      <div class="row">
+        <button id="pair" type="button" data-i18n="pairStart"></button>
+      </div>
     </div>
-  </div>
-  <div id="confirm" hidden>
-    <p data-i18n="pairConfirmExplain"></p>
-    <p class="confirmnum" id="confirmnum"></p>
-  </div>
-  <div class="row" style="margin-block-start: 12px">
-    <button id="forget" type="button" class="ghost" data-i18n="forget"></button>
-  </div>
-  <h2 data-i18n="optionsTitle"></h2>
-  <label class="row">
-    <input type="checkbox" id="suggest">
-    <span data-i18n="suggestLabel"></span>
-  </label>
-  <p class="note" data-i18n="languageNote"></p>
+    <div id="confirm" hidden>
+      <p data-i18n="pairConfirmExplain"></p>
+      <p class="confirmnum" id="confirmnum"></p>
+    </div>
+    <div class="row">
+      <button id="forget" type="button" class="ghost" data-i18n="forget"></button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="passcodeTitle"></h2>
+    <p class="note" data-i18n="passcodeExplain"></p>
+    <div id="pc-off">
+      <label><span data-i18n="passcodeSetLabel"></span><input type="password" id="pc-new" autocomplete="new-password"></label>
+      <label><span data-i18n="passcodeConfirm"></span><input type="password" id="pc-new2" autocomplete="new-password"></label>
+      <div class="row"><button id="pc-set" type="button" data-i18n="passcodeSet"></button></div>
+    </div>
+    <div id="pc-on" hidden>
+      <div class="row">
+        <button id="pc-remove" type="button" class="ghost" data-i18n="passcodeRemove"></button>
+      </div>
+    </div>
+    <p id="pc-note" class="note"></p>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="optionsTitle"></h2>
+    <label class="row">
+      <input type="checkbox" id="suggest">
+      <span data-i18n="suggestLabel"></span>
+    </label>
+    <p class="note" data-i18n="languageNote"></p>
+  </section>
 </main>
 <script type="module" src="options.js"></script>
 </body>

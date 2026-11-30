@@ -6,7 +6,7 @@
     "message": "يملأ رموز التحقق من Sigilbox في الصفحة بعد موافقتك."
   },
   "commandFill": {
-    "message": "Fill the one-time code"
+    "message": "تعبئة رمز التحقق"
   },
   "statusUnpaired": {
     "message": "غير مقترن"
@@ -33,117 +33,165 @@
     "message": "تم النسخ"
   },
   "copyNote": {
-    "message": "The code goes to the clipboard and stays there until you copy something else."
+    "message": "ينتقل الرمز إلى الحافظة ويبقى فيها حتى تنسخ شيئا آخر."
   },
   "linkSite": {
     "message": "ربط هذا الموقع"
   },
   "linkExplain": {
-    "message": "Sigilbox will ask you which account to link."
+    "message": "سيسألك Sigilbox عن الحساب الذي تريد ربطه."
   },
   "noAccounts": {
     "message": "لا يوجد حساب يطابق هذا الموقع."
   },
   "noField": {
-    "message": "No code field was found on this page."
+    "message": "لم يتم العثور على حقل رمز في هذه الصفحة."
   },
   "noOrigin": {
-    "message": "This page cannot receive codes."
+    "message": "لا يمكن لهذه الصفحة استقبال الرموز."
   },
   "pairFirst": {
-    "message": "Pair this browser with Sigilbox first. Open the settings page."
+    "message": "اربط هذا المتصفح مع Sigilbox أولا. افتح صفحة الإعدادات."
   },
   "settings": {
     "message": "الإعدادات"
   },
   "fillFailed": {
-    "message": "The code could not be filled."
+    "message": "تعذرت تعبئة الرمز."
   },
   "errorConnect": {
-    "message": "Cannot reach Sigilbox. Is it running and unlocked?"
+    "message": "لا يمكن الوصول إلى Sigilbox. هل يعمل وهو مفتوح؟"
   },
   "errorInternal": {
-    "message": "Something went wrong."
+    "message": "حدث خطأ ما."
   },
   "deniedLocked": {
-    "message": "Sigilbox is locked."
+    "message": "Sigilbox مقفل."
   },
   "deniedNoMatch": {
-    "message": "No account matches this site."
+    "message": "لا يوجد حساب يطابق هذا الموقع."
   },
   "deniedNotLinked": {
-    "message": "This account is not linked to this site."
+    "message": "هذا الحساب غير مرتبط بهذا الموقع."
   },
   "deniedRateLimited": {
-    "message": "Too many requests. Wait a moment."
+    "message": "طلبات كثيرة. انتظر لحظة."
   },
   "deniedRejected": {
-    "message": "The request was declined in Sigilbox."
+    "message": "تم رفض الطلب في Sigilbox."
   },
   "deniedUnknownAccount": {
-    "message": "That account no longer exists."
+    "message": "هذا الحساب لم يعد موجودا."
   },
   "deniedBadRequest": {
-    "message": "The request was not understood."
+    "message": "لم يتم فهم الطلب."
   },
   "bridgeUrlTitle": {
-    "message": "Sigilbox address"
+    "message": "عنوان Sigilbox"
   },
   "bridgeUrlLabel": {
-    "message": "Bridge address"
+    "message": "عنوان الجسر"
   },
   "urlSaved": {
-    "message": "Saved."
+    "message": "تم الحفظ."
   },
   "pairingTitle": {
     "message": "الاقتران"
   },
   "pairExplain": {
-    "message": "In Sigilbox, open the browser extension settings and start pairing. Type the six words it shows."
+    "message": "في Sigilbox، افتح إعدادات إضافة المتصفح وابدأ الربط. اكتب الكلمات الست التي يعرضها."
   },
   "pairPaste": {
-    "message": "Or paste the pairing link"
+    "message": "أو الصق رابط الربط"
   },
   "pairQrHint": {
-    "message": "The QR code in Sigilbox contains a link you can paste here as text."
+    "message": "يحتوي رمز QR في Sigilbox على رابط يمكنك لصقه هنا كنص."
   },
   "pairStart": {
     "message": "اقتران"
   },
   "pairWaiting": {
-    "message": "Pairing, look at Sigilbox."
+    "message": "جار الربط، انظر إلى Sigilbox."
   },
   "pairDone": {
-    "message": "Paired. Compare the number with the one in Sigilbox."
+    "message": "تم الربط. قارن الرقم مع الظاهر في Sigilbox."
   },
   "pairConfirmExplain": {
-    "message": "Confirm in Sigilbox that this number matches:"
+    "message": "أكد في Sigilbox أن هذا الرقم يطابق:"
   },
   "pairingFailed": {
-    "message": "Pairing failed. Check the words and try again."
+    "message": "فشل الربط. تحقق من الكلمات وحاول مجددا."
   },
   "badWords": {
-    "message": "One of the words is not in the list."
+    "message": "إحدى الكلمات ليست في القائمة."
   },
   "pairedYes": {
-    "message": "This browser is paired."
+    "message": "هذا المتصفح مرتبط."
   },
   "pairedNo": {
-    "message": "This browser is not paired."
+    "message": "هذا المتصفح غير مرتبط."
   },
   "forget": {
     "message": "نسيان الاقتران"
   },
   "optionsTitle": {
-    "message": "Options"
+    "message": "خيارات"
   },
   "suggestLabel": {
-    "message": "Show a fill button near code fields on pages"
+    "message": "إظهار زر تعبئة قرب حقول الرموز في الصفحات"
   },
   "suggestButton": {
-    "message": "Fill code"
+    "message": "تعبئة الرمز"
   },
   "languageNote": {
-    "message": "The extension follows the browser language."
+    "message": "تتبع الإضافة لغة المتصفح."
+  },
+  "passcodeTitle": {
+    "message": "رمز المرور"
+  },
+  "passcodeExplain": {
+    "message": "يحمي مفتاح هوية الإضافة على هذا الجهاز."
+  },
+  "passcodeSetLabel": {
+    "message": "رمز جديد، 8 أحرف على الأقل"
+  },
+  "passcodeConfirm": {
+    "message": "أعد الرمز"
+  },
+  "passcodeSet": {
+    "message": "تعيين الرمز"
+  },
+  "passcodeRemove": {
+    "message": "إزالة الرمز"
+  },
+  "passcodeChange": {
+    "message": "تغيير الرمز"
+  },
+  "passcodeChangeHint": {
+    "message": "اكتب الرمز الجديد مرتين."
+  },
+  "passcodeTooShort": {
+    "message": "الرمز يحتاج 8 أحرف على الأقل."
+  },
+  "passcodeMismatch": {
+    "message": "الرمزان غير متطابقين."
+  },
+  "passcodeWrong": {
+    "message": "رمز خاطئ."
+  },
+  "passcodeLockedOut": {
+    "message": "محاولات كثيرة. انتظر ثلاثين ثانية."
+  },
+  "passcodeDone": {
+    "message": "تم."
+  },
+  "passcodeCurrent": {
+    "message": "الرمز الحالي"
+  },
+  "passcodeUnlockLabel": {
+    "message": "رمز المرور"
+  },
+  "passcodeUnlock": {
+    "message": "فتح"
   }
 }

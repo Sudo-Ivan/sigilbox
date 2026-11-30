@@ -56,8 +56,12 @@ class RelayRoomClient {
     unawaited(_connect());
   }
 
+  StreamSubscription<Uint8List>? _waiting;
+
   Future<void> stop() async {
     _stopped = true;
+    await _waiting?.cancel();
+    _waiting = null;
     _retry?.cancel();
     _retry = null;
   }
@@ -71,12 +75,23 @@ class RelayRoomClient {
         timeout: connectTimeout,
       );
       _failures = 0;
-      onAccepted(pipe);
-      unawaited(
-        pipe.stream.drain<void>().catchError((_) {}).whenComplete(() {
-          _scheduleRetry();
-        }),
+      final buffered = StreamController<Uint8List>();
+      var attached = false;
+      final sub = pipe.stream.listen(
+        (data) {
+          buffered.add(data);
+          if (attached) return;
+          attached = true;
+          onAccepted(_ReplayPipe(pipe, buffered.stream));
+        },
+        onError: (_) {},
+        onDone: () {
+          buffered.close();
+          _scheduleRetry(immediate: attached);
+        },
+        cancelOnError: false,
       );
+      _waiting = sub;
     } catch (_) {
       _scheduleRetry();
     } finally {
@@ -84,8 +99,15 @@ class RelayRoomClient {
     }
   }
 
-  void _scheduleRetry() {
+  void _scheduleRetry({bool immediate = false}) {
     if (_stopped) return;
+    if (immediate) {
+      _retry?.cancel();
+      _retry = Timer(const Duration(milliseconds: 300), () {
+        unawaited(_connect());
+      });
+      return;
+    }
     final shift = _failures.clamp(0, 8);
     var delayMs = minBackoff.inMilliseconds << shift;
     if (delayMs > maxBackoff.inMilliseconds) {
@@ -97,4 +119,19 @@ class RelayRoomClient {
       unawaited(_connect());
     });
   }
+}
+
+class _ReplayPipe implements SyncPipe {
+  _ReplayPipe(this._inner, this._stream);
+  final SyncPipe _inner;
+  final Stream<Uint8List> _stream;
+
+  @override
+  Stream<Uint8List> get stream => _stream;
+
+  @override
+  void add(Uint8List data) => _inner.add(data);
+
+  @override
+  Future<void> close() => _inner.close();
 }

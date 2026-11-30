@@ -15,7 +15,12 @@ import 'package:sigilbox/l10n/gen/app_localizations_es.dart';
 import 'package:sigilbox/l10n/gen/app_localizations_fr.dart';
 import 'package:sigilbox/l10n/gen/app_localizations_it.dart';
 import 'package:sigilbox/l10n/gen/app_localizations_pt.dart';
+import 'package:sigilbox/l10n/gen/app_localizations_ar.dart';
+import 'package:sigilbox/l10n/gen/app_localizations_ja.dart';
+import 'package:sigilbox/l10n/gen/app_localizations_ko.dart';
+import 'package:sigilbox/l10n/gen/app_localizations_ru.dart';
 import 'package:sigilbox/l10n/gen/app_localizations_tr.dart';
+import 'package:sigilbox/l10n/gen/app_localizations_zh.dart';
 import 'package:sigilbox/l10n/l10n.dart';
 import 'package:sigilbox/services/secure_keys.dart';
 import 'package:sigilbox/services/vault_backend.dart';
@@ -68,7 +73,7 @@ void main() {
       File('lib/l10n/app_en.arb').readAsStringSync(),
     ) as Map<String, dynamic>;
 
-    for (final loc in ['es', 'fr', 'de', 'pt', 'it', 'tr']) {
+    for (final loc in ['es', 'fr', 'de', 'pt', 'it', 'tr', 'zh', 'ja', 'ko', 'ru', 'ar']) {
       test('$loc keys non-empty with matching placeholders', () {
         final data = jsonDecode(
           File('lib/l10n/app_$loc.arb').readAsStringSync(),
@@ -99,10 +104,15 @@ void main() {
       final pt = AppLocalizationsPt();
       final it = AppLocalizationsIt();
       final tr = AppLocalizationsTr();
+      final zh = AppLocalizationsZh();
+      final ja = AppLocalizationsJa();
+      final ko = AppLocalizationsKo();
+      final ru = AppLocalizationsRu();
+      final ar = AppLocalizationsAr();
       final de = AppLocalizationsDe();
       final en = AppLocalizationsEn();
       for (final count in cases) {
-        for (final l10n in [en, es, fr, de, pt, it, tr]) {
+        for (final l10n in [en, es, fr, de, pt, it, tr, zh, ja, ko, ru, ar]) {
           expect(l10n.accountsCount(count), isNotEmpty);
           expect(l10n.importSummary(count), isNotEmpty);
           expect(l10n.importSkipped(count), isNotEmpty);
@@ -116,6 +126,12 @@ void main() {
       expect(fr.cancel, 'Annuler');
       expect(de.cancel, 'Abbrechen');
       expect(en.cancel, 'Cancel');
+      // arabic plural categories across the full CLDR range
+      for (final count in [3, 11, 100]) {
+        expect(ar.accountsCount(count), isNotEmpty);
+        expect(ar.durationMinutes(count), isNotEmpty);
+        expect(ar.importSummary(count), isNotEmpty);
+      }
     });
   });
 
@@ -131,7 +147,7 @@ void main() {
       return controller!;
     }
 
-    for (final loc in ['es', 'fr', 'de', 'pt', 'it', 'tr']) {
+    for (final loc in ['es', 'fr', 'de', 'pt', 'it', 'tr', 'zh', 'ja', 'ko', 'ru', 'ar']) {
       testWidgets('lock screen renders in $loc at 360x640', (tester) async {
         tester.view.physicalSize = const Size(360, 640);
         tester.view.devicePixelRatio = 1.0;
@@ -149,6 +165,10 @@ void main() {
               ],
               supportedLocales: AppLocalizations.supportedLocales,
               theme: AppTheme.dark,
+              builder: (context, child) => Directionality(
+                textDirection: textDirectionForLocale(Locale(loc)),
+                child: child ?? const SizedBox.shrink(),
+              ),
               home: const LockScreen(),
             ),
           ),
@@ -157,6 +177,10 @@ void main() {
           await tester.pump(const Duration(milliseconds: 100));
         }
         expect(tester.takeException(), isNull);
+        if (loc == 'ar') {
+          final ctx = tester.element(find.byType(LockScreen));
+          expect(Directionality.of(ctx), TextDirection.rtl);
+        }
       });
     }
   });

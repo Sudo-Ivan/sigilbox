@@ -75,6 +75,12 @@ flutter:
           weight: 400
         - asset: assets/fonts/JetBrainsMono-600.ttf
           weight: 600
+    - family: NotoSansArabic
+      fonts:
+        - asset: assets/fonts/NotoSansArabic-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/NotoSansArabic-Bold.ttf
+          weight: 700
     - family: IBM Plex Mono
       fonts:
         - asset: assets/fonts/IBMPlexMono-400.ttf

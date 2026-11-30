@@ -1,1122 +1,616 @@
 {
-  "appName": "Sigilbox",
-  "cancel": "Cancel",
-  "@cancel": {
-    "description": "Button: dismiss a dialog"
-  },
-  "confirm": "Confirm",
-  "back": "Back",
-  "@back": {
-    "description": "Button: return to the previous step"
-  },
-  "next": "Next",
-  "@next": {
-    "description": "Button: advance to the next step"
-  },
-  "password": "Password",
-  "save": "Save",
-  "delete": "Delete",
-  "copy": "Copy",
-  "@copy": {
-    "description": "Button: copy to the clipboard"
-  },
-  "copied": "Copied",
-  "@copied": {
-    "description": "Snackbar confirmation after copying"
-  },
-  "close": "Close",
-  "done": "Done",
-  "unlock": "Unlock",
-  "@unlock": {
-    "description": "Button: unlock the vault"
-  },
-  "unlockTitle": "Sigilbox",
-  "@unlockTitle": {
-    "description": "Title shown on the lock screen"
-  },
-  "enterPassphrase": "Enter your passphrase",
-  "useBiometrics": "Use biometrics",
-  "@useBiometrics": {
-    "description": "Button: unlock with fingerprint or face"
-  },
-  "useBiometricsUnlock": "Use biometrics to unlock",
-  "biometricsLockedOut": "Biometrics are locked out. Use your passphrase or try again later",
-  "biometricsFailed": "Biometrics did not unlock the vault",
-  "hardwareKeyRequired": "Hardware key required",
-  "hardwareKeyNotRead": "Hardware key was not read",
-  "hardwareKeyTouch": "Touch the hardware key",
-  "enterPasswordThenKey": "Enter the password, then touch the hardware key",
-  "enterPinThenKey": "Enter the PIN, then touch the hardware key",
-  "deviceCannotReadKey": "This device cannot read the hardware key",
-  "hardwareKeyTransportHint": "USB on Linux and Android. NFC on Android and iOS.",
-  "passphraseMismatch": "Passphrase did not match",
-  "pinPadHint": "Enter your PIN",
-  "setupWelcomeTitle": "The vault is sealed",
-  "@setupWelcomeTitle": {
-    "description": "Setup screen headline explaining encryption"
-  },
-  "setupChooseLock": "Choose a lock",
-  "setupSetLock": "Set a lock",
-  "setupChoosePin": "Choose a PIN",
-  "setupEnterPinAgain": "Enter the PIN again",
-  "setupConfirmPassword": "Confirm password",
-  "setupCreateVault": "Create vault",
-  "setupPinsMismatch": "PINs did not match",
-  "setupPasswordsMismatch": "Passwords did not match",
-  "setupPinLength": "PIN must be 6 to 12 digits",
-  "setupAddAccount": "Add an account your way",
-  "setupCodesStayHere": "Codes stay here",
-  "setupImportBackup": "Import a backup or export",
-  "setupSkipForNow": "Skip for now",
-  "setupStartAgain": "Start again",
-  "importAccountsTitle": "Import accounts",
-  "importAccountsBody": "Add them to the vault, or replace every account already stored.",
-  "importFinished": "Import finished.",
-  "importFileUnreadable": "That file could not be read",
-  "backupPassword": "Backup password",
-  "chooseFile": "Choose file",
-  "continueButton": "Continue",
-  "replace": "Replace",
-  "supportedFormats": "Supported formats",
-  "importSummary": "{count, plural, one{# account imported.} other{# accounts imported.}}",
-  "@importSummary": {
-    "description": "Result line after an import",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "importSkipped": "{count, plural, one{# entry was skipped.} other{# entries were skipped.}}",
-  "@importSkipped": {
-    "description": "How many entries could not be read during import",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "scanQrTitle": "Scan QR",
-  "cameraUnavailable": "Camera is unavailable. Paste the link instead.",
-  "shareQrTitle": "Share as QR",
-  "shareQrWarning": "Anyone who scans this can generate your codes. Show it only to a device you own.",
-  "accountGone": "That account is gone",
-  "vaultOpenError": "The vault could not be opened",
-  "startFreshTitle": "Start fresh?",
-  "startFresh": "Start fresh",
-  "startFreshDelete": "Delete and start fresh",
-  "startFreshFromBackup": "Start over from a backup",
-  "addAccountTitle": "Add account",
-  "addScanQr": "Scan QR",
-  "addScanQrHint": "Point the camera at a setup code",
-  "addManual": "Enter manually",
-  "addManualHint": "Type the secret and details yourself",
-  "addImportFile": "Import a file",
-  "addImportFileHint": "Bring accounts in from another app",
-  "addImportImage": "Import a QR image",
-  "addImportImageHint": "Read setup codes from a screenshot or photo",
-  "addPasteLink": "Paste a link",
-  "addPasteLinkHint": "Use an otpauth link from the clipboard",
-  "addSteam": "Set up Steam Guard",
-  "addSteamHint": "Move a Steam authenticator here",
   "@@locale": "ja",
-  "vaultBrokenBody": "The broken vault file is deleted for good. Anything only stored in it cannot be recovered.",
-  "shareQrClosesIn": "{seconds, plural, one{Closes in # second} other{Closes in # seconds}}",
-  "@shareQrClosesIn": {
-    "description": "Countdown before the share QR page closes itself",
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "promptLinkLabel": "otpauth link",
-  "biometricInvalidated": "Biometrics changed on this device. Unlock with your passphrase, then turn biometric unlock on again",
-  "@biometricInvalidated": {
-    "description": "Shown when the device biometric enrollment changed and the stored key was wiped"
-  },
-  "tryAgainInSeconds": "{seconds, plural, one{Try again in # second} other{Try again in # seconds}}",
-  "@tryAgainInSeconds": {
-    "description": "Lockout countdown before another unlock attempt is allowed",
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "hardwareKeyPlugIn": "Plug the key into a Linux or Android device, or hold it to an Android or iOS phone.",
-  "@hardwareKeyPlugIn": {
-    "description": "Instructions when this device cannot talk to the hardware key directly"
-  },
-  "importPickFileBody": "Pick an export file from another app. Encrypted files ask for their backup password. Sigilbox vault copies and backups open with the passphrase that was current when they were written.",
-  "@importPickFileBody": {
-    "description": "Explanation in the import file picker dialog"
-  },
-  "enterBackupPasswordFor": "Enter the {app} backup password",
-  "@enterBackupPasswordFor": {
-    "description": "Prompt for the password of an encrypted export. {app} is the app the export came from, like Aegis or andOTP",
-    "placeholders": {
-      "app": {
-        "type": "String"
-      }
-    }
-  },
-  "accountsCount": "{count, plural, one{# account} other{# accounts}}",
-  "@accountsCount": {
-    "description": "Title of the import confirmation dialog, the number of accounts found in the file",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "add": "Add",
-  "@add": {
-    "description": "Button: add the imported accounts without removing existing ones"
-  },
-  "importFinishedWithSkipped": "{count, plural, one{Import finished. # entry was skipped.} other{Import finished. # entries were skipped.}}",
-  "@importFinishedWithSkipped": {
-    "description": "Snackbar after import when some entries could not be read",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "language": "Language",
-  "@language": {
-    "description": "Settings label for the interface language picker"
-  },
-  "systemDefault": "System default",
-  "@systemDefault": {
-    "description": "Choice that follows the device language"
-  },
-  "setupPinExplain": "A PIN is 6 to 12 digits. A password is at least 8 characters. You can skip this on a phone or desktop. A browser vault always needs a passphrase.",
-  "@setupPinExplain": {
-    "description": "Explains the lock choices on the setup screen"
-  },
-  "setupRestoreExplain": "Import a backup or a seed file, then choose a new lock. This device no longer has a readable vault.",
-  "@setupRestoreExplain": {
-    "description": "Explains the restore flow on the setup screen"
-  },
-  "setupAddExplain": "Scan a QR code, paste an otpauth link, type a secret, import a backup, or enroll Steam Guard on the phone or desktop app.",
-  "@setupAddExplain": {
-    "description": "Explains the ways to add the first account"
-  },
-  "setupVaultExplain": "Secrets sit in an AES-256-GCM vault. A PIN or password wraps the key with Argon2id, and a YubiKey can be required as well. Android blocks screenshots, and copied codes can clear themselves.",
-  "@setupVaultExplain": {
-    "description": "Explains how the vault protects secrets on the setup screen"
-  },
-  "setupWelcomeBody": "Sigilbox generates TOTP, HOTP, and Steam Guard codes on this device. Codes stay here. Steam enrollment, confirmations, and QR sign-in contact Steam only when you start them.",
-  "@setupWelcomeBody": {
-    "description": "Welcome text on the first setup screen"
-  },
-  "vaultEmptyTitle": "No accounts yet",
-  "@vaultEmptyTitle": {
-    "description": "Empty vault headline"
-  },
-  "vaultEmptyBody": "Add a TOTP, HOTP, or Steam Guard account.",
-  "@vaultEmptyBody": {
-    "description": "Empty vault explanation"
-  },
-  "vaultNoMatch": "Nothing matches",
-  "@vaultNoMatch": {
-    "description": "Search or group filter with no results"
-  },
-  "vaultNoMatchHint": "Try a different search or group.",
-  "@vaultNoMatchHint": {
-    "description": "Hint under the no-results message"
-  },
-  "vaultAllAccounts": "All accounts",
-  "@vaultAllAccounts": {
-    "description": "Group filter: every account"
-  },
-  "vaultFavorites": "Favorites",
-  "@vaultFavorites": {
-    "description": "Group filter: pinned accounts"
-  },
-  "vaultGroups": "Groups",
-  "@vaultGroups": {
-    "description": "Section header for account groups"
-  },
-  "search": "Search",
-  "@search": {
-    "description": "Search field label"
-  },
-  "searchShortcut": "Search (Ctrl+F)",
-  "@searchShortcut": {
-    "description": "Search tooltip including the keyboard shortcut"
-  },
-  "clearSearch": "Clear search",
-  "@clearSearch": {
-    "description": "Button: empty the search field"
-  },
-  "settings": "Settings",
-  "@settings": {
-    "description": "Menu entry opening the settings"
-  },
-  "sync": "Sync",
-  "@sync": {
-    "description": "Menu entry opening sync settings"
-  },
-  "import": "Import",
-  "@import": {
-    "description": "Menu entry for importing accounts"
-  },
-  "lock": "Lock",
-  "@lock": {
-    "description": "Menu entry locking the vault"
-  },
-  "lockShortcut": "Lock (Ctrl+L)",
-  "@lockShortcut": {
-    "description": "Lock tooltip including the keyboard shortcut"
-  },
-  "addAccountShortcut": "Add account (Ctrl+N)",
-  "@addAccountShortcut": {
-    "description": "Add button tooltip including the keyboard shortcut"
-  },
-  "lockNeedsPin": "Lock is available after a PIN is set",
-  "@lockNeedsPin": {
-    "description": "Hint why lock is not offered"
-  },
-  "moreActions": "More actions",
-  "@moreActions": {
-    "description": "Overflow menu tooltip"
-  },
-  "edit": "Edit",
-  "@edit": {
-    "description": "Menu entry: edit an account"
-  },
-  "shareAccount": "Share this account",
-  "@shareAccount": {
-    "description": "Menu entry: export one account as a QR"
-  },
-  "showQrCode": "Show QR code",
-  "@showQrCode": {
-    "description": "Menu entry: reveal the account QR"
-  },
-  "deleteAccount": "Delete account",
-  "@deleteAccount": {
-    "description": "Menu entry and dialog title"
-  },
-  "deleteAccountBody": "This removes the secret from the vault.",
-  "@deleteAccountBody": {
-    "description": "Warning in the delete confirmation"
-  },
-  "shareQrBody": "The QR code carries the account secret. Anyone who scans it can generate your codes.",
-  "@shareQrBody": {
-    "description": "Warning before revealing the share QR"
-  },
-  "pinToTop": "Pin to top",
-  "@pinToTop": {
-    "description": "Menu entry: pin the account"
-  },
-  "unpin": "Unpin",
-  "@unpin": {
-    "description": "Menu entry: unpin the account"
-  },
-  "nextCode": "Next code",
-  "@nextCode": {
-    "description": "Button: advance a HOTP counter or show the upcoming TOTP"
-  },
-  "confirmations": "Confirmations",
-  "@confirmations": {
-    "description": "Steam confirmations menu entry"
-  },
-  "approveSignIn": "Approve a sign-in",
-  "@approveSignIn": {
-    "description": "Steam sign-in approval menu entry"
-  },
-  "finishSteamSetup": "Finish Steam setup",
-  "@finishSteamSetup": {
-    "description": "Menu entry resuming Steam enrollment"
-  },
-  "signInWithQr": "Sign in with QR",
-  "@signInWithQr": {
-    "description": "Steam QR sign-in menu entry"
-  },
-  "linkedWebsites": "Linked websites",
-  "@linkedWebsites": {
-    "description": "Popup section listing the domains an account is linked to"
-  },
-  "confirmPassphrase": "Confirm passphrase",
-  "@confirmPassphrase": {
-    "description": "Prompt before revealing secrets"
-  },
-  "passphrase": "Passphrase",
-  "@passphrase": {
-    "description": "Passphrase input label"
-  },
-  "retry": "Retry",
-  "@retry": {
-    "description": "Button: try a failed action again"
-  },
-  "backupFailing": "Automatic backups are failing. {error}",
-  "@backupFailing": {
-    "description": "Banner shown when backups keep failing",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "browserDomainsBody": "A paired browser can ask for this account's code on:\n\n{domains}",
-  "@browserDomainsBody": {
-    "description": "Explains which websites a linked browser may use this account on",
-    "placeholders": {
-      "domains": {
-        "type": "String"
-      }
-    }
-  },
-  "codeExpiresIn": "{seconds, plural, one{code expires in # second} other{code expires in # seconds}}",
-  "@codeExpiresIn": {
-    "description": "Semantics label: time before the shown code rotates",
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "on": "On",
-  "@on": {
-    "description": "Short state label"
-  },
-  "off": "Off",
-  "@off": {
-    "description": "Short state label"
-  },
-  "chooseIcon": "Choose an icon",
-  "@chooseIcon": {
-    "description": "Title of the account icon picker"
-  },
-  "searchIcons": "Search icons",
-  "@searchIcons": {
-    "description": "Search field hint in the icon picker"
-  },
-  "iconAuto": "Auto",
-  "@iconAuto": {
-    "description": "Icon choice: pick automatically from the issuer"
-  },
-  "iconLetter": "Letter",
-  "@iconLetter": {
-    "description": "Icon choice: first letter of the issuer name"
-  },
-  "semanticsOptionCard": "{title}. {line}",
-  "@semanticsOptionCard": {
-    "description": "Accessibility label combining an option card title and its explanation",
-    "placeholders": {
-      "title": {
-        "type": "String"
-      },
-      "line": {
-        "type": "String"
-      }
-    }
-  },
-  "durationSeconds": "{count, plural, one{# second} other{# seconds}}",
-  "@durationSeconds": {
-    "description": "Duration in seconds for settings labels",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "durationMinutes": "{count, plural, one{# minute} other{# minutes}}",
-  "@durationMinutes": {
-    "description": "Duration in minutes for settings labels",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "autoLockImmediately": "Immediately",
-  "@autoLockImmediately": {
-    "description": "Auto lock choice: lock as soon as the app hides"
-  },
-  "autoLockNever": "Never",
-  "@autoLockNever": {
-    "description": "Auto lock choice"
-  },
-  "sortIssuer": "Issuer",
-  "@sortIssuer": {
-    "description": "Sort order: by issuer"
-  },
-  "sortAccountName": "Account name",
-  "@sortAccountName": {
-    "description": "Sort order: by account name"
-  },
-  "sortManual": "Manual",
-  "@sortManual": {
-    "description": "Sort order: manual arrangement"
-  },
-  "launcherCalculator": "Calculator",
-  "@launcherCalculator": {
-    "description": "Disguise launcher style"
-  },
-  "launcherCalendar": "Calendar",
-  "@launcherCalendar": {
-    "description": "Disguise launcher style"
-  },
-  "settingsTitle": "Settings",
-  "secDisplay": "Display",
-  "secSecurity": "Security",
-  "secBackup": "Backup and import",
-  "secSync": "Sync",
-  "secBrowser": "Browser extension",
-  "secAbout": "About",
-  "appearanceTile": "Appearance",
-  "appearanceSubtitle": "Theme, accent, fonts, and sizes",
-  "sortTile": "Sort",
-  "hideCodesTile": "Hide codes until tap",
-  "keepAwakeTile": "Keep the screen awake",
-  "vaultPassphrase": "Vault passphrase",
-  "passphraseType": "Passphrase type",
-  "changePassphrase": "Change passphrase",
-  "removePassphrase": "Remove passphrase",
-  "passphraseUpdated": "Passphrase updated",
-  "passphraseRemoved": "Passphrase removed",
-  "currentPassphrase": "Current passphrase",
-  "newPassword": "New password",
-  "atLeast8": "At least 8 characters",
-  "pinDigits": "4 to 12 digits",
-  "pinWeakWarning": "A PIN can be guessed quickly by anyone who copies the vault file. A password or a hardware key is much stronger.",
-  "passwordsMismatch": "Passwords did not match",
-  "entriesMismatch": "Entries did not match",
-  "confirmMismatch": "Confirmation did not match",
-  "repeat": "Repeat",
-  "current": "Current",
-  "autoLockTile": "Auto lock",
-  "biometricUnlock": "Biometric unlock",
-  "biometricSubtitle": "Unlocks with your fingerprint or face. The key stays in the Android Keystore",
-  "biometricStoreKey": "Stores a vault key in secure storage",
-  "biometricHardwareConflict": "Turn the hardware key off before using biometrics",
-  "noBiometrics": "No biometrics on this device",
-  "hardwareKeyEnroll": "Enroll a hardware key",
-  "hardwareKeyEnrolled": "Hardware key enrolled",
-  "hardwareKeyRemoved": "Hardware key removed",
-  "hardwareKeyRemove": "Remove hardware key",
-  "hardwareKeyReplace": "Replace hardware key",
-  "hardwareKeySubtitle": "YubiKey HMAC-SHA1 on slot 2, over USB or NFC, in addition to the PIN or password",
-  "hardwareKeyTransport": "USB on Linux and Android. NFC on Android and iOS",
-  "blockScreenshots": "Block screenshots",
-  "blockScreenshotsAndroid": "Android blocks screenshots and screen recording",
-  "blockScreenshotsOther": "Android only. Other platforms cover codes in the app switcher",
-  "clipboardTile": "Clear clipboard",
-  "clipboardSection": "Clipboard",
-  "duressPin": "Duress PIN",
-  "duressPinSet": "Set duress PIN",
-  "duressPinChange": "Change duress PIN",
-  "duressPinRemove": "Remove duress PIN",
-  "duressPinSaved": "Duress PIN saved",
-  "duressPinWipes": "Duress PIN wipes the vault",
-  "duressScreen": "Duress screen",
-  "duressKeepDisguise": "The disguise stays. Restore only from a backup",
-  "disguiseTile": "Disguise",
-  "disguiseSubtitle": "Opens the disguise and does not show codes",
-  "launcherIcon": "Launcher icon",
-  "launcherAppliedNote": "{label}. Home screen updates can take a moment",
-  "@launcherAppliedNote": {
-    "description": "Subtitle after changing the launcher icon style",
-    "placeholders": {
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "needsPinFirst": "Set a PIN or password first",
-  "lockTile": "Lock",
-  "processSandbox": "Process sandbox",
-  "autoBackups": "Automatic backups",
-  "backupCopyNote": "Copies of the encrypted vault, protected by your passphrase",
-  "backupNoPassphraseNote": "Backups copy the encrypted vault, so they are only readable with a passphrase. This vault has none.",
-  "backupNeedFolder": "Automatic backups need a folder the app can write to. Use Export on this platform.",
-  "backupNow": "Back up now",
-  "backupSaved": "Backup saved",
-  "backupVerified": "Backup written and verified",
-  "backupFolderHint": "Choose a folder under Documents, Downloads or Desktop because of the sandbox",
-  "folderBad": "That folder could not be used",
-  "folderTile": "Folder",
-  "frequencyTile": "Frequency",
-  "freqAfterChange": "After every change",
-  "freqDaily": "Daily",
-  "freqWeekly": "Weekly",
-  "backupsToKeep": "Backups to keep",
-  "lastBackup": "Last backup",
-  "lastBackupNamed": "{name}, {size}",
-  "@lastBackupNamed": {
-    "description": "Last backup line with file name and size",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "size": {
-        "type": "String"
-      }
-    }
-  },
-  "noBackupYet": "No backup written yet",
-  "notChosen": "Not chosen",
-  "exportEncrypted": "Export encrypted backup",
-  "exportSeed": "Export seed file",
-  "seedSavedNote": "Seed file saved. It is not encrypted",
-  "exportCancelled": "Export cancelled",
-  "confirmExportTitle": "Confirm export",
-  "confirmEraseTitle": "Confirm erase",
-  "confirmWipeTitle": "Confirm wipe",
-  "typeExport": "Type EXPORT",
-  "typeErase": "Type ERASE",
-  "typeWipe": "Type WIPE",
-  "wipeNotEnabled": "Wipe was not enabled",
-  "notEncryptedConfirm": "Not encrypted. Confirm before saving",
-  "eraseVault": "Erase vault",
-  "eraseVaultSubtitle": "Deletes every account and shows setup again",
-  "eraseConfirmBody": "This deletes every account on this device. Backups you already saved are not deleted. There is no undo.",
-  "erase": "Erase",
-  "importTile": "Import",
-  "syncOff": "Off. Pair devices over your local network",
-  "syncOn": "On. Devices pair over your local network",
-  "bridgeTile": "Browser bridge",
-  "bridgeOff": "Off. Let a paired browser ask for codes",
-  "bridgeOn": "On. Paired browsers can ask for linked codes",
-  "steamAlerts": "Steam confirmation alerts",
-  "steamAlertsSubtitle": "Notifies while the vault is unlocked. Checks stop when it locks.",
-  "needsAttention": "Needs your attention",
-  "checking": "Checking",
-  "livePreviewNote": "Live preview, applies everywhere",
-  "aboutVersion": "Version {version}. Apache License 2.0. Codes are generated on device.",
-  "@aboutVersion": {
-    "description": "About line with the app version",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
-  "noneSet": "None set",
-  "notAvailableBrowser": "Not available in the browser",
-  "sizeBytes": "{count, plural, one{# byte} other{# bytes}}",
-  "@sizeBytes": {
-    "description": "File size in bytes",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "appName": "Sigilbox",
+  "cancel": "キャンセル",
+  "confirm": "確認",
+  "back": "戻る",
+  "next": "次へ",
+  "password": "パスワード",
+  "save": "保存",
+  "delete": "削除",
+  "copy": "コピー",
+  "copied": "コピーしました",
+  "close": "閉じる",
+  "done": "完了",
+  "unlock": "ロック解除",
+  "unlockTitle": "Sigilbox",
+  "enterPassphrase": "パスフレーズを入力してください",
+  "useBiometrics": "生体認証を使用",
+  "useBiometricsUnlock": "生体認証でロック解除",
+  "biometricsLockedOut": "生体認証はロックされています。パスフレーズを使うか、後で再試行してください",
+  "biometricsFailed": "生体認証で金庫を開けませんでした",
+  "hardwareKeyRequired": "ハードウェアキーが必要です",
+  "hardwareKeyNotRead": "ハードウェアキーを読み取れませんでした",
+  "hardwareKeyTouch": "ハードウェアキーにタッチしてください",
+  "enterPasswordThenKey": "パスワードを入力し、ハードウェアキーにタッチしてください",
+  "enterPinThenKey": "PINを入力し、ハードウェアキーにタッチしてください",
+  "deviceCannotReadKey": "このデバイスではハードウェアキーを読み取れません",
+  "hardwareKeyTransportHint": "LinuxとAndroidではUSB。AndroidとiOSではNFC。",
+  "passphraseMismatch": "パスフレーズが一致しません",
+  "pinPadHint": "PINを入力してください",
+  "setupWelcomeTitle": "金庫は封印されています",
+  "setupChooseLock": "ロックを選択",
+  "setupSetLock": "ロックを設定",
+  "setupChoosePin": "PINを選択",
+  "setupEnterPinAgain": "PINを再入力",
+  "setupConfirmPassword": "パスワードの確認",
+  "setupCreateVault": "金庫を作成",
+  "setupPinsMismatch": "PINが一致しません",
+  "setupPasswordsMismatch": "パスワードが一致しません",
+  "setupPinLength": "PINは6〜12桁にしてください",
+  "setupAddAccount": "お好みの方法でアカウントを追加",
+  "setupCodesStayHere": "コードはここに残ります",
+  "setupImportBackup": "バックアップやエクスポートをインポート",
+  "setupSkipForNow": "今はスキップ",
+  "setupStartAgain": "やり直す",
+  "importAccountsTitle": "アカウントをインポート",
+  "importAccountsBody": "金庫に追加するか、保存済みのすべてのアカウントを置き換えます。",
+  "importFinished": "インポートが完了しました。",
+  "importFileUnreadable": "そのファイルを読み取れませんでした",
+  "backupPassword": "バックアップのパスワード",
+  "chooseFile": "ファイルを選択",
+  "continueButton": "続行",
+  "replace": "置き換え",
+  "supportedFormats": "対応フォーマット",
+  "importSummary": "{count, plural, other{#件のアカウントをインポートしました。}}",
+  "importSkipped": "{count, plural, other{#件のエントリをスキップしました。}}",
+  "scanQrTitle": "QRコードをスキャン",
+  "cameraUnavailable": "カメラを使用できません。代わりにリンクを貼り付けてください。",
+  "shareQrTitle": "QRコードで共有",
+  "shareQrWarning": "これをスキャンした人は誰でもあなたのコードを生成できます。自分のデバイスにだけ見せてください。",
+  "accountGone": "そのアカウントはもうありません",
+  "vaultOpenError": "金庫を開けませんでした",
+  "startFreshTitle": "最初からやり直しますか?",
+  "startFresh": "最初から",
+  "startFreshDelete": "削除して最初から",
+  "startFreshFromBackup": "バックアップからやり直す",
+  "addAccountTitle": "アカウントを追加",
+  "addScanQr": "QRコードをスキャン",
+  "addScanQrHint": "カメラを設定用コードに向けてください",
+  "addManual": "手動で入力",
+  "addManualHint": "シークレットと詳細を自分で入力します",
+  "addImportFile": "ファイルをインポート",
+  "addImportFileHint": "他のアプリからアカウントを取り込みます",
+  "addImportImage": "QR画像をインポート",
+  "addImportImageHint": "スクリーンショットや写真から設定用コードを読み取ります",
+  "addPasteLink": "リンクを貼り付け",
+  "addPasteLinkHint": "クリップボードのotpauthリンクを使います",
+  "addSteam": "Steam Guardを設定",
+  "addSteamHint": "Steam認証をここに移します",
+  "vaultBrokenBody": "壊れた金庫ファイルは完全に削除されます。そこにだけあったものは復元できません。",
+  "shareQrClosesIn": "{seconds, plural, other{#秒後に閉じます}}",
+  "promptLinkLabel": "otpauthリンク",
+  "biometricInvalidated": "このデバイスの生体認証が変わりました。パスフレーズでロック解除し、生体認証のロック解除を再度有効にしてください",
+  "tryAgainInSeconds": "{seconds, plural, other{#秒後に再試行してください}}",
+  "hardwareKeyPlugIn": "キーをLinuxまたはAndroidデバイスに挿すか、AndroidまたはiOSのスマホに近づけてください。",
+  "importPickFileBody": "他のアプリからエクスポートしたファイルを選んでください。暗号化されたファイルはバックアップパスワードを求めます。Sigilbox金庫のコピーとバックアップは、書き込まれた時点のパスフレーズで開きます。",
+  "enterBackupPasswordFor": "{app}のバックアップパスワードを入力してください",
+  "accountsCount": "{count, plural, other{#件のアカウント}}",
+  "add": "追加",
+  "importFinishedWithSkipped": "{count, plural, other{インポートが完了しました。#件のエントリをスキップしました。}}",
+  "language": "言語",
+  "systemDefault": "システムの言語",
+  "setupPinExplain": "PINは6〜12桁です。パスワードは8文字以上です。スマホやデスクトップではスキップできます。ブラウザの金庫には常にパスフレーズが必要です。",
+  "setupRestoreExplain": "バックアップまたはシードファイルをインポートし、新しいロックを選んでください。このデバイスには読み取れる金庫がもうありません。",
+  "setupAddExplain": "QRコードをスキャン、otpauthリンクを貼り付け、シークレットを入力、バックアップをインポート、またはスマホやデスクトップアプリでSteam Guardを登録してください。",
+  "setupVaultExplain": "シークレットはAES-256-GCMの金庫に入ります。PINまたはパスワードがArgon2idで鍵を包み、YubiKeyも要求できます。Androidはスクリーンショットをブロックし、コピーしたコードは自動で消去できます。",
+  "setupWelcomeBody": "SigilboxはこのデバイスでTOTP、HOTP、Steam Guardのコードを生成します。コードはここに残ります。Steamの登録、確認、QRログインはあなたが始めたときだけSteamに接続します。",
+  "vaultEmptyTitle": "まだアカウントがありません",
+  "vaultEmptyBody": "TOTP、HOTP、Steam Guardのアカウントを追加してください。",
+  "vaultNoMatch": "一致するものがありません",
+  "vaultNoMatchHint": "別の検索やグループを試してください。",
+  "vaultAllAccounts": "すべてのアカウント",
+  "vaultFavorites": "お気に入り",
+  "vaultGroups": "グループ",
+  "search": "検索",
+  "searchShortcut": "検索 (Ctrl+F)",
+  "clearSearch": "検索をクリア",
+  "settings": "設定",
+  "sync": "同期",
+  "import": "インポート",
+  "lock": "ロック",
+  "lockShortcut": "ロック (Ctrl+L)",
+  "addAccountShortcut": "アカウントを追加 (Ctrl+N)",
+  "lockNeedsPin": "PINを設定するとロックを使えます",
+  "moreActions": "その他の操作",
+  "edit": "編集",
+  "shareAccount": "このアカウントを共有",
+  "showQrCode": "QRコードを表示",
+  "deleteAccount": "アカウントを削除",
+  "deleteAccountBody": "金庫からシークレットを削除します。",
+  "shareQrBody": "QRコードにはアカウントのシークレットが入っています。スキャンした人は誰でもあなたのコードを生成できます。",
+  "pinToTop": "上に固定",
+  "unpin": "固定を解除",
+  "nextCode": "次のコード",
+  "confirmations": "確認",
+  "approveSignIn": "ログインを承認",
+  "finishSteamSetup": "Steam設定を完了",
+  "signInWithQr": "QRでログイン",
+  "linkedWebsites": "リンク済みサイト",
+  "confirmPassphrase": "パスフレーズの確認",
+  "passphrase": "パスフレーズ",
+  "retry": "再試行",
+  "backupFailing": "自動バックアップに失敗しています。{error}",
+  "browserDomainsBody": "ペアリング済みブラウザは次のサイトでこのアカウントのコードを要求できます:  {domains}",
+  "codeExpiresIn": "{seconds, plural, other{コードは#秒で期限切れ}}",
+  "on": "オン",
+  "off": "オフ",
+  "chooseIcon": "アイコンを選択",
+  "searchIcons": "アイコンを検索",
+  "iconAuto": "自動",
+  "iconLetter": "文字",
+  "semanticsOptionCard": "{title}。{line}",
+  "durationSeconds": "{count, plural, other{#秒}}",
+  "durationMinutes": "{count, plural, other{#分}}",
+  "autoLockImmediately": "すぐに",
+  "autoLockNever": "しない",
+  "sortIssuer": "発行者",
+  "sortAccountName": "アカウント名",
+  "sortManual": "手動",
+  "launcherCalculator": "電卓",
+  "launcherCalendar": "カレンダー",
+  "settingsTitle": "設定",
+  "secDisplay": "表示",
+  "secSecurity": "セキュリティ",
+  "secBackup": "バックアップとインポート",
+  "secSync": "同期",
+  "secBrowser": "ブラウザ拡張",
+  "secAbout": "情報",
+  "appearanceTile": "外観",
+  "appearanceSubtitle": "テーマ、アクセント、フォント、サイズ",
+  "sortTile": "並び順",
+  "hideCodesTile": "タップするまでコードを隠す",
+  "keepAwakeTile": "画面を常時点灯",
+  "vaultPassphrase": "金庫のパスフレーズ",
+  "passphraseType": "パスフレーズの種類",
+  "changePassphrase": "パスフレーズを変更",
+  "removePassphrase": "パスフレーズを削除",
+  "passphraseUpdated": "パスフレーズを更新しました",
+  "passphraseRemoved": "パスフレーズを削除しました",
+  "currentPassphrase": "現在のパスフレーズ",
+  "newPassword": "新しいパスワード",
+  "atLeast8": "8文字以上",
+  "pinDigits": "4〜12桁",
+  "pinWeakWarning": "金庫ファイルをコピーした人はPINをすぐ推測できます。パスワードやハードウェアキーのほうがはるかに強力です。",
+  "passwordsMismatch": "パスワードが一致しません",
+  "entriesMismatch": "入力が一致しません",
+  "confirmMismatch": "確認が一致しません",
+  "repeat": "繰り返し",
+  "current": "現在",
+  "autoLockTile": "自動ロック",
+  "biometricUnlock": "生体認証ロック解除",
+  "biometricSubtitle": "指紋や顔で開きます。鍵はAndroid Keystoreに残ります",
+  "biometricStoreKey": "金庫の鍵を安全なストレージに保管します",
+  "biometricHardwareConflict": "生体認証を使う前にハードウェアキーをオフにしてください",
+  "noBiometrics": "このデバイスには生体認証がありません",
+  "hardwareKeyEnroll": "ハードウェアキーを登録",
+  "hardwareKeyEnrolled": "ハードウェアキーを登録しました",
+  "hardwareKeyRemoved": "ハードウェアキーを削除しました",
+  "hardwareKeyRemove": "ハードウェアキーを削除",
+  "hardwareKeyReplace": "ハードウェアキーを交換",
+  "hardwareKeySubtitle": "スロット2のYubiKey HMAC-SHA1、USBまたはNFC経由、PINまたはパスワードに加えて",
+  "hardwareKeyTransport": "LinuxとAndroidではUSB。AndroidとiOSではNFC",
+  "blockScreenshots": "スクリーンショットをブロック",
+  "blockScreenshotsAndroid": "Androidはスクリーンショットと画面録画をブロックします",
+  "blockScreenshotsOther": "Androidのみ。他のプラットフォームではアプリ切り替えでコードを隠します",
+  "clipboardTile": "クリップボードを消去",
+  "clipboardSection": "クリップボード",
+  "duressPin": "脅迫PIN",
+  "duressPinSet": "脅迫PINを設定",
+  "duressPinChange": "脅迫PINを変更",
+  "duressPinRemove": "脅迫PINを削除",
+  "duressPinSaved": "脅迫PINを保存しました",
+  "duressPinWipes": "脅迫PINは金庫を消去します",
+  "duressScreen": "脅迫画面",
+  "duressKeepDisguise": "偽装はそのままです。バックアップからのみ復元してください",
+  "disguiseTile": "偽装",
+  "disguiseSubtitle": "偽装を開き、コードを表示しません",
+  "launcherIcon": "アプリアイコン",
+  "launcherAppliedNote": "{label}。ホーム画面の更新には少し時間がかかることがあります",
+  "needsPinFirst": "先にPINまたはパスワードを設定してください",
+  "lockTile": "ロック",
+  "processSandbox": "プロセスサンドボックス",
+  "autoBackups": "自動バックアップ",
+  "backupCopyNote": "暗号化された金庫のコピー。パスフレーズで保護されています",
+  "backupNoPassphraseNote": "バックアップは暗号化された金庫をコピーするため、パスフレーズがないと読めません。この金庫にはパスフレーズがありません。",
+  "backupNeedFolder": "自動バックアップにはアプリが書き込めるフォルダが必要です。このプラットフォームではエクスポートを使ってください。",
+  "backupNow": "今すぐバックアップ",
+  "backupSaved": "バックアップを保存しました",
+  "backupVerified": "バックアップを書き込み、検証しました",
+  "backupFolderHint": "サンドボックスのため、ドキュメント、ダウンロード、デスクトップ内のフォルダを選んでください",
+  "folderBad": "そのフォルダは使えませんでした",
+  "folderTile": "フォルダ",
+  "frequencyTile": "頻度",
+  "freqAfterChange": "変更のたび",
+  "freqDaily": "毎日",
+  "freqWeekly": "毎週",
+  "backupsToKeep": "保持するバックアップ数",
+  "lastBackup": "前回のバックアップ",
+  "lastBackupNamed": "{name}、{size}",
+  "noBackupYet": "まだバックアップは書き込まれていません",
+  "notChosen": "未選択",
+  "exportEncrypted": "暗号化バックアップをエクスポート",
+  "exportSeed": "シードファイルをエクスポート",
+  "seedSavedNote": "シードファイルを保存しました。暗号化されていません",
+  "exportCancelled": "エクスポートをキャンセルしました",
+  "confirmExportTitle": "エクスポートの確認",
+  "confirmEraseTitle": "消去の確認",
+  "confirmWipeTitle": "完全消去の確認",
+  "typeExport": "EXPORTと入力",
+  "typeErase": "ERASEと入力",
+  "typeWipe": "WIPEと入力",
+  "wipeNotEnabled": "完全消去は有効になっていませんでした",
+  "notEncryptedConfirm": "暗号化されていません。保存前に確認してください",
+  "eraseVault": "金庫を消去",
+  "eraseVaultSubtitle": "すべてのアカウントを削除し、設定を再表示します",
+  "eraseConfirmBody": "このデバイス上のすべてのアカウントを削除します。保存済みのバックアップは削除されません。元に戻せません。",
+  "erase": "消去",
+  "importTile": "インポート",
+  "syncOff": "オフ。ローカルネットワークでデバイスをペアリング",
+  "syncOn": "オン。デバイスはローカルネットワークでペアリングします",
+  "bridgeTile": "ブラウザブリッジ",
+  "bridgeOff": "オフ。ペアリング済みブラウザにコードの要求を許可",
+  "bridgeOn": "オン。ペアリング済みブラウザはリンク済みサイトのコードを要求できます",
+  "steamAlerts": "Steam確認アラート",
+  "steamAlertsSubtitle": "金庫が開いている間通知します。ロックされるとチェックは止まります。",
+  "needsAttention": "注意が必要です",
+  "checking": "確認中",
+  "livePreviewNote": "ライブプレビュー、全体に適用されます",
+  "aboutVersion": "バージョン{version}。Apache License 2.0。コードはデバイス上で生成されます。",
+  "noneSet": "未設定",
+  "notAvailableBrowser": "ブラウザでは利用できません",
+  "sizeBytes": "{count, plural, other{#バイト}}",
   "sizeKilobytes": "{size} KB",
-  "@sizeKilobytes": {
-    "description": "File size in kilobytes, size is a preformatted number",
-    "placeholders": {
-      "size": {
-        "type": "String"
-      }
-    }
-  },
-  "enrollHardwareKeyTitle": "Enroll hardware key",
-  "whileAppOpen": "While Sigilbox is open",
-  "themeSigilDark": "Sigil dark",
-  "themeAmoled": "Amoled black",
-  "themePaperLight": "Paper light",
-  "themeDusk": "Dusk",
-  "themeContrast": "High contrast",
-  "themeSystem": "System",
-  "accentCopper": "Copper",
-  "accentAmber": "Amber",
-  "accentRose": "Rose",
-  "accentViolet": "Violet",
-  "accentIndigo": "Indigo",
-  "accentAzure": "Azure",
-  "accentTeal": "Teal",
-  "accentGreen": "Green",
-  "accentLime": "Lime",
-  "accentGraphite": "Graphite",
-  "accentCustom": "Custom",
-  "fontSameAsInterface": "Same as the interface",
-  "densityCompact": "Compact",
-  "densityComfortable": "Comfortable",
-  "densitySpacious": "Spacious",
-  "sizeSmall": "Small",
-  "sizeMedium": "Medium",
-  "sizeLarge": "Large",
-  "sizeXlarge": "Extra large",
-  "cornerSharp": "Sharp",
-  "cornerRounded": "Rounded",
-  "cornerRound": "Round",
-  "motionSystem": "System",
-  "motionReduce": "Reduce",
-  "motionFull": "Full",
-  "appearancePreview": "Preview",
-  "appearancePreviewNote": "Your codes and settings use these colors and fonts everywhere, including the lock screen.",
-  "accentAdjusted": "Adjusted for readability",
-  "themeSection": "Theme",
-  "accentSection": "Accent",
-  "interfaceFont": "Interface font",
-  "codeFontTile": "Code font",
-  "textSize": "Text size {percent}%",
-  "@textSize": {
-    "description": "Slider label with the current scale percentage",
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "reset": "Reset",
-  "densityTile": "Density",
-  "codeSizeTile": "Code size",
-  "cornersTile": "Corners",
-  "motionTile": "Motion",
-  "countdownRings": "Countdown rings",
-  "resetAppearance": "Reset appearance",
-  "resetAppearanceBody": "Theme, accent, fonts, sizes, and density go back to the defaults.",
-  "themeSwatchSemantics": "{name} theme",
-  "@themeSwatchSemantics": {
-    "description": "Accessibility label for a theme choice swatch",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "formAccount": "Account",
-  "formAddWebsite": "Add website",
-  "formAlgorithm": "Algorithm",
-  "formAlreadyListed": "Already listed",
-  "formMaxWebsites": "At most 5 websites per account",
-  "formCounter": "Counter",
-  "formDeviceId": "Device id",
-  "formDigits": "Digits",
-  "formEditTitle": "Edit account",
-  "formGroup": "Group",
-  "formWebsitesHint": "Hosts a paired browser may use, like example.com",
-  "formIdentitySecret": "Identity secret",
-  "formIssuer": "Issuer",
-  "formDeviceIdHint": "Looks like android: and a UUID",
-  "formIconHint": "Matched from the name, or choose a letter",
-  "formNeededForConfirmations": "Needed for confirmations",
-  "formNote": "Note",
-  "formPeriod": "Period",
-  "formRevocationCode": "Revocation code",
-  "formSecret": "Secret",
-  "formSharedSecret": "Shared secret",
+  "enrollHardwareKeyTitle": "ハードウェアキーを登録",
+  "whileAppOpen": "Sigilboxが開いている間",
+  "themeSigilDark": "Sigilダーク",
+  "themeAmoled": "AMOLEDブラック",
+  "themePaperLight": "ペーパーライト",
+  "themeDusk": "夕暮れ",
+  "themeContrast": "ハイコントラスト",
+  "themeSystem": "システム",
+  "accentCopper": "カッパー",
+  "accentAmber": "アンバー",
+  "accentRose": "ローズ",
+  "accentViolet": "バイオレット",
+  "accentIndigo": "インディゴ",
+  "accentAzure": "アズール",
+  "accentTeal": "ティール",
+  "accentGreen": "グリーン",
+  "accentLime": "ライム",
+  "accentGraphite": "グラファイト",
+  "accentCustom": "カスタム",
+  "fontSameAsInterface": "インターフェースと同じ",
+  "densityCompact": "コンパクト",
+  "densityComfortable": "標準",
+  "densitySpacious": "ゆったり",
+  "sizeSmall": "小",
+  "sizeMedium": "中",
+  "sizeLarge": "大",
+  "sizeXlarge": "特大",
+  "cornerSharp": "角張り",
+  "cornerRounded": "丸み",
+  "cornerRound": "円形",
+  "motionSystem": "システム",
+  "motionReduce": "減らす",
+  "motionFull": "フル",
+  "appearancePreview": "プレビュー",
+  "appearancePreviewNote": "コードと設定はロック画面を含めすべてでこれらの色とフォントを使います。",
+  "accentAdjusted": "読みやすさのため調整済み",
+  "themeSection": "テーマ",
+  "accentSection": "アクセント",
+  "interfaceFont": "インターフェースフォント",
+  "codeFontTile": "コードフォント",
+  "textSize": "文字サイズ {percent}%",
+  "reset": "リセット",
+  "densityTile": "密度",
+  "codeSizeTile": "コードサイズ",
+  "cornersTile": "角",
+  "motionTile": "アニメーション",
+  "countdownRings": "カウントダウンリング",
+  "resetAppearance": "外観をリセット",
+  "resetAppearanceBody": "テーマ、アクセント、フォント、サイズ、密度がデフォルトに戻ります。",
+  "themeSwatchSemantics": "テーマ{name}",
+  "formAccount": "アカウント",
+  "formAddWebsite": "サイトを追加",
+  "formAlgorithm": "アルゴリズム",
+  "formAlreadyListed": "すでにリストにあります",
+  "formMaxWebsites": "アカウントごと最大5サイト",
+  "formCounter": "カウンター",
+  "formDeviceId": "デバイスID",
+  "formDigits": "桁数",
+  "formEditTitle": "アカウントを編集",
+  "formGroup": "グループ",
+  "formWebsitesHint": "ペアリング済みブラウザが使えるホスト名。例 example.com",
+  "formIdentitySecret": "アイデンティティシークレット",
+  "formIssuer": "発行者",
+  "formDeviceIdHint": "android: にUUIDが続く形です",
+  "formIconHint": "名前から選ばれます。文字も選べます",
+  "formNeededForConfirmations": "確認に必要です",
+  "formNote": "メモ",
+  "formPeriod": "周期",
+  "formRevocationCode": "失効コード",
+  "formSecret": "シークレット",
+  "formSharedSecret": "共有シークレット",
   "formSteamId": "Steam ID",
-  "formInvalidHost": "That is not a valid host name",
-  "formType": "Type",
-  "formWebsites": "Websites",
-  "formAutoService": "Auto, {service}",
-  "@formAutoService": {
-    "description": "Icon choice: automatic match for a known service",
-    "placeholders": {
-      "service": {
-        "type": "String"
-      }
-    }
-  },
-  "formAutoLetter": "Auto, letter",
-  "iconLetterShort": "Letter",
-  "hexColor": "Hex color",
-  "hexColorHint": "Use six hex digits, like d7a15e",
-  "useThisColor": "Use this color",
-  "lightness": "Lightness",
-  "accentSemantics": "{label} accent",
-  "@accentSemantics": {
-    "description": "Accessibility label for an accent color choice",
-    "placeholders": {
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "vaultFileUnreadable": "The vault file could not be read",
-  "passphraseRequiredBrowser": "A passphrase is required in the browser",
-  "vaultCreateFailed": "Could not create the vault",
-  "fileOpenFailed": "That file could not be opened",
-  "fileSaveFailed": "The file could not be saved",
-  "unlockFirst": "Unlock the vault first",
-  "setPinOrPasswordFirst": "Set a PIN or password first",
-  "deviceNoHardwareKey": "This device cannot talk to a hardware key",
-  "touchCurrentHardwareKey": "Touch the current hardware key",
-  "noHardwareEnrolled": "No hardware key is enrolled",
-  "typeEraseConfirm": "Type ERASE to confirm",
-  "vaultMissing": "Vault is missing",
-  "currentPassphraseMismatch": "Current passphrase did not match",
-  "browserVaultNeedsPassphrase": "The browser vault needs a passphrase",
-  "noPassphraseSet": "No passphrase is set",
-  "removeHardwareFirst": "Remove the hardware key first",
-  "setVaultPinFirst": "Set a vault PIN first",
-  "duressPinLength": "Duress PIN must be 4 to 12 digits",
-  "duressPinDifferent": "Choose a PIN that is different from the vault PIN",
-  "duressPinAlreadySet": "That duress PIN is already set",
-  "setPinBeforeDisguise": "Set a PIN before disguising the app",
-  "calculatorNeedsNumericPin": "Calculator disguise needs a numeric PIN",
-  "passwordLengthError": "Password must be 8 to 128 characters",
-  "saveFailedKeepsMemory": "Could not save your changes. They are kept in memory until the vault can be written. Try again or export a backup.",
-  "steamConfirmationTitle": "Steam confirmation",
-  "browserApprovalAlert": "A paired browser is asking for approval",
-  "steamConfirmationWaiting": "A confirmation is waiting for {who}.",
-  "@steamConfirmationWaiting": {
-    "description": "Notification body when one Steam confirmation waits, who is the account name",
-    "placeholders": {
-      "who": {
-        "type": "String"
-      }
-    }
-  },
-  "steamConfirmationsWaiting": "{count, plural, one{# Steam confirmation is waiting.} other{# Steam confirmations are waiting.}}",
-  "@steamConfirmationsWaiting": {
-    "description": "Notification body when several Steam confirmations wait",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "vaultKeyMissing": "The vault key is missing. Import a backup to restore it",
-  "vaultUnreadableRestore": "The vault file could not be read. Import a backup to restore it.",
-  "backupErrorFolderMissing": "The backup folder is missing",
-  "backupErrorPermission": "The app lost permission to write in the backup folder",
-  "backupErrorVerify": "The backup could not be verified after writing",
-  "backupErrorWrite": "The backup could not be written",
-  "importTooMany": "That file has too many accounts",
-  "importUnreadable": "That file could not be read",
-  "importFileTooLarge": "That file is too large",
-  "importNeedsHardwareKey": "That backup needs the hardware key it was written with",
-  "importWrongPassword": "That password did not open the backup",
-  "importFileEmpty": "That file is empty",
-  "importImageTooLarge": "That image is too large",
-  "importNoQr": "No QR code was found in that image",
-  "importQrNotAccount": "That QR code is not an account link",
-  "importBackupNoAccounts": "Backup has no accounts",
-  "importFormatUnsupported": "That file format is not supported",
-  "importNoLinks": "No account links were found",
-  "importNoAccounts": "No accounts were found",
-  "importMigrationNoData": "Migration link had no data",
-  "importNotOtpauth": "Link is not an otpauth link",
-  "importNoSecret": "Link has no secret",
-  "importMigrationNoAccounts": "Migration link had no accounts",
-  "importMigrationNoSecret": "Migration entry had no secret",
-  "importAegisIncomplete": "That Aegis file is incomplete",
-  "importAegisNoSlot": "That Aegis file has no password slot",
-  "importAegisUnsupported": "That Aegis file uses unsupported parameters",
-  "importAegisNoAccounts": "That Aegis file has no accounts",
-  "importTwofasIncomplete": "That 2FAS file is incomplete",
-  "importTwofasNoAccounts": "That 2FAS file has no accounts",
-  "importBitwardenLocked": "This Bitwarden export is locked to its account. Export a password protected file instead",
-  "importBitwardenUnsupported": "That Bitwarden file uses unsupported parameters",
-  "importBitwardenUnknownKdf": "That Bitwarden file uses an unknown key derivation",
-  "importBitwardenIncomplete": "That Bitwarden file is incomplete",
-  "importBitwardenNoCodes": "That Bitwarden file has no accounts with codes",
-  "importBitwardenEncType": "That Bitwarden file uses an unsupported encryption type",
-  "importTruncated": "That file is truncated",
-  "importProtonNoAccounts": "That Proton backup has no accounts",
-  "importProtonIncomplete": "That Proton backup is incomplete",
-  "importProtonVersion": "That Proton backup version is not supported",
-  "importLinkSkipped": "Skipped a link that could not be read",
-  "importFmtSigilbox": "Sigilbox backups and seed files",
-  "importFmtAegis": "Aegis, plain and encrypted",
-  "importFmtAndotp": "andOTP, plain and encrypted",
-  "importFmtTwofas": "2FAS, plain and encrypted",
-  "importFmtStratum": "Stratum (Authenticator Pro), plain and encrypted",
-  "importFmtProton": "Proton Authenticator, plain and encrypted",
-  "importFmtBitwarden": "Bitwarden JSON, plain and password protected",
+  "formInvalidHost": "有効なホスト名ではありません",
+  "formType": "種類",
+  "formWebsites": "サイト",
+  "formAutoService": "自動、{service}",
+  "formAutoLetter": "自動、文字",
+  "iconLetterShort": "文字",
+  "hexColor": "16進カラー",
+  "hexColorHint": "d7a15eのような16進6桁を使ってください",
+  "useThisColor": "この色を使う",
+  "lightness": "明るさ",
+  "accentSemantics": "アクセント{label}",
+  "vaultFileUnreadable": "金庫ファイルを読み取れませんでした",
+  "passphraseRequiredBrowser": "ブラウザではパスフレーズが必要です",
+  "vaultCreateFailed": "金庫を作成できませんでした",
+  "fileOpenFailed": "そのファイルを開けませんでした",
+  "fileSaveFailed": "ファイルを保存できませんでした",
+  "unlockFirst": "先に金庫のロックを解除してください",
+  "setPinOrPasswordFirst": "先にPINまたはパスワードを設定してください",
+  "deviceNoHardwareKey": "このデバイスはハードウェアキーと通信できません",
+  "touchCurrentHardwareKey": "現在のハードウェアキーにタッチしてください",
+  "noHardwareEnrolled": "登録済みのハードウェアキーがありません",
+  "typeEraseConfirm": "確認のためERASEと入力してください",
+  "vaultMissing": "金庫がありません",
+  "currentPassphraseMismatch": "現在のパスフレーズが一致しません",
+  "browserVaultNeedsPassphrase": "ブラウザの金庫にはパスフレーズが必要です",
+  "noPassphraseSet": "パスフレーズが設定されていません",
+  "removeHardwareFirst": "先にハードウェアキーを削除してください",
+  "setVaultPinFirst": "先に金庫のPINを設定してください",
+  "duressPinLength": "脅迫PINは4〜12桁にしてください",
+  "duressPinDifferent": "金庫のPINとは違うPINを選んでください",
+  "duressPinAlreadySet": "その脅迫PINはすでに設定されています",
+  "setPinBeforeDisguise": "アプリを偽装する前にPINを設定してください",
+  "calculatorNeedsNumericPin": "電卓の偽装には数字のPINが必要です",
+  "passwordLengthError": "パスワードは8〜128文字にしてください",
+  "saveFailedKeepsMemory": "変更を保存できませんでした。金庫に書き込めるまでメモリに残ります。再試行するかバックアップをエクスポートしてください。",
+  "steamConfirmationTitle": "Steam確認",
+  "browserApprovalAlert": "ペアリング済みブラウザが承認を求めています",
+  "steamConfirmationWaiting": "{who}の確認が1件待っています。",
+  "steamConfirmationsWaiting": "{count, plural, other{#件のSteam確認が待っています。}}",
+  "vaultKeyMissing": "金庫の鍵がありません。バックアップをインポートして復元してください",
+  "vaultUnreadableRestore": "金庫ファイルを読み取れませんでした。バックアップをインポートして復元してください。",
+  "backupErrorFolderMissing": "バックアップフォルダがありません",
+  "backupErrorPermission": "アプリはバックアップフォルダへの書き込み権限を失いました",
+  "backupErrorVerify": "バックアップは書き込み後に検証できませんでした",
+  "backupErrorWrite": "バックアップを書き込めませんでした",
+  "importTooMany": "そのファイルにはアカウントが多すぎます",
+  "importUnreadable": "そのファイルを読み取れませんでした",
+  "importFileTooLarge": "そのファイルは大きすぎます",
+  "importNeedsHardwareKey": "そのバックアップには書き込み時のハードウェアキーが必要です",
+  "importWrongPassword": "そのパスワードではバックアップを開けませんでした",
+  "importFileEmpty": "そのファイルは空です",
+  "importImageTooLarge": "その画像は大きすぎます",
+  "importNoQr": "その画像にQRコードが見つかりません",
+  "importQrNotAccount": "そのQRコードはアカウントリンクではありません",
+  "importBackupNoAccounts": "バックアップにアカウントがありません",
+  "importFormatUnsupported": "そのファイル形式は未対応です",
+  "importNoLinks": "アカウントリンクが見つかりません",
+  "importNoAccounts": "アカウントが見つかりません",
+  "importMigrationNoData": "移行リンクにデータがありませんでした",
+  "importNotOtpauth": "そのリンクはotpauthリンクではありません",
+  "importNoSecret": "リンクにシークレットがありません",
+  "importMigrationNoAccounts": "移行リンクにアカウントがありませんでした",
+  "importMigrationNoSecret": "移行エントリにシークレットがありませんでした",
+  "importAegisIncomplete": "そのAegisファイルは不完全です",
+  "importAegisNoSlot": "そのAegisファイルにパスワードスロットがありません",
+  "importAegisUnsupported": "そのAegisファイルは未対応のパラメータを使っています",
+  "importAegisNoAccounts": "そのAegisファイルにアカウントがありません",
+  "importTwofasIncomplete": "その2FASファイルは不完全です",
+  "importTwofasNoAccounts": "その2FASファイルにアカウントがありません",
+  "importBitwardenLocked": "このBitwardenエクスポートはアカウントに紐付いています。代わりにパスワード保護されたファイルをエクスポートしてください",
+  "importBitwardenUnsupported": "そのBitwardenファイルは未対応のパラメータを使っています",
+  "importBitwardenUnknownKdf": "そのBitwardenファイルは不明な鍵導出を使っています",
+  "importBitwardenIncomplete": "そのBitwardenファイルは不完全です",
+  "importBitwardenNoCodes": "そのBitwardenファイルにコード付きアカウントがありません",
+  "importBitwardenEncType": "そのBitwardenファイルは未対応の暗号化タイプを使っています",
+  "importTruncated": "そのファイルは途中で切れています",
+  "importProtonNoAccounts": "そのProtonバックアップにアカウントがありません",
+  "importProtonIncomplete": "そのProtonバックアップは不完全です",
+  "importProtonVersion": "そのProtonバックアップのバージョンは未対応です",
+  "importLinkSkipped": "読み取れないリンクを1件スキップしました",
+  "importFmtSigilbox": "Sigilboxのバックアップとシードファイル",
+  "importFmtAegis": "Aegis、平文と暗号化",
+  "importFmtAndotp": "andOTP、平文と暗号化",
+  "importFmtTwofas": "2FAS、平文と暗号化",
+  "importFmtStratum": "Stratum (Authenticator Pro)、平文と暗号化",
+  "importFmtProton": "Proton Authenticator、平文と暗号化",
+  "importFmtBitwarden": "Bitwarden JSON、平文とパスワード保護",
   "importFmtFreeotp": "FreeOTP+ JSON",
   "importFmtRaivo": "Raivo JSON",
-  "importFmtGoogle": "Google Authenticator migration links",
+  "importFmtGoogle": "Google Authenticatorの移行リンク",
   "importFmtSteam": "Steam maFiles",
-  "importFmtOtpauth": "otpauth links and plain text lists (ente Auth, WinAuth and others)",
-  "importFmtQr": "QR code images (screenshots and photos of setup codes)",
-  "stfIfSteamAskedYouTo": "If Steam asked you to approve this sign-in, accept it in the Steam app. Sigilbox waits here until Steam answers.",
-  "stfSteamGuardNowLivesIn": "Steam Guard now lives in Sigilbox. The previous authenticator will stop making codes. Keep the revocation code somewhere else.",
-  "stfRevocationCode": "Revocation code",
-  "stfRevocationCodeCopied": "Revocation code copied",
-  "stcConfirmations": "Confirmations",
-  "stcSteamStillNeedsTheSms": "Steam still needs the SMS code before this authenticator is finished. The revocation code is on the setup screen.",
-  "stcFinishSetup": "Finish setup",
-  "stcSetUpSteamGuard": "Set up Steam Guard",
-  "stcSignIn": "Sign in",
-  "stcSignInAgain": "Sign in again",
-  "stcAllow": "Allow",
-  "stcDeny": "Deny",
-  "stcThatAccountIsNoLonger": "That account is no longer in the vault",
-  "stcTheBrowserCannotCallSteam": "The browser cannot call Steam. Open Sigilbox on a phone or desktop to allow or deny confirmations. Codes still work here.",
-  "stcNothingIsWaiting": "Nothing is waiting.",
-  "stcRefresh": "Refresh",
-  "stqApproveASignIn": "Approve a sign-in",
-  "stqScanQr": "Scan QR",
-  "stqLookUpSignIn": "Look up sign-in",
-  "stqApproveAnother": "Approve another",
-  "stqTheBrowserCannotCallSteam": "The browser cannot call Steam. Open Sigilbox on a phone or desktop to approve a QR sign-in. Codes still work here.",
-  "stqThisNetworkHasSignedIn": "This network has signed in before.",
-  "stcAllowOrDenyFor": "Allow or deny what Steam is waiting on for {account}.",
-  "@stcAllowOrDenyFor": {
-    "placeholders": {
-      "account": {
-        "type": "String"
-      }
-    }
-  },
-  "stqScanQrHint": "Scan the QR code Steam shows on the other device. This signs {account} in there. Check the place before you allow it.",
-  "@stqScanQrHint": {
-    "placeholders": {
-      "account": {
-        "type": "String"
-      }
-    }
-  },
-  "stqSignInOnceHint": "Sign in once so Sigilbox can approve a QR sign-in for {account}. The password is sent to Steam and is not stored.",
-  "@stqSignInOnceHint": {
-    "placeholders": {
-      "account": {
-        "type": "String"
-      }
-    }
-  },
-  "synScanTheQrCode": "Scan the QR code",
-  "synPair": "Pair",
-  "synSyncNow": "Sync now",
-  "synNameForExampleHome": "Name, for example Home",
-  "synPairedTheFirstSyncIs": "Paired. The first sync is running.",
-  "synApply": "Apply",
-  "synNoPairedDevicesYet": "No paired devices yet",
-  "synTurnsOffSyncAndRemoves": "Turns off sync and removes every pairing",
-  "synNumbersMatch": "Numbers match",
-  "synShownToDevicesYouPair": "Shown to devices you pair with",
-  "synItWillNeedToPair": "It will need to pair again before it can sync.",
-  "synForgetDevice": "Forget device?",
-  "synSyncCopiesYourWholeVault": "Sync copies your whole vault, including Steam login tokens, to devices you pair. It is encrypted end to end over your local network. There are no servers and no cloud. Sync only runs while the app is open and the vault is unlocked.",
-  "synAutoSync": "Auto sync",
-  "synYourWholeVaultIncludingSteam": "Your whole vault, including Steam login tokens, will go to devices you pair. Encrypted end to end over your local network. No servers, no cloud.",
-  "synSyncIsNotAvailableIn": "Sync is not available in the browser. Use the Android, Linux or desktop app.",
-  "synDoesThisNumberMatchOn": "Does this number match on both devices?",
-  "synSync": "Sync",
-  "synWhileAPairedDeviceIs": "While a paired device is reachable",
-  "synRemove": "Remove",
-  "synShowCodeOnThisDevice": "Show code on this device",
-  "synTurnOnSync": "Turn on sync?",
-  "synIgnore": "Ignore",
-  "synConnectByAddress": "Connect by address",
-  "synTurnOffSync": "Turn off sync",
-  "synShowACodeOrEnter": "Show a code or enter one",
-  "synTrustThisNetwork": "Trust this network",
-  "synForgetAllDevices": "Forget all devices",
-  "synApplyDeletions": "Apply deletions?",
-  "synNameOrLeaveEmptyTo": "Name, or leave empty to skip",
-  "synEnterACode": "Enter a code",
-  "synForget": "Forget",
-  "synTurnOn": "Turn on",
-  "synPairADevice": "Pair a device",
-  "synPairedDevicesAreKept": "Paired devices are kept",
-  "brsForget": "Forget",
-  "brsDoesThisNumberMatchIn": "Does this number match in the extension?",
-  "brsPairedTheBrowserCanNow": "Paired. The browser can now ask for codes.",
-  "brsSixWordsOrAQr": "Six words or a QR code, works once",
-  "brsRelayAddress": "Relay address",
-  "brsBrowsersOnThisDeviceReach": "Browsers on this device reach the app at 127.0.0.1",
-  "brsOnlyTheCurrentCodeIs": "Only the current code is sent, inside the encrypted channel. The secret never leaves the vault.",
-  "brsPort": "Port",
-  "brsThisHostNameIsShown": "This host name is shown as punycode because it contains characters that can imitate other letters. Check it carefully.",
-  "brsTheBrowserBridgeNeedsA": "The browser bridge needs a local server, which the web build cannot run. Use the desktop or mobile app.",
-  "brsNothingYetRequestsShowHere": "Nothing yet. Requests show here while the app runs.",
-  "brsBrowserBridge": "Browser bridge",
-  "brsLocal": "Local",
-  "brsNoBrowsersPairedYet": "No browsers paired yet",
-  "brsDecline": "Decline",
-  "brsRelay": "Relay",
-  "brsPairingDidNotFinishTry": "Pairing did not finish. Try again.",
-  "brsBrowserExtension": "Browser extension",
-  "brsBrowsersOnYourTrustedSync": "Browsers on your trusted sync networks can reach the app. Never on cellular or VPN",
-  "brsPairABrowser": "Pair a browser",
-  "brsTrustedNetworks": "Trusted networks",
-  "synTurnOnSyncAction": "Turn on sync",
-  "steamAccountInvalid": "Account name is not valid",
-  "steamPasswordInvalid": "Password is not valid",
-  "steamGuardCodeInvalid": "Steam Guard code is not valid",
-  "steamDeviceIdInvalid": "Device id is not valid",
-  "steamSmsCodeInvalid": "SMS code is not valid",
-  "steamSmsRejected": "That SMS code was not accepted",
-  "steamActivateFailed": "Steam did not activate the authenticator",
-  "steamTimeMissing": "Steam did not return the time",
-  "steamQrNotSignin": "That QR code is not a Steam sign-in.",
-  "steamSigninRejected": "Steam did not accept that sign-in.",
-  "steamConfirmationInvalid": "Confirmation is not valid",
-  "steamSigninNotStarted": "Sign-in has not started",
-  "steamSharedSecretMissing": "Shared secret is missing",
-  "steamIdInvalid": "Steam ID is not valid",
-  "steamIdentitySecretMissing": "Identity secret is missing",
-  "steamTimeInvalid": "Time is not valid",
-  "steamSessionMissing": "Steam session is missing",
-  "steamKeyRejected": "Steam rejected the sign-in key",
-  "steamPasswordTooLong": "Password is too long",
-  "steamEncryptionFailed": "Password encryption failed",
-  "steamRefreshFailed": "Steam did not refresh the session",
-  "steamQrRejected": "Steam rejected that sign-in QR.",
-  "steamResponseRejected": "Steam response was rejected",
-  "steamAuthResponseRejected": "Steam authenticator response was rejected",
-  "steamSigninAgain": "Sign in again to load confirmations.",
-  "steamSigninUnfinished": "Steam did not finish the sign-in",
-  "steamUnreachable": "Steam could not be reached",
-  "steamRequestRejected": "Steam rejected the request ({detail})",
-  "@steamRequestRejected": {
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
-  "steamAlreadyHasAuth": "Steam already has an authenticator on this account. Remove it, or finish its SMS code, then try again.",
-  "steamAskedAgain": "Steam asked for another authenticator code. Try the SMS code again.",
-  "steamDidNotAdd": "Steam did not add the authenticator. Remove the old one, or finish its SMS code, then try again.",
-  "steamSigninUnfinishedApprove": "Steam did not finish the sign-in. Approve it in the Steam app, or try again.",
-  "steamNoConfirmations": "Steam did not return confirmations. Sign in again.",
-  "steamRateLimitSetup": "Steam is rate limiting authenticator setup. Wait and try again.",
-  "steamRateLimitApproval": "Steam is rate limiting sign-in approval. Wait and try again.",
-  "steamQrExpired": "That sign-in QR expired. Refresh it on the other device and scan again.",
-  "steamSessionExpiredSms": "The Steam session expired. Sign in again, then finish the SMS code.",
-  "steamSessionExpiredQr": "The Steam session expired. Sign in again, then scan the QR code.",
-  "steamRequestUnfinished": "Steam could not finish that request",
-  "steamAuthRejected": "Steam rejected the authenticator request",
-  "steamCodeMismatch": "The authenticator code did not match. Try again.",
-  "steamAllowFailed": "Steam did not allow the confirmation",
-  "steamDenyFailed": "Steam did not deny the confirmation",
-  "steamSigninRejectedGeneric": "Steam rejected the sign-in",
-  "steamAddressRejected": "Steam address was rejected",
-  "steamRedirectRejected": "Steam redirected away from the request",
-  "steamNativeOnly": "Steam enrollment, confirmations, and QR sign-in run in the phone and desktop apps",
+  "importFmtOtpauth": "otpauthリンクと平文リスト(ente Auth、WinAuthなど)",
+  "importFmtQr": "QRコード画像(設定コードのスクリーンショットや写真)",
+  "stfIfSteamAskedYouTo": "Steamがこのログインの承認を求めた場合は、Steamアプリで承認してください。SigilboxはSteamの応答をここで待ちます。",
+  "stfSteamGuardNowLivesIn": "Steam GuardはSigilboxに移りました。以前の認証はコード生成を停止します。失効コードは別の場所に保管してください。",
+  "stfRevocationCode": "失効コード",
+  "stfRevocationCodeCopied": "失効コードをコピーしました",
+  "stcConfirmations": "確認",
+  "stcSteamStillNeedsTheSms": "この認証を完了するには、まだSteamのSMSコードが必要です。失効コードは設定画面にあります。",
+  "stcFinishSetup": "設定を完了",
+  "stcSetUpSteamGuard": "Steam Guardを設定",
+  "stcSignIn": "ログイン",
+  "stcSignInAgain": "再ログイン",
+  "stcAllow": "許可",
+  "stcDeny": "拒否",
+  "stcThatAccountIsNoLonger": "そのアカウントは金庫にありません",
+  "stcTheBrowserCannotCallSteam": "ブラウザはSteamに接続できません。確認を許可または拒否するには、スマホかデスクトップでSigilboxを開いてください。コードはここで動き続けます。",
+  "stcNothingIsWaiting": "待っているものはありません。",
+  "stcRefresh": "更新",
+  "stqApproveASignIn": "ログインを承認",
+  "stqScanQr": "QRコードをスキャン",
+  "stqLookUpSignIn": "ログインを照会",
+  "stqApproveAnother": "別のログインを承認",
+  "stqTheBrowserCannotCallSteam": "ブラウザはSteamに接続できません。QRログインを承認するには、スマホかデスクトップでSigilboxを開いてください。コードはここで動き続けます。",
+  "stqThisNetworkHasSignedIn": "このネットワークは以前ログインしています。",
+  "stcAllowOrDenyFor": "Steamが{account}について待っていることを許可または拒否してください。",
+  "stqScanQrHint": "Steamが他のデバイスに表示するQRコードをスキャンしてください。これで{account}がそこにログインします。許可する前に場所を確認してください。",
+  "stqSignInOnceHint": "{account}のQRログインをSigilboxが承認できるよう、一度ログインしてください。パスワードはSteamに送信され、保存されません。",
+  "synScanTheQrCode": "QRコードをスキャン",
+  "synPair": "ペアリング",
+  "synSyncNow": "今すぐ同期",
+  "synNameForExampleHome": "名前。例:自宅",
+  "synPairedTheFirstSyncIs": "ペアリングしました。最初の同期が進行中です。",
+  "synApply": "適用",
+  "synNoPairedDevicesYet": "まだペアリング済みデバイスがありません",
+  "synTurnsOffSyncAndRemoves": "同期をオフにし、すべてのペアリングを削除します",
+  "synNumbersMatch": "数字が一致します",
+  "synShownToDevicesYouPair": "ペアリングするデバイスに表示されます",
+  "synItWillNeedToPair": "同期するには再度ペアリングが必要です。",
+  "synForgetDevice": "デバイスを忘れますか?",
+  "synSyncCopiesYourWholeVault": "同期はSteamログイントークンを含む金庫全体をペアリングしたデバイスにコピーします。ローカルネットワーク上でエンドツーエンド暗号化。サーバーなし、クラウドなし。アプリが開いていて金庫が開いている間だけ動作します。",
+  "synAutoSync": "自動同期",
+  "synYourWholeVaultIncludingSteam": "Steamログイントークンを含む金庫全体がペアリングしたデバイスに送られます。ローカルネットワーク上でエンドツーエンド暗号化。サーバーなし、クラウドなし。",
+  "synSyncIsNotAvailableIn": "ブラウザでは同期できません。Android、Linux、デスクトップアプリを使ってください。",
+  "synDoesThisNumberMatchOn": "この数字は両方のデバイスで一致していますか?",
+  "synSync": "同期",
+  "synWhileAPairedDeviceIs": "ペアリング済みデバイスに届く間",
+  "synRemove": "削除",
+  "synShowCodeOnThisDevice": "このデバイスでコードを表示",
+  "synTurnOnSync": "同期をオンにしますか?",
+  "synIgnore": "無視",
+  "synConnectByAddress": "アドレスで接続",
+  "synTurnOffSync": "同期をオフ",
+  "synShowACodeOrEnter": "コードを表示するか入力してください",
+  "synTrustThisNetwork": "このネットワークを信頼",
+  "synForgetAllDevices": "すべてのデバイスを忘れる",
+  "synApplyDeletions": "削除を適用しますか?",
+  "synNameOrLeaveEmptyTo": "名前。スキップする場合は空のまま",
+  "synEnterACode": "コードを入力",
+  "synForget": "忘れる",
+  "synTurnOn": "オンにする",
+  "synPairADevice": "デバイスをペアリング",
+  "synPairedDevicesAreKept": "ペアリング済みデバイスは保持されます",
+  "brsForget": "忘れる",
+  "brsDoesThisNumberMatchIn": "この数字は拡張機能と一致していますか?",
+  "brsPairedTheBrowserCanNow": "ペアリングしました。ブラウザがコードを要求できるようになりました。",
+  "brsSixWordsOrAQr": "6つの単語かQRコード。1回限り有効",
+  "brsRelayAddress": "リレーアドレス",
+  "brsBrowsersOnThisDeviceReach": "このデバイスのブラウザは127.0.0.1でアプリに接続します",
+  "brsOnlyTheCurrentCodeIs": "現在のコードだけが暗号化チャネル内で送られます。シークレットが金庫を出ることはありません。",
+  "brsPort": "ポート",
+  "brsThisHostNameIsShown": "このホスト名は他の文字に見せかける可能性のある文字を含むためpunycodeで表示されています。注意深く確認してください。",
+  "brsTheBrowserBridgeNeedsA": "ブラウザブリッジにはローカルサーバーが必要で、Web版では動かせません。デスクトップまたはモバイルアプリを使ってください。",
+  "brsNothingYetRequestsShowHere": "まだありません。アプリの動作中、要求はここに表示されます。",
+  "brsBrowserBridge": "ブラウザブリッジ",
+  "brsLocal": "ローカル",
+  "brsNoBrowsersPairedYet": "まだペアリング済みブラウザがありません",
+  "brsDecline": "辞退",
+  "brsRelay": "リレー",
+  "brsPairingDidNotFinishTry": "ペアリングが完了しませんでした。再試行してください。",
+  "brsBrowserExtension": "ブラウザ拡張",
+  "brsBrowsersOnYourTrustedSync": "信頼済み同期ネットワーク上のブラウザはアプリに接続できます。モバイルデータやVPNでは決して使えません",
+  "brsPairABrowser": "ブラウザをペアリング",
+  "brsTrustedNetworks": "信頼済みネットワーク",
+  "synTurnOnSyncAction": "同期をオンにする",
+  "steamAccountInvalid": "アカウント名が無効です",
+  "steamPasswordInvalid": "パスワードが無効です",
+  "steamGuardCodeInvalid": "Steam Guardコードが無効です",
+  "steamDeviceIdInvalid": "デバイスIDが無効です",
+  "steamSmsCodeInvalid": "SMSコードが無効です",
+  "steamSmsRejected": "そのSMSコードは受け付けられませんでした",
+  "steamActivateFailed": "Steamは認証を有効にしませんでした",
+  "steamTimeMissing": "Steamは時刻を返しませんでした",
+  "steamQrNotSignin": "そのQRコードはSteamログインではありません。",
+  "steamSigninRejected": "Steamはそのログインを受け付けませんでした。",
+  "steamConfirmationInvalid": "確認が無効です",
+  "steamSigninNotStarted": "ログインが始まっていません",
+  "steamSharedSecretMissing": "共有シークレットがありません",
+  "steamIdInvalid": "Steam IDが無効です",
+  "steamIdentitySecretMissing": "アイデンティティシークレットがありません",
+  "steamTimeInvalid": "時刻が無効です",
+  "steamSessionMissing": "Steamセッションがありません",
+  "steamKeyRejected": "Steamはログインキーを拒否しました",
+  "steamPasswordTooLong": "パスワードが長すぎます",
+  "steamEncryptionFailed": "パスワードの暗号化に失敗しました",
+  "steamRefreshFailed": "Steamはセッションを更新しませんでした",
+  "steamQrRejected": "SteamはそのログインQRを拒否しました。",
+  "steamResponseRejected": "Steamの応答が拒否されました",
+  "steamAuthResponseRejected": "Steam認証の応答が拒否されました",
+  "steamSigninAgain": "確認を読み込むには再ログインしてください。",
+  "steamSigninUnfinished": "Steamはログインを完了しませんでした",
+  "steamUnreachable": "Steamに接続できませんでした",
+  "steamRequestRejected": "Steamはリクエストを拒否しました({detail})",
+  "steamAlreadyHasAuth": "このアカウントにはすでにSteam認証があります。削除するかSMSコードを完了してから再試行してください。",
+  "steamAskedAgain": "Steamは再度認証コードを求めました。SMSコードをもう一度試してください。",
+  "steamDidNotAdd": "Steamは認証を追加しませんでした。古い認証を削除するかSMSコードを完了してから再試行してください。",
+  "steamSigninUnfinishedApprove": "Steamはログインを完了しませんでした。Steamアプリで承認するか再試行してください。",
+  "steamNoConfirmations": "Steamは確認を返しませんでした。再ログインしてください。",
+  "steamRateLimitSetup": "Steamは認証の設定を制限しています。待ってから再試行してください。",
+  "steamRateLimitApproval": "Steamはログイン承認を制限しています。待ってから再試行してください。",
+  "steamQrExpired": "そのログインQRは期限切れです。他のデバイスで更新して再度スキャンしてください。",
+  "steamSessionExpiredSms": "Steamセッションが期限切れです。再ログインしてからSMSコードを完了してください。",
+  "steamSessionExpiredQr": "Steamセッションが期限切れです。再ログインしてからQRコードをスキャンしてください。",
+  "steamRequestUnfinished": "Steamはそのリクエストを完了できませんでした",
+  "steamAuthRejected": "Steamは認証リクエストを拒否しました",
+  "steamCodeMismatch": "認証コードが一致しませんでした。再試行してください。",
+  "steamAllowFailed": "Steamは確認を許可できませんでした",
+  "steamDenyFailed": "Steamは確認を拒否できませんでした",
+  "steamSigninRejectedGeneric": "Steamはログインを拒否しました",
+  "steamAddressRejected": "Steamアドレスが拒否されました",
+  "steamRedirectRejected": "Steamはリクエストの外にリダイレクトしました",
+  "steamNativeOnly": "Steam登録、確認、QRログインはスマホとデスクトップアプリで動作します",
   "steamServerMessage": "{detail}",
-  "@steamServerMessage": {
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
-  "steamResponseTooLarge": "Steam response was too large",
-  "steamUnreachableGeneric": "Steam could not be reached",
-  "steamAccountGone": "That Steam account is no longer in the vault",
-  "syncErrNotEnabled": "Sync is turned off",
-  "syncErrLocked": "Unlock the vault to sync",
-  "syncErrNoNetwork": "No network is available",
-  "syncErrNetworkNotAllowed": "This network is not trusted for sync",
-  "syncErrPeerNotFound": "The other device was not found",
-  "syncErrPeerUnreachable": "The other device could not be reached",
-  "syncErrAuthFailed": "The other device could not be verified",
-  "syncErrVersionMismatch": "The other device runs an incompatible version",
-  "syncErrTimeout": "The sync timed out",
-  "syncErrTooLarge": "The sync data was too large",
-  "syncErrMergeNeedsConfirm": "The sync wants to delete many accounts",
-  "syncErrPairingExpired": "The pairing code expired",
-  "syncErrPairingFailed": "The pairing code did not match",
-  "syncErrCancelled": "The sync was cancelled",
-  "syncErrInternal": "The sync failed",
-  "syncHintNetworkNotAllowed": "Trust this network below, or connect to a trusted one",
-  "syncHintNoNetwork": "Join a wifi or ethernet network",
-  "syncPaused": "Paused",
-  "syncFailed": "Sync failed",
-  "syncLastSync": "Last sync: {time}",
-  "@syncLastSync": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "syncNoSyncYet": "No sync yet",
-  "comfortAsk": "Ask every time",
-  "comfortActive": "Only while Sigilbox is open and active",
-  "comfortUnlocked": "Whenever the vault is unlocked",
-  "comfortAskSub": "Every code request shows an approval prompt here",
-  "comfortActiveSub": "Linked sites are answered automatically while the app is in front",
-  "comfortUnlockedSub": "Linked sites are answered even in the background. Only use this for a browser you fully trust",
-  "brAuditCodeServed": "code served",
-  "brAuditLinkDenied": "link denied",
-  "brAuditLinked": "linked",
-  "brAuditDeniedLocked": "denied, vault locked",
-  "brAuditDeniedDeclined": "denied, declined",
-  "brAuditDeniedInactive": "denied, inactive",
-  "brAuditDeniedUnlinked": "denied, site not linked",
-  "brAuditDeniedRate": "denied, rate limited",
-  "brAuditDeniedUnsupported": "denied, unsupported",
-  "wordNumber": "word {n}",
-  "@wordNumber": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "pairingWith": "with {name}",
-  "@pairingWith": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "promptAccount": "Account: {label}",
-  "@promptAccount": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "brWantsLink": "{browser} wants to link this account to:",
-  "@brWantsLink": {
-    "placeholders": {
-      "browser": {
-        "type": "String"
-      }
-    }
-  },
-  "brAsksCode": "{browser} asks for the current code for use on:",
-  "@brAsksCode": {
-    "placeholders": {
-      "browser": {
-        "type": "String"
-      }
-    }
-  },
+  "steamResponseTooLarge": "Steamの応答が大きすぎました",
+  "steamUnreachableGeneric": "Steamに接続できませんでした",
+  "steamAccountGone": "そのSteamアカウントは金庫にありません",
+  "syncErrNotEnabled": "同期がオフです",
+  "syncErrLocked": "同期するには金庫のロックを解除してください",
+  "syncErrNoNetwork": "利用できるネットワークがありません",
+  "syncErrNetworkNotAllowed": "このネットワークは同期に信頼されていません",
+  "syncErrPeerNotFound": "相手のデバイスが見つかりません",
+  "syncErrPeerUnreachable": "相手のデバイスに接続できません",
+  "syncErrAuthFailed": "相手のデバイスを検証できませんでした",
+  "syncErrVersionMismatch": "相手のデバイスは互換性のないバージョンを実行しています",
+  "syncErrTimeout": "同期がタイムアウトしました",
+  "syncErrTooLarge": "同期データが大きすぎました",
+  "syncErrMergeNeedsConfirm": "同期は多くのアカウントを削除しようとしています",
+  "syncErrPairingExpired": "ペアリングコードが期限切れです",
+  "syncErrPairingFailed": "ペアリングコードが一致しません",
+  "syncErrCancelled": "同期はキャンセルされました",
+  "syncErrInternal": "同期に失敗しました",
+  "syncHintNetworkNotAllowed": "下でこのネットワークを信頼するか、信頼済みネットワークに接続してください",
+  "syncHintNoNetwork": "wifiまたは有線ネットワークに接続してください",
+  "syncPaused": "一時停止",
+  "syncFailed": "同期に失敗しました",
+  "syncLastSync": "前回の同期:{time}",
+  "syncNoSyncYet": "まだ同期していません",
+  "comfortAsk": "毎回確認",
+  "comfortActive": "Sigilboxが開いていてアクティブな間だけ",
+  "comfortUnlocked": "金庫が開いている間",
+  "comfortAskSub": "コード要求ごとにここに承認プロンプトが表示されます",
+  "comfortActiveSub": "アプリが前面にある間、リンク済みサイトに自動応答します",
+  "comfortUnlockedSub": "バックグラウンドでもリンク済みサイトに応答します。完全に信頼するブラウザにだけ使ってください",
+  "brAuditCodeServed": "コードを提供",
+  "brAuditLinkDenied": "リンク拒否",
+  "brAuditLinked": "リンク済み",
+  "brAuditDeniedLocked": "拒否、金庫ロック中",
+  "brAuditDeniedDeclined": "拒否、辞退",
+  "brAuditDeniedInactive": "拒否、非アクティブ",
+  "brAuditDeniedUnlinked": "拒否、未リンクのサイト",
+  "brAuditDeniedRate": "拒否、レート制限",
+  "brAuditDeniedUnsupported": "拒否、未対応",
+  "wordNumber": "{n}番目の単語",
+  "pairingWith": "{name}と",
+  "promptAccount": "アカウント:{label}",
+  "brWantsLink": "{browser}はこのアカウントを次にリンクしたがっています:",
+  "brAsksCode": "{browser}は次で使う現在のコードを要求しています:",
   "brAuditLine": "{host} · {result}",
-  "@brAuditLine": {
-    "placeholders": {
-      "host": {
-        "type": "String"
-      },
-      "result": {
-        "type": "String"
-      }
-    }
-  },
   "brAuditSub": "{browser} · {time}",
-  "@brAuditSub": {
-    "placeholders": {
-      "browser": {
-        "type": "String"
-      },
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "brPortUnavailable": "Port {port} is not available on this device",
-  "@brPortUnavailable": {
-    "placeholders": {
-      "port": {
-        "type": "int"
-      }
-    }
-  },
-  "brLanBindFailed": "The LAN listener could not bind on this network",
-  "disguiseSearchEvents": "Search events",
-  "stfAccountNameLabel": "Account name",
-  "synDeviceName": "Device name",
-  "synTrustNetworkAutoSync": "Trust this network for auto sync?",
-  "brTurnOnBridge": "Turn on the browser bridge?",
-  "brRelayAddress": "Relay address",
-  "brPairedBrowsers": "Paired browsers",
-  "brRecentRequests": "Recent requests",
-  "syncLastSyncFull": "Last sync: {time}{details}"
+  "brPortUnavailable": "ポート{port}はこのデバイスで使えません",
+  "brLanBindFailed": "LANリスナーはこのネットワークにバインドできませんでした",
+  "disguiseSearchEvents": "予定を検索",
+  "stfAccountNameLabel": "アカウント名",
+  "synDeviceName": "デバイス名",
+  "synTrustNetworkAutoSync": "自動同期のためこのネットワークを信頼しますか?",
+  "brTurnOnBridge": "ブラウザブリッジをオンにしますか?",
+  "brRelayAddress": "リレーアドレス",
+  "brPairedBrowsers": "ペアリング済みブラウザ",
+  "brRecentRequests": "最近のリクエスト",
+  "syncLastSyncFull": "前回の同期:{time}{details}"
 }

@@ -13,169 +13,164 @@ class AppLocalizationsJa extends AppLocalizations {
   String get appName => 'Sigilbox';
 
   @override
-  String get cancel => 'Cancel';
+  String get cancel => 'キャンセル';
 
   @override
-  String get confirm => 'Confirm';
+  String get confirm => '確認';
 
   @override
-  String get back => 'Back';
+  String get back => '戻る';
 
   @override
-  String get next => 'Next';
+  String get next => '次へ';
 
   @override
-  String get password => 'Password';
+  String get password => 'パスワード';
 
   @override
-  String get save => 'Save';
+  String get save => '保存';
 
   @override
-  String get delete => 'Delete';
+  String get delete => '削除';
 
   @override
-  String get copy => 'Copy';
+  String get copy => 'コピー';
 
   @override
-  String get copied => 'Copied';
+  String get copied => 'コピーしました';
 
   @override
-  String get close => 'Close';
+  String get close => '閉じる';
 
   @override
-  String get done => 'Done';
+  String get done => '完了';
 
   @override
-  String get unlock => 'Unlock';
+  String get unlock => 'ロック解除';
 
   @override
   String get unlockTitle => 'Sigilbox';
 
   @override
-  String get enterPassphrase => 'Enter your passphrase';
+  String get enterPassphrase => 'パスフレーズを入力してください';
 
   @override
-  String get useBiometrics => 'Use biometrics';
+  String get useBiometrics => '生体認証を使用';
 
   @override
-  String get useBiometricsUnlock => 'Use biometrics to unlock';
+  String get useBiometricsUnlock => '生体認証でロック解除';
 
   @override
-  String get biometricsLockedOut =>
-      'Biometrics are locked out. Use your passphrase or try again later';
+  String get biometricsLockedOut => '生体認証はロックされています。パスフレーズを使うか、後で再試行してください';
 
   @override
-  String get biometricsFailed => 'Biometrics did not unlock the vault';
+  String get biometricsFailed => '生体認証で金庫を開けませんでした';
 
   @override
-  String get hardwareKeyRequired => 'Hardware key required';
+  String get hardwareKeyRequired => 'ハードウェアキーが必要です';
 
   @override
-  String get hardwareKeyNotRead => 'Hardware key was not read';
+  String get hardwareKeyNotRead => 'ハードウェアキーを読み取れませんでした';
 
   @override
-  String get hardwareKeyTouch => 'Touch the hardware key';
+  String get hardwareKeyTouch => 'ハードウェアキーにタッチしてください';
 
   @override
-  String get enterPasswordThenKey =>
-      'Enter the password, then touch the hardware key';
+  String get enterPasswordThenKey => 'パスワードを入力し、ハードウェアキーにタッチしてください';
 
   @override
-  String get enterPinThenKey => 'Enter the PIN, then touch the hardware key';
+  String get enterPinThenKey => 'PINを入力し、ハードウェアキーにタッチしてください';
 
   @override
-  String get deviceCannotReadKey => 'This device cannot read the hardware key';
+  String get deviceCannotReadKey => 'このデバイスではハードウェアキーを読み取れません';
 
   @override
-  String get hardwareKeyTransportHint =>
-      'USB on Linux and Android. NFC on Android and iOS.';
+  String get hardwareKeyTransportHint => 'LinuxとAndroidではUSB。AndroidとiOSではNFC。';
 
   @override
-  String get passphraseMismatch => 'Passphrase did not match';
+  String get passphraseMismatch => 'パスフレーズが一致しません';
 
   @override
-  String get pinPadHint => 'Enter your PIN';
+  String get pinPadHint => 'PINを入力してください';
 
   @override
-  String get setupWelcomeTitle => 'The vault is sealed';
+  String get setupWelcomeTitle => '金庫は封印されています';
 
   @override
-  String get setupChooseLock => 'Choose a lock';
+  String get setupChooseLock => 'ロックを選択';
 
   @override
-  String get setupSetLock => 'Set a lock';
+  String get setupSetLock => 'ロックを設定';
 
   @override
-  String get setupChoosePin => 'Choose a PIN';
+  String get setupChoosePin => 'PINを選択';
 
   @override
-  String get setupEnterPinAgain => 'Enter the PIN again';
+  String get setupEnterPinAgain => 'PINを再入力';
 
   @override
-  String get setupConfirmPassword => 'Confirm password';
+  String get setupConfirmPassword => 'パスワードの確認';
 
   @override
-  String get setupCreateVault => 'Create vault';
+  String get setupCreateVault => '金庫を作成';
 
   @override
-  String get setupPinsMismatch => 'PINs did not match';
+  String get setupPinsMismatch => 'PINが一致しません';
 
   @override
-  String get setupPasswordsMismatch => 'Passwords did not match';
+  String get setupPasswordsMismatch => 'パスワードが一致しません';
 
   @override
-  String get setupPinLength => 'PIN must be 6 to 12 digits';
+  String get setupPinLength => 'PINは6〜12桁にしてください';
 
   @override
-  String get setupAddAccount => 'Add an account your way';
+  String get setupAddAccount => 'お好みの方法でアカウントを追加';
 
   @override
-  String get setupCodesStayHere => 'Codes stay here';
+  String get setupCodesStayHere => 'コードはここに残ります';
 
   @override
-  String get setupImportBackup => 'Import a backup or export';
+  String get setupImportBackup => 'バックアップやエクスポートをインポート';
 
   @override
-  String get setupSkipForNow => 'Skip for now';
+  String get setupSkipForNow => '今はスキップ';
 
   @override
-  String get setupStartAgain => 'Start again';
+  String get setupStartAgain => 'やり直す';
 
   @override
-  String get importAccountsTitle => 'Import accounts';
+  String get importAccountsTitle => 'アカウントをインポート';
 
   @override
-  String get importAccountsBody =>
-      'Add them to the vault, or replace every account already stored.';
+  String get importAccountsBody => '金庫に追加するか、保存済みのすべてのアカウントを置き換えます。';
 
   @override
-  String get importFinished => 'Import finished.';
+  String get importFinished => 'インポートが完了しました。';
 
   @override
-  String get importFileUnreadable => 'That file could not be read';
+  String get importFileUnreadable => 'そのファイルを読み取れませんでした';
 
   @override
-  String get backupPassword => 'Backup password';
+  String get backupPassword => 'バックアップのパスワード';
 
   @override
-  String get chooseFile => 'Choose file';
+  String get chooseFile => 'ファイルを選択';
 
   @override
-  String get continueButton => 'Continue';
+  String get continueButton => '続行';
 
   @override
-  String get replace => 'Replace';
+  String get replace => '置き換え';
 
   @override
-  String get supportedFormats => 'Supported formats';
+  String get supportedFormats => '対応フォーマット';
 
   @override
   String importSummary(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# accounts imported.',
-      one: '# account imported.',
+      other: '#件のアカウントをインポートしました。',
     );
     return '$_temp0';
   }
@@ -185,128 +180,122 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# entries were skipped.',
-      one: '# entry was skipped.',
+      other: '#件のエントリをスキップしました。',
     );
     return '$_temp0';
   }
 
   @override
-  String get scanQrTitle => 'Scan QR';
+  String get scanQrTitle => 'QRコードをスキャン';
 
   @override
-  String get cameraUnavailable =>
-      'Camera is unavailable. Paste the link instead.';
+  String get cameraUnavailable => 'カメラを使用できません。代わりにリンクを貼り付けてください。';
 
   @override
-  String get shareQrTitle => 'Share as QR';
+  String get shareQrTitle => 'QRコードで共有';
 
   @override
   String get shareQrWarning =>
-      'Anyone who scans this can generate your codes. Show it only to a device you own.';
+      'これをスキャンした人は誰でもあなたのコードを生成できます。自分のデバイスにだけ見せてください。';
 
   @override
-  String get accountGone => 'That account is gone';
+  String get accountGone => 'そのアカウントはもうありません';
 
   @override
-  String get vaultOpenError => 'The vault could not be opened';
+  String get vaultOpenError => '金庫を開けませんでした';
 
   @override
-  String get startFreshTitle => 'Start fresh?';
+  String get startFreshTitle => '最初からやり直しますか?';
 
   @override
-  String get startFresh => 'Start fresh';
+  String get startFresh => '最初から';
 
   @override
-  String get startFreshDelete => 'Delete and start fresh';
+  String get startFreshDelete => '削除して最初から';
 
   @override
-  String get startFreshFromBackup => 'Start over from a backup';
+  String get startFreshFromBackup => 'バックアップからやり直す';
 
   @override
-  String get addAccountTitle => 'Add account';
+  String get addAccountTitle => 'アカウントを追加';
 
   @override
-  String get addScanQr => 'Scan QR';
+  String get addScanQr => 'QRコードをスキャン';
 
   @override
-  String get addScanQrHint => 'Point the camera at a setup code';
+  String get addScanQrHint => 'カメラを設定用コードに向けてください';
 
   @override
-  String get addManual => 'Enter manually';
+  String get addManual => '手動で入力';
 
   @override
-  String get addManualHint => 'Type the secret and details yourself';
+  String get addManualHint => 'シークレットと詳細を自分で入力します';
 
   @override
-  String get addImportFile => 'Import a file';
+  String get addImportFile => 'ファイルをインポート';
 
   @override
-  String get addImportFileHint => 'Bring accounts in from another app';
+  String get addImportFileHint => '他のアプリからアカウントを取り込みます';
 
   @override
-  String get addImportImage => 'Import a QR image';
+  String get addImportImage => 'QR画像をインポート';
 
   @override
-  String get addImportImageHint =>
-      'Read setup codes from a screenshot or photo';
+  String get addImportImageHint => 'スクリーンショットや写真から設定用コードを読み取ります';
 
   @override
-  String get addPasteLink => 'Paste a link';
+  String get addPasteLink => 'リンクを貼り付け';
 
   @override
-  String get addPasteLinkHint => 'Use an otpauth link from the clipboard';
+  String get addPasteLinkHint => 'クリップボードのotpauthリンクを使います';
 
   @override
-  String get addSteam => 'Set up Steam Guard';
+  String get addSteam => 'Steam Guardを設定';
 
   @override
-  String get addSteamHint => 'Move a Steam authenticator here';
+  String get addSteamHint => 'Steam認証をここに移します';
 
   @override
-  String get vaultBrokenBody =>
-      'The broken vault file is deleted for good. Anything only stored in it cannot be recovered.';
+  String get vaultBrokenBody => '壊れた金庫ファイルは完全に削除されます。そこにだけあったものは復元できません。';
 
   @override
   String shareQrClosesIn(int seconds) {
     String _temp0 = intl.Intl.pluralLogic(
       seconds,
       locale: localeName,
-      other: 'Closes in # seconds',
-      one: 'Closes in # second',
+      other: '#秒後に閉じます',
     );
     return '$_temp0';
   }
 
   @override
-  String get promptLinkLabel => 'otpauth link';
+  String get promptLinkLabel => 'otpauthリンク';
 
   @override
   String get biometricInvalidated =>
-      'Biometrics changed on this device. Unlock with your passphrase, then turn biometric unlock on again';
+      'このデバイスの生体認証が変わりました。パスフレーズでロック解除し、生体認証のロック解除を再度有効にしてください';
 
   @override
   String tryAgainInSeconds(int seconds) {
     String _temp0 = intl.Intl.pluralLogic(
       seconds,
       locale: localeName,
-      other: 'Try again in # seconds',
-      one: 'Try again in # second',
+      other: '#秒後に再試行してください',
     );
     return '$_temp0';
   }
 
   @override
   String get hardwareKeyPlugIn =>
-      'Plug the key into a Linux or Android device, or hold it to an Android or iOS phone.';
+      'キーをLinuxまたはAndroidデバイスに挿すか、AndroidまたはiOSのスマホに近づけてください。';
 
   @override
   String get importPickFileBody =>
-      'Pick an export file from another app. Encrypted files ask for their backup password. Sigilbox vault copies and backups open with the passphrase that was current when they were written.';
+      '他のアプリからエクスポートしたファイルを選んでください。暗号化されたファイルはバックアップパスワードを求めます。Sigilbox金庫のコピーとバックアップは、書き込まれた時点のパスフレーズで開きます。';
 
   @override
   String enterBackupPasswordFor(String app) {
-    return 'Enter the $app backup password';
+    return '$appのバックアップパスワードを入力してください';
   }
 
   @override
@@ -314,166 +303,164 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# accounts',
-      one: '# account',
+      other: '#件のアカウント',
     );
     return '$_temp0';
   }
 
   @override
-  String get add => 'Add';
+  String get add => '追加';
 
   @override
   String importFinishedWithSkipped(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Import finished. # entries were skipped.',
-      one: 'Import finished. # entry was skipped.',
+      other: 'インポートが完了しました。#件のエントリをスキップしました。',
     );
     return '$_temp0';
   }
 
   @override
-  String get language => 'Language';
+  String get language => '言語';
 
   @override
-  String get systemDefault => 'System default';
+  String get systemDefault => 'システムの言語';
 
   @override
   String get setupPinExplain =>
-      'A PIN is 6 to 12 digits. A password is at least 8 characters. You can skip this on a phone or desktop. A browser vault always needs a passphrase.';
+      'PINは6〜12桁です。パスワードは8文字以上です。スマホやデスクトップではスキップできます。ブラウザの金庫には常にパスフレーズが必要です。';
 
   @override
   String get setupRestoreExplain =>
-      'Import a backup or a seed file, then choose a new lock. This device no longer has a readable vault.';
+      'バックアップまたはシードファイルをインポートし、新しいロックを選んでください。このデバイスには読み取れる金庫がもうありません。';
 
   @override
   String get setupAddExplain =>
-      'Scan a QR code, paste an otpauth link, type a secret, import a backup, or enroll Steam Guard on the phone or desktop app.';
+      'QRコードをスキャン、otpauthリンクを貼り付け、シークレットを入力、バックアップをインポート、またはスマホやデスクトップアプリでSteam Guardを登録してください。';
 
   @override
   String get setupVaultExplain =>
-      'Secrets sit in an AES-256-GCM vault. A PIN or password wraps the key with Argon2id, and a YubiKey can be required as well. Android blocks screenshots, and copied codes can clear themselves.';
+      'シークレットはAES-256-GCMの金庫に入ります。PINまたはパスワードがArgon2idで鍵を包み、YubiKeyも要求できます。Androidはスクリーンショットをブロックし、コピーしたコードは自動で消去できます。';
 
   @override
   String get setupWelcomeBody =>
-      'Sigilbox generates TOTP, HOTP, and Steam Guard codes on this device. Codes stay here. Steam enrollment, confirmations, and QR sign-in contact Steam only when you start them.';
+      'SigilboxはこのデバイスでTOTP、HOTP、Steam Guardのコードを生成します。コードはここに残ります。Steamの登録、確認、QRログインはあなたが始めたときだけSteamに接続します。';
 
   @override
-  String get vaultEmptyTitle => 'No accounts yet';
+  String get vaultEmptyTitle => 'まだアカウントがありません';
 
   @override
-  String get vaultEmptyBody => 'Add a TOTP, HOTP, or Steam Guard account.';
+  String get vaultEmptyBody => 'TOTP、HOTP、Steam Guardのアカウントを追加してください。';
 
   @override
-  String get vaultNoMatch => 'Nothing matches';
+  String get vaultNoMatch => '一致するものがありません';
 
   @override
-  String get vaultNoMatchHint => 'Try a different search or group.';
+  String get vaultNoMatchHint => '別の検索やグループを試してください。';
 
   @override
-  String get vaultAllAccounts => 'All accounts';
+  String get vaultAllAccounts => 'すべてのアカウント';
 
   @override
-  String get vaultFavorites => 'Favorites';
+  String get vaultFavorites => 'お気に入り';
 
   @override
-  String get vaultGroups => 'Groups';
+  String get vaultGroups => 'グループ';
 
   @override
-  String get search => 'Search';
+  String get search => '検索';
 
   @override
-  String get searchShortcut => 'Search (Ctrl+F)';
+  String get searchShortcut => '検索 (Ctrl+F)';
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => '検索をクリア';
 
   @override
-  String get settings => 'Settings';
+  String get settings => '設定';
 
   @override
-  String get sync => 'Sync';
+  String get sync => '同期';
 
   @override
-  String get import => 'Import';
+  String get import => 'インポート';
 
   @override
-  String get lock => 'Lock';
+  String get lock => 'ロック';
 
   @override
-  String get lockShortcut => 'Lock (Ctrl+L)';
+  String get lockShortcut => 'ロック (Ctrl+L)';
 
   @override
-  String get addAccountShortcut => 'Add account (Ctrl+N)';
+  String get addAccountShortcut => 'アカウントを追加 (Ctrl+N)';
 
   @override
-  String get lockNeedsPin => 'Lock is available after a PIN is set';
+  String get lockNeedsPin => 'PINを設定するとロックを使えます';
 
   @override
-  String get moreActions => 'More actions';
+  String get moreActions => 'その他の操作';
 
   @override
-  String get edit => 'Edit';
+  String get edit => '編集';
 
   @override
-  String get shareAccount => 'Share this account';
+  String get shareAccount => 'このアカウントを共有';
 
   @override
-  String get showQrCode => 'Show QR code';
+  String get showQrCode => 'QRコードを表示';
 
   @override
-  String get deleteAccount => 'Delete account';
+  String get deleteAccount => 'アカウントを削除';
 
   @override
-  String get deleteAccountBody => 'This removes the secret from the vault.';
+  String get deleteAccountBody => '金庫からシークレットを削除します。';
 
   @override
   String get shareQrBody =>
-      'The QR code carries the account secret. Anyone who scans it can generate your codes.';
+      'QRコードにはアカウントのシークレットが入っています。スキャンした人は誰でもあなたのコードを生成できます。';
 
   @override
-  String get pinToTop => 'Pin to top';
+  String get pinToTop => '上に固定';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => '固定を解除';
 
   @override
-  String get nextCode => 'Next code';
+  String get nextCode => '次のコード';
 
   @override
-  String get confirmations => 'Confirmations';
+  String get confirmations => '確認';
 
   @override
-  String get approveSignIn => 'Approve a sign-in';
+  String get approveSignIn => 'ログインを承認';
 
   @override
-  String get finishSteamSetup => 'Finish Steam setup';
+  String get finishSteamSetup => 'Steam設定を完了';
 
   @override
-  String get signInWithQr => 'Sign in with QR';
+  String get signInWithQr => 'QRでログイン';
 
   @override
-  String get linkedWebsites => 'Linked websites';
+  String get linkedWebsites => 'リンク済みサイト';
 
   @override
-  String get confirmPassphrase => 'Confirm passphrase';
+  String get confirmPassphrase => 'パスフレーズの確認';
 
   @override
-  String get passphrase => 'Passphrase';
+  String get passphrase => 'パスフレーズ';
 
   @override
-  String get retry => 'Retry';
+  String get retry => '再試行';
 
   @override
   String backupFailing(String error) {
-    return 'Automatic backups are failing. $error';
+    return '自動バックアップに失敗しています。$error';
   }
 
   @override
   String browserDomainsBody(String domains) {
-    return 'A paired browser can ask for this account\'s code on:\n\n$domains';
+    return 'ペアリング済みブラウザは次のサイトでこのアカウントのコードを要求できます:  $domains';
   }
 
   @override
@@ -481,33 +468,32 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       seconds,
       locale: localeName,
-      other: 'code expires in # seconds',
-      one: 'code expires in # second',
+      other: 'コードは#秒で期限切れ',
     );
     return '$_temp0';
   }
 
   @override
-  String get on => 'On';
+  String get on => 'オン';
 
   @override
-  String get off => 'Off';
+  String get off => 'オフ';
 
   @override
-  String get chooseIcon => 'Choose an icon';
+  String get chooseIcon => 'アイコンを選択';
 
   @override
-  String get searchIcons => 'Search icons';
+  String get searchIcons => 'アイコンを検索';
 
   @override
-  String get iconAuto => 'Auto';
+  String get iconAuto => '自動';
 
   @override
-  String get iconLetter => 'Letter';
+  String get iconLetter => '文字';
 
   @override
   String semanticsOptionCard(String title, String line) {
-    return '$title. $line';
+    return '$title。$line';
   }
 
   @override
@@ -515,8 +501,7 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# seconds',
-      one: '# second',
+      other: '#秒',
     );
     return '$_temp0';
   }
@@ -526,391 +511,380 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# minutes',
-      one: '# minute',
+      other: '#分',
     );
     return '$_temp0';
   }
 
   @override
-  String get autoLockImmediately => 'Immediately';
+  String get autoLockImmediately => 'すぐに';
 
   @override
-  String get autoLockNever => 'Never';
+  String get autoLockNever => 'しない';
 
   @override
-  String get sortIssuer => 'Issuer';
+  String get sortIssuer => '発行者';
 
   @override
-  String get sortAccountName => 'Account name';
+  String get sortAccountName => 'アカウント名';
 
   @override
-  String get sortManual => 'Manual';
+  String get sortManual => '手動';
 
   @override
-  String get launcherCalculator => 'Calculator';
+  String get launcherCalculator => '電卓';
 
   @override
-  String get launcherCalendar => 'Calendar';
+  String get launcherCalendar => 'カレンダー';
 
   @override
-  String get settingsTitle => 'Settings';
+  String get settingsTitle => '設定';
 
   @override
-  String get secDisplay => 'Display';
+  String get secDisplay => '表示';
 
   @override
-  String get secSecurity => 'Security';
+  String get secSecurity => 'セキュリティ';
 
   @override
-  String get secBackup => 'Backup and import';
+  String get secBackup => 'バックアップとインポート';
 
   @override
-  String get secSync => 'Sync';
+  String get secSync => '同期';
 
   @override
-  String get secBrowser => 'Browser extension';
+  String get secBrowser => 'ブラウザ拡張';
 
   @override
-  String get secAbout => 'About';
+  String get secAbout => '情報';
 
   @override
-  String get appearanceTile => 'Appearance';
+  String get appearanceTile => '外観';
 
   @override
-  String get appearanceSubtitle => 'Theme, accent, fonts, and sizes';
+  String get appearanceSubtitle => 'テーマ、アクセント、フォント、サイズ';
 
   @override
-  String get sortTile => 'Sort';
+  String get sortTile => '並び順';
 
   @override
-  String get hideCodesTile => 'Hide codes until tap';
+  String get hideCodesTile => 'タップするまでコードを隠す';
 
   @override
-  String get keepAwakeTile => 'Keep the screen awake';
+  String get keepAwakeTile => '画面を常時点灯';
 
   @override
-  String get vaultPassphrase => 'Vault passphrase';
+  String get vaultPassphrase => '金庫のパスフレーズ';
 
   @override
-  String get passphraseType => 'Passphrase type';
+  String get passphraseType => 'パスフレーズの種類';
 
   @override
-  String get changePassphrase => 'Change passphrase';
+  String get changePassphrase => 'パスフレーズを変更';
 
   @override
-  String get removePassphrase => 'Remove passphrase';
+  String get removePassphrase => 'パスフレーズを削除';
 
   @override
-  String get passphraseUpdated => 'Passphrase updated';
+  String get passphraseUpdated => 'パスフレーズを更新しました';
 
   @override
-  String get passphraseRemoved => 'Passphrase removed';
+  String get passphraseRemoved => 'パスフレーズを削除しました';
 
   @override
-  String get currentPassphrase => 'Current passphrase';
+  String get currentPassphrase => '現在のパスフレーズ';
 
   @override
-  String get newPassword => 'New password';
+  String get newPassword => '新しいパスワード';
 
   @override
-  String get atLeast8 => 'At least 8 characters';
+  String get atLeast8 => '8文字以上';
 
   @override
-  String get pinDigits => '4 to 12 digits';
+  String get pinDigits => '4〜12桁';
 
   @override
   String get pinWeakWarning =>
-      'A PIN can be guessed quickly by anyone who copies the vault file. A password or a hardware key is much stronger.';
+      '金庫ファイルをコピーした人はPINをすぐ推測できます。パスワードやハードウェアキーのほうがはるかに強力です。';
 
   @override
-  String get passwordsMismatch => 'Passwords did not match';
+  String get passwordsMismatch => 'パスワードが一致しません';
 
   @override
-  String get entriesMismatch => 'Entries did not match';
+  String get entriesMismatch => '入力が一致しません';
 
   @override
-  String get confirmMismatch => 'Confirmation did not match';
+  String get confirmMismatch => '確認が一致しません';
 
   @override
-  String get repeat => 'Repeat';
+  String get repeat => '繰り返し';
 
   @override
-  String get current => 'Current';
+  String get current => '現在';
 
   @override
-  String get autoLockTile => 'Auto lock';
+  String get autoLockTile => '自動ロック';
 
   @override
-  String get biometricUnlock => 'Biometric unlock';
+  String get biometricUnlock => '生体認証ロック解除';
 
   @override
-  String get biometricSubtitle =>
-      'Unlocks with your fingerprint or face. The key stays in the Android Keystore';
+  String get biometricSubtitle => '指紋や顔で開きます。鍵はAndroid Keystoreに残ります';
 
   @override
-  String get biometricStoreKey => 'Stores a vault key in secure storage';
+  String get biometricStoreKey => '金庫の鍵を安全なストレージに保管します';
 
   @override
-  String get biometricHardwareConflict =>
-      'Turn the hardware key off before using biometrics';
+  String get biometricHardwareConflict => '生体認証を使う前にハードウェアキーをオフにしてください';
 
   @override
-  String get noBiometrics => 'No biometrics on this device';
+  String get noBiometrics => 'このデバイスには生体認証がありません';
 
   @override
-  String get hardwareKeyEnroll => 'Enroll a hardware key';
+  String get hardwareKeyEnroll => 'ハードウェアキーを登録';
 
   @override
-  String get hardwareKeyEnrolled => 'Hardware key enrolled';
+  String get hardwareKeyEnrolled => 'ハードウェアキーを登録しました';
 
   @override
-  String get hardwareKeyRemoved => 'Hardware key removed';
+  String get hardwareKeyRemoved => 'ハードウェアキーを削除しました';
 
   @override
-  String get hardwareKeyRemove => 'Remove hardware key';
+  String get hardwareKeyRemove => 'ハードウェアキーを削除';
 
   @override
-  String get hardwareKeyReplace => 'Replace hardware key';
+  String get hardwareKeyReplace => 'ハードウェアキーを交換';
 
   @override
   String get hardwareKeySubtitle =>
-      'YubiKey HMAC-SHA1 on slot 2, over USB or NFC, in addition to the PIN or password';
+      'スロット2のYubiKey HMAC-SHA1、USBまたはNFC経由、PINまたはパスワードに加えて';
 
   @override
-  String get hardwareKeyTransport =>
-      'USB on Linux and Android. NFC on Android and iOS';
+  String get hardwareKeyTransport => 'LinuxとAndroidではUSB。AndroidとiOSではNFC';
 
   @override
-  String get blockScreenshots => 'Block screenshots';
+  String get blockScreenshots => 'スクリーンショットをブロック';
 
   @override
-  String get blockScreenshotsAndroid =>
-      'Android blocks screenshots and screen recording';
+  String get blockScreenshotsAndroid => 'Androidはスクリーンショットと画面録画をブロックします';
 
   @override
-  String get blockScreenshotsOther =>
-      'Android only. Other platforms cover codes in the app switcher';
+  String get blockScreenshotsOther => 'Androidのみ。他のプラットフォームではアプリ切り替えでコードを隠します';
 
   @override
-  String get clipboardTile => 'Clear clipboard';
+  String get clipboardTile => 'クリップボードを消去';
 
   @override
-  String get clipboardSection => 'Clipboard';
+  String get clipboardSection => 'クリップボード';
 
   @override
-  String get duressPin => 'Duress PIN';
+  String get duressPin => '脅迫PIN';
 
   @override
-  String get duressPinSet => 'Set duress PIN';
+  String get duressPinSet => '脅迫PINを設定';
 
   @override
-  String get duressPinChange => 'Change duress PIN';
+  String get duressPinChange => '脅迫PINを変更';
 
   @override
-  String get duressPinRemove => 'Remove duress PIN';
+  String get duressPinRemove => '脅迫PINを削除';
 
   @override
-  String get duressPinSaved => 'Duress PIN saved';
+  String get duressPinSaved => '脅迫PINを保存しました';
 
   @override
-  String get duressPinWipes => 'Duress PIN wipes the vault';
+  String get duressPinWipes => '脅迫PINは金庫を消去します';
 
   @override
-  String get duressScreen => 'Duress screen';
+  String get duressScreen => '脅迫画面';
 
   @override
-  String get duressKeepDisguise =>
-      'The disguise stays. Restore only from a backup';
+  String get duressKeepDisguise => '偽装はそのままです。バックアップからのみ復元してください';
 
   @override
-  String get disguiseTile => 'Disguise';
+  String get disguiseTile => '偽装';
 
   @override
-  String get disguiseSubtitle => 'Opens the disguise and does not show codes';
+  String get disguiseSubtitle => '偽装を開き、コードを表示しません';
 
   @override
-  String get launcherIcon => 'Launcher icon';
+  String get launcherIcon => 'アプリアイコン';
 
   @override
   String launcherAppliedNote(String label) {
-    return '$label. Home screen updates can take a moment';
+    return '$label。ホーム画面の更新には少し時間がかかることがあります';
   }
 
   @override
-  String get needsPinFirst => 'Set a PIN or password first';
+  String get needsPinFirst => '先にPINまたはパスワードを設定してください';
 
   @override
-  String get lockTile => 'Lock';
+  String get lockTile => 'ロック';
 
   @override
-  String get processSandbox => 'Process sandbox';
+  String get processSandbox => 'プロセスサンドボックス';
 
   @override
-  String get autoBackups => 'Automatic backups';
+  String get autoBackups => '自動バックアップ';
 
   @override
-  String get backupCopyNote =>
-      'Copies of the encrypted vault, protected by your passphrase';
+  String get backupCopyNote => '暗号化された金庫のコピー。パスフレーズで保護されています';
 
   @override
   String get backupNoPassphraseNote =>
-      'Backups copy the encrypted vault, so they are only readable with a passphrase. This vault has none.';
+      'バックアップは暗号化された金庫をコピーするため、パスフレーズがないと読めません。この金庫にはパスフレーズがありません。';
 
   @override
   String get backupNeedFolder =>
-      'Automatic backups need a folder the app can write to. Use Export on this platform.';
+      '自動バックアップにはアプリが書き込めるフォルダが必要です。このプラットフォームではエクスポートを使ってください。';
 
   @override
-  String get backupNow => 'Back up now';
+  String get backupNow => '今すぐバックアップ';
 
   @override
-  String get backupSaved => 'Backup saved';
+  String get backupSaved => 'バックアップを保存しました';
 
   @override
-  String get backupVerified => 'Backup written and verified';
+  String get backupVerified => 'バックアップを書き込み、検証しました';
 
   @override
   String get backupFolderHint =>
-      'Choose a folder under Documents, Downloads or Desktop because of the sandbox';
+      'サンドボックスのため、ドキュメント、ダウンロード、デスクトップ内のフォルダを選んでください';
 
   @override
-  String get folderBad => 'That folder could not be used';
+  String get folderBad => 'そのフォルダは使えませんでした';
 
   @override
-  String get folderTile => 'Folder';
+  String get folderTile => 'フォルダ';
 
   @override
-  String get frequencyTile => 'Frequency';
+  String get frequencyTile => '頻度';
 
   @override
-  String get freqAfterChange => 'After every change';
+  String get freqAfterChange => '変更のたび';
 
   @override
-  String get freqDaily => 'Daily';
+  String get freqDaily => '毎日';
 
   @override
-  String get freqWeekly => 'Weekly';
+  String get freqWeekly => '毎週';
 
   @override
-  String get backupsToKeep => 'Backups to keep';
+  String get backupsToKeep => '保持するバックアップ数';
 
   @override
-  String get lastBackup => 'Last backup';
+  String get lastBackup => '前回のバックアップ';
 
   @override
   String lastBackupNamed(String name, String size) {
-    return '$name, $size';
+    return '$name、$size';
   }
 
   @override
-  String get noBackupYet => 'No backup written yet';
+  String get noBackupYet => 'まだバックアップは書き込まれていません';
 
   @override
-  String get notChosen => 'Not chosen';
+  String get notChosen => '未選択';
 
   @override
-  String get exportEncrypted => 'Export encrypted backup';
+  String get exportEncrypted => '暗号化バックアップをエクスポート';
 
   @override
-  String get exportSeed => 'Export seed file';
+  String get exportSeed => 'シードファイルをエクスポート';
 
   @override
-  String get seedSavedNote => 'Seed file saved. It is not encrypted';
+  String get seedSavedNote => 'シードファイルを保存しました。暗号化されていません';
 
   @override
-  String get exportCancelled => 'Export cancelled';
+  String get exportCancelled => 'エクスポートをキャンセルしました';
 
   @override
-  String get confirmExportTitle => 'Confirm export';
+  String get confirmExportTitle => 'エクスポートの確認';
 
   @override
-  String get confirmEraseTitle => 'Confirm erase';
+  String get confirmEraseTitle => '消去の確認';
 
   @override
-  String get confirmWipeTitle => 'Confirm wipe';
+  String get confirmWipeTitle => '完全消去の確認';
 
   @override
-  String get typeExport => 'Type EXPORT';
+  String get typeExport => 'EXPORTと入力';
 
   @override
-  String get typeErase => 'Type ERASE';
+  String get typeErase => 'ERASEと入力';
 
   @override
-  String get typeWipe => 'Type WIPE';
+  String get typeWipe => 'WIPEと入力';
 
   @override
-  String get wipeNotEnabled => 'Wipe was not enabled';
+  String get wipeNotEnabled => '完全消去は有効になっていませんでした';
 
   @override
-  String get notEncryptedConfirm => 'Not encrypted. Confirm before saving';
+  String get notEncryptedConfirm => '暗号化されていません。保存前に確認してください';
 
   @override
-  String get eraseVault => 'Erase vault';
+  String get eraseVault => '金庫を消去';
 
   @override
-  String get eraseVaultSubtitle =>
-      'Deletes every account and shows setup again';
+  String get eraseVaultSubtitle => 'すべてのアカウントを削除し、設定を再表示します';
 
   @override
   String get eraseConfirmBody =>
-      'This deletes every account on this device. Backups you already saved are not deleted. There is no undo.';
+      'このデバイス上のすべてのアカウントを削除します。保存済みのバックアップは削除されません。元に戻せません。';
 
   @override
-  String get erase => 'Erase';
+  String get erase => '消去';
 
   @override
-  String get importTile => 'Import';
+  String get importTile => 'インポート';
 
   @override
-  String get syncOff => 'Off. Pair devices over your local network';
+  String get syncOff => 'オフ。ローカルネットワークでデバイスをペアリング';
 
   @override
-  String get syncOn => 'On. Devices pair over your local network';
+  String get syncOn => 'オン。デバイスはローカルネットワークでペアリングします';
 
   @override
-  String get bridgeTile => 'Browser bridge';
+  String get bridgeTile => 'ブラウザブリッジ';
 
   @override
-  String get bridgeOff => 'Off. Let a paired browser ask for codes';
+  String get bridgeOff => 'オフ。ペアリング済みブラウザにコードの要求を許可';
 
   @override
-  String get bridgeOn => 'On. Paired browsers can ask for linked codes';
+  String get bridgeOn => 'オン。ペアリング済みブラウザはリンク済みサイトのコードを要求できます';
 
   @override
-  String get steamAlerts => 'Steam confirmation alerts';
+  String get steamAlerts => 'Steam確認アラート';
 
   @override
-  String get steamAlertsSubtitle =>
-      'Notifies while the vault is unlocked. Checks stop when it locks.';
+  String get steamAlertsSubtitle => '金庫が開いている間通知します。ロックされるとチェックは止まります。';
 
   @override
-  String get needsAttention => 'Needs your attention';
+  String get needsAttention => '注意が必要です';
 
   @override
-  String get checking => 'Checking';
+  String get checking => '確認中';
 
   @override
-  String get livePreviewNote => 'Live preview, applies everywhere';
+  String get livePreviewNote => 'ライブプレビュー、全体に適用されます';
 
   @override
   String aboutVersion(String version) {
-    return 'Version $version. Apache License 2.0. Codes are generated on device.';
+    return 'バージョン$version。Apache License 2.0。コードはデバイス上で生成されます。';
   }
 
   @override
-  String get noneSet => 'None set';
+  String get noneSet => '未設定';
 
   @override
-  String get notAvailableBrowser => 'Not available in the browser';
+  String get notAvailableBrowser => 'ブラウザでは利用できません';
 
   @override
   String sizeBytes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# bytes',
-      one: '# byte',
+      other: '#バイト',
     );
     return '$_temp0';
   }
@@ -921,351 +895,344 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get enrollHardwareKeyTitle => 'Enroll hardware key';
+  String get enrollHardwareKeyTitle => 'ハードウェアキーを登録';
 
   @override
-  String get whileAppOpen => 'While Sigilbox is open';
+  String get whileAppOpen => 'Sigilboxが開いている間';
 
   @override
-  String get themeSigilDark => 'Sigil dark';
+  String get themeSigilDark => 'Sigilダーク';
 
   @override
-  String get themeAmoled => 'Amoled black';
+  String get themeAmoled => 'AMOLEDブラック';
 
   @override
-  String get themePaperLight => 'Paper light';
+  String get themePaperLight => 'ペーパーライト';
 
   @override
-  String get themeDusk => 'Dusk';
+  String get themeDusk => '夕暮れ';
 
   @override
-  String get themeContrast => 'High contrast';
+  String get themeContrast => 'ハイコントラスト';
 
   @override
-  String get themeSystem => 'System';
+  String get themeSystem => 'システム';
 
   @override
-  String get accentCopper => 'Copper';
+  String get accentCopper => 'カッパー';
 
   @override
-  String get accentAmber => 'Amber';
+  String get accentAmber => 'アンバー';
 
   @override
-  String get accentRose => 'Rose';
+  String get accentRose => 'ローズ';
 
   @override
-  String get accentViolet => 'Violet';
+  String get accentViolet => 'バイオレット';
 
   @override
-  String get accentIndigo => 'Indigo';
+  String get accentIndigo => 'インディゴ';
 
   @override
-  String get accentAzure => 'Azure';
+  String get accentAzure => 'アズール';
 
   @override
-  String get accentTeal => 'Teal';
+  String get accentTeal => 'ティール';
 
   @override
-  String get accentGreen => 'Green';
+  String get accentGreen => 'グリーン';
 
   @override
-  String get accentLime => 'Lime';
+  String get accentLime => 'ライム';
 
   @override
-  String get accentGraphite => 'Graphite';
+  String get accentGraphite => 'グラファイト';
 
   @override
-  String get accentCustom => 'Custom';
+  String get accentCustom => 'カスタム';
 
   @override
-  String get fontSameAsInterface => 'Same as the interface';
+  String get fontSameAsInterface => 'インターフェースと同じ';
 
   @override
-  String get densityCompact => 'Compact';
+  String get densityCompact => 'コンパクト';
 
   @override
-  String get densityComfortable => 'Comfortable';
+  String get densityComfortable => '標準';
 
   @override
-  String get densitySpacious => 'Spacious';
+  String get densitySpacious => 'ゆったり';
 
   @override
-  String get sizeSmall => 'Small';
+  String get sizeSmall => '小';
 
   @override
-  String get sizeMedium => 'Medium';
+  String get sizeMedium => '中';
 
   @override
-  String get sizeLarge => 'Large';
+  String get sizeLarge => '大';
 
   @override
-  String get sizeXlarge => 'Extra large';
+  String get sizeXlarge => '特大';
 
   @override
-  String get cornerSharp => 'Sharp';
+  String get cornerSharp => '角張り';
 
   @override
-  String get cornerRounded => 'Rounded';
+  String get cornerRounded => '丸み';
 
   @override
-  String get cornerRound => 'Round';
+  String get cornerRound => '円形';
 
   @override
-  String get motionSystem => 'System';
+  String get motionSystem => 'システム';
 
   @override
-  String get motionReduce => 'Reduce';
+  String get motionReduce => '減らす';
 
   @override
-  String get motionFull => 'Full';
+  String get motionFull => 'フル';
 
   @override
-  String get appearancePreview => 'Preview';
+  String get appearancePreview => 'プレビュー';
 
   @override
-  String get appearancePreviewNote =>
-      'Your codes and settings use these colors and fonts everywhere, including the lock screen.';
+  String get appearancePreviewNote => 'コードと設定はロック画面を含めすべてでこれらの色とフォントを使います。';
 
   @override
-  String get accentAdjusted => 'Adjusted for readability';
+  String get accentAdjusted => '読みやすさのため調整済み';
 
   @override
-  String get themeSection => 'Theme';
+  String get themeSection => 'テーマ';
 
   @override
-  String get accentSection => 'Accent';
+  String get accentSection => 'アクセント';
 
   @override
-  String get interfaceFont => 'Interface font';
+  String get interfaceFont => 'インターフェースフォント';
 
   @override
-  String get codeFontTile => 'Code font';
+  String get codeFontTile => 'コードフォント';
 
   @override
   String textSize(int percent) {
-    return 'Text size $percent%';
+    return '文字サイズ $percent%';
   }
 
   @override
-  String get reset => 'Reset';
+  String get reset => 'リセット';
 
   @override
-  String get densityTile => 'Density';
+  String get densityTile => '密度';
 
   @override
-  String get codeSizeTile => 'Code size';
+  String get codeSizeTile => 'コードサイズ';
 
   @override
-  String get cornersTile => 'Corners';
+  String get cornersTile => '角';
 
   @override
-  String get motionTile => 'Motion';
+  String get motionTile => 'アニメーション';
 
   @override
-  String get countdownRings => 'Countdown rings';
+  String get countdownRings => 'カウントダウンリング';
 
   @override
-  String get resetAppearance => 'Reset appearance';
+  String get resetAppearance => '外観をリセット';
 
   @override
-  String get resetAppearanceBody =>
-      'Theme, accent, fonts, sizes, and density go back to the defaults.';
+  String get resetAppearanceBody => 'テーマ、アクセント、フォント、サイズ、密度がデフォルトに戻ります。';
 
   @override
   String themeSwatchSemantics(String name) {
-    return '$name theme';
+    return 'テーマ$name';
   }
 
   @override
-  String get formAccount => 'Account';
+  String get formAccount => 'アカウント';
 
   @override
-  String get formAddWebsite => 'Add website';
+  String get formAddWebsite => 'サイトを追加';
 
   @override
-  String get formAlgorithm => 'Algorithm';
+  String get formAlgorithm => 'アルゴリズム';
 
   @override
-  String get formAlreadyListed => 'Already listed';
+  String get formAlreadyListed => 'すでにリストにあります';
 
   @override
-  String get formMaxWebsites => 'At most 5 websites per account';
+  String get formMaxWebsites => 'アカウントごと最大5サイト';
 
   @override
-  String get formCounter => 'Counter';
+  String get formCounter => 'カウンター';
 
   @override
-  String get formDeviceId => 'Device id';
+  String get formDeviceId => 'デバイスID';
 
   @override
-  String get formDigits => 'Digits';
+  String get formDigits => '桁数';
 
   @override
-  String get formEditTitle => 'Edit account';
+  String get formEditTitle => 'アカウントを編集';
 
   @override
-  String get formGroup => 'Group';
+  String get formGroup => 'グループ';
 
   @override
-  String get formWebsitesHint =>
-      'Hosts a paired browser may use, like example.com';
+  String get formWebsitesHint => 'ペアリング済みブラウザが使えるホスト名。例 example.com';
 
   @override
-  String get formIdentitySecret => 'Identity secret';
+  String get formIdentitySecret => 'アイデンティティシークレット';
 
   @override
-  String get formIssuer => 'Issuer';
+  String get formIssuer => '発行者';
 
   @override
-  String get formDeviceIdHint => 'Looks like android: and a UUID';
+  String get formDeviceIdHint => 'android: にUUIDが続く形です';
 
   @override
-  String get formIconHint => 'Matched from the name, or choose a letter';
+  String get formIconHint => '名前から選ばれます。文字も選べます';
 
   @override
-  String get formNeededForConfirmations => 'Needed for confirmations';
+  String get formNeededForConfirmations => '確認に必要です';
 
   @override
-  String get formNote => 'Note';
+  String get formNote => 'メモ';
 
   @override
-  String get formPeriod => 'Period';
+  String get formPeriod => '周期';
 
   @override
-  String get formRevocationCode => 'Revocation code';
+  String get formRevocationCode => '失効コード';
 
   @override
-  String get formSecret => 'Secret';
+  String get formSecret => 'シークレット';
 
   @override
-  String get formSharedSecret => 'Shared secret';
+  String get formSharedSecret => '共有シークレット';
 
   @override
   String get formSteamId => 'Steam ID';
 
   @override
-  String get formInvalidHost => 'That is not a valid host name';
+  String get formInvalidHost => '有効なホスト名ではありません';
 
   @override
-  String get formType => 'Type';
+  String get formType => '種類';
 
   @override
-  String get formWebsites => 'Websites';
+  String get formWebsites => 'サイト';
 
   @override
   String formAutoService(String service) {
-    return 'Auto, $service';
+    return '自動、$service';
   }
 
   @override
-  String get formAutoLetter => 'Auto, letter';
+  String get formAutoLetter => '自動、文字';
 
   @override
-  String get iconLetterShort => 'Letter';
+  String get iconLetterShort => '文字';
 
   @override
-  String get hexColor => 'Hex color';
+  String get hexColor => '16進カラー';
 
   @override
-  String get hexColorHint => 'Use six hex digits, like d7a15e';
+  String get hexColorHint => 'd7a15eのような16進6桁を使ってください';
 
   @override
-  String get useThisColor => 'Use this color';
+  String get useThisColor => 'この色を使う';
 
   @override
-  String get lightness => 'Lightness';
+  String get lightness => '明るさ';
 
   @override
   String accentSemantics(String label) {
-    return '$label accent';
+    return 'アクセント$label';
   }
 
   @override
-  String get vaultFileUnreadable => 'The vault file could not be read';
+  String get vaultFileUnreadable => '金庫ファイルを読み取れませんでした';
 
   @override
-  String get passphraseRequiredBrowser =>
-      'A passphrase is required in the browser';
+  String get passphraseRequiredBrowser => 'ブラウザではパスフレーズが必要です';
 
   @override
-  String get vaultCreateFailed => 'Could not create the vault';
+  String get vaultCreateFailed => '金庫を作成できませんでした';
 
   @override
-  String get fileOpenFailed => 'That file could not be opened';
+  String get fileOpenFailed => 'そのファイルを開けませんでした';
 
   @override
-  String get fileSaveFailed => 'The file could not be saved';
+  String get fileSaveFailed => 'ファイルを保存できませんでした';
 
   @override
-  String get unlockFirst => 'Unlock the vault first';
+  String get unlockFirst => '先に金庫のロックを解除してください';
 
   @override
-  String get setPinOrPasswordFirst => 'Set a PIN or password first';
+  String get setPinOrPasswordFirst => '先にPINまたはパスワードを設定してください';
 
   @override
-  String get deviceNoHardwareKey => 'This device cannot talk to a hardware key';
+  String get deviceNoHardwareKey => 'このデバイスはハードウェアキーと通信できません';
 
   @override
-  String get touchCurrentHardwareKey => 'Touch the current hardware key';
+  String get touchCurrentHardwareKey => '現在のハードウェアキーにタッチしてください';
 
   @override
-  String get noHardwareEnrolled => 'No hardware key is enrolled';
+  String get noHardwareEnrolled => '登録済みのハードウェアキーがありません';
 
   @override
-  String get typeEraseConfirm => 'Type ERASE to confirm';
+  String get typeEraseConfirm => '確認のためERASEと入力してください';
 
   @override
-  String get vaultMissing => 'Vault is missing';
+  String get vaultMissing => '金庫がありません';
 
   @override
-  String get currentPassphraseMismatch => 'Current passphrase did not match';
+  String get currentPassphraseMismatch => '現在のパスフレーズが一致しません';
 
   @override
-  String get browserVaultNeedsPassphrase =>
-      'The browser vault needs a passphrase';
+  String get browserVaultNeedsPassphrase => 'ブラウザの金庫にはパスフレーズが必要です';
 
   @override
-  String get noPassphraseSet => 'No passphrase is set';
+  String get noPassphraseSet => 'パスフレーズが設定されていません';
 
   @override
-  String get removeHardwareFirst => 'Remove the hardware key first';
+  String get removeHardwareFirst => '先にハードウェアキーを削除してください';
 
   @override
-  String get setVaultPinFirst => 'Set a vault PIN first';
+  String get setVaultPinFirst => '先に金庫のPINを設定してください';
 
   @override
-  String get duressPinLength => 'Duress PIN must be 4 to 12 digits';
+  String get duressPinLength => '脅迫PINは4〜12桁にしてください';
 
   @override
-  String get duressPinDifferent =>
-      'Choose a PIN that is different from the vault PIN';
+  String get duressPinDifferent => '金庫のPINとは違うPINを選んでください';
 
   @override
-  String get duressPinAlreadySet => 'That duress PIN is already set';
+  String get duressPinAlreadySet => 'その脅迫PINはすでに設定されています';
 
   @override
-  String get setPinBeforeDisguise => 'Set a PIN before disguising the app';
+  String get setPinBeforeDisguise => 'アプリを偽装する前にPINを設定してください';
 
   @override
-  String get calculatorNeedsNumericPin =>
-      'Calculator disguise needs a numeric PIN';
+  String get calculatorNeedsNumericPin => '電卓の偽装には数字のPINが必要です';
 
   @override
-  String get passwordLengthError => 'Password must be 8 to 128 characters';
+  String get passwordLengthError => 'パスワードは8〜128文字にしてください';
 
   @override
   String get saveFailedKeepsMemory =>
-      'Could not save your changes. They are kept in memory until the vault can be written. Try again or export a backup.';
+      '変更を保存できませんでした。金庫に書き込めるまでメモリに残ります。再試行するかバックアップをエクスポートしてください。';
 
   @override
-  String get steamConfirmationTitle => 'Steam confirmation';
+  String get steamConfirmationTitle => 'Steam確認';
 
   @override
-  String get browserApprovalAlert => 'A paired browser is asking for approval';
+  String get browserApprovalAlert => 'ペアリング済みブラウザが承認を求めています';
 
   @override
   String steamConfirmationWaiting(String who) {
-    return 'A confirmation is waiting for $who.';
+    return '$whoの確認が1件待っています。';
   }
 
   @override
@@ -1273,169 +1240,156 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# Steam confirmations are waiting.',
-      one: '# Steam confirmation is waiting.',
+      other: '#件のSteam確認が待っています。',
     );
     return '$_temp0';
   }
 
   @override
-  String get vaultKeyMissing =>
-      'The vault key is missing. Import a backup to restore it';
+  String get vaultKeyMissing => '金庫の鍵がありません。バックアップをインポートして復元してください';
 
   @override
   String get vaultUnreadableRestore =>
-      'The vault file could not be read. Import a backup to restore it.';
+      '金庫ファイルを読み取れませんでした。バックアップをインポートして復元してください。';
 
   @override
-  String get backupErrorFolderMissing => 'The backup folder is missing';
+  String get backupErrorFolderMissing => 'バックアップフォルダがありません';
 
   @override
-  String get backupErrorPermission =>
-      'The app lost permission to write in the backup folder';
+  String get backupErrorPermission => 'アプリはバックアップフォルダへの書き込み権限を失いました';
 
   @override
-  String get backupErrorVerify =>
-      'The backup could not be verified after writing';
+  String get backupErrorVerify => 'バックアップは書き込み後に検証できませんでした';
 
   @override
-  String get backupErrorWrite => 'The backup could not be written';
+  String get backupErrorWrite => 'バックアップを書き込めませんでした';
 
   @override
-  String get importTooMany => 'That file has too many accounts';
+  String get importTooMany => 'そのファイルにはアカウントが多すぎます';
 
   @override
-  String get importUnreadable => 'That file could not be read';
+  String get importUnreadable => 'そのファイルを読み取れませんでした';
 
   @override
-  String get importFileTooLarge => 'That file is too large';
+  String get importFileTooLarge => 'そのファイルは大きすぎます';
 
   @override
-  String get importNeedsHardwareKey =>
-      'That backup needs the hardware key it was written with';
+  String get importNeedsHardwareKey => 'そのバックアップには書き込み時のハードウェアキーが必要です';
 
   @override
-  String get importWrongPassword => 'That password did not open the backup';
+  String get importWrongPassword => 'そのパスワードではバックアップを開けませんでした';
 
   @override
-  String get importFileEmpty => 'That file is empty';
+  String get importFileEmpty => 'そのファイルは空です';
 
   @override
-  String get importImageTooLarge => 'That image is too large';
+  String get importImageTooLarge => 'その画像は大きすぎます';
 
   @override
-  String get importNoQr => 'No QR code was found in that image';
+  String get importNoQr => 'その画像にQRコードが見つかりません';
 
   @override
-  String get importQrNotAccount => 'That QR code is not an account link';
+  String get importQrNotAccount => 'そのQRコードはアカウントリンクではありません';
 
   @override
-  String get importBackupNoAccounts => 'Backup has no accounts';
+  String get importBackupNoAccounts => 'バックアップにアカウントがありません';
 
   @override
-  String get importFormatUnsupported => 'That file format is not supported';
+  String get importFormatUnsupported => 'そのファイル形式は未対応です';
 
   @override
-  String get importNoLinks => 'No account links were found';
+  String get importNoLinks => 'アカウントリンクが見つかりません';
 
   @override
-  String get importNoAccounts => 'No accounts were found';
+  String get importNoAccounts => 'アカウントが見つかりません';
 
   @override
-  String get importMigrationNoData => 'Migration link had no data';
+  String get importMigrationNoData => '移行リンクにデータがありませんでした';
 
   @override
-  String get importNotOtpauth => 'Link is not an otpauth link';
+  String get importNotOtpauth => 'そのリンクはotpauthリンクではありません';
 
   @override
-  String get importNoSecret => 'Link has no secret';
+  String get importNoSecret => 'リンクにシークレットがありません';
 
   @override
-  String get importMigrationNoAccounts => 'Migration link had no accounts';
+  String get importMigrationNoAccounts => '移行リンクにアカウントがありませんでした';
 
   @override
-  String get importMigrationNoSecret => 'Migration entry had no secret';
+  String get importMigrationNoSecret => '移行エントリにシークレットがありませんでした';
 
   @override
-  String get importAegisIncomplete => 'That Aegis file is incomplete';
+  String get importAegisIncomplete => 'そのAegisファイルは不完全です';
 
   @override
-  String get importAegisNoSlot => 'That Aegis file has no password slot';
+  String get importAegisNoSlot => 'そのAegisファイルにパスワードスロットがありません';
 
   @override
-  String get importAegisUnsupported =>
-      'That Aegis file uses unsupported parameters';
+  String get importAegisUnsupported => 'そのAegisファイルは未対応のパラメータを使っています';
 
   @override
-  String get importAegisNoAccounts => 'That Aegis file has no accounts';
+  String get importAegisNoAccounts => 'そのAegisファイルにアカウントがありません';
 
   @override
-  String get importTwofasIncomplete => 'That 2FAS file is incomplete';
+  String get importTwofasIncomplete => 'その2FASファイルは不完全です';
 
   @override
-  String get importTwofasNoAccounts => 'That 2FAS file has no accounts';
+  String get importTwofasNoAccounts => 'その2FASファイルにアカウントがありません';
 
   @override
   String get importBitwardenLocked =>
-      'This Bitwarden export is locked to its account. Export a password protected file instead';
+      'このBitwardenエクスポートはアカウントに紐付いています。代わりにパスワード保護されたファイルをエクスポートしてください';
 
   @override
-  String get importBitwardenUnsupported =>
-      'That Bitwarden file uses unsupported parameters';
+  String get importBitwardenUnsupported => 'そのBitwardenファイルは未対応のパラメータを使っています';
 
   @override
-  String get importBitwardenUnknownKdf =>
-      'That Bitwarden file uses an unknown key derivation';
+  String get importBitwardenUnknownKdf => 'そのBitwardenファイルは不明な鍵導出を使っています';
 
   @override
-  String get importBitwardenIncomplete => 'That Bitwarden file is incomplete';
+  String get importBitwardenIncomplete => 'そのBitwardenファイルは不完全です';
 
   @override
-  String get importBitwardenNoCodes =>
-      'That Bitwarden file has no accounts with codes';
+  String get importBitwardenNoCodes => 'そのBitwardenファイルにコード付きアカウントがありません';
 
   @override
-  String get importBitwardenEncType =>
-      'That Bitwarden file uses an unsupported encryption type';
+  String get importBitwardenEncType => 'そのBitwardenファイルは未対応の暗号化タイプを使っています';
 
   @override
-  String get importTruncated => 'That file is truncated';
+  String get importTruncated => 'そのファイルは途中で切れています';
 
   @override
-  String get importProtonNoAccounts => 'That Proton backup has no accounts';
+  String get importProtonNoAccounts => 'そのProtonバックアップにアカウントがありません';
 
   @override
-  String get importProtonIncomplete => 'That Proton backup is incomplete';
+  String get importProtonIncomplete => 'そのProtonバックアップは不完全です';
 
   @override
-  String get importProtonVersion =>
-      'That Proton backup version is not supported';
+  String get importProtonVersion => 'そのProtonバックアップのバージョンは未対応です';
 
   @override
-  String get importLinkSkipped => 'Skipped a link that could not be read';
+  String get importLinkSkipped => '読み取れないリンクを1件スキップしました';
 
   @override
-  String get importFmtSigilbox => 'Sigilbox backups and seed files';
+  String get importFmtSigilbox => 'Sigilboxのバックアップとシードファイル';
 
   @override
-  String get importFmtAegis => 'Aegis, plain and encrypted';
+  String get importFmtAegis => 'Aegis、平文と暗号化';
 
   @override
-  String get importFmtAndotp => 'andOTP, plain and encrypted';
+  String get importFmtAndotp => 'andOTP、平文と暗号化';
 
   @override
-  String get importFmtTwofas => '2FAS, plain and encrypted';
+  String get importFmtTwofas => '2FAS、平文と暗号化';
 
   @override
-  String get importFmtStratum =>
-      'Stratum (Authenticator Pro), plain and encrypted';
+  String get importFmtStratum => 'Stratum (Authenticator Pro)、平文と暗号化';
 
   @override
-  String get importFmtProton => 'Proton Authenticator, plain and encrypted';
+  String get importFmtProton => 'Proton Authenticator、平文と暗号化';
 
   @override
-  String get importFmtBitwarden =>
-      'Bitwarden JSON, plain and password protected';
+  String get importFmtBitwarden => 'Bitwarden JSON、平文とパスワード保護';
 
   @override
   String get importFmtFreeotp => 'FreeOTP+ JSON';
@@ -1444,446 +1398,428 @@ class AppLocalizationsJa extends AppLocalizations {
   String get importFmtRaivo => 'Raivo JSON';
 
   @override
-  String get importFmtGoogle => 'Google Authenticator migration links';
+  String get importFmtGoogle => 'Google Authenticatorの移行リンク';
 
   @override
   String get importFmtSteam => 'Steam maFiles';
 
   @override
-  String get importFmtOtpauth =>
-      'otpauth links and plain text lists (ente Auth, WinAuth and others)';
+  String get importFmtOtpauth => 'otpauthリンクと平文リスト(ente Auth、WinAuthなど)';
 
   @override
-  String get importFmtQr =>
-      'QR code images (screenshots and photos of setup codes)';
+  String get importFmtQr => 'QRコード画像(設定コードのスクリーンショットや写真)';
 
   @override
   String get stfIfSteamAskedYouTo =>
-      'If Steam asked you to approve this sign-in, accept it in the Steam app. Sigilbox waits here until Steam answers.';
+      'Steamがこのログインの承認を求めた場合は、Steamアプリで承認してください。SigilboxはSteamの応答をここで待ちます。';
 
   @override
   String get stfSteamGuardNowLivesIn =>
-      'Steam Guard now lives in Sigilbox. The previous authenticator will stop making codes. Keep the revocation code somewhere else.';
+      'Steam GuardはSigilboxに移りました。以前の認証はコード生成を停止します。失効コードは別の場所に保管してください。';
 
   @override
-  String get stfRevocationCode => 'Revocation code';
+  String get stfRevocationCode => '失効コード';
 
   @override
-  String get stfRevocationCodeCopied => 'Revocation code copied';
+  String get stfRevocationCodeCopied => '失効コードをコピーしました';
 
   @override
-  String get stcConfirmations => 'Confirmations';
+  String get stcConfirmations => '確認';
 
   @override
   String get stcSteamStillNeedsTheSms =>
-      'Steam still needs the SMS code before this authenticator is finished. The revocation code is on the setup screen.';
+      'この認証を完了するには、まだSteamのSMSコードが必要です。失効コードは設定画面にあります。';
 
   @override
-  String get stcFinishSetup => 'Finish setup';
+  String get stcFinishSetup => '設定を完了';
 
   @override
-  String get stcSetUpSteamGuard => 'Set up Steam Guard';
+  String get stcSetUpSteamGuard => 'Steam Guardを設定';
 
   @override
-  String get stcSignIn => 'Sign in';
+  String get stcSignIn => 'ログイン';
 
   @override
-  String get stcSignInAgain => 'Sign in again';
+  String get stcSignInAgain => '再ログイン';
 
   @override
-  String get stcAllow => 'Allow';
+  String get stcAllow => '許可';
 
   @override
-  String get stcDeny => 'Deny';
+  String get stcDeny => '拒否';
 
   @override
-  String get stcThatAccountIsNoLonger =>
-      'That account is no longer in the vault';
+  String get stcThatAccountIsNoLonger => 'そのアカウントは金庫にありません';
 
   @override
   String get stcTheBrowserCannotCallSteam =>
-      'The browser cannot call Steam. Open Sigilbox on a phone or desktop to allow or deny confirmations. Codes still work here.';
+      'ブラウザはSteamに接続できません。確認を許可または拒否するには、スマホかデスクトップでSigilboxを開いてください。コードはここで動き続けます。';
 
   @override
-  String get stcNothingIsWaiting => 'Nothing is waiting.';
+  String get stcNothingIsWaiting => '待っているものはありません。';
 
   @override
-  String get stcRefresh => 'Refresh';
+  String get stcRefresh => '更新';
 
   @override
-  String get stqApproveASignIn => 'Approve a sign-in';
+  String get stqApproveASignIn => 'ログインを承認';
 
   @override
-  String get stqScanQr => 'Scan QR';
+  String get stqScanQr => 'QRコードをスキャン';
 
   @override
-  String get stqLookUpSignIn => 'Look up sign-in';
+  String get stqLookUpSignIn => 'ログインを照会';
 
   @override
-  String get stqApproveAnother => 'Approve another';
+  String get stqApproveAnother => '別のログインを承認';
 
   @override
   String get stqTheBrowserCannotCallSteam =>
-      'The browser cannot call Steam. Open Sigilbox on a phone or desktop to approve a QR sign-in. Codes still work here.';
+      'ブラウザはSteamに接続できません。QRログインを承認するには、スマホかデスクトップでSigilboxを開いてください。コードはここで動き続けます。';
 
   @override
-  String get stqThisNetworkHasSignedIn => 'This network has signed in before.';
+  String get stqThisNetworkHasSignedIn => 'このネットワークは以前ログインしています。';
 
   @override
   String stcAllowOrDenyFor(String account) {
-    return 'Allow or deny what Steam is waiting on for $account.';
+    return 'Steamが$accountについて待っていることを許可または拒否してください。';
   }
 
   @override
   String stqScanQrHint(String account) {
-    return 'Scan the QR code Steam shows on the other device. This signs $account in there. Check the place before you allow it.';
+    return 'Steamが他のデバイスに表示するQRコードをスキャンしてください。これで$accountがそこにログインします。許可する前に場所を確認してください。';
   }
 
   @override
   String stqSignInOnceHint(String account) {
-    return 'Sign in once so Sigilbox can approve a QR sign-in for $account. The password is sent to Steam and is not stored.';
+    return '$accountのQRログインをSigilboxが承認できるよう、一度ログインしてください。パスワードはSteamに送信され、保存されません。';
   }
 
   @override
-  String get synScanTheQrCode => 'Scan the QR code';
+  String get synScanTheQrCode => 'QRコードをスキャン';
 
   @override
-  String get synPair => 'Pair';
+  String get synPair => 'ペアリング';
 
   @override
-  String get synSyncNow => 'Sync now';
+  String get synSyncNow => '今すぐ同期';
 
   @override
-  String get synNameForExampleHome => 'Name, for example Home';
+  String get synNameForExampleHome => '名前。例:自宅';
 
   @override
-  String get synPairedTheFirstSyncIs => 'Paired. The first sync is running.';
+  String get synPairedTheFirstSyncIs => 'ペアリングしました。最初の同期が進行中です。';
 
   @override
-  String get synApply => 'Apply';
+  String get synApply => '適用';
 
   @override
-  String get synNoPairedDevicesYet => 'No paired devices yet';
+  String get synNoPairedDevicesYet => 'まだペアリング済みデバイスがありません';
 
   @override
-  String get synTurnsOffSyncAndRemoves =>
-      'Turns off sync and removes every pairing';
+  String get synTurnsOffSyncAndRemoves => '同期をオフにし、すべてのペアリングを削除します';
 
   @override
-  String get synNumbersMatch => 'Numbers match';
+  String get synNumbersMatch => '数字が一致します';
 
   @override
-  String get synShownToDevicesYouPair => 'Shown to devices you pair with';
+  String get synShownToDevicesYouPair => 'ペアリングするデバイスに表示されます';
 
   @override
-  String get synItWillNeedToPair =>
-      'It will need to pair again before it can sync.';
+  String get synItWillNeedToPair => '同期するには再度ペアリングが必要です。';
 
   @override
-  String get synForgetDevice => 'Forget device?';
+  String get synForgetDevice => 'デバイスを忘れますか?';
 
   @override
   String get synSyncCopiesYourWholeVault =>
-      'Sync copies your whole vault, including Steam login tokens, to devices you pair. It is encrypted end to end over your local network. There are no servers and no cloud. Sync only runs while the app is open and the vault is unlocked.';
+      '同期はSteamログイントークンを含む金庫全体をペアリングしたデバイスにコピーします。ローカルネットワーク上でエンドツーエンド暗号化。サーバーなし、クラウドなし。アプリが開いていて金庫が開いている間だけ動作します。';
 
   @override
-  String get synAutoSync => 'Auto sync';
+  String get synAutoSync => '自動同期';
 
   @override
   String get synYourWholeVaultIncludingSteam =>
-      'Your whole vault, including Steam login tokens, will go to devices you pair. Encrypted end to end over your local network. No servers, no cloud.';
+      'Steamログイントークンを含む金庫全体がペアリングしたデバイスに送られます。ローカルネットワーク上でエンドツーエンド暗号化。サーバーなし、クラウドなし。';
 
   @override
   String get synSyncIsNotAvailableIn =>
-      'Sync is not available in the browser. Use the Android, Linux or desktop app.';
+      'ブラウザでは同期できません。Android、Linux、デスクトップアプリを使ってください。';
 
   @override
-  String get synDoesThisNumberMatchOn =>
-      'Does this number match on both devices?';
+  String get synDoesThisNumberMatchOn => 'この数字は両方のデバイスで一致していますか?';
 
   @override
-  String get synSync => 'Sync';
+  String get synSync => '同期';
 
   @override
-  String get synWhileAPairedDeviceIs => 'While a paired device is reachable';
+  String get synWhileAPairedDeviceIs => 'ペアリング済みデバイスに届く間';
 
   @override
-  String get synRemove => 'Remove';
+  String get synRemove => '削除';
 
   @override
-  String get synShowCodeOnThisDevice => 'Show code on this device';
+  String get synShowCodeOnThisDevice => 'このデバイスでコードを表示';
 
   @override
-  String get synTurnOnSync => 'Turn on sync?';
+  String get synTurnOnSync => '同期をオンにしますか?';
 
   @override
-  String get synIgnore => 'Ignore';
+  String get synIgnore => '無視';
 
   @override
-  String get synConnectByAddress => 'Connect by address';
+  String get synConnectByAddress => 'アドレスで接続';
 
   @override
-  String get synTurnOffSync => 'Turn off sync';
+  String get synTurnOffSync => '同期をオフ';
 
   @override
-  String get synShowACodeOrEnter => 'Show a code or enter one';
+  String get synShowACodeOrEnter => 'コードを表示するか入力してください';
 
   @override
-  String get synTrustThisNetwork => 'Trust this network';
+  String get synTrustThisNetwork => 'このネットワークを信頼';
 
   @override
-  String get synForgetAllDevices => 'Forget all devices';
+  String get synForgetAllDevices => 'すべてのデバイスを忘れる';
 
   @override
-  String get synApplyDeletions => 'Apply deletions?';
+  String get synApplyDeletions => '削除を適用しますか?';
 
   @override
-  String get synNameOrLeaveEmptyTo => 'Name, or leave empty to skip';
+  String get synNameOrLeaveEmptyTo => '名前。スキップする場合は空のまま';
 
   @override
-  String get synEnterACode => 'Enter a code';
+  String get synEnterACode => 'コードを入力';
 
   @override
-  String get synForget => 'Forget';
+  String get synForget => '忘れる';
 
   @override
-  String get synTurnOn => 'Turn on';
+  String get synTurnOn => 'オンにする';
 
   @override
-  String get synPairADevice => 'Pair a device';
+  String get synPairADevice => 'デバイスをペアリング';
 
   @override
-  String get synPairedDevicesAreKept => 'Paired devices are kept';
+  String get synPairedDevicesAreKept => 'ペアリング済みデバイスは保持されます';
 
   @override
-  String get brsForget => 'Forget';
+  String get brsForget => '忘れる';
 
   @override
-  String get brsDoesThisNumberMatchIn =>
-      'Does this number match in the extension?';
+  String get brsDoesThisNumberMatchIn => 'この数字は拡張機能と一致していますか?';
 
   @override
-  String get brsPairedTheBrowserCanNow =>
-      'Paired. The browser can now ask for codes.';
+  String get brsPairedTheBrowserCanNow => 'ペアリングしました。ブラウザがコードを要求できるようになりました。';
 
   @override
-  String get brsSixWordsOrAQr => 'Six words or a QR code, works once';
+  String get brsSixWordsOrAQr => '6つの単語かQRコード。1回限り有効';
 
   @override
-  String get brsRelayAddress => 'Relay address';
+  String get brsRelayAddress => 'リレーアドレス';
 
   @override
-  String get brsBrowsersOnThisDeviceReach =>
-      'Browsers on this device reach the app at 127.0.0.1';
+  String get brsBrowsersOnThisDeviceReach => 'このデバイスのブラウザは127.0.0.1でアプリに接続します';
 
   @override
   String get brsOnlyTheCurrentCodeIs =>
-      'Only the current code is sent, inside the encrypted channel. The secret never leaves the vault.';
+      '現在のコードだけが暗号化チャネル内で送られます。シークレットが金庫を出ることはありません。';
 
   @override
-  String get brsPort => 'Port';
+  String get brsPort => 'ポート';
 
   @override
   String get brsThisHostNameIsShown =>
-      'This host name is shown as punycode because it contains characters that can imitate other letters. Check it carefully.';
+      'このホスト名は他の文字に見せかける可能性のある文字を含むためpunycodeで表示されています。注意深く確認してください。';
 
   @override
   String get brsTheBrowserBridgeNeedsA =>
-      'The browser bridge needs a local server, which the web build cannot run. Use the desktop or mobile app.';
+      'ブラウザブリッジにはローカルサーバーが必要で、Web版では動かせません。デスクトップまたはモバイルアプリを使ってください。';
 
   @override
-  String get brsNothingYetRequestsShowHere =>
-      'Nothing yet. Requests show here while the app runs.';
+  String get brsNothingYetRequestsShowHere => 'まだありません。アプリの動作中、要求はここに表示されます。';
 
   @override
-  String get brsBrowserBridge => 'Browser bridge';
+  String get brsBrowserBridge => 'ブラウザブリッジ';
 
   @override
-  String get brsLocal => 'Local';
+  String get brsLocal => 'ローカル';
 
   @override
-  String get brsNoBrowsersPairedYet => 'No browsers paired yet';
+  String get brsNoBrowsersPairedYet => 'まだペアリング済みブラウザがありません';
 
   @override
-  String get brsDecline => 'Decline';
+  String get brsDecline => '辞退';
 
   @override
-  String get brsRelay => 'Relay';
+  String get brsRelay => 'リレー';
 
   @override
-  String get brsPairingDidNotFinishTry => 'Pairing did not finish. Try again.';
+  String get brsPairingDidNotFinishTry => 'ペアリングが完了しませんでした。再試行してください。';
 
   @override
-  String get brsBrowserExtension => 'Browser extension';
+  String get brsBrowserExtension => 'ブラウザ拡張';
 
   @override
   String get brsBrowsersOnYourTrustedSync =>
-      'Browsers on your trusted sync networks can reach the app. Never on cellular or VPN';
+      '信頼済み同期ネットワーク上のブラウザはアプリに接続できます。モバイルデータやVPNでは決して使えません';
 
   @override
-  String get brsPairABrowser => 'Pair a browser';
+  String get brsPairABrowser => 'ブラウザをペアリング';
 
   @override
-  String get brsTrustedNetworks => 'Trusted networks';
+  String get brsTrustedNetworks => '信頼済みネットワーク';
 
   @override
-  String get synTurnOnSyncAction => 'Turn on sync';
+  String get synTurnOnSyncAction => '同期をオンにする';
 
   @override
-  String get steamAccountInvalid => 'Account name is not valid';
+  String get steamAccountInvalid => 'アカウント名が無効です';
 
   @override
-  String get steamPasswordInvalid => 'Password is not valid';
+  String get steamPasswordInvalid => 'パスワードが無効です';
 
   @override
-  String get steamGuardCodeInvalid => 'Steam Guard code is not valid';
+  String get steamGuardCodeInvalid => 'Steam Guardコードが無効です';
 
   @override
-  String get steamDeviceIdInvalid => 'Device id is not valid';
+  String get steamDeviceIdInvalid => 'デバイスIDが無効です';
 
   @override
-  String get steamSmsCodeInvalid => 'SMS code is not valid';
+  String get steamSmsCodeInvalid => 'SMSコードが無効です';
 
   @override
-  String get steamSmsRejected => 'That SMS code was not accepted';
+  String get steamSmsRejected => 'そのSMSコードは受け付けられませんでした';
 
   @override
-  String get steamActivateFailed => 'Steam did not activate the authenticator';
+  String get steamActivateFailed => 'Steamは認証を有効にしませんでした';
 
   @override
-  String get steamTimeMissing => 'Steam did not return the time';
+  String get steamTimeMissing => 'Steamは時刻を返しませんでした';
 
   @override
-  String get steamQrNotSignin => 'That QR code is not a Steam sign-in.';
+  String get steamQrNotSignin => 'そのQRコードはSteamログインではありません。';
 
   @override
-  String get steamSigninRejected => 'Steam did not accept that sign-in.';
+  String get steamSigninRejected => 'Steamはそのログインを受け付けませんでした。';
 
   @override
-  String get steamConfirmationInvalid => 'Confirmation is not valid';
+  String get steamConfirmationInvalid => '確認が無効です';
 
   @override
-  String get steamSigninNotStarted => 'Sign-in has not started';
+  String get steamSigninNotStarted => 'ログインが始まっていません';
 
   @override
-  String get steamSharedSecretMissing => 'Shared secret is missing';
+  String get steamSharedSecretMissing => '共有シークレットがありません';
 
   @override
-  String get steamIdInvalid => 'Steam ID is not valid';
+  String get steamIdInvalid => 'Steam IDが無効です';
 
   @override
-  String get steamIdentitySecretMissing => 'Identity secret is missing';
+  String get steamIdentitySecretMissing => 'アイデンティティシークレットがありません';
 
   @override
-  String get steamTimeInvalid => 'Time is not valid';
+  String get steamTimeInvalid => '時刻が無効です';
 
   @override
-  String get steamSessionMissing => 'Steam session is missing';
+  String get steamSessionMissing => 'Steamセッションがありません';
 
   @override
-  String get steamKeyRejected => 'Steam rejected the sign-in key';
+  String get steamKeyRejected => 'Steamはログインキーを拒否しました';
 
   @override
-  String get steamPasswordTooLong => 'Password is too long';
+  String get steamPasswordTooLong => 'パスワードが長すぎます';
 
   @override
-  String get steamEncryptionFailed => 'Password encryption failed';
+  String get steamEncryptionFailed => 'パスワードの暗号化に失敗しました';
 
   @override
-  String get steamRefreshFailed => 'Steam did not refresh the session';
+  String get steamRefreshFailed => 'Steamはセッションを更新しませんでした';
 
   @override
-  String get steamQrRejected => 'Steam rejected that sign-in QR.';
+  String get steamQrRejected => 'SteamはそのログインQRを拒否しました。';
 
   @override
-  String get steamResponseRejected => 'Steam response was rejected';
+  String get steamResponseRejected => 'Steamの応答が拒否されました';
 
   @override
-  String get steamAuthResponseRejected =>
-      'Steam authenticator response was rejected';
+  String get steamAuthResponseRejected => 'Steam認証の応答が拒否されました';
 
   @override
-  String get steamSigninAgain => 'Sign in again to load confirmations.';
+  String get steamSigninAgain => '確認を読み込むには再ログインしてください。';
 
   @override
-  String get steamSigninUnfinished => 'Steam did not finish the sign-in';
+  String get steamSigninUnfinished => 'Steamはログインを完了しませんでした';
 
   @override
-  String get steamUnreachable => 'Steam could not be reached';
+  String get steamUnreachable => 'Steamに接続できませんでした';
 
   @override
   String steamRequestRejected(String detail) {
-    return 'Steam rejected the request ($detail)';
+    return 'Steamはリクエストを拒否しました($detail)';
   }
 
   @override
   String get steamAlreadyHasAuth =>
-      'Steam already has an authenticator on this account. Remove it, or finish its SMS code, then try again.';
+      'このアカウントにはすでにSteam認証があります。削除するかSMSコードを完了してから再試行してください。';
 
   @override
-  String get steamAskedAgain =>
-      'Steam asked for another authenticator code. Try the SMS code again.';
+  String get steamAskedAgain => 'Steamは再度認証コードを求めました。SMSコードをもう一度試してください。';
 
   @override
   String get steamDidNotAdd =>
-      'Steam did not add the authenticator. Remove the old one, or finish its SMS code, then try again.';
+      'Steamは認証を追加しませんでした。古い認証を削除するかSMSコードを完了してから再試行してください。';
 
   @override
   String get steamSigninUnfinishedApprove =>
-      'Steam did not finish the sign-in. Approve it in the Steam app, or try again.';
+      'Steamはログインを完了しませんでした。Steamアプリで承認するか再試行してください。';
 
   @override
-  String get steamNoConfirmations =>
-      'Steam did not return confirmations. Sign in again.';
+  String get steamNoConfirmations => 'Steamは確認を返しませんでした。再ログインしてください。';
 
   @override
-  String get steamRateLimitSetup =>
-      'Steam is rate limiting authenticator setup. Wait and try again.';
+  String get steamRateLimitSetup => 'Steamは認証の設定を制限しています。待ってから再試行してください。';
 
   @override
-  String get steamRateLimitApproval =>
-      'Steam is rate limiting sign-in approval. Wait and try again.';
+  String get steamRateLimitApproval => 'Steamはログイン承認を制限しています。待ってから再試行してください。';
 
   @override
-  String get steamQrExpired =>
-      'That sign-in QR expired. Refresh it on the other device and scan again.';
+  String get steamQrExpired => 'そのログインQRは期限切れです。他のデバイスで更新して再度スキャンしてください。';
 
   @override
   String get steamSessionExpiredSms =>
-      'The Steam session expired. Sign in again, then finish the SMS code.';
+      'Steamセッションが期限切れです。再ログインしてからSMSコードを完了してください。';
 
   @override
   String get steamSessionExpiredQr =>
-      'The Steam session expired. Sign in again, then scan the QR code.';
+      'Steamセッションが期限切れです。再ログインしてからQRコードをスキャンしてください。';
 
   @override
-  String get steamRequestUnfinished => 'Steam could not finish that request';
+  String get steamRequestUnfinished => 'Steamはそのリクエストを完了できませんでした';
 
   @override
-  String get steamAuthRejected => 'Steam rejected the authenticator request';
+  String get steamAuthRejected => 'Steamは認証リクエストを拒否しました';
 
   @override
-  String get steamCodeMismatch =>
-      'The authenticator code did not match. Try again.';
+  String get steamCodeMismatch => '認証コードが一致しませんでした。再試行してください。';
 
   @override
-  String get steamAllowFailed => 'Steam did not allow the confirmation';
+  String get steamAllowFailed => 'Steamは確認を許可できませんでした';
 
   @override
-  String get steamDenyFailed => 'Steam did not deny the confirmation';
+  String get steamDenyFailed => 'Steamは確認を拒否できませんでした';
 
   @override
-  String get steamSigninRejectedGeneric => 'Steam rejected the sign-in';
+  String get steamSigninRejectedGeneric => 'Steamはログインを拒否しました';
 
   @override
-  String get steamAddressRejected => 'Steam address was rejected';
+  String get steamAddressRejected => 'Steamアドレスが拒否されました';
 
   @override
-  String get steamRedirectRejected => 'Steam redirected away from the request';
+  String get steamRedirectRejected => 'Steamはリクエストの外にリダイレクトしました';
 
   @override
-  String get steamNativeOnly =>
-      'Steam enrollment, confirmations, and QR sign-in run in the phone and desktop apps';
+  String get steamNativeOnly => 'Steam登録、確認、QRログインはスマホとデスクトップアプリで動作します';
 
   @override
   String steamServerMessage(String detail) {
@@ -1891,153 +1827,149 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get steamResponseTooLarge => 'Steam response was too large';
+  String get steamResponseTooLarge => 'Steamの応答が大きすぎました';
 
   @override
-  String get steamUnreachableGeneric => 'Steam could not be reached';
+  String get steamUnreachableGeneric => 'Steamに接続できませんでした';
 
   @override
-  String get steamAccountGone => 'That Steam account is no longer in the vault';
+  String get steamAccountGone => 'そのSteamアカウントは金庫にありません';
 
   @override
-  String get syncErrNotEnabled => 'Sync is turned off';
+  String get syncErrNotEnabled => '同期がオフです';
 
   @override
-  String get syncErrLocked => 'Unlock the vault to sync';
+  String get syncErrLocked => '同期するには金庫のロックを解除してください';
 
   @override
-  String get syncErrNoNetwork => 'No network is available';
+  String get syncErrNoNetwork => '利用できるネットワークがありません';
 
   @override
-  String get syncErrNetworkNotAllowed => 'This network is not trusted for sync';
+  String get syncErrNetworkNotAllowed => 'このネットワークは同期に信頼されていません';
 
   @override
-  String get syncErrPeerNotFound => 'The other device was not found';
+  String get syncErrPeerNotFound => '相手のデバイスが見つかりません';
 
   @override
-  String get syncErrPeerUnreachable => 'The other device could not be reached';
+  String get syncErrPeerUnreachable => '相手のデバイスに接続できません';
 
   @override
-  String get syncErrAuthFailed => 'The other device could not be verified';
+  String get syncErrAuthFailed => '相手のデバイスを検証できませんでした';
 
   @override
-  String get syncErrVersionMismatch =>
-      'The other device runs an incompatible version';
+  String get syncErrVersionMismatch => '相手のデバイスは互換性のないバージョンを実行しています';
 
   @override
-  String get syncErrTimeout => 'The sync timed out';
+  String get syncErrTimeout => '同期がタイムアウトしました';
 
   @override
-  String get syncErrTooLarge => 'The sync data was too large';
+  String get syncErrTooLarge => '同期データが大きすぎました';
 
   @override
-  String get syncErrMergeNeedsConfirm =>
-      'The sync wants to delete many accounts';
+  String get syncErrMergeNeedsConfirm => '同期は多くのアカウントを削除しようとしています';
 
   @override
-  String get syncErrPairingExpired => 'The pairing code expired';
+  String get syncErrPairingExpired => 'ペアリングコードが期限切れです';
 
   @override
-  String get syncErrPairingFailed => 'The pairing code did not match';
+  String get syncErrPairingFailed => 'ペアリングコードが一致しません';
 
   @override
-  String get syncErrCancelled => 'The sync was cancelled';
+  String get syncErrCancelled => '同期はキャンセルされました';
 
   @override
-  String get syncErrInternal => 'The sync failed';
+  String get syncErrInternal => '同期に失敗しました';
 
   @override
   String get syncHintNetworkNotAllowed =>
-      'Trust this network below, or connect to a trusted one';
+      '下でこのネットワークを信頼するか、信頼済みネットワークに接続してください';
 
   @override
-  String get syncHintNoNetwork => 'Join a wifi or ethernet network';
+  String get syncHintNoNetwork => 'wifiまたは有線ネットワークに接続してください';
 
   @override
-  String get syncPaused => 'Paused';
+  String get syncPaused => '一時停止';
 
   @override
-  String get syncFailed => 'Sync failed';
+  String get syncFailed => '同期に失敗しました';
 
   @override
   String syncLastSync(String time) {
-    return 'Last sync: $time';
+    return '前回の同期:$time';
   }
 
   @override
-  String get syncNoSyncYet => 'No sync yet';
+  String get syncNoSyncYet => 'まだ同期していません';
 
   @override
-  String get comfortAsk => 'Ask every time';
+  String get comfortAsk => '毎回確認';
 
   @override
-  String get comfortActive => 'Only while Sigilbox is open and active';
+  String get comfortActive => 'Sigilboxが開いていてアクティブな間だけ';
 
   @override
-  String get comfortUnlocked => 'Whenever the vault is unlocked';
+  String get comfortUnlocked => '金庫が開いている間';
 
   @override
-  String get comfortAskSub =>
-      'Every code request shows an approval prompt here';
+  String get comfortAskSub => 'コード要求ごとにここに承認プロンプトが表示されます';
 
   @override
-  String get comfortActiveSub =>
-      'Linked sites are answered automatically while the app is in front';
+  String get comfortActiveSub => 'アプリが前面にある間、リンク済みサイトに自動応答します';
 
   @override
   String get comfortUnlockedSub =>
-      'Linked sites are answered even in the background. Only use this for a browser you fully trust';
+      'バックグラウンドでもリンク済みサイトに応答します。完全に信頼するブラウザにだけ使ってください';
 
   @override
-  String get brAuditCodeServed => 'code served';
+  String get brAuditCodeServed => 'コードを提供';
 
   @override
-  String get brAuditLinkDenied => 'link denied';
+  String get brAuditLinkDenied => 'リンク拒否';
 
   @override
-  String get brAuditLinked => 'linked';
+  String get brAuditLinked => 'リンク済み';
 
   @override
-  String get brAuditDeniedLocked => 'denied, vault locked';
+  String get brAuditDeniedLocked => '拒否、金庫ロック中';
 
   @override
-  String get brAuditDeniedDeclined => 'denied, declined';
+  String get brAuditDeniedDeclined => '拒否、辞退';
 
   @override
-  String get brAuditDeniedInactive => 'denied, inactive';
+  String get brAuditDeniedInactive => '拒否、非アクティブ';
 
   @override
-  String get brAuditDeniedUnlinked => 'denied, site not linked';
+  String get brAuditDeniedUnlinked => '拒否、未リンクのサイト';
 
   @override
-  String get brAuditDeniedRate => 'denied, rate limited';
+  String get brAuditDeniedRate => '拒否、レート制限';
 
   @override
-  String get brAuditDeniedUnsupported => 'denied, unsupported';
+  String get brAuditDeniedUnsupported => '拒否、未対応';
 
   @override
   String wordNumber(int n) {
-    return 'word $n';
+    return '$n番目の単語';
   }
 
   @override
   String pairingWith(String name) {
-    return 'with $name';
+    return '$nameと';
   }
 
   @override
   String promptAccount(String label) {
-    return 'Account: $label';
+    return 'アカウント:$label';
   }
 
   @override
   String brWantsLink(String browser) {
-    return '$browser wants to link this account to:';
+    return '$browserはこのアカウントを次にリンクしたがっています:';
   }
 
   @override
   String brAsksCode(String browser) {
-    return '$browser asks for the current code for use on:';
+    return '$browserは次で使う現在のコードを要求しています:';
   }
 
   @override
@@ -2052,39 +1984,38 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String brPortUnavailable(int port) {
-    return 'Port $port is not available on this device';
+    return 'ポート$portはこのデバイスで使えません';
   }
 
   @override
-  String get brLanBindFailed =>
-      'The LAN listener could not bind on this network';
+  String get brLanBindFailed => 'LANリスナーはこのネットワークにバインドできませんでした';
 
   @override
-  String get disguiseSearchEvents => 'Search events';
+  String get disguiseSearchEvents => '予定を検索';
 
   @override
-  String get stfAccountNameLabel => 'Account name';
+  String get stfAccountNameLabel => 'アカウント名';
 
   @override
-  String get synDeviceName => 'Device name';
+  String get synDeviceName => 'デバイス名';
 
   @override
-  String get synTrustNetworkAutoSync => 'Trust this network for auto sync?';
+  String get synTrustNetworkAutoSync => '自動同期のためこのネットワークを信頼しますか?';
 
   @override
-  String get brTurnOnBridge => 'Turn on the browser bridge?';
+  String get brTurnOnBridge => 'ブラウザブリッジをオンにしますか?';
 
   @override
-  String get brRelayAddress => 'Relay address';
+  String get brRelayAddress => 'リレーアドレス';
 
   @override
-  String get brPairedBrowsers => 'Paired browsers';
+  String get brPairedBrowsers => 'ペアリング済みブラウザ';
 
   @override
-  String get brRecentRequests => 'Recent requests';
+  String get brRecentRequests => '最近のリクエスト';
 
   @override
   String syncLastSyncFull(String time, String details) {
-    return 'Last sync: $time$details';
+    return '前回の同期:$time$details';
   }
 }

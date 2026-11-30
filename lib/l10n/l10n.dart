@@ -46,6 +46,12 @@ Locale? localeFromTag(String? tag) {
   return Locale(tag);
 }
 
+/// Text direction for a locale. Arabic is the only RTL language here,
+/// and this Flutter fork does not flip directionality automatically.
+TextDirection textDirectionForLocale(Locale? locale) {
+  return locale?.languageCode == 'ar' ? TextDirection.rtl : TextDirection.ltr;
+}
+
 /// Maps a sync error enum to its localized message.
 String syncErrorMessage(AppLocalizations l10n, Object error) {
   final name = error.toString().split('.').last;

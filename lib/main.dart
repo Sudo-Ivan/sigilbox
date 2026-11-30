@@ -151,7 +151,16 @@ class _SigilboxAppState extends State<SigilboxApp> with WidgetsBindingObserver {
           final platform = View.of(context)
               .platformDispatcher
               .platformBrightness;
-          final theme = AppTheme.build(appearance, platform: platform);
+          final appLocale =
+              localeFromTag(appearance.language) ??
+              View.of(context).platformDispatcher.locale;
+          final theme = AppTheme.build(
+            appearance,
+            platform: platform,
+            // Per-glyph fallback does not reach bundled fonts on web,
+            // so Arabic needs Noto Sans Arabic as the primary family.
+            fontOverride: appLocale.languageCode == 'ar' ? 'NotoSansArabic' : null,
+          );
           return MaterialApp(
             title: appName,
             theme: theme,
@@ -179,13 +188,7 @@ class _SigilboxAppState extends State<SigilboxApp> with WidgetsBindingObserver {
                   },
                 ),
                 child: Directionality(
-                  textDirection:
-                      (localeFromTag(appearance.language) ??
-                                  View.of(context).platformDispatcher.locale)
-                              .languageCode ==
-                          'ar'
-                      ? TextDirection.rtl
-                      : TextDirection.ltr,
+                  textDirection: textDirectionForLocale(appLocale),
                   child: child ?? const SizedBox.shrink(),
                 ),
               );

@@ -35,11 +35,13 @@ class SectionCard extends StatelessWidget {
                   Icon(icon, size: 18, color: palette.accent),
                   const SizedBox(width: 8),
                 ],
-                Text(
-                  title,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 15,
+                Expanded(
+                  child: Text(
+                    title,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 15,
+                    ),
                   ),
                 ),
               ],

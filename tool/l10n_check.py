@@ -23,7 +23,7 @@ def load(path):
     return keys
 
 def placeholders(msg):
-    names = set(re.findall(r'\{(\w+)[,}]', msg))
+    names = set(re.findall(r'\{([a-zA-Z0-9_]+)[,}]', msg))
     plural = 'plural' in msg
     return names, plural
 
@@ -45,7 +45,7 @@ PLURAL_NEEDS = {
 }
 
 # languages with complete translations: identical-to-English is an error
-TRANSLATED_LANGS = {'es', 'fr', 'de', 'pt', 'it', 'tr'}
+TRANSLATED_LANGS = {'es', 'fr', 'de', 'pt', 'it', 'tr', 'zh', 'ja', 'ko', 'ru', 'ar'}
 
 
 def plural_categories(msg):

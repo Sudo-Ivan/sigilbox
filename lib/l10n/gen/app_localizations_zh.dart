@@ -13,169 +13,165 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appName => 'Sigilbox';
 
   @override
-  String get cancel => 'Cancel';
+  String get cancel => '取消';
 
   @override
-  String get confirm => 'Confirm';
+  String get confirm => '确认';
 
   @override
-  String get back => 'Back';
+  String get back => '返回';
 
   @override
-  String get next => 'Next';
+  String get next => '下一步';
 
   @override
-  String get password => 'Password';
+  String get password => '密码';
 
   @override
-  String get save => 'Save';
+  String get save => '保存';
 
   @override
-  String get delete => 'Delete';
+  String get delete => '删除';
 
   @override
-  String get copy => 'Copy';
+  String get copy => '复制';
 
   @override
-  String get copied => 'Copied';
+  String get copied => '已复制';
 
   @override
-  String get close => 'Close';
+  String get close => '关闭';
 
   @override
-  String get done => 'Done';
+  String get done => '完成';
 
   @override
-  String get unlock => 'Unlock';
+  String get unlock => '解锁';
 
   @override
   String get unlockTitle => 'Sigilbox';
 
   @override
-  String get enterPassphrase => 'Enter your passphrase';
+  String get enterPassphrase => '输入您的密码短语';
 
   @override
-  String get useBiometrics => 'Use biometrics';
+  String get useBiometrics => '使用生物识别';
 
   @override
-  String get useBiometricsUnlock => 'Use biometrics to unlock';
+  String get useBiometricsUnlock => '使用生物识别解锁';
 
   @override
-  String get biometricsLockedOut =>
-      'Biometrics are locked out. Use your passphrase or try again later';
+  String get biometricsLockedOut => '生物识别已锁定。请使用密码短语或稍后再试';
 
   @override
-  String get biometricsFailed => 'Biometrics did not unlock the vault';
+  String get biometricsFailed => '生物识别未能解锁保险库';
 
   @override
-  String get hardwareKeyRequired => 'Hardware key required';
+  String get hardwareKeyRequired => '需要硬件密钥';
 
   @override
-  String get hardwareKeyNotRead => 'Hardware key was not read';
+  String get hardwareKeyNotRead => '无法读取硬件密钥';
 
   @override
-  String get hardwareKeyTouch => 'Touch the hardware key';
+  String get hardwareKeyTouch => '触摸硬件密钥';
 
   @override
-  String get enterPasswordThenKey =>
-      'Enter the password, then touch the hardware key';
+  String get enterPasswordThenKey => '输入密码，然后触摸硬件密钥';
 
   @override
-  String get enterPinThenKey => 'Enter the PIN, then touch the hardware key';
+  String get enterPinThenKey => '输入 PIN,然后触摸硬件密钥';
 
   @override
-  String get deviceCannotReadKey => 'This device cannot read the hardware key';
+  String get deviceCannotReadKey => '此设备无法读取硬件密钥';
 
   @override
   String get hardwareKeyTransportHint =>
-      'USB on Linux and Android. NFC on Android and iOS.';
+      'Linux 和 Android 上使用 USB。Android 和 iOS 上使用 NFC。';
 
   @override
-  String get passphraseMismatch => 'Passphrase did not match';
+  String get passphraseMismatch => '密码短语不匹配';
 
   @override
-  String get pinPadHint => 'Enter your PIN';
+  String get pinPadHint => '输入您的 PIN';
 
   @override
-  String get setupWelcomeTitle => 'The vault is sealed';
+  String get setupWelcomeTitle => '保险库已密封';
 
   @override
-  String get setupChooseLock => 'Choose a lock';
+  String get setupChooseLock => '选择锁';
 
   @override
-  String get setupSetLock => 'Set a lock';
+  String get setupSetLock => '设置锁';
 
   @override
-  String get setupChoosePin => 'Choose a PIN';
+  String get setupChoosePin => '选择 PIN';
 
   @override
-  String get setupEnterPinAgain => 'Enter the PIN again';
+  String get setupEnterPinAgain => '再次输入 PIN';
 
   @override
-  String get setupConfirmPassword => 'Confirm password';
+  String get setupConfirmPassword => '确认密码';
 
   @override
-  String get setupCreateVault => 'Create vault';
+  String get setupCreateVault => '创建保险库';
 
   @override
-  String get setupPinsMismatch => 'PINs did not match';
+  String get setupPinsMismatch => 'PIN 不匹配';
 
   @override
-  String get setupPasswordsMismatch => 'Passwords did not match';
+  String get setupPasswordsMismatch => '密码不匹配';
 
   @override
-  String get setupPinLength => 'PIN must be 6 to 12 digits';
+  String get setupPinLength => 'PIN 必须为 6 至 12 位数字';
 
   @override
-  String get setupAddAccount => 'Add an account your way';
+  String get setupAddAccount => '按您的方式添加账户';
 
   @override
-  String get setupCodesStayHere => 'Codes stay here';
+  String get setupCodesStayHere => '验证码留在这里';
 
   @override
-  String get setupImportBackup => 'Import a backup or export';
+  String get setupImportBackup => '导入备份或导出文件';
 
   @override
-  String get setupSkipForNow => 'Skip for now';
+  String get setupSkipForNow => '暂时跳过';
 
   @override
-  String get setupStartAgain => 'Start again';
+  String get setupStartAgain => '重新开始';
 
   @override
-  String get importAccountsTitle => 'Import accounts';
+  String get importAccountsTitle => '导入账户';
 
   @override
-  String get importAccountsBody =>
-      'Add them to the vault, or replace every account already stored.';
+  String get importAccountsBody => '添加到保险库,或替换所有已保存的账户。';
 
   @override
-  String get importFinished => 'Import finished.';
+  String get importFinished => '导入完成。';
 
   @override
-  String get importFileUnreadable => 'That file could not be read';
+  String get importFileUnreadable => '无法读取该文件';
 
   @override
-  String get backupPassword => 'Backup password';
+  String get backupPassword => '备份密码';
 
   @override
-  String get chooseFile => 'Choose file';
+  String get chooseFile => '选择文件';
 
   @override
-  String get continueButton => 'Continue';
+  String get continueButton => '继续';
 
   @override
-  String get replace => 'Replace';
+  String get replace => '替换';
 
   @override
-  String get supportedFormats => 'Supported formats';
+  String get supportedFormats => '支持的格式';
 
   @override
   String importSummary(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# accounts imported.',
-      one: '# account imported.',
+      other: '已导入 # 个账户。',
     );
     return '$_temp0';
   }
@@ -185,128 +181,120 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# entries were skipped.',
-      one: '# entry was skipped.',
+      other: '已跳过 # 条记录。',
     );
     return '$_temp0';
   }
 
   @override
-  String get scanQrTitle => 'Scan QR';
+  String get scanQrTitle => '扫描二维码';
 
   @override
-  String get cameraUnavailable =>
-      'Camera is unavailable. Paste the link instead.';
+  String get cameraUnavailable => '相机不可用。请改为粘贴链接。';
 
   @override
-  String get shareQrTitle => 'Share as QR';
+  String get shareQrTitle => '以二维码分享';
 
   @override
-  String get shareQrWarning =>
-      'Anyone who scans this can generate your codes. Show it only to a device you own.';
+  String get shareQrWarning => '任何扫描此码的人都能生成您的验证码。只向您自己的设备展示。';
 
   @override
-  String get accountGone => 'That account is gone';
+  String get accountGone => '该账户已不存在';
 
   @override
-  String get vaultOpenError => 'The vault could not be opened';
+  String get vaultOpenError => '无法打开保险库';
 
   @override
-  String get startFreshTitle => 'Start fresh?';
+  String get startFreshTitle => '重新开始?';
 
   @override
-  String get startFresh => 'Start fresh';
+  String get startFresh => '重新开始';
 
   @override
-  String get startFreshDelete => 'Delete and start fresh';
+  String get startFreshDelete => '删除并重新开始';
 
   @override
-  String get startFreshFromBackup => 'Start over from a backup';
+  String get startFreshFromBackup => '从备份重新开始';
 
   @override
-  String get addAccountTitle => 'Add account';
+  String get addAccountTitle => '添加账户';
 
   @override
-  String get addScanQr => 'Scan QR';
+  String get addScanQr => '扫描二维码';
 
   @override
-  String get addScanQrHint => 'Point the camera at a setup code';
+  String get addScanQrHint => '将相机对准设置二维码';
 
   @override
-  String get addManual => 'Enter manually';
+  String get addManual => '手动输入';
 
   @override
-  String get addManualHint => 'Type the secret and details yourself';
+  String get addManualHint => '自己输入密钥和详细信息';
 
   @override
-  String get addImportFile => 'Import a file';
+  String get addImportFile => '导入文件';
 
   @override
-  String get addImportFileHint => 'Bring accounts in from another app';
+  String get addImportFileHint => '从其他应用导入账户';
 
   @override
-  String get addImportImage => 'Import a QR image';
+  String get addImportImage => '导入二维码图片';
 
   @override
-  String get addImportImageHint =>
-      'Read setup codes from a screenshot or photo';
+  String get addImportImageHint => '从截图或照片中读取设置二维码';
 
   @override
-  String get addPasteLink => 'Paste a link';
+  String get addPasteLink => '粘贴链接';
 
   @override
-  String get addPasteLinkHint => 'Use an otpauth link from the clipboard';
+  String get addPasteLinkHint => '使用剪贴板中的 otpauth 链接';
 
   @override
-  String get addSteam => 'Set up Steam Guard';
+  String get addSteam => '设置 Steam Guard';
 
   @override
-  String get addSteamHint => 'Move a Steam authenticator here';
+  String get addSteamHint => '将 Steam 令牌移到这里';
 
   @override
-  String get vaultBrokenBody =>
-      'The broken vault file is deleted for good. Anything only stored in it cannot be recovered.';
+  String get vaultBrokenBody => '损坏的保险库文件将被永久删除。仅存在于其中的内容无法恢复。';
 
   @override
   String shareQrClosesIn(int seconds) {
     String _temp0 = intl.Intl.pluralLogic(
       seconds,
       locale: localeName,
-      other: 'Closes in # seconds',
-      one: 'Closes in # second',
+      other: '# 秒后关闭',
     );
     return '$_temp0';
   }
 
   @override
-  String get promptLinkLabel => 'otpauth link';
+  String get promptLinkLabel => 'otpauth 链接';
 
   @override
-  String get biometricInvalidated =>
-      'Biometrics changed on this device. Unlock with your passphrase, then turn biometric unlock on again';
+  String get biometricInvalidated => '此设备上的生物识别已更改。请用密码短语解锁,然后重新启用生物识别解锁';
 
   @override
   String tryAgainInSeconds(int seconds) {
     String _temp0 = intl.Intl.pluralLogic(
       seconds,
       locale: localeName,
-      other: 'Try again in # seconds',
-      one: 'Try again in # second',
+      other: '# 秒后重试',
     );
     return '$_temp0';
   }
 
   @override
   String get hardwareKeyPlugIn =>
-      'Plug the key into a Linux or Android device, or hold it to an Android or iOS phone.';
+      '将密钥插入 Linux 或 Android 设备,或靠近 Android 或 iOS 手机。';
 
   @override
   String get importPickFileBody =>
-      'Pick an export file from another app. Encrypted files ask for their backup password. Sigilbox vault copies and backups open with the passphrase that was current when they were written.';
+      '选择从其他应用导出的文件。加密文件会要求输入其备份密码。Sigilbox 保险库副本和备份使用写入时生效的密码短语打开。';
 
   @override
   String enterBackupPasswordFor(String app) {
-    return 'Enter the $app backup password';
+    return '输入 $app 的备份密码';
   }
 
   @override
@@ -314,166 +302,162 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# accounts',
-      one: '# account',
+      other: '# 个账户',
     );
     return '$_temp0';
   }
 
   @override
-  String get add => 'Add';
+  String get add => '添加';
 
   @override
   String importFinishedWithSkipped(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Import finished. # entries were skipped.',
-      one: 'Import finished. # entry was skipped.',
+      other: '导入完成。已跳过 # 条记录。',
     );
     return '$_temp0';
   }
 
   @override
-  String get language => 'Language';
+  String get language => '语言';
 
   @override
-  String get systemDefault => 'System default';
+  String get systemDefault => '系统语言';
 
   @override
   String get setupPinExplain =>
-      'A PIN is 6 to 12 digits. A password is at least 8 characters. You can skip this on a phone or desktop. A browser vault always needs a passphrase.';
+      'PIN 为 6 至 12 位数字。密码至少 8 个字符。在手机或桌面上可以跳过。浏览器保险库始终需要密码短语。';
 
   @override
-  String get setupRestoreExplain =>
-      'Import a backup or a seed file, then choose a new lock. This device no longer has a readable vault.';
+  String get setupRestoreExplain => '导入备份或种子文件,然后选择新锁。此设备上已没有可读取的保险库。';
 
   @override
   String get setupAddExplain =>
-      'Scan a QR code, paste an otpauth link, type a secret, import a backup, or enroll Steam Guard on the phone or desktop app.';
+      '扫描二维码、粘贴 otpauth 链接、输入密钥、导入备份,或在手机或桌面应用中注册 Steam Guard。';
 
   @override
   String get setupVaultExplain =>
-      'Secrets sit in an AES-256-GCM vault. A PIN or password wraps the key with Argon2id, and a YubiKey can be required as well. Android blocks screenshots, and copied codes can clear themselves.';
+      '密钥存放在 AES-256-GCM 保险库中。PIN 或密码用 Argon2id 包裹密钥,还可以要求 YubiKey。Android 会阻止截图,复制的验证码可以自动清除。';
 
   @override
   String get setupWelcomeBody =>
-      'Sigilbox generates TOTP, HOTP, and Steam Guard codes on this device. Codes stay here. Steam enrollment, confirmations, and QR sign-in contact Steam only when you start them.';
+      'Sigilbox 在此设备上生成 TOTP、HOTP 和 Steam Guard 验证码。验证码留在这里。Steam 注册、确认和二维码登录仅在您发起时联系 Steam。';
 
   @override
-  String get vaultEmptyTitle => 'No accounts yet';
+  String get vaultEmptyTitle => '还没有账户';
 
   @override
-  String get vaultEmptyBody => 'Add a TOTP, HOTP, or Steam Guard account.';
+  String get vaultEmptyBody => '添加 TOTP、HOTP 或 Steam Guard 账户。';
 
   @override
-  String get vaultNoMatch => 'Nothing matches';
+  String get vaultNoMatch => '无匹配结果';
 
   @override
-  String get vaultNoMatchHint => 'Try a different search or group.';
+  String get vaultNoMatchHint => '试试其他搜索或分组。';
 
   @override
-  String get vaultAllAccounts => 'All accounts';
+  String get vaultAllAccounts => '所有账户';
 
   @override
-  String get vaultFavorites => 'Favorites';
+  String get vaultFavorites => '收藏';
 
   @override
-  String get vaultGroups => 'Groups';
+  String get vaultGroups => '分组';
 
   @override
-  String get search => 'Search';
+  String get search => '搜索';
 
   @override
-  String get searchShortcut => 'Search (Ctrl+F)';
+  String get searchShortcut => '搜索 (Ctrl+F)';
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => '清除搜索';
 
   @override
-  String get settings => 'Settings';
+  String get settings => '设置';
 
   @override
-  String get sync => 'Sync';
+  String get sync => '同步';
 
   @override
-  String get import => 'Import';
+  String get import => '导入';
 
   @override
-  String get lock => 'Lock';
+  String get lock => '锁定';
 
   @override
-  String get lockShortcut => 'Lock (Ctrl+L)';
+  String get lockShortcut => '锁定 (Ctrl+L)';
 
   @override
-  String get addAccountShortcut => 'Add account (Ctrl+N)';
+  String get addAccountShortcut => '添加账户 (Ctrl+N)';
 
   @override
-  String get lockNeedsPin => 'Lock is available after a PIN is set';
+  String get lockNeedsPin => '设置 PIN 后可用锁定';
 
   @override
-  String get moreActions => 'More actions';
+  String get moreActions => '更多操作';
 
   @override
-  String get edit => 'Edit';
+  String get edit => '编辑';
 
   @override
-  String get shareAccount => 'Share this account';
+  String get shareAccount => '分享此账户';
 
   @override
-  String get showQrCode => 'Show QR code';
+  String get showQrCode => '显示二维码';
 
   @override
-  String get deleteAccount => 'Delete account';
+  String get deleteAccount => '删除账户';
 
   @override
-  String get deleteAccountBody => 'This removes the secret from the vault.';
+  String get deleteAccountBody => '这会从保险库中移除密钥。';
 
   @override
-  String get shareQrBody =>
-      'The QR code carries the account secret. Anyone who scans it can generate your codes.';
+  String get shareQrBody => '二维码携带账户密钥。任何扫描它的人都能生成您的验证码。';
 
   @override
-  String get pinToTop => 'Pin to top';
+  String get pinToTop => '置顶';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => '取消置顶';
 
   @override
-  String get nextCode => 'Next code';
+  String get nextCode => '下一个验证码';
 
   @override
-  String get confirmations => 'Confirmations';
+  String get confirmations => '确认';
 
   @override
-  String get approveSignIn => 'Approve a sign-in';
+  String get approveSignIn => '批准登录';
 
   @override
-  String get finishSteamSetup => 'Finish Steam setup';
+  String get finishSteamSetup => '完成 Steam 设置';
 
   @override
-  String get signInWithQr => 'Sign in with QR';
+  String get signInWithQr => '二维码登录';
 
   @override
-  String get linkedWebsites => 'Linked websites';
+  String get linkedWebsites => '关联网站';
 
   @override
-  String get confirmPassphrase => 'Confirm passphrase';
+  String get confirmPassphrase => '确认密码短语';
 
   @override
-  String get passphrase => 'Passphrase';
+  String get passphrase => '密码短语';
 
   @override
-  String get retry => 'Retry';
+  String get retry => '重试';
 
   @override
   String backupFailing(String error) {
-    return 'Automatic backups are failing. $error';
+    return '自动备份失败。$error';
   }
 
   @override
   String browserDomainsBody(String domains) {
-    return 'A paired browser can ask for this account\'s code on:\n\n$domains';
+    return '已配对的浏览器可以在以下网站请求此账户的验证码:  $domains';
   }
 
   @override
@@ -481,33 +465,32 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       seconds,
       locale: localeName,
-      other: 'code expires in # seconds',
-      one: 'code expires in # second',
+      other: '验证码 # 秒后过期',
     );
     return '$_temp0';
   }
 
   @override
-  String get on => 'On';
+  String get on => '开';
 
   @override
-  String get off => 'Off';
+  String get off => '关';
 
   @override
-  String get chooseIcon => 'Choose an icon';
+  String get chooseIcon => '选择图标';
 
   @override
-  String get searchIcons => 'Search icons';
+  String get searchIcons => '搜索图标';
 
   @override
-  String get iconAuto => 'Auto';
+  String get iconAuto => '自动';
 
   @override
-  String get iconLetter => 'Letter';
+  String get iconLetter => '字母';
 
   @override
   String semanticsOptionCard(String title, String line) {
-    return '$title. $line';
+    return '$title。$line';
   }
 
   @override
@@ -515,8 +498,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# seconds',
-      one: '# second',
+      other: '# 秒',
     );
     return '$_temp0';
   }
@@ -526,391 +508,376 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# minutes',
-      one: '# minute',
+      other: '# 分钟',
     );
     return '$_temp0';
   }
 
   @override
-  String get autoLockImmediately => 'Immediately';
+  String get autoLockImmediately => '立即';
 
   @override
-  String get autoLockNever => 'Never';
+  String get autoLockNever => '从不';
 
   @override
-  String get sortIssuer => 'Issuer';
+  String get sortIssuer => '发行方';
 
   @override
-  String get sortAccountName => 'Account name';
+  String get sortAccountName => '账户名';
 
   @override
-  String get sortManual => 'Manual';
+  String get sortManual => '手动';
 
   @override
-  String get launcherCalculator => 'Calculator';
+  String get launcherCalculator => '计算器';
 
   @override
-  String get launcherCalendar => 'Calendar';
+  String get launcherCalendar => '日历';
 
   @override
-  String get settingsTitle => 'Settings';
+  String get settingsTitle => '设置';
 
   @override
-  String get secDisplay => 'Display';
+  String get secDisplay => '显示';
 
   @override
-  String get secSecurity => 'Security';
+  String get secSecurity => '安全';
 
   @override
-  String get secBackup => 'Backup and import';
+  String get secBackup => '备份与导入';
 
   @override
-  String get secSync => 'Sync';
+  String get secSync => '同步';
 
   @override
-  String get secBrowser => 'Browser extension';
+  String get secBrowser => '浏览器扩展';
 
   @override
-  String get secAbout => 'About';
+  String get secAbout => '关于';
 
   @override
-  String get appearanceTile => 'Appearance';
+  String get appearanceTile => '外观';
 
   @override
-  String get appearanceSubtitle => 'Theme, accent, fonts, and sizes';
+  String get appearanceSubtitle => '主题、强调色、字体和大小';
 
   @override
-  String get sortTile => 'Sort';
+  String get sortTile => '排序';
 
   @override
-  String get hideCodesTile => 'Hide codes until tap';
+  String get hideCodesTile => '点击前隐藏验证码';
 
   @override
-  String get keepAwakeTile => 'Keep the screen awake';
+  String get keepAwakeTile => '保持屏幕常亮';
 
   @override
-  String get vaultPassphrase => 'Vault passphrase';
+  String get vaultPassphrase => '保险库密码短语';
 
   @override
-  String get passphraseType => 'Passphrase type';
+  String get passphraseType => '密码短语类型';
 
   @override
-  String get changePassphrase => 'Change passphrase';
+  String get changePassphrase => '更改密码短语';
 
   @override
-  String get removePassphrase => 'Remove passphrase';
+  String get removePassphrase => '移除密码短语';
 
   @override
-  String get passphraseUpdated => 'Passphrase updated';
+  String get passphraseUpdated => '密码短语已更新';
 
   @override
-  String get passphraseRemoved => 'Passphrase removed';
+  String get passphraseRemoved => '密码短语已移除';
 
   @override
-  String get currentPassphrase => 'Current passphrase';
+  String get currentPassphrase => '当前密码短语';
 
   @override
-  String get newPassword => 'New password';
+  String get newPassword => '新密码';
 
   @override
-  String get atLeast8 => 'At least 8 characters';
+  String get atLeast8 => '至少 8 个字符';
 
   @override
-  String get pinDigits => '4 to 12 digits';
+  String get pinDigits => '4 至 12 位数字';
 
   @override
-  String get pinWeakWarning =>
-      'A PIN can be guessed quickly by anyone who copies the vault file. A password or a hardware key is much stronger.';
+  String get pinWeakWarning => '复制保险库文件的人可以很快猜出 PIN。密码或硬件密钥要强大得多。';
 
   @override
-  String get passwordsMismatch => 'Passwords did not match';
+  String get passwordsMismatch => '密码不匹配';
 
   @override
-  String get entriesMismatch => 'Entries did not match';
+  String get entriesMismatch => '输入不匹配';
 
   @override
-  String get confirmMismatch => 'Confirmation did not match';
+  String get confirmMismatch => '确认不匹配';
 
   @override
-  String get repeat => 'Repeat';
+  String get repeat => '重复';
 
   @override
-  String get current => 'Current';
+  String get current => '当前';
 
   @override
-  String get autoLockTile => 'Auto lock';
+  String get autoLockTile => '自动锁定';
 
   @override
-  String get biometricUnlock => 'Biometric unlock';
+  String get biometricUnlock => '生物识别解锁';
 
   @override
-  String get biometricSubtitle =>
-      'Unlocks with your fingerprint or face. The key stays in the Android Keystore';
+  String get biometricSubtitle => '用指纹或人脸解锁。密钥保存在 Android Keystore 中';
 
   @override
-  String get biometricStoreKey => 'Stores a vault key in secure storage';
+  String get biometricStoreKey => '将保险库密钥存放在安全存储中';
 
   @override
-  String get biometricHardwareConflict =>
-      'Turn the hardware key off before using biometrics';
+  String get biometricHardwareConflict => '使用生物识别前请关闭硬件密钥';
 
   @override
-  String get noBiometrics => 'No biometrics on this device';
+  String get noBiometrics => '此设备没有生物识别';
 
   @override
-  String get hardwareKeyEnroll => 'Enroll a hardware key';
+  String get hardwareKeyEnroll => '注册硬件密钥';
 
   @override
-  String get hardwareKeyEnrolled => 'Hardware key enrolled';
+  String get hardwareKeyEnrolled => '硬件密钥已注册';
 
   @override
-  String get hardwareKeyRemoved => 'Hardware key removed';
+  String get hardwareKeyRemoved => '硬件密钥已移除';
 
   @override
-  String get hardwareKeyRemove => 'Remove hardware key';
+  String get hardwareKeyRemove => '移除硬件密钥';
 
   @override
-  String get hardwareKeyReplace => 'Replace hardware key';
+  String get hardwareKeyReplace => '更换硬件密钥';
 
   @override
   String get hardwareKeySubtitle =>
-      'YubiKey HMAC-SHA1 on slot 2, over USB or NFC, in addition to the PIN or password';
+      'YubiKey HMAC-SHA1 插槽 2,通过 USB 或 NFC,外加 PIN 或密码';
 
   @override
   String get hardwareKeyTransport =>
-      'USB on Linux and Android. NFC on Android and iOS';
+      'Linux 和 Android 上使用 USB。Android 和 iOS 上使用 NFC';
 
   @override
-  String get blockScreenshots => 'Block screenshots';
+  String get blockScreenshots => '阻止截图';
 
   @override
-  String get blockScreenshotsAndroid =>
-      'Android blocks screenshots and screen recording';
+  String get blockScreenshotsAndroid => 'Android 阻止截图和屏幕录制';
 
   @override
-  String get blockScreenshotsOther =>
-      'Android only. Other platforms cover codes in the app switcher';
+  String get blockScreenshotsOther => '仅限 Android。其他平台在应用切换器中遮盖验证码';
 
   @override
-  String get clipboardTile => 'Clear clipboard';
+  String get clipboardTile => '清除剪贴板';
 
   @override
-  String get clipboardSection => 'Clipboard';
+  String get clipboardSection => '剪贴板';
 
   @override
-  String get duressPin => 'Duress PIN';
+  String get duressPin => '胁迫 PIN';
 
   @override
-  String get duressPinSet => 'Set duress PIN';
+  String get duressPinSet => '设置胁迫 PIN';
 
   @override
-  String get duressPinChange => 'Change duress PIN';
+  String get duressPinChange => '更改胁迫 PIN';
 
   @override
-  String get duressPinRemove => 'Remove duress PIN';
+  String get duressPinRemove => '移除胁迫 PIN';
 
   @override
-  String get duressPinSaved => 'Duress PIN saved';
+  String get duressPinSaved => '胁迫 PIN 已保存';
 
   @override
-  String get duressPinWipes => 'Duress PIN wipes the vault';
+  String get duressPinWipes => '胁迫 PIN 会清空保险库';
 
   @override
-  String get duressScreen => 'Duress screen';
+  String get duressScreen => '胁迫界面';
 
   @override
-  String get duressKeepDisguise =>
-      'The disguise stays. Restore only from a backup';
+  String get duressKeepDisguise => '伪装保持不动。只从备份恢复';
 
   @override
-  String get disguiseTile => 'Disguise';
+  String get disguiseTile => '伪装';
 
   @override
-  String get disguiseSubtitle => 'Opens the disguise and does not show codes';
+  String get disguiseSubtitle => '打开伪装,不显示验证码';
 
   @override
-  String get launcherIcon => 'Launcher icon';
+  String get launcherIcon => '应用图标';
 
   @override
   String launcherAppliedNote(String label) {
-    return '$label. Home screen updates can take a moment';
+    return '$label。主屏幕可能需要片刻才会更新';
   }
 
   @override
-  String get needsPinFirst => 'Set a PIN or password first';
+  String get needsPinFirst => '请先设置 PIN 或密码';
 
   @override
-  String get lockTile => 'Lock';
+  String get lockTile => '锁';
 
   @override
-  String get processSandbox => 'Process sandbox';
+  String get processSandbox => '进程沙盒';
 
   @override
-  String get autoBackups => 'Automatic backups';
+  String get autoBackups => '自动备份';
 
   @override
-  String get backupCopyNote =>
-      'Copies of the encrypted vault, protected by your passphrase';
+  String get backupCopyNote => '加密保险库的副本,由您的密码短语保护';
 
   @override
-  String get backupNoPassphraseNote =>
-      'Backups copy the encrypted vault, so they are only readable with a passphrase. This vault has none.';
+  String get backupNoPassphraseNote => '备份复制加密保险库,因此只能用密码短语读取。此保险库没有密码短语。';
 
   @override
-  String get backupNeedFolder =>
-      'Automatic backups need a folder the app can write to. Use Export on this platform.';
+  String get backupNeedFolder => '自动备份需要一个应用可写入的文件夹。在此平台上请使用导出。';
 
   @override
-  String get backupNow => 'Back up now';
+  String get backupNow => '立即备份';
 
   @override
-  String get backupSaved => 'Backup saved';
+  String get backupSaved => '备份已保存';
 
   @override
-  String get backupVerified => 'Backup written and verified';
+  String get backupVerified => '备份已写入并验证';
 
   @override
-  String get backupFolderHint =>
-      'Choose a folder under Documents, Downloads or Desktop because of the sandbox';
+  String get backupFolderHint => '由于沙盒限制,请选择文档、下载或桌面中的文件夹';
 
   @override
-  String get folderBad => 'That folder could not be used';
+  String get folderBad => '无法使用该文件夹';
 
   @override
-  String get folderTile => 'Folder';
+  String get folderTile => '文件夹';
 
   @override
-  String get frequencyTile => 'Frequency';
+  String get frequencyTile => '频率';
 
   @override
-  String get freqAfterChange => 'After every change';
+  String get freqAfterChange => '每次更改后';
 
   @override
-  String get freqDaily => 'Daily';
+  String get freqDaily => '每天';
 
   @override
-  String get freqWeekly => 'Weekly';
+  String get freqWeekly => '每周';
 
   @override
-  String get backupsToKeep => 'Backups to keep';
+  String get backupsToKeep => '保留的备份数';
 
   @override
-  String get lastBackup => 'Last backup';
+  String get lastBackup => '上次备份';
 
   @override
   String lastBackupNamed(String name, String size) {
-    return '$name, $size';
+    return '$name,$size';
   }
 
   @override
-  String get noBackupYet => 'No backup written yet';
+  String get noBackupYet => '尚未写入备份';
 
   @override
-  String get notChosen => 'Not chosen';
+  String get notChosen => '未选择';
 
   @override
-  String get exportEncrypted => 'Export encrypted backup';
+  String get exportEncrypted => '导出加密备份';
 
   @override
-  String get exportSeed => 'Export seed file';
+  String get exportSeed => '导出种子文件';
 
   @override
-  String get seedSavedNote => 'Seed file saved. It is not encrypted';
+  String get seedSavedNote => '种子文件已保存。未加密';
 
   @override
-  String get exportCancelled => 'Export cancelled';
+  String get exportCancelled => '导出已取消';
 
   @override
-  String get confirmExportTitle => 'Confirm export';
+  String get confirmExportTitle => '确认导出';
 
   @override
-  String get confirmEraseTitle => 'Confirm erase';
+  String get confirmEraseTitle => '确认删除';
 
   @override
-  String get confirmWipeTitle => 'Confirm wipe';
+  String get confirmWipeTitle => '确认销毁';
 
   @override
-  String get typeExport => 'Type EXPORT';
+  String get typeExport => '输入 EXPORT';
 
   @override
-  String get typeErase => 'Type ERASE';
+  String get typeErase => '输入 ERASE';
 
   @override
-  String get typeWipe => 'Type WIPE';
+  String get typeWipe => '输入 WIPE';
 
   @override
-  String get wipeNotEnabled => 'Wipe was not enabled';
+  String get wipeNotEnabled => '销毁未启用';
 
   @override
-  String get notEncryptedConfirm => 'Not encrypted. Confirm before saving';
+  String get notEncryptedConfirm => '未加密。保存前请确认';
 
   @override
-  String get eraseVault => 'Erase vault';
+  String get eraseVault => '删除保险库';
 
   @override
-  String get eraseVaultSubtitle =>
-      'Deletes every account and shows setup again';
+  String get eraseVaultSubtitle => '删除所有账户并重新显示设置';
 
   @override
-  String get eraseConfirmBody =>
-      'This deletes every account on this device. Backups you already saved are not deleted. There is no undo.';
+  String get eraseConfirmBody => '这会删除此设备上的所有账户。已保存的备份不会被删除。无法撤销。';
 
   @override
-  String get erase => 'Erase';
+  String get erase => '删除';
 
   @override
-  String get importTile => 'Import';
+  String get importTile => '导入';
 
   @override
-  String get syncOff => 'Off. Pair devices over your local network';
+  String get syncOff => '已关闭。在您的局域网中配对设备';
 
   @override
-  String get syncOn => 'On. Devices pair over your local network';
+  String get syncOn => '已开启。设备在您的局域网中配对';
 
   @override
-  String get bridgeTile => 'Browser bridge';
+  String get bridgeTile => '浏览器桥';
 
   @override
-  String get bridgeOff => 'Off. Let a paired browser ask for codes';
+  String get bridgeOff => '已关闭。允许已配对的浏览器请求验证码';
 
   @override
-  String get bridgeOn => 'On. Paired browsers can ask for linked codes';
+  String get bridgeOn => '已开启。已配对的浏览器可以为关联网站请求验证码';
 
   @override
-  String get steamAlerts => 'Steam confirmation alerts';
+  String get steamAlerts => 'Steam 确认提醒';
 
   @override
-  String get steamAlertsSubtitle =>
-      'Notifies while the vault is unlocked. Checks stop when it locks.';
+  String get steamAlertsSubtitle => '保险库解锁时提醒。锁定后检查停止。';
 
   @override
-  String get needsAttention => 'Needs your attention';
+  String get needsAttention => '需要您注意';
 
   @override
-  String get checking => 'Checking';
+  String get checking => '检查中';
 
   @override
-  String get livePreviewNote => 'Live preview, applies everywhere';
+  String get livePreviewNote => '实时预览,全局生效';
 
   @override
   String aboutVersion(String version) {
-    return 'Version $version. Apache License 2.0. Codes are generated on device.';
+    return '版本 $version。Apache License 2.0。验证码在设备上生成。';
   }
 
   @override
-  String get noneSet => 'None set';
+  String get noneSet => '未设置';
 
   @override
-  String get notAvailableBrowser => 'Not available in the browser';
+  String get notAvailableBrowser => '浏览器中不可用';
 
   @override
   String sizeBytes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# bytes',
-      one: '# byte',
+      other: '# 字节',
     );
     return '$_temp0';
   }
@@ -921,351 +888,343 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get enrollHardwareKeyTitle => 'Enroll hardware key';
+  String get enrollHardwareKeyTitle => '注册硬件密钥';
 
   @override
-  String get whileAppOpen => 'While Sigilbox is open';
+  String get whileAppOpen => 'Sigilbox 打开时';
 
   @override
-  String get themeSigilDark => 'Sigil dark';
+  String get themeSigilDark => 'Sigil 深色';
 
   @override
-  String get themeAmoled => 'Amoled black';
+  String get themeAmoled => '纯黑';
 
   @override
-  String get themePaperLight => 'Paper light';
+  String get themePaperLight => '纸白';
 
   @override
-  String get themeDusk => 'Dusk';
+  String get themeDusk => '黄昏';
 
   @override
-  String get themeContrast => 'High contrast';
+  String get themeContrast => '高对比度';
 
   @override
-  String get themeSystem => 'System';
+  String get themeSystem => '系统';
 
   @override
-  String get accentCopper => 'Copper';
+  String get accentCopper => '铜色';
 
   @override
-  String get accentAmber => 'Amber';
+  String get accentAmber => '琥珀';
 
   @override
-  String get accentRose => 'Rose';
+  String get accentRose => '玫瑰';
 
   @override
-  String get accentViolet => 'Violet';
+  String get accentViolet => '紫罗兰';
 
   @override
-  String get accentIndigo => 'Indigo';
+  String get accentIndigo => '靛蓝';
 
   @override
-  String get accentAzure => 'Azure';
+  String get accentAzure => '天蓝';
 
   @override
-  String get accentTeal => 'Teal';
+  String get accentTeal => '青绿';
 
   @override
-  String get accentGreen => 'Green';
+  String get accentGreen => '绿色';
 
   @override
-  String get accentLime => 'Lime';
+  String get accentLime => '青柠';
 
   @override
-  String get accentGraphite => 'Graphite';
+  String get accentGraphite => '石墨';
 
   @override
-  String get accentCustom => 'Custom';
+  String get accentCustom => '自定义';
 
   @override
-  String get fontSameAsInterface => 'Same as the interface';
+  String get fontSameAsInterface => '与界面相同';
 
   @override
-  String get densityCompact => 'Compact';
+  String get densityCompact => '紧凑';
 
   @override
-  String get densityComfortable => 'Comfortable';
+  String get densityComfortable => '舒适';
 
   @override
-  String get densitySpacious => 'Spacious';
+  String get densitySpacious => '宽松';
 
   @override
-  String get sizeSmall => 'Small';
+  String get sizeSmall => '小';
 
   @override
-  String get sizeMedium => 'Medium';
+  String get sizeMedium => '中';
 
   @override
-  String get sizeLarge => 'Large';
+  String get sizeLarge => '大';
 
   @override
-  String get sizeXlarge => 'Extra large';
+  String get sizeXlarge => '特大';
 
   @override
-  String get cornerSharp => 'Sharp';
+  String get cornerSharp => '直角';
 
   @override
-  String get cornerRounded => 'Rounded';
+  String get cornerRounded => '圆角';
 
   @override
-  String get cornerRound => 'Round';
+  String get cornerRound => '圆形';
 
   @override
-  String get motionSystem => 'System';
+  String get motionSystem => '系统';
 
   @override
-  String get motionReduce => 'Reduce';
+  String get motionReduce => '减少';
 
   @override
-  String get motionFull => 'Full';
+  String get motionFull => '完整';
 
   @override
-  String get appearancePreview => 'Preview';
+  String get appearancePreview => '预览';
 
   @override
-  String get appearancePreviewNote =>
-      'Your codes and settings use these colors and fonts everywhere, including the lock screen.';
+  String get appearancePreviewNote => '您的验证码和设置在包括锁屏在内的所有地方都使用这些颜色和字体。';
 
   @override
-  String get accentAdjusted => 'Adjusted for readability';
+  String get accentAdjusted => '已为可读性调整';
 
   @override
-  String get themeSection => 'Theme';
+  String get themeSection => '主题';
 
   @override
-  String get accentSection => 'Accent';
+  String get accentSection => '强调色';
 
   @override
-  String get interfaceFont => 'Interface font';
+  String get interfaceFont => '界面字体';
 
   @override
-  String get codeFontTile => 'Code font';
+  String get codeFontTile => '验证码字体';
 
   @override
   String textSize(int percent) {
-    return 'Text size $percent%';
+    return '文字大小 $percent%';
   }
 
   @override
-  String get reset => 'Reset';
+  String get reset => '重置';
 
   @override
-  String get densityTile => 'Density';
+  String get densityTile => '密度';
 
   @override
-  String get codeSizeTile => 'Code size';
+  String get codeSizeTile => '验证码大小';
 
   @override
-  String get cornersTile => 'Corners';
+  String get cornersTile => '圆角';
 
   @override
-  String get motionTile => 'Motion';
+  String get motionTile => '动画';
 
   @override
-  String get countdownRings => 'Countdown rings';
+  String get countdownRings => '倒计时环';
 
   @override
-  String get resetAppearance => 'Reset appearance';
+  String get resetAppearance => '重置外观';
 
   @override
-  String get resetAppearanceBody =>
-      'Theme, accent, fonts, sizes, and density go back to the defaults.';
+  String get resetAppearanceBody => '主题、强调色、字体、大小和密度恢复默认。';
 
   @override
   String themeSwatchSemantics(String name) {
-    return '$name theme';
+    return '主题 $name';
   }
 
   @override
-  String get formAccount => 'Account';
+  String get formAccount => '账户';
 
   @override
-  String get formAddWebsite => 'Add website';
+  String get formAddWebsite => '添加网站';
 
   @override
-  String get formAlgorithm => 'Algorithm';
+  String get formAlgorithm => '算法';
 
   @override
-  String get formAlreadyListed => 'Already listed';
+  String get formAlreadyListed => '已在列表中';
 
   @override
-  String get formMaxWebsites => 'At most 5 websites per account';
+  String get formMaxWebsites => '每个账户最多 5 个网站';
 
   @override
-  String get formCounter => 'Counter';
+  String get formCounter => '计数器';
 
   @override
-  String get formDeviceId => 'Device id';
+  String get formDeviceId => '设备 ID';
 
   @override
-  String get formDigits => 'Digits';
+  String get formDigits => '位数';
 
   @override
-  String get formEditTitle => 'Edit account';
+  String get formEditTitle => '编辑账户';
 
   @override
-  String get formGroup => 'Group';
+  String get formGroup => '分组';
 
   @override
-  String get formWebsitesHint =>
-      'Hosts a paired browser may use, like example.com';
+  String get formWebsitesHint => '已配对浏览器可使用的主机名,如 example.com';
 
   @override
-  String get formIdentitySecret => 'Identity secret';
+  String get formIdentitySecret => '身份密钥';
 
   @override
-  String get formIssuer => 'Issuer';
+  String get formIssuer => '发行方';
 
   @override
-  String get formDeviceIdHint => 'Looks like android: and a UUID';
+  String get formDeviceIdHint => '形如 android: 后跟 UUID';
 
   @override
-  String get formIconHint => 'Matched from the name, or choose a letter';
+  String get formIconHint => '按名称选择,或选择一个字母';
 
   @override
-  String get formNeededForConfirmations => 'Needed for confirmations';
+  String get formNeededForConfirmations => '确认时需要';
 
   @override
-  String get formNote => 'Note';
+  String get formNote => '备注';
 
   @override
-  String get formPeriod => 'Period';
+  String get formPeriod => '周期';
 
   @override
-  String get formRevocationCode => 'Revocation code';
+  String get formRevocationCode => '撤销码';
 
   @override
-  String get formSecret => 'Secret';
+  String get formSecret => '密钥';
 
   @override
-  String get formSharedSecret => 'Shared secret';
+  String get formSharedSecret => '共享密钥';
 
   @override
   String get formSteamId => 'Steam ID';
 
   @override
-  String get formInvalidHost => 'That is not a valid host name';
+  String get formInvalidHost => '这不是有效的主机名';
 
   @override
-  String get formType => 'Type';
+  String get formType => '类型';
 
   @override
-  String get formWebsites => 'Websites';
+  String get formWebsites => '网站';
 
   @override
   String formAutoService(String service) {
-    return 'Auto, $service';
+    return '自动,$service';
   }
 
   @override
-  String get formAutoLetter => 'Auto, letter';
+  String get formAutoLetter => '自动,字母';
 
   @override
-  String get iconLetterShort => 'Letter';
+  String get iconLetterShort => '字母';
 
   @override
-  String get hexColor => 'Hex color';
+  String get hexColor => '十六进制颜色';
 
   @override
-  String get hexColorHint => 'Use six hex digits, like d7a15e';
+  String get hexColorHint => '使用六位十六进制,如 d7a15e';
 
   @override
-  String get useThisColor => 'Use this color';
+  String get useThisColor => '使用此颜色';
 
   @override
-  String get lightness => 'Lightness';
+  String get lightness => '亮度';
 
   @override
   String accentSemantics(String label) {
-    return '$label accent';
+    return '强调色 $label';
   }
 
   @override
-  String get vaultFileUnreadable => 'The vault file could not be read';
+  String get vaultFileUnreadable => '无法读取保险库文件';
 
   @override
-  String get passphraseRequiredBrowser =>
-      'A passphrase is required in the browser';
+  String get passphraseRequiredBrowser => '浏览器中需要密码短语';
 
   @override
-  String get vaultCreateFailed => 'Could not create the vault';
+  String get vaultCreateFailed => '无法创建保险库';
 
   @override
-  String get fileOpenFailed => 'That file could not be opened';
+  String get fileOpenFailed => '无法打开该文件';
 
   @override
-  String get fileSaveFailed => 'The file could not be saved';
+  String get fileSaveFailed => '无法保存文件';
 
   @override
-  String get unlockFirst => 'Unlock the vault first';
+  String get unlockFirst => '请先解锁保险库';
 
   @override
-  String get setPinOrPasswordFirst => 'Set a PIN or password first';
+  String get setPinOrPasswordFirst => '请先设置 PIN 或密码';
 
   @override
-  String get deviceNoHardwareKey => 'This device cannot talk to a hardware key';
+  String get deviceNoHardwareKey => '此设备无法与硬件密钥通信';
 
   @override
-  String get touchCurrentHardwareKey => 'Touch the current hardware key';
+  String get touchCurrentHardwareKey => '触摸当前的硬件密钥';
 
   @override
-  String get noHardwareEnrolled => 'No hardware key is enrolled';
+  String get noHardwareEnrolled => '未注册硬件密钥';
 
   @override
-  String get typeEraseConfirm => 'Type ERASE to confirm';
+  String get typeEraseConfirm => '输入 ERASE 确认';
 
   @override
-  String get vaultMissing => 'Vault is missing';
+  String get vaultMissing => '保险库缺失';
 
   @override
-  String get currentPassphraseMismatch => 'Current passphrase did not match';
+  String get currentPassphraseMismatch => '当前密码短语不匹配';
 
   @override
-  String get browserVaultNeedsPassphrase =>
-      'The browser vault needs a passphrase';
+  String get browserVaultNeedsPassphrase => '浏览器保险库需要密码短语';
 
   @override
-  String get noPassphraseSet => 'No passphrase is set';
+  String get noPassphraseSet => '未设置密码短语';
 
   @override
-  String get removeHardwareFirst => 'Remove the hardware key first';
+  String get removeHardwareFirst => '请先移除硬件密钥';
 
   @override
-  String get setVaultPinFirst => 'Set a vault PIN first';
+  String get setVaultPinFirst => '请先设置保险库 PIN';
 
   @override
-  String get duressPinLength => 'Duress PIN must be 4 to 12 digits';
+  String get duressPinLength => '胁迫 PIN 必须为 4 至 12 位数字';
 
   @override
-  String get duressPinDifferent =>
-      'Choose a PIN that is different from the vault PIN';
+  String get duressPinDifferent => '请选择与保险库 PIN 不同的 PIN';
 
   @override
-  String get duressPinAlreadySet => 'That duress PIN is already set';
+  String get duressPinAlreadySet => '该胁迫 PIN 已设置';
 
   @override
-  String get setPinBeforeDisguise => 'Set a PIN before disguising the app';
+  String get setPinBeforeDisguise => '伪装应用前请先设置 PIN';
 
   @override
-  String get calculatorNeedsNumericPin =>
-      'Calculator disguise needs a numeric PIN';
+  String get calculatorNeedsNumericPin => '计算器伪装需要数字 PIN';
 
   @override
-  String get passwordLengthError => 'Password must be 8 to 128 characters';
+  String get passwordLengthError => '密码必须为 8 至 128 个字符';
 
   @override
-  String get saveFailedKeepsMemory =>
-      'Could not save your changes. They are kept in memory until the vault can be written. Try again or export a backup.';
+  String get saveFailedKeepsMemory => '无法保存您的更改。更改会保留在内存中,直到保险库可以写入。请重试或导出备份。';
 
   @override
-  String get steamConfirmationTitle => 'Steam confirmation';
+  String get steamConfirmationTitle => 'Steam 确认';
 
   @override
-  String get browserApprovalAlert => 'A paired browser is asking for approval';
+  String get browserApprovalAlert => '已配对的浏览器正在请求批准';
 
   @override
   String steamConfirmationWaiting(String who) {
-    return 'A confirmation is waiting for $who.';
+    return '有一条确认正在等待 $who。';
   }
 
   @override
@@ -1273,169 +1232,154 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# Steam confirmations are waiting.',
-      one: '# Steam confirmation is waiting.',
+      other: '# 条 Steam 确认等待中。',
     );
     return '$_temp0';
   }
 
   @override
-  String get vaultKeyMissing =>
-      'The vault key is missing. Import a backup to restore it';
+  String get vaultKeyMissing => '保险库密钥缺失。导入备份以恢复';
 
   @override
-  String get vaultUnreadableRestore =>
-      'The vault file could not be read. Import a backup to restore it.';
+  String get vaultUnreadableRestore => '无法读取保险库文件。导入备份以恢复。';
 
   @override
-  String get backupErrorFolderMissing => 'The backup folder is missing';
+  String get backupErrorFolderMissing => '备份文件夹缺失';
 
   @override
-  String get backupErrorPermission =>
-      'The app lost permission to write in the backup folder';
+  String get backupErrorPermission => '应用失去了写入备份文件夹的权限';
 
   @override
-  String get backupErrorVerify =>
-      'The backup could not be verified after writing';
+  String get backupErrorVerify => '备份写入后无法验证';
 
   @override
-  String get backupErrorWrite => 'The backup could not be written';
+  String get backupErrorWrite => '无法写入备份';
 
   @override
-  String get importTooMany => 'That file has too many accounts';
+  String get importTooMany => '该文件中的账户过多';
 
   @override
-  String get importUnreadable => 'That file could not be read';
+  String get importUnreadable => '无法读取该文件';
 
   @override
-  String get importFileTooLarge => 'That file is too large';
+  String get importFileTooLarge => '该文件过大';
 
   @override
-  String get importNeedsHardwareKey =>
-      'That backup needs the hardware key it was written with';
+  String get importNeedsHardwareKey => '该备份需要写入时使用的硬件密钥';
 
   @override
-  String get importWrongPassword => 'That password did not open the backup';
+  String get importWrongPassword => '该密码无法打开备份';
 
   @override
-  String get importFileEmpty => 'That file is empty';
+  String get importFileEmpty => '该文件为空';
 
   @override
-  String get importImageTooLarge => 'That image is too large';
+  String get importImageTooLarge => '该图片过大';
 
   @override
-  String get importNoQr => 'No QR code was found in that image';
+  String get importNoQr => '该图片中未找到二维码';
 
   @override
-  String get importQrNotAccount => 'That QR code is not an account link';
+  String get importQrNotAccount => '该二维码不是账户链接';
 
   @override
-  String get importBackupNoAccounts => 'Backup has no accounts';
+  String get importBackupNoAccounts => '备份中没有账户';
 
   @override
-  String get importFormatUnsupported => 'That file format is not supported';
+  String get importFormatUnsupported => '不支持该文件格式';
 
   @override
-  String get importNoLinks => 'No account links were found';
+  String get importNoLinks => '未找到账户链接';
 
   @override
-  String get importNoAccounts => 'No accounts were found';
+  String get importNoAccounts => '未找到账户';
 
   @override
-  String get importMigrationNoData => 'Migration link had no data';
+  String get importMigrationNoData => '迁移链接中没有数据';
 
   @override
-  String get importNotOtpauth => 'Link is not an otpauth link';
+  String get importNotOtpauth => '该链接不是 otpauth 链接';
 
   @override
-  String get importNoSecret => 'Link has no secret';
+  String get importNoSecret => '链接中没有密钥';
 
   @override
-  String get importMigrationNoAccounts => 'Migration link had no accounts';
+  String get importMigrationNoAccounts => '迁移链接中没有账户';
 
   @override
-  String get importMigrationNoSecret => 'Migration entry had no secret';
+  String get importMigrationNoSecret => '迁移条目中没有密钥';
 
   @override
-  String get importAegisIncomplete => 'That Aegis file is incomplete';
+  String get importAegisIncomplete => '该 Aegis 文件不完整';
 
   @override
-  String get importAegisNoSlot => 'That Aegis file has no password slot';
+  String get importAegisNoSlot => '该 Aegis 文件没有密码槽';
 
   @override
-  String get importAegisUnsupported =>
-      'That Aegis file uses unsupported parameters';
+  String get importAegisUnsupported => '该 Aegis 文件使用了不支持的参数';
 
   @override
-  String get importAegisNoAccounts => 'That Aegis file has no accounts';
+  String get importAegisNoAccounts => '该 Aegis 文件中没有账户';
 
   @override
-  String get importTwofasIncomplete => 'That 2FAS file is incomplete';
+  String get importTwofasIncomplete => '该 2FAS 文件不完整';
 
   @override
-  String get importTwofasNoAccounts => 'That 2FAS file has no accounts';
+  String get importTwofasNoAccounts => '该 2FAS 文件中没有账户';
 
   @override
-  String get importBitwardenLocked =>
-      'This Bitwarden export is locked to its account. Export a password protected file instead';
+  String get importBitwardenLocked => '此 Bitwarden 导出绑定到其账户。请改为导出受密码保护的文件';
 
   @override
-  String get importBitwardenUnsupported =>
-      'That Bitwarden file uses unsupported parameters';
+  String get importBitwardenUnsupported => '该 Bitwarden 文件使用了不支持的参数';
 
   @override
-  String get importBitwardenUnknownKdf =>
-      'That Bitwarden file uses an unknown key derivation';
+  String get importBitwardenUnknownKdf => '该 Bitwarden 文件使用了未知的密钥派生';
 
   @override
-  String get importBitwardenIncomplete => 'That Bitwarden file is incomplete';
+  String get importBitwardenIncomplete => '该 Bitwarden 文件不完整';
 
   @override
-  String get importBitwardenNoCodes =>
-      'That Bitwarden file has no accounts with codes';
+  String get importBitwardenNoCodes => '该 Bitwarden 文件中没有带验证码的账户';
 
   @override
-  String get importBitwardenEncType =>
-      'That Bitwarden file uses an unsupported encryption type';
+  String get importBitwardenEncType => '该 Bitwarden 文件使用了不支持的加密类型';
 
   @override
-  String get importTruncated => 'That file is truncated';
+  String get importTruncated => '该文件被截断';
 
   @override
-  String get importProtonNoAccounts => 'That Proton backup has no accounts';
+  String get importProtonNoAccounts => '该 Proton 备份中没有账户';
 
   @override
-  String get importProtonIncomplete => 'That Proton backup is incomplete';
+  String get importProtonIncomplete => '该 Proton 备份不完整';
 
   @override
-  String get importProtonVersion =>
-      'That Proton backup version is not supported';
+  String get importProtonVersion => '不支持该 Proton 备份版本';
 
   @override
-  String get importLinkSkipped => 'Skipped a link that could not be read';
+  String get importLinkSkipped => '跳过了无法读取的链接';
 
   @override
-  String get importFmtSigilbox => 'Sigilbox backups and seed files';
+  String get importFmtSigilbox => 'Sigilbox 备份和种子文件';
 
   @override
-  String get importFmtAegis => 'Aegis, plain and encrypted';
+  String get importFmtAegis => 'Aegis,明文和加密';
 
   @override
-  String get importFmtAndotp => 'andOTP, plain and encrypted';
+  String get importFmtAndotp => 'andOTP,明文和加密';
 
   @override
-  String get importFmtTwofas => '2FAS, plain and encrypted';
+  String get importFmtTwofas => '2FAS,明文和加密';
 
   @override
-  String get importFmtStratum =>
-      'Stratum (Authenticator Pro), plain and encrypted';
+  String get importFmtStratum => 'Stratum (Authenticator Pro),明文和加密';
 
   @override
-  String get importFmtProton => 'Proton Authenticator, plain and encrypted';
+  String get importFmtProton => 'Proton Authenticator,明文和加密';
 
   @override
-  String get importFmtBitwarden =>
-      'Bitwarden JSON, plain and password protected';
+  String get importFmtBitwarden => 'Bitwarden JSON,明文和密码保护';
 
   @override
   String get importFmtFreeotp => 'FreeOTP+ JSON';
@@ -1444,446 +1388,419 @@ class AppLocalizationsZh extends AppLocalizations {
   String get importFmtRaivo => 'Raivo JSON';
 
   @override
-  String get importFmtGoogle => 'Google Authenticator migration links';
+  String get importFmtGoogle => 'Google Authenticator 迁移链接';
 
   @override
   String get importFmtSteam => 'Steam maFiles';
 
   @override
-  String get importFmtOtpauth =>
-      'otpauth links and plain text lists (ente Auth, WinAuth and others)';
+  String get importFmtOtpauth => 'otpauth 链接和纯文本列表(ente Auth、WinAuth 等)';
 
   @override
-  String get importFmtQr =>
-      'QR code images (screenshots and photos of setup codes)';
+  String get importFmtQr => '二维码图片(设置二维码的截图和照片)';
 
   @override
   String get stfIfSteamAskedYouTo =>
-      'If Steam asked you to approve this sign-in, accept it in the Steam app. Sigilbox waits here until Steam answers.';
+      '如果 Steam 要求您批准此次登录,请在 Steam 应用中批准。Sigilbox 会在此等待 Steam 回应。';
 
   @override
   String get stfSteamGuardNowLivesIn =>
-      'Steam Guard now lives in Sigilbox. The previous authenticator will stop making codes. Keep the revocation code somewhere else.';
+      'Steam Guard 现在位于 Sigilbox。旧令牌将停止生成验证码。请将撤销码保存在别处。';
 
   @override
-  String get stfRevocationCode => 'Revocation code';
+  String get stfRevocationCode => '撤销码';
 
   @override
-  String get stfRevocationCodeCopied => 'Revocation code copied';
+  String get stfRevocationCodeCopied => '撤销码已复制';
 
   @override
-  String get stcConfirmations => 'Confirmations';
+  String get stcConfirmations => '确认';
 
   @override
-  String get stcSteamStillNeedsTheSms =>
-      'Steam still needs the SMS code before this authenticator is finished. The revocation code is on the setup screen.';
+  String get stcSteamStillNeedsTheSms => 'Steam 仍需要短信验证码才能完成此令牌。撤销码在设置屏幕上。';
 
   @override
-  String get stcFinishSetup => 'Finish setup';
+  String get stcFinishSetup => '完成设置';
 
   @override
-  String get stcSetUpSteamGuard => 'Set up Steam Guard';
+  String get stcSetUpSteamGuard => '设置 Steam Guard';
 
   @override
-  String get stcSignIn => 'Sign in';
+  String get stcSignIn => '登录';
 
   @override
-  String get stcSignInAgain => 'Sign in again';
+  String get stcSignInAgain => '重新登录';
 
   @override
-  String get stcAllow => 'Allow';
+  String get stcAllow => '允许';
 
   @override
-  String get stcDeny => 'Deny';
+  String get stcDeny => '拒绝';
 
   @override
-  String get stcThatAccountIsNoLonger =>
-      'That account is no longer in the vault';
+  String get stcThatAccountIsNoLonger => '该账户已不在保险库中';
 
   @override
   String get stcTheBrowserCannotCallSteam =>
-      'The browser cannot call Steam. Open Sigilbox on a phone or desktop to allow or deny confirmations. Codes still work here.';
+      '浏览器无法联系 Steam。请在手机或桌面上打开 Sigilbox 来允许或拒绝确认。验证码仍在此正常工作。';
 
   @override
-  String get stcNothingIsWaiting => 'Nothing is waiting.';
+  String get stcNothingIsWaiting => '没有等待中的事项。';
 
   @override
-  String get stcRefresh => 'Refresh';
+  String get stcRefresh => '刷新';
 
   @override
-  String get stqApproveASignIn => 'Approve a sign-in';
+  String get stqApproveASignIn => '批准登录';
 
   @override
-  String get stqScanQr => 'Scan QR';
+  String get stqScanQr => '扫描二维码';
 
   @override
-  String get stqLookUpSignIn => 'Look up sign-in';
+  String get stqLookUpSignIn => '查询登录';
 
   @override
-  String get stqApproveAnother => 'Approve another';
+  String get stqApproveAnother => '批准另一个';
 
   @override
   String get stqTheBrowserCannotCallSteam =>
-      'The browser cannot call Steam. Open Sigilbox on a phone or desktop to approve a QR sign-in. Codes still work here.';
+      '浏览器无法联系 Steam。请在手机或桌面上打开 Sigilbox 来批准二维码登录。验证码仍在此正常工作。';
 
   @override
-  String get stqThisNetworkHasSignedIn => 'This network has signed in before.';
+  String get stqThisNetworkHasSignedIn => '此网络之前登录过。';
 
   @override
   String stcAllowOrDenyFor(String account) {
-    return 'Allow or deny what Steam is waiting on for $account.';
+    return '允许或拒绝 Steam 正在为 $account 等待的事项。';
   }
 
   @override
   String stqScanQrHint(String account) {
-    return 'Scan the QR code Steam shows on the other device. This signs $account in there. Check the place before you allow it.';
+    return '扫描 Steam 在另一台设备上显示的二维码。这会让 $account 在那里登录。允许前请核对地点。';
   }
 
   @override
   String stqSignInOnceHint(String account) {
-    return 'Sign in once so Sigilbox can approve a QR sign-in for $account. The password is sent to Steam and is not stored.';
+    return '登录一次,Sigilbox 才能批准 $account 的二维码登录。密码会发送给 Steam,不会被保存。';
   }
 
   @override
-  String get synScanTheQrCode => 'Scan the QR code';
+  String get synScanTheQrCode => '扫描二维码';
 
   @override
-  String get synPair => 'Pair';
+  String get synPair => '配对';
 
   @override
-  String get synSyncNow => 'Sync now';
+  String get synSyncNow => '立即同步';
 
   @override
-  String get synNameForExampleHome => 'Name, for example Home';
+  String get synNameForExampleHome => '名称,例如家';
 
   @override
-  String get synPairedTheFirstSyncIs => 'Paired. The first sync is running.';
+  String get synPairedTheFirstSyncIs => '已配对。首次同步进行中。';
 
   @override
-  String get synApply => 'Apply';
+  String get synApply => '应用';
 
   @override
-  String get synNoPairedDevicesYet => 'No paired devices yet';
+  String get synNoPairedDevicesYet => '还没有配对设备';
 
   @override
-  String get synTurnsOffSyncAndRemoves =>
-      'Turns off sync and removes every pairing';
+  String get synTurnsOffSyncAndRemoves => '关闭同步并移除所有配对';
 
   @override
-  String get synNumbersMatch => 'Numbers match';
+  String get synNumbersMatch => '数字匹配';
 
   @override
-  String get synShownToDevicesYouPair => 'Shown to devices you pair with';
+  String get synShownToDevicesYouPair => '显示给您配对的设备';
 
   @override
-  String get synItWillNeedToPair =>
-      'It will need to pair again before it can sync.';
+  String get synItWillNeedToPair => '需要重新配对后才能同步。';
 
   @override
-  String get synForgetDevice => 'Forget device?';
+  String get synForgetDevice => '忘记设备?';
 
   @override
   String get synSyncCopiesYourWholeVault =>
-      'Sync copies your whole vault, including Steam login tokens, to devices you pair. It is encrypted end to end over your local network. There are no servers and no cloud. Sync only runs while the app is open and the vault is unlocked.';
+      '同步会将您的整个保险库(包括 Steam 登录令牌)复制到您配对的设备。在您的局域网中端到端加密。没有服务器,没有云。仅在应用打开且保险库解锁时工作。';
 
   @override
-  String get synAutoSync => 'Auto sync';
+  String get synAutoSync => '自动同步';
 
   @override
   String get synYourWholeVaultIncludingSteam =>
-      'Your whole vault, including Steam login tokens, will go to devices you pair. Encrypted end to end over your local network. No servers, no cloud.';
+      '您的整个保险库(包括 Steam 登录令牌)将发送到您配对的设备。在您的局域网中端到端加密。没有服务器,没有云。';
 
   @override
-  String get synSyncIsNotAvailableIn =>
-      'Sync is not available in the browser. Use the Android, Linux or desktop app.';
+  String get synSyncIsNotAvailableIn => '浏览器中无法同步。请使用 Android、Linux 或桌面应用。';
 
   @override
-  String get synDoesThisNumberMatchOn =>
-      'Does this number match on both devices?';
+  String get synDoesThisNumberMatchOn => '两台设备上的数字是否匹配?';
 
   @override
-  String get synSync => 'Sync';
+  String get synSync => '同步';
 
   @override
-  String get synWhileAPairedDeviceIs => 'While a paired device is reachable';
+  String get synWhileAPairedDeviceIs => '当配对设备可达时';
 
   @override
-  String get synRemove => 'Remove';
+  String get synRemove => '移除';
 
   @override
-  String get synShowCodeOnThisDevice => 'Show code on this device';
+  String get synShowCodeOnThisDevice => '在此设备上显示代码';
 
   @override
-  String get synTurnOnSync => 'Turn on sync?';
+  String get synTurnOnSync => '开启同步?';
 
   @override
-  String get synIgnore => 'Ignore';
+  String get synIgnore => '忽略';
 
   @override
-  String get synConnectByAddress => 'Connect by address';
+  String get synConnectByAddress => '按地址连接';
 
   @override
-  String get synTurnOffSync => 'Turn off sync';
+  String get synTurnOffSync => '关闭同步';
 
   @override
-  String get synShowACodeOrEnter => 'Show a code or enter one';
+  String get synShowACodeOrEnter => '显示一个代码或输入一个';
 
   @override
-  String get synTrustThisNetwork => 'Trust this network';
+  String get synTrustThisNetwork => '信任此网络';
 
   @override
-  String get synForgetAllDevices => 'Forget all devices';
+  String get synForgetAllDevices => '忘记所有设备';
 
   @override
-  String get synApplyDeletions => 'Apply deletions?';
+  String get synApplyDeletions => '应用删除?';
 
   @override
-  String get synNameOrLeaveEmptyTo => 'Name, or leave empty to skip';
+  String get synNameOrLeaveEmptyTo => '名称,或留空跳过';
 
   @override
-  String get synEnterACode => 'Enter a code';
+  String get synEnterACode => '输入代码';
 
   @override
-  String get synForget => 'Forget';
+  String get synForget => '忘记';
 
   @override
-  String get synTurnOn => 'Turn on';
+  String get synTurnOn => '开启';
 
   @override
-  String get synPairADevice => 'Pair a device';
+  String get synPairADevice => '配对设备';
 
   @override
-  String get synPairedDevicesAreKept => 'Paired devices are kept';
+  String get synPairedDevicesAreKept => '配对设备会被保留';
 
   @override
-  String get brsForget => 'Forget';
+  String get brsForget => '忘记';
 
   @override
-  String get brsDoesThisNumberMatchIn =>
-      'Does this number match in the extension?';
+  String get brsDoesThisNumberMatchIn => '此数字是否与扩展中的匹配?';
 
   @override
-  String get brsPairedTheBrowserCanNow =>
-      'Paired. The browser can now ask for codes.';
+  String get brsPairedTheBrowserCanNow => '已配对。浏览器现在可以请求验证码。';
 
   @override
-  String get brsSixWordsOrAQr => 'Six words or a QR code, works once';
+  String get brsSixWordsOrAQr => '六个单词或一个二维码,一次性有效';
 
   @override
-  String get brsRelayAddress => 'Relay address';
+  String get brsRelayAddress => 'Relay 地址';
 
   @override
-  String get brsBrowsersOnThisDeviceReach =>
-      'Browsers on this device reach the app at 127.0.0.1';
+  String get brsBrowsersOnThisDeviceReach => '此设备上的浏览器通过 127.0.0.1 连接应用';
 
   @override
-  String get brsOnlyTheCurrentCodeIs =>
-      'Only the current code is sent, inside the encrypted channel. The secret never leaves the vault.';
+  String get brsOnlyTheCurrentCodeIs => '只有当前验证码会在加密通道内发送。密钥永不离开保险库。';
 
   @override
-  String get brsPort => 'Port';
+  String get brsPort => '端口';
 
   @override
   String get brsThisHostNameIsShown =>
-      'This host name is shown as punycode because it contains characters that can imitate other letters. Check it carefully.';
+      '此主机名以 punycode 显示,因为它含有可能模仿其他字母的字符。请仔细核对。';
 
   @override
-  String get brsTheBrowserBridgeNeedsA =>
-      'The browser bridge needs a local server, which the web build cannot run. Use the desktop or mobile app.';
+  String get brsTheBrowserBridgeNeedsA => '浏览器桥需要本地服务器,网页版无法运行。请使用桌面或移动应用。';
 
   @override
-  String get brsNothingYetRequestsShowHere =>
-      'Nothing yet. Requests show here while the app runs.';
+  String get brsNothingYetRequestsShowHere => '暂无。应用运行时请求会显示在这里。';
 
   @override
-  String get brsBrowserBridge => 'Browser bridge';
+  String get brsBrowserBridge => '浏览器桥';
 
   @override
-  String get brsLocal => 'Local';
+  String get brsLocal => '本地';
 
   @override
-  String get brsNoBrowsersPairedYet => 'No browsers paired yet';
+  String get brsNoBrowsersPairedYet => '还没有配对浏览器';
 
   @override
-  String get brsDecline => 'Decline';
+  String get brsDecline => '拒绝';
 
   @override
   String get brsRelay => 'Relay';
 
   @override
-  String get brsPairingDidNotFinishTry => 'Pairing did not finish. Try again.';
+  String get brsPairingDidNotFinishTry => '配对未完成。请重试。';
 
   @override
-  String get brsBrowserExtension => 'Browser extension';
+  String get brsBrowserExtension => '浏览器扩展';
 
   @override
   String get brsBrowsersOnYourTrustedSync =>
-      'Browsers on your trusted sync networks can reach the app. Never on cellular or VPN';
+      '您受信任同步网络上的浏览器可以连接应用。绝不在移动数据或 VPN 上';
 
   @override
-  String get brsPairABrowser => 'Pair a browser';
+  String get brsPairABrowser => '配对浏览器';
 
   @override
-  String get brsTrustedNetworks => 'Trusted networks';
+  String get brsTrustedNetworks => '受信任网络';
 
   @override
-  String get synTurnOnSyncAction => 'Turn on sync';
+  String get synTurnOnSyncAction => '开启同步';
 
   @override
-  String get steamAccountInvalid => 'Account name is not valid';
+  String get steamAccountInvalid => '账户名无效';
 
   @override
-  String get steamPasswordInvalid => 'Password is not valid';
+  String get steamPasswordInvalid => '密码无效';
 
   @override
-  String get steamGuardCodeInvalid => 'Steam Guard code is not valid';
+  String get steamGuardCodeInvalid => 'Steam Guard 验证码无效';
 
   @override
-  String get steamDeviceIdInvalid => 'Device id is not valid';
+  String get steamDeviceIdInvalid => '设备 ID 无效';
 
   @override
-  String get steamSmsCodeInvalid => 'SMS code is not valid';
+  String get steamSmsCodeInvalid => '短信验证码无效';
 
   @override
-  String get steamSmsRejected => 'That SMS code was not accepted';
+  String get steamSmsRejected => '该短信验证码未被接受';
 
   @override
-  String get steamActivateFailed => 'Steam did not activate the authenticator';
+  String get steamActivateFailed => 'Steam 未激活令牌';
 
   @override
-  String get steamTimeMissing => 'Steam did not return the time';
+  String get steamTimeMissing => 'Steam 未返回时间';
 
   @override
-  String get steamQrNotSignin => 'That QR code is not a Steam sign-in.';
+  String get steamQrNotSignin => '该二维码不是 Steam 登录。';
 
   @override
-  String get steamSigninRejected => 'Steam did not accept that sign-in.';
+  String get steamSigninRejected => 'Steam 未接受该登录。';
 
   @override
-  String get steamConfirmationInvalid => 'Confirmation is not valid';
+  String get steamConfirmationInvalid => '确认无效';
 
   @override
-  String get steamSigninNotStarted => 'Sign-in has not started';
+  String get steamSigninNotStarted => '登录未开始';
 
   @override
-  String get steamSharedSecretMissing => 'Shared secret is missing';
+  String get steamSharedSecretMissing => '共享密钥缺失';
 
   @override
-  String get steamIdInvalid => 'Steam ID is not valid';
+  String get steamIdInvalid => 'Steam ID 无效';
 
   @override
-  String get steamIdentitySecretMissing => 'Identity secret is missing';
+  String get steamIdentitySecretMissing => '身份密钥缺失';
 
   @override
-  String get steamTimeInvalid => 'Time is not valid';
+  String get steamTimeInvalid => '时间无效';
 
   @override
-  String get steamSessionMissing => 'Steam session is missing';
+  String get steamSessionMissing => 'Steam 会话缺失';
 
   @override
-  String get steamKeyRejected => 'Steam rejected the sign-in key';
+  String get steamKeyRejected => 'Steam 拒绝了登录密钥';
 
   @override
-  String get steamPasswordTooLong => 'Password is too long';
+  String get steamPasswordTooLong => '密码过长';
 
   @override
-  String get steamEncryptionFailed => 'Password encryption failed';
+  String get steamEncryptionFailed => '密码加密失败';
 
   @override
-  String get steamRefreshFailed => 'Steam did not refresh the session';
+  String get steamRefreshFailed => 'Steam 未刷新会话';
 
   @override
-  String get steamQrRejected => 'Steam rejected that sign-in QR.';
+  String get steamQrRejected => 'Steam 拒绝了该登录二维码。';
 
   @override
-  String get steamResponseRejected => 'Steam response was rejected';
+  String get steamResponseRejected => 'Steam 的响应被拒绝';
 
   @override
-  String get steamAuthResponseRejected =>
-      'Steam authenticator response was rejected';
+  String get steamAuthResponseRejected => 'Steam 令牌的响应被拒绝';
 
   @override
-  String get steamSigninAgain => 'Sign in again to load confirmations.';
+  String get steamSigninAgain => '重新登录以加载确认。';
 
   @override
-  String get steamSigninUnfinished => 'Steam did not finish the sign-in';
+  String get steamSigninUnfinished => 'Steam 未完成登录';
 
   @override
-  String get steamUnreachable => 'Steam could not be reached';
+  String get steamUnreachable => '无法联系 Steam';
 
   @override
   String steamRequestRejected(String detail) {
-    return 'Steam rejected the request ($detail)';
+    return 'Steam 拒绝了请求($detail)';
   }
 
   @override
-  String get steamAlreadyHasAuth =>
-      'Steam already has an authenticator on this account. Remove it, or finish its SMS code, then try again.';
+  String get steamAlreadyHasAuth => '此账户已有 Steam 令牌。请移除它或完成其短信验证码后重试。';
 
   @override
-  String get steamAskedAgain =>
-      'Steam asked for another authenticator code. Try the SMS code again.';
+  String get steamAskedAgain => 'Steam 又要求令牌验证码。请重试短信验证码。';
 
   @override
-  String get steamDidNotAdd =>
-      'Steam did not add the authenticator. Remove the old one, or finish its SMS code, then try again.';
+  String get steamDidNotAdd => 'Steam 未添加令牌。请移除旧令牌或完成其短信验证码后重试。';
 
   @override
-  String get steamSigninUnfinishedApprove =>
-      'Steam did not finish the sign-in. Approve it in the Steam app, or try again.';
+  String get steamSigninUnfinishedApprove => 'Steam 未完成登录。请在 Steam 应用中批准或重试。';
 
   @override
-  String get steamNoConfirmations =>
-      'Steam did not return confirmations. Sign in again.';
+  String get steamNoConfirmations => 'Steam 未返回确认。请重新登录。';
 
   @override
-  String get steamRateLimitSetup =>
-      'Steam is rate limiting authenticator setup. Wait and try again.';
+  String get steamRateLimitSetup => 'Steam 正在限制令牌设置。请稍后重试。';
 
   @override
-  String get steamRateLimitApproval =>
-      'Steam is rate limiting sign-in approval. Wait and try again.';
+  String get steamRateLimitApproval => 'Steam 正在限制登录批准。请稍后重试。';
 
   @override
-  String get steamQrExpired =>
-      'That sign-in QR expired. Refresh it on the other device and scan again.';
+  String get steamQrExpired => '该登录二维码已过期。请在另一台设备上刷新后重新扫描。';
 
   @override
-  String get steamSessionExpiredSms =>
-      'The Steam session expired. Sign in again, then finish the SMS code.';
+  String get steamSessionExpiredSms => 'Steam 会话已过期。请重新登录,然后完成短信验证码。';
 
   @override
-  String get steamSessionExpiredQr =>
-      'The Steam session expired. Sign in again, then scan the QR code.';
+  String get steamSessionExpiredQr => 'Steam 会话已过期。请重新登录,然后扫描二维码。';
 
   @override
-  String get steamRequestUnfinished => 'Steam could not finish that request';
+  String get steamRequestUnfinished => 'Steam 无法完成该请求';
 
   @override
-  String get steamAuthRejected => 'Steam rejected the authenticator request';
+  String get steamAuthRejected => 'Steam 拒绝了令牌请求';
 
   @override
-  String get steamCodeMismatch =>
-      'The authenticator code did not match. Try again.';
+  String get steamCodeMismatch => '令牌验证码不匹配。请重试。';
 
   @override
-  String get steamAllowFailed => 'Steam did not allow the confirmation';
+  String get steamAllowFailed => 'Steam 未能允许确认';
 
   @override
-  String get steamDenyFailed => 'Steam did not deny the confirmation';
+  String get steamDenyFailed => 'Steam 未能拒绝确认';
 
   @override
-  String get steamSigninRejectedGeneric => 'Steam rejected the sign-in';
+  String get steamSigninRejectedGeneric => 'Steam 拒绝了登录';
 
   @override
-  String get steamAddressRejected => 'Steam address was rejected';
+  String get steamAddressRejected => 'Steam 地址被拒绝';
 
   @override
-  String get steamRedirectRejected => 'Steam redirected away from the request';
+  String get steamRedirectRejected => 'Steam 重定向到请求之外';
 
   @override
-  String get steamNativeOnly =>
-      'Steam enrollment, confirmations, and QR sign-in run in the phone and desktop apps';
+  String get steamNativeOnly => 'Steam 注册、确认和二维码登录在手机和桌面应用中运行';
 
   @override
   String steamServerMessage(String detail) {
@@ -1891,153 +1808,147 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get steamResponseTooLarge => 'Steam response was too large';
+  String get steamResponseTooLarge => 'Steam 的响应过大';
 
   @override
-  String get steamUnreachableGeneric => 'Steam could not be reached';
+  String get steamUnreachableGeneric => '无法联系 Steam';
 
   @override
-  String get steamAccountGone => 'That Steam account is no longer in the vault';
+  String get steamAccountGone => '该 Steam 账户已不在保险库中';
 
   @override
-  String get syncErrNotEnabled => 'Sync is turned off';
+  String get syncErrNotEnabled => '同步已关闭';
 
   @override
-  String get syncErrLocked => 'Unlock the vault to sync';
+  String get syncErrLocked => '解锁保险库以同步';
 
   @override
-  String get syncErrNoNetwork => 'No network is available';
+  String get syncErrNoNetwork => '没有可用网络';
 
   @override
-  String get syncErrNetworkNotAllowed => 'This network is not trusted for sync';
+  String get syncErrNetworkNotAllowed => '此网络不被信任用于同步';
 
   @override
-  String get syncErrPeerNotFound => 'The other device was not found';
+  String get syncErrPeerNotFound => '未找到另一台设备';
 
   @override
-  String get syncErrPeerUnreachable => 'The other device could not be reached';
+  String get syncErrPeerUnreachable => '无法连接另一台设备';
 
   @override
-  String get syncErrAuthFailed => 'The other device could not be verified';
+  String get syncErrAuthFailed => '无法验证另一台设备';
 
   @override
-  String get syncErrVersionMismatch =>
-      'The other device runs an incompatible version';
+  String get syncErrVersionMismatch => '另一台设备运行不兼容的版本';
 
   @override
-  String get syncErrTimeout => 'The sync timed out';
+  String get syncErrTimeout => '同步超时';
 
   @override
-  String get syncErrTooLarge => 'The sync data was too large';
+  String get syncErrTooLarge => '同步数据过大';
 
   @override
-  String get syncErrMergeNeedsConfirm =>
-      'The sync wants to delete many accounts';
+  String get syncErrMergeNeedsConfirm => '同步想要删除很多账户';
 
   @override
-  String get syncErrPairingExpired => 'The pairing code expired';
+  String get syncErrPairingExpired => '配对码已过期';
 
   @override
-  String get syncErrPairingFailed => 'The pairing code did not match';
+  String get syncErrPairingFailed => '配对码不匹配';
 
   @override
-  String get syncErrCancelled => 'The sync was cancelled';
+  String get syncErrCancelled => '同步已取消';
 
   @override
-  String get syncErrInternal => 'The sync failed';
+  String get syncErrInternal => '同步失败';
 
   @override
-  String get syncHintNetworkNotAllowed =>
-      'Trust this network below, or connect to a trusted one';
+  String get syncHintNetworkNotAllowed => '在下方信任此网络或连接到受信任网络';
 
   @override
-  String get syncHintNoNetwork => 'Join a wifi or ethernet network';
+  String get syncHintNoNetwork => '连接到 wifi 或以太网';
 
   @override
-  String get syncPaused => 'Paused';
+  String get syncPaused => '已暂停';
 
   @override
-  String get syncFailed => 'Sync failed';
+  String get syncFailed => '同步失败';
 
   @override
   String syncLastSync(String time) {
-    return 'Last sync: $time';
+    return '上次同步:$time';
   }
 
   @override
-  String get syncNoSyncYet => 'No sync yet';
+  String get syncNoSyncYet => '尚未同步';
 
   @override
-  String get comfortAsk => 'Ask every time';
+  String get comfortAsk => '每次都问';
 
   @override
-  String get comfortActive => 'Only while Sigilbox is open and active';
+  String get comfortActive => '仅当 Sigilbox 打开且活跃时';
 
   @override
-  String get comfortUnlocked => 'Whenever the vault is unlocked';
+  String get comfortUnlocked => '只要保险库解锁';
 
   @override
-  String get comfortAskSub =>
-      'Every code request shows an approval prompt here';
+  String get comfortAskSub => '每个验证码请求都会在此显示批准提示';
 
   @override
-  String get comfortActiveSub =>
-      'Linked sites are answered automatically while the app is in front';
+  String get comfortActiveSub => '应用在前台时自动回应关联网站';
 
   @override
-  String get comfortUnlockedSub =>
-      'Linked sites are answered even in the background. Only use this for a browser you fully trust';
+  String get comfortUnlockedSub => '即使在后台也回应关联网站。仅对您完全信任的浏览器使用';
 
   @override
-  String get brAuditCodeServed => 'code served';
+  String get brAuditCodeServed => '已提供验证码';
 
   @override
-  String get brAuditLinkDenied => 'link denied';
+  String get brAuditLinkDenied => '关联被拒绝';
 
   @override
-  String get brAuditLinked => 'linked';
+  String get brAuditLinked => '已关联';
 
   @override
-  String get brAuditDeniedLocked => 'denied, vault locked';
+  String get brAuditDeniedLocked => '已拒绝,保险库已锁定';
 
   @override
-  String get brAuditDeniedDeclined => 'denied, declined';
+  String get brAuditDeniedDeclined => '已拒绝,被回绝';
 
   @override
-  String get brAuditDeniedInactive => 'denied, inactive';
+  String get brAuditDeniedInactive => '已拒绝,不活跃';
 
   @override
-  String get brAuditDeniedUnlinked => 'denied, site not linked';
+  String get brAuditDeniedUnlinked => '已拒绝,网站未关联';
 
   @override
-  String get brAuditDeniedRate => 'denied, rate limited';
+  String get brAuditDeniedRate => '已拒绝,频率限制';
 
   @override
-  String get brAuditDeniedUnsupported => 'denied, unsupported';
+  String get brAuditDeniedUnsupported => '已拒绝,不支持';
 
   @override
   String wordNumber(int n) {
-    return 'word $n';
+    return '第 $n 个单词';
   }
 
   @override
   String pairingWith(String name) {
-    return 'with $name';
+    return '与 $name';
   }
 
   @override
   String promptAccount(String label) {
-    return 'Account: $label';
+    return '账户:$label';
   }
 
   @override
   String brWantsLink(String browser) {
-    return '$browser wants to link this account to:';
+    return '$browser 想将此账户关联到:';
   }
 
   @override
   String brAsksCode(String browser) {
-    return '$browser asks for the current code for use on:';
+    return '$browser 请求用于以下网站的当前验证码:';
   }
 
   @override
@@ -2052,39 +1963,38 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String brPortUnavailable(int port) {
-    return 'Port $port is not available on this device';
+    return '端口 $port 在此设备上不可用';
   }
 
   @override
-  String get brLanBindFailed =>
-      'The LAN listener could not bind on this network';
+  String get brLanBindFailed => 'LAN 监听器无法在此网络上绑定';
 
   @override
-  String get disguiseSearchEvents => 'Search events';
+  String get disguiseSearchEvents => '搜索事件';
 
   @override
-  String get stfAccountNameLabel => 'Account name';
+  String get stfAccountNameLabel => '账户名';
 
   @override
-  String get synDeviceName => 'Device name';
+  String get synDeviceName => '设备名称';
 
   @override
-  String get synTrustNetworkAutoSync => 'Trust this network for auto sync?';
+  String get synTrustNetworkAutoSync => '信任此网络用于自动同步?';
 
   @override
-  String get brTurnOnBridge => 'Turn on the browser bridge?';
+  String get brTurnOnBridge => '开启浏览器桥?';
 
   @override
-  String get brRelayAddress => 'Relay address';
+  String get brRelayAddress => 'Relay 地址';
 
   @override
-  String get brPairedBrowsers => 'Paired browsers';
+  String get brPairedBrowsers => '已配对浏览器';
 
   @override
-  String get brRecentRequests => 'Recent requests';
+  String get brRecentRequests => '最近请求';
 
   @override
   String syncLastSyncFull(String time, String details) {
-    return 'Last sync: $time$details';
+    return '上次同步:$time$details';
   }
 }

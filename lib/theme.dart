@@ -133,12 +133,19 @@ SigilStyle sigilStyleFor(AppearanceSettings appearance) {
   );
 }
 
+/// Bundled fallback fonts for scripts the UI fonts do not cover.
+/// NotoSansArabic is bundled so Arabic renders on every platform,
+/// including web builds where the CSP blocks CDN font downloads.
+/// CJK relies on system font fallback (desktop/mobile only, see README).
+const scriptFontFallback = ['NotoSansArabic'];
+
 class AppTheme {
   static ThemeData get dark => build(const AppearanceSettings());
 
   static ThemeData build(
     AppearanceSettings appearance, {
     Brightness platform = Brightness.dark,
+    String? fontOverride,
   }) {
     final palette = sigilPalette(appearance, platform: platform);
     final style = sigilStyleFor(appearance);
@@ -146,9 +153,10 @@ class AppTheme {
     final base = light
         ? ThemeData.light(useMaterial3: true)
         : ThemeData.dark(useMaterial3: true);
-    final family = uiFontFamily(appearance.uiFont);
+    final family = fontOverride ?? uiFontFamily(appearance.uiFont);
     final text = base.textTheme.apply(
       fontFamily: family,
+      fontFamilyFallback: scriptFontFallback,
       bodyColor: palette.paper,
       displayColor: palette.paper,
     );
@@ -229,6 +237,7 @@ class AppTheme {
             : SystemUiOverlayStyle.light,
         titleTextStyle: TextStyle(
           fontFamily: family,
+          fontFamilyFallback: scriptFontFallback,
           fontSize: 20,
           fontWeight: FontWeight.w700,
           color: palette.paper,
@@ -247,8 +256,16 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: palette.raised,
-        labelStyle: TextStyle(fontFamily: family, color: palette.mist),
-        hintStyle: TextStyle(fontFamily: family, color: palette.mist),
+        labelStyle: TextStyle(
+          fontFamily: family,
+          fontFamilyFallback: scriptFontFallback,
+          color: palette.mist,
+        ),
+        hintStyle: TextStyle(
+          fontFamily: family,
+          fontFamilyFallback: scriptFontFallback,
+          color: palette.mist,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(style.controlRadius),
           borderSide: BorderSide(color: palette.line, width: style.borderWidth),
@@ -266,7 +283,11 @@ class AppTheme {
         style: FilledButton.styleFrom(
           backgroundColor: palette.accent,
           foregroundColor: palette.accentInk,
-          textStyle: TextStyle(fontFamily: family, fontWeight: FontWeight.w600),
+          textStyle: TextStyle(
+            fontFamily: family,
+            fontFamilyFallback: scriptFontFallback,
+            fontWeight: FontWeight.w600,
+          ),
           minimumSize: const Size.fromHeight(48),
           shape: controlShape,
         ),
@@ -281,7 +302,11 @@ class AppTheme {
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: palette.hover,
-        contentTextStyle: TextStyle(fontFamily: family, color: palette.paper),
+        contentTextStyle: TextStyle(
+          fontFamily: family,
+          fontFamilyFallback: scriptFontFallback,
+          color: palette.paper,
+        ),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
@@ -309,14 +334,23 @@ class AppTheme {
           side: BorderSide(color: palette.line, width: style.borderWidth),
         ),
         labelTextStyle: WidgetStateProperty.all(
-          TextStyle(fontFamily: family, color: palette.paper, fontSize: 14),
+          TextStyle(
+            fontFamily: family,
+            fontFamilyFallback: scriptFontFallback,
+            color: palette.paper,
+            fontSize: 14,
+          ),
         ),
       ),
       chipTheme: base.chipTheme.copyWith(
         backgroundColor: palette.raised,
         selectedColor: palette.accent.withValues(alpha: 0.16),
         side: BorderSide(color: palette.line, width: style.borderWidth),
-        labelStyle: TextStyle(fontFamily: family, color: palette.paper),
+        labelStyle: TextStyle(
+          fontFamily: family,
+          fontFamilyFallback: scriptFontFallback,
+          color: palette.paper,
+        ),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
       tooltipTheme: TooltipThemeData(
@@ -327,6 +361,7 @@ class AppTheme {
         ),
         textStyle: TextStyle(
           fontFamily: family,
+          fontFamilyFallback: scriptFontFallback,
           color: palette.paper,
           fontSize: 12,
         ),

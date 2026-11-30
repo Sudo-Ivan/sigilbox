@@ -12,6 +12,7 @@ import 'package:sigilbox/services/secure_keys.dart';
 import 'package:sigilbox/services/vault_backend.dart';
 import 'package:sigilbox/state/vault_controller.dart';
 import 'package:sigilbox/ui/bridge_screen.dart';
+import 'package:sigilbox/l10n/l10n.dart';
 
 class MemoryVault implements VaultFile {
   Uint8List? bytes;
@@ -76,7 +77,7 @@ Future<void> pumpScreen(
   await tester.pumpWidget(
     ChangeNotifierProvider.value(
       value: controller,
-      child: MaterialApp(home: Scaffold(body: screen)),
+      child: MaterialApp(localizationsDelegates: [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate], supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: screen)),
     ),
   );
   await tester.pumpAndSettle();
@@ -224,7 +225,7 @@ void main() {
     await tester.pumpWidget(
       ChangeNotifierProvider.value(
         value: controller,
-        child: const MaterialApp(home: Scaffold(body: BridgePromptWatcher())),
+        child: const MaterialApp(localizationsDelegates: [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate], supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: BridgePromptWatcher())),
       ),
     );
     await tester.pumpAndSettle();
@@ -249,7 +250,7 @@ void main() {
     await tester.pumpWidget(
       ChangeNotifierProvider.value(
         value: controller,
-        child: const MaterialApp(home: Scaffold(body: BridgePromptWatcher())),
+        child: const MaterialApp(localizationsDelegates: [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate], supportedLocales: AppLocalizations.supportedLocales, home: Scaffold(body: BridgePromptWatcher())),
       ),
     );
     await tester.pumpAndSettle();

@@ -8,13 +8,14 @@ import 'package:sigilbox/import/importers.dart';
 import 'package:sigilbox/state/vault_controller.dart';
 import 'package:sigilbox/ui/palette.dart';
 import 'package:sigilbox/ui/widgets/app_dialog.dart';
+import 'package:sigilbox/l10n/l10n.dart';
 
 Future<String?> promptText({
   required BuildContext context,
   required String title,
   required String label,
   bool obscure = true,
-  String confirmLabel = 'Continue',
+  String? confirmLabel,
   int minLength = 1,
   String? note,
 }) {
@@ -44,7 +45,7 @@ class _PromptDialog extends StatefulWidget {
   final String title;
   final String label;
   final bool obscure;
-  final String confirmLabel;
+  final String? confirmLabel;
   final int minLength;
   final String? note;
 
@@ -76,7 +77,10 @@ class _PromptDialogState extends State<_PromptDialog> {
           onPressed: () => Navigator.pop(context),
           child: const Text('Cancel'),
         ),
-        TextButton(onPressed: _submit, child: Text(widget.confirmLabel)),
+        TextButton(
+          onPressed: _submit,
+          child: Text(widget.confirmLabel ?? context.l10n.continueButton),
+        ),
       ],
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
@@ -112,15 +116,15 @@ Future<bool> _confirmImport(BuildContext context) async {
   final go = await showAppDialog<bool>(
     context: context,
     child: AppDialogFrame(
-      title: 'Import accounts',
+      title: context.l10n.importAccountsTitle,
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context, false),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.cancel),
         ),
         FilledButton(
           onPressed: () => Navigator.pop(context, true),
-          child: const Text('Choose file'),
+          child: Text(context.l10n.chooseFile),
         ),
       ],
       child: Padding(
@@ -130,12 +134,12 @@ Future<bool> _confirmImport(BuildContext context) async {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Pick an export file from another app. Encrypted files ask for their backup password. Sigilbox vault copies and backups open with the passphrase that was current when they were written.',
+              context.l10n.importPickFileBody,
               style: TextStyle(color: palette.mist),
             ),
             const SizedBox(height: 8),
             ExpansionTile(
-              title: const Text('Supported formats'),
+              title: Text(context.l10n.supportedFormats),
               tilePadding: EdgeInsets.zero,
               childrenPadding: const EdgeInsets.only(bottom: 8),
               children: [
@@ -207,9 +211,9 @@ Future<ImportBatch?> _parse(
     final password = await promptText(
       context: context,
       title: needed.app != null
-          ? 'Enter the ${needed.app} backup password'
-          : 'Backup password',
-      label: 'Password',
+          ? context.l10n.enterBackupPasswordFor(needed.app!)
+          : context.l10n.backupPassword,
+      label: context.l10n.password,
       minLength: 1,
     );
     if (password == null || !context.mounted) return null;
@@ -223,10 +227,10 @@ Future<ImportBatch?> _parse(
     if (context.mounted) _toast(context, error.message);
     return null;
   } on FormatException {
-    if (context.mounted) _toast(context, 'That file could not be read');
+    if (context.mounted) _toast(context, context.l10n.importFileUnreadable);
     return null;
   } catch (_) {
-    if (context.mounted) _toast(context, 'That file could not be read');
+    if (context.mounted) _toast(context, context.l10n.importFileUnreadable);
     return null;
   }
 }
@@ -240,25 +244,25 @@ Future<void> commitImport(
   final replace = await showAppDialog<bool>(
     context: context,
     child: AppDialogFrame(
-      title: '${batch.accounts.length} accounts',
+      title: context.l10n.accountsCount(batch.accounts.length),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.cancel),
         ),
         TextButton(
           onPressed: () => Navigator.pop(context, false),
-          child: const Text('Add'),
+          child: Text(context.l10n.add),
         ),
         TextButton(
           onPressed: () => Navigator.pop(context, true),
-          child: const Text('Replace'),
+          child: Text(context.l10n.replace),
         ),
       ],
       child: Padding(
         padding: EdgeInsets.fromLTRB(20, 4, 20, 12),
         child: Text(
-          'Add them to the vault, or replace every account already stored.',
+          context.l10n.importAccountsBody,
           style: TextStyle(color: palette.mist),
         ),
       ),
@@ -268,12 +272,9 @@ Future<void> commitImport(
   await controller.commitImport(batch.accounts, replace: replace);
   if (!context.mounted) return;
   if (batch.notes.isEmpty) {
-    _toast(context, 'Import finished.');
+    _toast(context, context.l10n.importFinished);
   } else {
-    _toast(
-      context,
-      'Import finished. ${batch.notes.length} entries were skipped.',
-    );
+    _toast(context, context.l10n.importFinishedWithSkipped(batch.notes.length));
   }
 }
 

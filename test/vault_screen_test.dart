@@ -14,6 +14,7 @@ import 'package:sigilbox/theme.dart';
 import 'package:sigilbox/ui/account_mark.dart';
 import 'package:sigilbox/ui/add_flow.dart';
 import 'package:sigilbox/ui/vault_screen.dart';
+import 'package:sigilbox/l10n/l10n.dart';
 
 Account draftAccount(
   String issuer,
@@ -113,7 +114,7 @@ Future<void> pumpVault(
   await tester.pumpWidget(
     ChangeNotifierProvider.value(
       value: controller,
-      child: MaterialApp(
+      child: MaterialApp(localizationsDelegates: [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate], supportedLocales: AppLocalizations.supportedLocales, 
         theme: theme ?? AppTheme.dark,
         builder: (context, child) => MediaQuery(
           data: MediaQuery.of(context).copyWith(
@@ -252,7 +253,7 @@ void main() {
     addTearDown(tester.view.reset);
     String? result;
     await tester.pumpWidget(
-      MaterialApp(
+      MaterialApp(localizationsDelegates: [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate], supportedLocales: AppLocalizations.supportedLocales, 
         theme: AppTheme.dark,
         home: Builder(
           builder: (context) => Scaffold(
@@ -281,7 +282,7 @@ void main() {
     addTearDown(tester.view.reset);
     String? result;
     await tester.pumpWidget(
-      MaterialApp(
+      MaterialApp(localizationsDelegates: [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate], supportedLocales: AppLocalizations.supportedLocales, 
         theme: AppTheme.dark,
         home: Builder(
           builder: (context) => Scaffold(

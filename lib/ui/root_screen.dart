@@ -7,6 +7,7 @@ import 'package:sigilbox/ui/disguise.dart';
 import 'package:sigilbox/ui/lock_screen.dart';
 import 'package:sigilbox/ui/setup_screen.dart';
 import 'package:sigilbox/ui/vault_screen.dart';
+import 'package:sigilbox/l10n/l10n.dart';
 
 class RootScreen extends StatelessWidget {
   const RootScreen({super.key});
@@ -54,7 +55,7 @@ class RootScreen extends StatelessWidget {
                   const BrandMark(size: 72),
                   const SizedBox(height: 16),
                   Text(
-                    controller.lastError ?? 'The vault could not be opened',
+                    controller.lastError ?? context.l10n.vaultOpenError,
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 16),
@@ -65,12 +66,12 @@ class RootScreen extends StatelessWidget {
                         builder: (_) => const SetupScreen(restore: true),
                       ),
                     ),
-                    child: const Text('Start over from a backup'),
+                    child: Text(context.l10n.startFreshFromBackup),
                   ),
                   const SizedBox(height: 8),
                   TextButton(
                     onPressed: () => _startFresh(context, controller),
-                    child: const Text('Start fresh'),
+                    child: Text(context.l10n.startFresh),
                   ),
                 ],
               ),
@@ -87,18 +88,16 @@ class RootScreen extends StatelessWidget {
     final sure = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Start fresh?'),
-        content: const Text(
-          'The broken vault file is deleted for good. Anything only stored in it cannot be recovered.',
-        ),
+        title: Text(context.l10n.startFreshTitle),
+        content: Text(context.l10n.vaultBrokenBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete and start fresh'),
+            child: Text(context.l10n.startFreshDelete),
           ),
         ],
       ),

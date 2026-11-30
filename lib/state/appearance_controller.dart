@@ -37,6 +37,7 @@ class AppearanceController extends ChangeNotifier {
     'cornerStyle',
     'showRings',
     'reduceMotion',
+    'language',
   ];
 
   Future<void> update(AppearanceSettings next) async {

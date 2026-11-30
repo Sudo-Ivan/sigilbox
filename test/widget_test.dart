@@ -4,12 +4,13 @@ import 'package:provider/provider.dart';
 import 'package:sigilbox/state/vault_controller.dart';
 import 'package:sigilbox/ui/disguise.dart';
 import 'package:sigilbox/ui/setup_screen.dart';
+import 'package:sigilbox/l10n/l10n.dart';
 
 void main() {
   testWidgets('calculator adds and a digit token can unlock', (tester) async {
     String? secret;
     await tester.pumpWidget(
-      MaterialApp(
+      MaterialApp(localizationsDelegates: [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate], supportedLocales: AppLocalizations.supportedLocales, 
         home: CalculatorView(
           acceptSecret: true,
           onSecret: (value) async {
@@ -40,7 +41,7 @@ void main() {
 
   testWidgets('calendar shows the current month', (tester) async {
     await tester.pumpWidget(
-      const MaterialApp(home: CalendarView(acceptSecret: false)),
+      const MaterialApp(localizationsDelegates: [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate], supportedLocales: AppLocalizations.supportedLocales, home: CalendarView(acceptSecret: false)),
     );
     expect(find.byIcon(Icons.search), findsOneWidget);
     expect(find.text('No events', skipOffstage: false), findsOneWidget);
@@ -93,6 +94,6 @@ void main() {
 Widget _setupApp({bool restore = false}) {
   return ChangeNotifierProvider(
     create: (_) => VaultController(),
-    child: MaterialApp(home: SetupScreen(restore: restore)),
+    child: MaterialApp(localizationsDelegates: [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate], supportedLocales: AppLocalizations.supportedLocales, home: SetupScreen(restore: restore)),
   );
 }

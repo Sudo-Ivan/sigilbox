@@ -9,6 +9,7 @@ import 'package:sigilbox/state/appearance_controller.dart';
 import 'package:sigilbox/theme.dart';
 import 'package:sigilbox/ui/appearance_screen.dart';
 import 'package:sigilbox/ui/palette.dart';
+import 'package:sigilbox/l10n/l10n.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -228,7 +229,7 @@ void main() {
       await tester.pumpWidget(
         ChangeNotifierProvider.value(
           value: controller,
-          child: MaterialApp(
+          child: MaterialApp(localizationsDelegates: [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate], supportedLocales: AppLocalizations.supportedLocales, 
             theme: AppTheme.dark,
             home: const AppearanceScreen(),
           ),
@@ -324,7 +325,7 @@ void main() {
       await tester.pumpWidget(
         ChangeNotifierProvider.value(
           value: controller,
-          child: MaterialApp(
+          child: MaterialApp(localizationsDelegates: [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate], supportedLocales: AppLocalizations.supportedLocales, 
             theme: AppTheme.dark,
             builder: (context, child) => MediaQuery(
               data: MediaQuery.of(context)

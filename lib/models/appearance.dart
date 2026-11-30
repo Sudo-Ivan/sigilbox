@@ -113,6 +113,7 @@ class AppearanceSettings {
     this.cornerStyle = CornerStyle.rounded,
     this.showRings = true,
     this.reduceMotion = MotionOverride.system,
+    this.language,
   });
 
   final AppThemeMode themeMode;
@@ -126,6 +127,9 @@ class AppearanceSettings {
   final CornerStyle cornerStyle;
   final bool showRings;
   final MotionOverride reduceMotion;
+
+  /// Language tag like 'es', or null to follow the system locale.
+  final String? language;
 
   static const minTextScale = 0.85;
   static const maxTextScale = 1.5;
@@ -145,6 +149,7 @@ class AppearanceSettings {
     CornerStyle? cornerStyle,
     bool? showRings,
     MotionOverride? reduceMotion,
+    String? Function()? language,
   }) {
     return AppearanceSettings(
       themeMode: themeMode ?? this.themeMode,
@@ -158,6 +163,7 @@ class AppearanceSettings {
       cornerStyle: cornerStyle ?? this.cornerStyle,
       showRings: showRings ?? this.showRings,
       reduceMotion: reduceMotion ?? this.reduceMotion,
+      language: language != null ? language() : this.language,
     );
   }
 
@@ -181,6 +187,7 @@ class AppearanceSettings {
     'cornerStyle': cornerStyle.name,
     'showRings': showRings,
     'reduceMotion': reduceMotion.name,
+    'language': language,
   };
 
   static T _enum<T extends Enum>(List<T> values, Object? raw, T fallback) {
@@ -230,6 +237,11 @@ class AppearanceSettings {
         prefs['reduceMotion'],
         MotionOverride.system,
       ),
+      language: () {
+        final raw = prefs['language'];
+        if (raw is String && raw.isNotEmpty) return raw;
+        return null;
+      }(),
     );
   }
 }

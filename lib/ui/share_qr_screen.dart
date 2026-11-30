@@ -9,6 +9,7 @@ import 'package:sigilbox/services/platform_guard.dart';
 import 'package:sigilbox/state/vault_controller.dart';
 import 'package:sigilbox/ui/palette.dart';
 import 'package:sigilbox/ui/widgets/countdown_ring.dart';
+import 'package:sigilbox/l10n/l10n.dart';
 
 /// shows one account as a scannable qr for moving it to another device.
 /// re-authentication happens before this page is pushed. the secret text
@@ -84,13 +85,13 @@ class ShareQrScreenState extends State<ShareQrScreen>
     if (account == null) {
       return Scaffold(
         appBar: AppBar(),
-        body: const Center(child: Text('That account is gone')),
+        body: Center(child: Text(context.l10n.accountGone)),
       );
     }
     final uri = otpauthUri(account);
     final seconds = (_progress * _lifetime).ceil();
     return Scaffold(
-      appBar: AppBar(title: const Text('Share as QR')),
+      appBar: AppBar(title: Text(context.l10n.shareQrTitle)),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -139,13 +140,13 @@ class ShareQrScreenState extends State<ShareQrScreen>
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'Anyone who scans this can generate your codes. Show it only to a device you own.',
+                  context.l10n.shareQrWarning,
                   textAlign: TextAlign.center,
                   style: TextStyle(color: palette.mist, fontSize: 13),
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Closes in $seconds seconds',
+                  context.l10n.shareQrClosesIn(seconds),
                   textAlign: TextAlign.center,
                   style: TextStyle(color: palette.mist, fontSize: 12),
                 ),

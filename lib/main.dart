@@ -13,6 +13,7 @@ import 'package:sigilbox/services/error_sink.dart';
 import 'package:sigilbox/state/appearance_controller.dart';
 import 'package:sigilbox/state/vault_controller.dart';
 import 'package:sigilbox/theme.dart';
+import 'package:sigilbox/l10n/l10n.dart';
 import 'package:sigilbox/ui/palette.dart';
 import 'package:sigilbox/ui/bridge_screen.dart';
 import 'package:sigilbox/ui/root_screen.dart';
@@ -151,6 +152,12 @@ class _SigilboxAppState extends State<SigilboxApp> with WidgetsBindingObserver {
             title: appName,
             theme: theme,
             debugShowCheckedModeBanner: false,
+            locale: localeFromTag(appearance.language),
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+            ],
             builder: (context, child) {
               final query = MediaQuery.of(context);
               final osScale = query.textScaler.scale(1.0);

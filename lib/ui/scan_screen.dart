@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:sigilbox/ui/palette.dart';
+import 'package:sigilbox/l10n/l10n.dart';
 
 class ScanScreen extends StatefulWidget {
   const ScanScreen({super.key});
@@ -40,7 +41,7 @@ class _ScanScreenState extends State<ScanScreen> {
   Widget build(BuildContext context) {
     final palette = context.palette;
     return Scaffold(
-      appBar: AppBar(title: const Text('Scan QR')),
+      appBar: AppBar(title: Text(context.l10n.scanQrTitle)),
       body: Stack(
         fit: StackFit.expand,
         children: [
@@ -52,7 +53,7 @@ class _ScanScreenState extends State<ScanScreen> {
                 child: Padding(
                   padding: const EdgeInsets.all(24),
                   child: Text(
-                    'Camera is unavailable. Paste the link instead.',
+                    context.l10n.cameraUnavailable,
                     style: Theme.of(context).textTheme.bodyLarge
                         ?.copyWith(color: palette.mist),
                     textAlign: TextAlign.center,

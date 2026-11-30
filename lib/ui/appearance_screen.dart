@@ -12,6 +12,7 @@ import 'package:sigilbox/ui/widgets/app_dialog.dart';
 import 'package:sigilbox/ui/widgets/code_text.dart';
 import 'package:sigilbox/ui/widgets/countdown_ring.dart';
 import 'package:sigilbox/ui/widgets/pick_option.dart';
+import 'package:sigilbox/l10n/l10n.dart';
 
 class AppearanceScreen extends StatelessWidget {
   const AppearanceScreen({super.key});
@@ -145,6 +146,37 @@ class _Controls extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(context.l10n.language),
+          subtitle: Text(
+            settings.language == null
+                ? context.l10n.systemDefault
+                : languageNativeNames[settings.language] ?? settings.language!,
+          ),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () async {
+            // 'system' stands in for null because pop(null) means cancelled.
+            final tags = supportedLanguageTags
+                .map((tag) => tag ?? 'system')
+                .toList();
+            final current = settings.language ?? 'system';
+            final picked = await pickOption<String>(
+              context: context,
+              title: context.l10n.language,
+              values: tags,
+              current: current,
+              label: (tag) => tag == 'system'
+                  ? context.l10n.systemDefault
+                  : languageNativeNames[tag] ?? tag,
+            );
+            if (picked != null && picked != current && context.mounted) {
+              final tag = picked == 'system' ? null : picked;
+              _save(context, settings.copyWith(language: () => tag));
+            }
+          },
+        ),
+        const SizedBox(height: 8),
         Text('Theme', style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 10),
         Wrap(

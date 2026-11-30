@@ -15,6 +15,7 @@ import 'package:sigilbox/sync/sync_channel.dart';
 import 'package:sigilbox/sync/sync_service.dart';
 import 'package:sigilbox/sync/sync_transport.dart';
 import 'package:sigilbox/ui/sync_screen.dart';
+import 'package:sigilbox/l10n/l10n.dart';
 
 class _MemoryVault implements VaultFile {
   Uint8List? data;
@@ -109,7 +110,7 @@ Future<void> pumpScreen(
   await tester.pumpWidget(
     ChangeNotifierProvider<VaultController>.value(
       value: controller,
-      child: MaterialApp(home: SyncScreen(service: service)),
+      child: MaterialApp(localizationsDelegates: [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate], supportedLocales: AppLocalizations.supportedLocales, home: SyncScreen(service: service)),
     ),
   );
   await tester.pumpAndSettle();

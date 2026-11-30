@@ -1,0 +1,214 @@
+{
+  "appName": "Sigilbox",
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Button: dismiss a dialog"
+  },
+  "confirm": "Confirm",
+  "back": "Back",
+  "@back": {
+    "description": "Button: return to the previous step"
+  },
+  "next": "Next",
+  "@next": {
+    "description": "Button: advance to the next step"
+  },
+  "password": "Password",
+  "save": "Save",
+  "delete": "Delete",
+  "copy": "Copy",
+  "@copy": {
+    "description": "Button: copy to the clipboard"
+  },
+  "copied": "Copied",
+  "@copied": {
+    "description": "Snackbar confirmation after copying"
+  },
+  "close": "Close",
+  "done": "Done",
+  "unlock": "Unlock",
+  "@unlock": {
+    "description": "Button: unlock the vault"
+  },
+  "unlockTitle": "Sigilbox",
+  "@unlockTitle": {
+    "description": "Title shown on the lock screen"
+  },
+  "enterPassphrase": "Enter your passphrase",
+  "useBiometrics": "Use biometrics",
+  "@useBiometrics": {
+    "description": "Button: unlock with fingerprint or face"
+  },
+  "useBiometricsUnlock": "Use biometrics to unlock",
+  "biometricsLockedOut": "Biometrics are locked out. Use your passphrase or try again later",
+  "biometricsFailed": "Biometrics did not unlock the vault",
+  "hardwareKeyRequired": "Hardware key required",
+  "hardwareKeyNotRead": "Hardware key was not read",
+  "hardwareKeyTouch": "Touch the hardware key",
+  "enterPasswordThenKey": "Enter the password, then touch the hardware key",
+  "enterPinThenKey": "Enter the PIN, then touch the hardware key",
+  "deviceCannotReadKey": "This device cannot read the hardware key",
+  "hardwareKeyTransportHint": "USB on Linux and Android. NFC on Android and iOS.",
+  "passphraseMismatch": "Passphrase did not match",
+  "pinPadHint": "Enter your PIN",
+  "setupWelcomeTitle": "The vault is sealed",
+  "@setupWelcomeTitle": {
+    "description": "Setup screen headline explaining encryption"
+  },
+  "setupChooseLock": "Choose a lock",
+  "setupSetLock": "Set a lock",
+  "setupChoosePin": "Choose a PIN",
+  "setupEnterPinAgain": "Enter the PIN again",
+  "setupConfirmPassword": "Confirm password",
+  "setupCreateVault": "Create vault",
+  "setupPinsMismatch": "PINs did not match",
+  "setupPasswordsMismatch": "Passwords did not match",
+  "setupPinLength": "PIN must be 6 to 12 digits",
+  "setupAddAccount": "Add an account your way",
+  "setupCodesStayHere": "Codes stay here",
+  "setupImportBackup": "Import a backup or export",
+  "setupSkipForNow": "Skip for now",
+  "setupStartAgain": "Start again",
+  "importAccountsTitle": "Import accounts",
+  "importAccountsBody": "Add them to the vault, or replace every account already stored.",
+  "importFinished": "Import finished.",
+  "importFileUnreadable": "That file could not be read",
+  "backupPassword": "Backup password",
+  "chooseFile": "Choose file",
+  "continueButton": "Continue",
+  "replace": "Replace",
+  "supportedFormats": "Supported formats",
+  "importSummary": "{count, plural, one{# account imported.} other{# accounts imported.}}",
+  "@importSummary": {
+    "description": "Result line after an import",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importSkipped": "{count, plural, one{# entry was skipped.} other{# entries were skipped.}}",
+  "@importSkipped": {
+    "description": "How many entries could not be read during import",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scanQrTitle": "Scan QR",
+  "cameraUnavailable": "Camera is unavailable. Paste the link instead.",
+  "shareQrTitle": "Share as QR",
+  "shareQrWarning": "Anyone who scans this can generate your codes. Show it only to a device you own.",
+  "accountGone": "That account is gone",
+  "vaultOpenError": "The vault could not be opened",
+  "startFreshTitle": "Start fresh?",
+  "startFresh": "Start fresh",
+  "startFreshDelete": "Delete and start fresh",
+  "startFreshFromBackup": "Start over from a backup",
+  "addAccountTitle": "Add account",
+  "addScanQr": "Scan QR",
+  "addScanQrHint": "Point the camera at a setup code",
+  "addManual": "Enter manually",
+  "addManualHint": "Type the secret and details yourself",
+  "addImportFile": "Import a file",
+  "addImportFileHint": "Bring accounts in from another app",
+  "addImportImage": "Import a QR image",
+  "addImportImageHint": "Read setup codes from a screenshot or photo",
+  "addPasteLink": "Paste a link",
+  "addPasteLinkHint": "Use an otpauth link from the clipboard",
+  "addSteam": "Set up Steam Guard",
+  "addSteamHint": "Move a Steam authenticator here",
+  "@@locale": "ar",
+  "vaultBrokenBody": "The broken vault file is deleted for good. Anything only stored in it cannot be recovered.",
+  "shareQrClosesIn": "{seconds, plural, one{Closes in # second} other{Closes in # seconds}}",
+  "@shareQrClosesIn": {
+    "description": "Countdown before the share QR page closes itself",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "promptLinkLabel": "otpauth link",
+  "biometricInvalidated": "Biometrics changed on this device. Unlock with your passphrase, then turn biometric unlock on again",
+  "@biometricInvalidated": {
+    "description": "Shown when the device biometric enrollment changed and the stored key was wiped"
+  },
+  "tryAgainInSeconds": "{seconds, plural, one{Try again in # second} other{Try again in # seconds}}",
+  "@tryAgainInSeconds": {
+    "description": "Lockout countdown before another unlock attempt is allowed",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "hardwareKeyPlugIn": "Plug the key into a Linux or Android device, or hold it to an Android or iOS phone.",
+  "@hardwareKeyPlugIn": {
+    "description": "Instructions when this device cannot talk to the hardware key directly"
+  },
+  "importPickFileBody": "Pick an export file from another app. Encrypted files ask for their backup password. Sigilbox vault copies and backups open with the passphrase that was current when they were written.",
+  "@importPickFileBody": {
+    "description": "Explanation in the import file picker dialog"
+  },
+  "enterBackupPasswordFor": "Enter the {app} backup password",
+  "@enterBackupPasswordFor": {
+    "description": "Prompt for the password of an encrypted export. {app} is the app the export came from, like Aegis or andOTP",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "accountsCount": "{count, plural, one{# account} other{# accounts}}",
+  "@accountsCount": {
+    "description": "Title of the import confirmation dialog, the number of accounts found in the file",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "add": "Add",
+  "@add": {
+    "description": "Button: add the imported accounts without removing existing ones"
+  },
+  "importFinishedWithSkipped": "{count, plural, one{Import finished. # entry was skipped.} other{Import finished. # entries were skipped.}}",
+  "@importFinishedWithSkipped": {
+    "description": "Snackbar after import when some entries could not be read",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "language": "Language",
+  "@language": {
+    "description": "Settings label for the interface language picker"
+  },
+  "systemDefault": "System default",
+  "@systemDefault": {
+    "description": "Choice that follows the device language"
+  },
+  "setupPinExplain": "A PIN is 6 to 12 digits. A password is at least 8 characters. You can skip this on a phone or desktop. A browser vault always needs a passphrase.",
+  "@setupPinExplain": {
+    "description": "Explains the lock choices on the setup screen"
+  },
+  "setupRestoreExplain": "Import a backup or a seed file, then choose a new lock. This device no longer has a readable vault.",
+  "@setupRestoreExplain": {
+    "description": "Explains the restore flow on the setup screen"
+  },
+  "setupAddExplain": "Scan a QR code, paste an otpauth link, type a secret, import a backup, or enroll Steam Guard on the phone or desktop app.",
+  "@setupAddExplain": {
+    "description": "Explains the ways to add the first account"
+  },
+  "setupVaultExplain": "Secrets sit in an AES-256-GCM vault. A PIN or password wraps the key with Argon2id, and a YubiKey can be required as well. Android blocks screenshots, and copied codes can clear themselves.",
+  "@setupVaultExplain": {
+    "description": "Explains how the vault protects secrets on the setup screen"
+  },
+  "setupWelcomeBody": "Sigilbox generates TOTP, HOTP, and Steam Guard codes on this device. Codes stay here. Steam enrollment, confirmations, and QR sign-in contact Steam only when you start them.",
+  "@setupWelcomeBody": {
+    "description": "Welcome text on the first setup screen"
+  }
+}

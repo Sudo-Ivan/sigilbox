@@ -9,6 +9,7 @@ import 'package:sigilbox/ui/scan_screen.dart';
 import 'package:sigilbox/ui/steam_flow_screen.dart';
 import 'package:sigilbox/ui/widgets/option_card.dart';
 import 'package:sigilbox/ui/widgets/popup.dart';
+import 'package:sigilbox/l10n/l10n.dart';
 
 class AddChoice {
   const AddChoice(this.value, this.icon, this.title, this.line);
@@ -19,48 +20,38 @@ class AddChoice {
   final String line;
 }
 
-List<AddChoice> addChoices() => [
+List<AddChoice> addChoices(AppLocalizations l10n) => [
   if (PlatformGuard.supportsCamera)
-    const AddChoice(
+    AddChoice(
       'scan',
       Icons.qr_code_scanner,
-      'Scan QR',
-      'Point the camera at a setup code',
+      l10n.addScanQr,
+      l10n.addScanQrHint,
     ),
-  const AddChoice(
+  AddChoice(
     'paste',
     Icons.content_paste,
-    'Paste a link',
-    'Use an otpauth link from the clipboard',
+    l10n.addPasteLink,
+    l10n.addPasteLinkHint,
   ),
-  const AddChoice(
-    'manual',
-    Icons.edit_outlined,
-    'Enter manually',
-    'Type the secret and details yourself',
-  ),
-  const AddChoice(
+  AddChoice('manual', Icons.edit_outlined, l10n.addManual, l10n.addManualHint),
+  AddChoice(
     'file',
     Icons.file_open_outlined,
-    'Import a file',
-    'Bring accounts in from another app',
+    l10n.addImportFile,
+    l10n.addImportFileHint,
   ),
-  const AddChoice(
+  AddChoice(
     'qrimage',
     Icons.image_outlined,
-    'Import a QR image',
-    'Read setup codes from a screenshot or photo',
+    l10n.addImportImage,
+    l10n.addImportImageHint,
   ),
-  const AddChoice(
-    'steam',
-    Icons.shield_outlined,
-    'Set up Steam Guard',
-    'Move a Steam authenticator here',
-  ),
+  AddChoice('steam', Icons.shield_outlined, l10n.addSteam, l10n.addSteamHint),
 ];
 
-List<PopupEntry> addPopupEntries() => [
-  for (final choice in addChoices())
+List<PopupEntry> addPopupEntries(AppLocalizations l10n) => [
+  for (final choice in addChoices(l10n))
     PopupEntry(value: choice.value, label: choice.title, icon: choice.icon),
 ];
 
@@ -94,7 +85,7 @@ Future<void> runAddChoice(BuildContext context, String choice) async {
   if (choice == 'paste') {
     final text = await promptText(
       context: context,
-      title: 'Paste a link',
+      title: context.l10n.addPasteLink,
       label: 'otpauth link',
       obscure: false,
     );
@@ -115,7 +106,10 @@ Future<void> runAddChoice(BuildContext context, String choice) async {
 
 Future<void> openAddFlow(BuildContext context) async {
   if (isWide(context)) {
-    final choice = await showAnchoredPopup<String>(context, addPopupEntries());
+    final choice = await showAnchoredPopup<String>(
+      context,
+      addPopupEntries(context.l10n),
+    );
     if (choice == null || !context.mounted) return;
     await runAddChoice(context, choice);
     return;
@@ -132,12 +126,12 @@ class AddAccountPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Add account')),
+      appBar: AppBar(title: Text(context.l10n.addAccountTitle)),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
           children: [
-            for (final choice in addChoices())
+            for (final choice in addChoices(context.l10n))
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: OptionCard(

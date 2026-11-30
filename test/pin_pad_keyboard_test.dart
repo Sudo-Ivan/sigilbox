@@ -12,6 +12,7 @@ import 'package:sigilbox/theme.dart';
 import 'package:sigilbox/ui/lock_screen.dart';
 import 'package:sigilbox/ui/pin_pad.dart';
 import 'package:sigilbox/ui/setup_screen.dart';
+import 'package:sigilbox/l10n/l10n.dart';
 
 class MemoryVault implements VaultFile {
   Uint8List? bytes;
@@ -60,7 +61,7 @@ Future<void> pumpScreen(
   await tester.pumpWidget(
     ChangeNotifierProvider.value(
       value: controller,
-      child: MaterialApp(theme: AppTheme.dark, home: screen),
+      child: MaterialApp(localizationsDelegates: [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate], supportedLocales: AppLocalizations.supportedLocales, theme: AppTheme.dark, home: screen),
     ),
   );
   for (var i = 0; i < 8; i++) {
@@ -254,7 +255,7 @@ void main() {
     testWidgets('input is ignored while the pad is disabled', (tester) async {
       var digits = '';
       await tester.pumpWidget(
-        MaterialApp(
+        MaterialApp(localizationsDelegates: [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate], supportedLocales: AppLocalizations.supportedLocales, 
           theme: AppTheme.dark,
           home: Scaffold(
             body: PinPad(

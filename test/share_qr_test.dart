@@ -13,6 +13,7 @@ import 'package:sigilbox/state/vault_controller.dart';
 import 'package:sigilbox/theme.dart';
 import 'package:sigilbox/ui/share_qr_screen.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:sigilbox/l10n/l10n.dart';
 
 Account account({
   String id = 'a1',
@@ -124,7 +125,7 @@ void main() {
       await tester.pumpWidget(
         ChangeNotifierProvider.value(
           value: controller,
-          child: MaterialApp(
+          child: MaterialApp(localizationsDelegates: [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate], supportedLocales: AppLocalizations.supportedLocales, 
             theme: AppTheme.dark,
             home: ShareQrScreen(accountId: 'a1'),
           ),
@@ -175,7 +176,7 @@ void main() {
       await tester.pumpWidget(
         ChangeNotifierProvider.value(
           value: controller,
-          child: MaterialApp(
+          child: MaterialApp(localizationsDelegates: [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate], supportedLocales: AppLocalizations.supportedLocales, 
             theme: AppTheme.dark,
             home: Builder(
               builder: (context) => FilledButton(
@@ -230,7 +231,7 @@ void main() {
       await tester.pumpWidget(
         ChangeNotifierProvider.value(
           value: controller,
-          child: MaterialApp(
+          child: MaterialApp(localizationsDelegates: [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate], supportedLocales: AppLocalizations.supportedLocales, 
             theme: AppTheme.dark,
             home: Builder(
               builder: (context) => FilledButton(

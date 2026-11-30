@@ -16,6 +16,7 @@ import 'package:sigilbox/ui/pin_pad.dart';
 import 'package:sigilbox/ui/settings_screen.dart';
 import 'package:sigilbox/ui/setup_screen.dart';
 import 'package:sigilbox/ui/widgets/sigil_art.dart';
+import 'package:sigilbox/l10n/l10n.dart';
 
 class MemoryVault implements VaultFile {
   Uint8List? bytes;
@@ -66,7 +67,7 @@ Future<void> pumpScreen(
   await tester.pumpWidget(
     ChangeNotifierProvider.value(
       value: controller,
-      child: MaterialApp(
+      child: MaterialApp(localizationsDelegates: [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate], supportedLocales: AppLocalizations.supportedLocales, 
         theme: AppTheme.dark,
         builder: (context, child) => MediaQuery(
           data: MediaQuery.of(context)

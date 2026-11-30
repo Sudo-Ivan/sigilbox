@@ -8,6 +8,7 @@ import 'package:sigilbox/ui/frame.dart';
 import 'package:sigilbox/ui/pin_pad.dart';
 import 'package:sigilbox/ui/root_screen.dart';
 import 'package:sigilbox/ui/widgets/sigil_art.dart';
+import 'package:sigilbox/l10n/l10n.dart';
 
 class _IntroPage {
   const _IntroPage({
@@ -21,20 +22,20 @@ class _IntroPage {
   final IconData icon;
 }
 
-const _intro = <_IntroPage>[
+List<_IntroPage> _introPages(AppLocalizations l10n) => [
   _IntroPage(
-    title: 'Codes stay here',
-    body: 'Sigilbox generates TOTP, HOTP, and Steam Guard codes on this device. Codes stay here. Steam enrollment, confirmations, and QR sign-in contact Steam only when you start them.',
+    title: l10n.setupCodesStayHere,
+    body: l10n.setupWelcomeBody,
     icon: Icons.phonelink_lock_outlined,
   ),
   _IntroPage(
-    title: 'Add an account your way',
-    body: 'Scan a QR code, paste an otpauth link, type a secret, import a backup, or enroll Steam Guard on the phone or desktop app.',
+    title: l10n.setupAddAccount,
+    body: l10n.setupAddExplain,
     icon: Icons.qr_code_2,
   ),
   _IntroPage(
-    title: 'The vault is sealed',
-    body: 'Secrets sit in an AES-256-GCM vault. A PIN or password wraps the key with Argon2id, and a YubiKey can be required as well. Android blocks screenshots, and copied codes can clear themselves.',
+    title: l10n.setupWelcomeTitle,
+    body: l10n.setupVaultExplain,
     icon: Icons.enhanced_encryption_outlined,
   ),
 ];
@@ -58,7 +59,7 @@ class _SetupScreenState extends State<SetupScreen> {
   String? _error;
   List<Account> _pending = const [];
 
-  int get _introCount => widget.restore ? 0 : _intro.length;
+  int get _introCount => widget.restore ? 0 : _introPages(context.l10n).length;
 
   bool get _locking => _step >= _introCount;
 
@@ -84,7 +85,7 @@ class _SetupScreenState extends State<SetupScreen> {
       if (_factor == 'pin') {
         if (_firstPin == null) {
           if (!RegExp(r'^\d{6,12}$').hasMatch(_pin)) {
-            setState(() => _error = 'PIN must be 6 to 12 digits');
+            setState(() => _error = context.l10n.setupPinLength);
             return;
           }
           setState(() {
@@ -96,7 +97,7 @@ class _SetupScreenState extends State<SetupScreen> {
         }
         if (_pin != _firstPin) {
           setState(() {
-            _error = 'PINs did not match';
+            _error = context.l10n.setupPinsMismatch;
             _firstPin = null;
             _pin = '';
           });
@@ -106,7 +107,7 @@ class _SetupScreenState extends State<SetupScreen> {
         factor = 'pin';
       } else {
         if (_password.text != _confirm.text) {
-          setState(() => _error = 'Passwords did not match');
+          setState(() => _error = context.l10n.setupPasswordsMismatch);
           return;
         }
         passphrase = _password.text;
@@ -172,12 +173,12 @@ class _SetupScreenState extends State<SetupScreen> {
                     width: double.infinity,
                     child: FilledButton(
                       onPressed: () => _go(_step + 1),
-                      child: const Text('Next'),
+                      child: Text(context.l10n.next),
                     ),
                   ),
                   TextButton(
                     onPressed: () => _go(_introCount),
-                    child: const Text('Set a lock'),
+                    child: Text(context.l10n.setupSetLock),
                   ),
                 ],
               ],
@@ -190,7 +191,7 @@ class _SetupScreenState extends State<SetupScreen> {
 
   Widget _story() {
     final palette = context.palette;
-    final page = _intro[_step];
+    final page = _introPages(context.l10n)[_step];
     return ListView(
       children: [
         if (_step > 0)
@@ -198,7 +199,7 @@ class _SetupScreenState extends State<SetupScreen> {
             alignment: Alignment.centerLeft,
             child: TextButton(
               onPressed: () => _go(_step - 1),
-              child: const Text('Back'),
+              child: Text(context.l10n.back),
             ),
           )
         else
@@ -240,7 +241,7 @@ class _SetupScreenState extends State<SetupScreen> {
             alignment: Alignment.centerLeft,
             child: TextButton(
               onPressed: controller.busy ? null : () => _go(_introCount - 1),
-              child: const Text('Back'),
+              child: Text(context.l10n.back),
             ),
           )
         else
@@ -248,7 +249,9 @@ class _SetupScreenState extends State<SetupScreen> {
         const Center(child: BrandMark()),
         const SizedBox(height: 18),
         Text(
-          widget.restore ? 'Start again' : 'Choose a lock',
+          widget.restore
+              ? context.l10n.setupStartAgain
+              : context.l10n.setupChooseLock,
           style: Theme.of(context).textTheme.headlineMedium
               ?.copyWith(fontWeight: FontWeight.w700),
           textAlign: TextAlign.center,
@@ -256,8 +259,8 @@ class _SetupScreenState extends State<SetupScreen> {
         const SizedBox(height: 8),
         Text(
           widget.restore
-              ? 'Import a backup or a seed file, then choose a new lock. This device no longer has a readable vault.'
-              : 'A PIN is 6 to 12 digits. A password is at least 8 characters. You can skip this on a phone or desktop. A browser vault always needs a passphrase.',
+              ? context.l10n.setupRestoreExplain
+              : context.l10n.setupPinExplain,
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 24),
@@ -279,7 +282,9 @@ class _SetupScreenState extends State<SetupScreen> {
         const SizedBox(height: 20),
         if (pinMode) ...[
           Text(
-            _firstPin == null ? 'Choose a PIN' : 'Enter the PIN again',
+            _firstPin == null
+                ? context.l10n.setupChoosePin
+                : context.l10n.setupEnterPinAgain,
             textAlign: TextAlign.center,
             style: TextStyle(color: palette.mist),
           ),
@@ -311,7 +316,7 @@ class _SetupScreenState extends State<SetupScreen> {
             obscureText: true,
             enableSuggestions: false,
             autocorrect: false,
-            decoration: const InputDecoration(labelText: 'Password'),
+            decoration: InputDecoration(labelText: context.l10n.password),
           ),
           const SizedBox(height: 12),
           TextField(
@@ -319,7 +324,9 @@ class _SetupScreenState extends State<SetupScreen> {
             obscureText: true,
             enableSuggestions: false,
             autocorrect: false,
-            decoration: const InputDecoration(labelText: 'Confirm password'),
+            decoration: InputDecoration(
+              labelText: context.l10n.setupConfirmPassword,
+            ),
             onSubmitted: (_) => _submit(skip: false),
           ),
           const SizedBox(height: 16),
@@ -331,7 +338,7 @@ class _SetupScreenState extends State<SetupScreen> {
                     height: 22,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                : const Text('Create vault'),
+                : Text(context.l10n.setupCreateVault),
           ),
         ],
         if (_error != null) ...[
@@ -353,12 +360,12 @@ class _SetupScreenState extends State<SetupScreen> {
         const SizedBox(height: 8),
         TextButton(
           onPressed: controller.busy ? null : _import,
-          child: const Text('Import a backup or export'),
+          child: Text(context.l10n.setupImportBackup),
         ),
         if (!controller.webNeedsPassphrase)
           TextButton(
             onPressed: controller.busy ? null : () => _submit(skip: true),
-            child: const Text('Skip for now'),
+            child: Text(context.l10n.setupSkipForNow),
           ),
       ],
     );

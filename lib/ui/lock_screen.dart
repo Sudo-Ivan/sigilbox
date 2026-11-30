@@ -9,6 +9,7 @@ import 'package:sigilbox/ui/frame.dart';
 import 'package:sigilbox/ui/pin_pad.dart';
 import 'package:sigilbox/ui/root_screen.dart';
 import 'package:sigilbox/ui/widgets/sigil_art.dart';
+import 'package:sigilbox/l10n/l10n.dart';
 
 class LockScreen extends StatefulWidget {
   const LockScreen({super.key});
@@ -52,13 +53,10 @@ class _LockScreenState extends State<LockScreen> {
     if (!mounted || result == UnlockResult.ok) return;
     setState(() {
       _error = switch (result) {
-        UnlockResult.biometricLockout =>
-          'Biometrics are locked out. Use your passphrase or try again later',
-        UnlockResult.biometricInvalidated => 'Biometrics changed on this device. Unlock with your passphrase, then turn biometric unlock on again',
+        UnlockResult.biometricLockout => context.l10n.biometricsLockedOut,
+        UnlockResult.biometricInvalidated => context.l10n.biometricInvalidated,
         UnlockResult.failed =>
-          controller.factor == 'none'
-              ? 'Biometrics did not unlock the vault'
-              : null,
+          controller.factor == 'none' ? context.l10n.biometricsFailed : null,
         _ => null,
       };
     });
@@ -73,13 +71,13 @@ class _LockScreenState extends State<LockScreen> {
       if (!PlatformGuard.supportsHardwareKey) {
         setState(() {
           _error = null;
-          _status = 'This device cannot read the hardware key';
+          _status = context.l10n.deviceCannotReadKey;
         });
         return;
       }
       setState(() {
         _error = null;
-        _status = 'Touch the hardware key';
+        _status = context.l10n.hardwareKeyTouch;
       });
       result = await controller.unlock(secret, touchHardware: true);
       if (!mounted) return;
@@ -91,10 +89,11 @@ class _LockScreenState extends State<LockScreen> {
       _status = null;
       _shakeTick++;
       _error = switch (result) {
-        UnlockResult.throttled =>
-          'Try again in ${controller.lockoutSeconds} seconds',
-        UnlockResult.hardwareUnread => 'Hardware key was not read',
-        _ => 'Passphrase did not match',
+        UnlockResult.throttled => context.l10n.tryAgainInSeconds(
+          controller.lockoutSeconds,
+        ),
+        UnlockResult.hardwareUnread => context.l10n.hardwareKeyNotRead,
+        _ => context.l10n.passphraseMismatch,
       };
     });
   }
@@ -107,14 +106,14 @@ class _LockScreenState extends State<LockScreen> {
     final pinMode = controller.factor == 'pin' || controller.factor == 'none';
     final biometricOnly = !controller.hasPassphrase;
     final prompt = lockedOut
-        ? 'Try again in ${controller.lockoutSeconds} seconds'
+        ? context.l10n.tryAgainInSeconds(controller.lockoutSeconds)
         : biometricOnly
-        ? 'Use biometrics to unlock'
+        ? context.l10n.useBiometricsUnlock
         : controller.hasHardware
         ? (pinMode
-              ? 'Enter the PIN, then touch the hardware key'
-              : 'Enter the password, then touch the hardware key')
-        : 'Enter your passphrase';
+              ? context.l10n.enterPinThenKey
+              : context.l10n.enterPasswordThenKey)
+        : context.l10n.enterPassphrase;
     return Scaffold(
       body: SafeArea(
         child: PageFrame(
@@ -172,7 +171,9 @@ class _LockScreenState extends State<LockScreen> {
                       enableSuggestions: false,
                       autocorrect: false,
                       autofocus: true,
-                      decoration: const InputDecoration(labelText: 'Password'),
+                      decoration: InputDecoration(
+                        labelText: context.l10n.password,
+                      ),
                       onSubmitted: (_) => _submit(),
                     ),
                     const SizedBox(height: 16),
@@ -184,7 +185,7 @@ class _LockScreenState extends State<LockScreen> {
                               height: 22,
                               child: CircularProgressIndicator(strokeWidth: 2),
                             )
-                          : const Text('Unlock'),
+                          : Text(context.l10n.unlock),
                     ),
                   ],
                   if (_error != null) ...[
@@ -199,16 +200,16 @@ class _LockScreenState extends State<LockScreen> {
                     const SizedBox(height: 18),
                     Icon(Icons.key_outlined, color: palette.accent),
                     const SizedBox(height: 6),
-                    const Text(
-                      'Hardware key required',
+                    Text(
+                      context.l10n.hardwareKeyRequired,
                       textAlign: TextAlign.center,
                       style: TextStyle(fontWeight: FontWeight.w600),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       PlatformGuard.supportsHardwareKey
-                          ? 'USB on Linux and Android. NFC on Android and iOS.'
-                          : 'Plug the key into a Linux or Android device, or hold it to an Android or iOS phone.',
+                          ? context.l10n.hardwareKeyTransportHint
+                          : context.l10n.hardwareKeyPlugIn,
                       textAlign: TextAlign.center,
                       style: TextStyle(color: palette.mist),
                     ),
@@ -218,7 +219,7 @@ class _LockScreenState extends State<LockScreen> {
                       !controller.hasHardware)
                     TextButton(
                       onPressed: controller.busy ? null : _tryBiometric,
-                      child: const Text('Use biometrics'),
+                      child: Text(context.l10n.useBiometrics),
                     ),
                 ],
               ),

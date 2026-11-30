@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- Flutter stable, the version pinned by `tool/ci_flutter.sh`
+- Flutter 3.50.1, the version pinned in `tool/ci_flutter.sh` and the `Dockerfile`
 - Android builds need a JDK that Gradle can run. JDK 21 works. JDK 27 does not yet, because Gradle cannot read those class files. If `java -version` is newer, point `JAVA_HOME` at a JDK 21 install before `flutter build apk`
 - Linux builds need GTK 3 and libsecret (`libgtk-3-dev libsecret-1-dev` plus clang, cmake, ninja, pkg-config)
 - Windows builds need Visual Studio with the desktop C++ workload

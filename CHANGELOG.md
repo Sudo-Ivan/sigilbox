@@ -41,6 +41,7 @@ All notable changes to Sigilbox are recorded here. Versions follow Semantic Vers
 - A bridge approval is checked again before the code is sent, so unlinking the site while the prompt is open blocks the fill
 - The extension dependency tree no longer carries vulnerable minimatch versions
 - Relay settings reject room paths, and older saved room URLs are reduced to the relay base before the correct room is derived
+- Browser approval dialogs close themselves on timeout without popping unrelated routes, and dismissing one counts as a decline
 
 ## 0.3.0 - 2026-11-30
 

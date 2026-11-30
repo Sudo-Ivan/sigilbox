@@ -44,6 +44,7 @@ Future<List<String>> decodeQrStrings(Uint8List bytes) async {
 }
 
 List<String> _decodeAll(Uint8List bytes) {
+  img.Decoder.defaultMaxPixels = maxPixels;
   final source = img.decodeImage(bytes);
   if (source == null) return const [];
   if (source.width * source.height > maxPixels) return const [];

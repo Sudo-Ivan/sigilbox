@@ -49,10 +49,19 @@ export function validateBridgeUrl(raw: string): string {
   }
   const port = url.port ? parseInt(url.port, 10) : url.protocol === 'wss:' ? 443 : 80;
   if (port < 1 || port > 65535) throw new UrlError('Bad port.');
-  if (url.pathname !== '/' && url.pathname !== '' && !/^\/r\/[0-9a-f]{32}$/.test(url.pathname)) {
+  if (url.pathname !== '/' && url.pathname !== '') {
     throw new UrlError('The address must not contain a path.');
   }
   if (url.search || url.hash) throw new UrlError('The address must not contain parameters.');
+  return url.toString().replace(/\/$/, '');
+}
+
+
+export function relayBaseUrl(raw: string): string {
+  const url = new URL(raw);
+  if (/^\/r\/[0-9a-f]{32}$/.test(url.pathname)) {
+    url.pathname = '/';
+  }
   return url.toString().replace(/\/$/, '');
 }
 

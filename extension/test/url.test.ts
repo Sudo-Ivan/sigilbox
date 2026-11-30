@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { validateBridgeUrl, relayRoomUrl, isPrivateOrLoopback } from '../src/protocol/url';
+import { validateBridgeUrl, relayBaseUrl, relayRoomUrl, isPrivateOrLoopback } from '../src/protocol/url';
 
 describe('url validation', () => {
   it('accepts loopback and private ws', () => {
@@ -21,8 +21,10 @@ describe('url validation', () => {
     expect(() => validateBridgeUrl('ws://127.0.0.1:47892/evil')).toThrow();
     expect(() => validateBridgeUrl('ws://127.0.0.1:47892?x=1')).toThrow();
   });
-  it('accepts relay room paths', () => {
-    expect(validateBridgeUrl('wss://relay.example.com/r/' + 'a'.repeat(32))).toBeTruthy();
+  it('rejects relay room paths in settings and strips legacy saved rooms', () => {
+    const roomPath = '/r/' + 'a'.repeat(32);
+    expect(() => validateBridgeUrl('wss://relay.example.com' + roomPath)).toThrow();
+    expect(relayBaseUrl('wss://relay.example.com' + roomPath)).toBe('wss://relay.example.com');
   });
   it('builds room urls and checks private hosts', () => {
     expect(relayRoomUrl('wss://r.example.com/', 'ab'.repeat(16))).toBe('wss://r.example.com/r/' + 'ab'.repeat(16));

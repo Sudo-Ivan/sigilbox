@@ -6,7 +6,7 @@
 import { pipeFromWebSocket } from './protocol/ws_pipe';
 import { BridgeClient, BridgeError } from './protocol/client';
 import { decodePairingWords, pairingPsk, peerBeaconKey, bridgeRoomId } from './crypto/pairing';
-import { relayRoomUrl, validateBridgeUrl, defaultBridgeUrl } from './protocol/url';
+import { relayBaseUrl, relayRoomUrl, validateBridgeUrl, defaultBridgeUrl } from './protocol/url';
 import { ed25519 } from '@noble/curves/ed25519';
 import { randomBytes, hex, unhex } from './crypto/primitives';
 import { storageGet, storageSet } from './storage';
@@ -54,7 +54,7 @@ async function connect(): Promise<Conn> {
     const { priv } = await identity();
     let url = stored.bridgeUrl || defaultBridgeUrl;
     if (/^wss:/.test(url) && stored.beaconRoom) {
-      url = relayRoomUrl(url, stored.beaconRoom);
+      url = relayRoomUrl(relayBaseUrl(url), stored.beaconRoom);
     }
     const socket = new WebSocket(url);
     socket.binaryType = 'arraybuffer';
@@ -162,7 +162,7 @@ async function handlePair(wordsJoined: string, address?: string): Promise<{ conf
   if (address) {
     url = /^wss?:\/\//.test(address) ? address : `ws://${address}`;
   } else if (/^wss:/.test(url)) {
-    url = relayRoomUrl(url, bridgeRoomId(psk));
+    url = relayRoomUrl(relayBaseUrl(url), bridgeRoomId(psk));
   }
   const socket = new WebSocket(url);
   socket.binaryType = 'arraybuffer';

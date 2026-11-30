@@ -1466,12 +1466,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'Steam Guard now lives in Sigilbox. The previous authenticator will stop making codes. Keep the revocation code somewhere else.';
 
   @override
-  String get stfDone => 'Done';
-
-  @override
-  String get stfCopy => 'Copy';
-
-  @override
   String get stfRevocationCode => 'Revocation code';
 
   @override
@@ -1520,29 +1514,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get stqApproveASignIn => 'Approve a sign-in';
 
   @override
-  String get stqSignIn => 'Sign in';
-
-  @override
   String get stqScanQr => 'Scan QR';
 
   @override
   String get stqLookUpSignIn => 'Look up sign-in';
 
   @override
-  String get stqSignInAgain => 'Sign in again';
-
-  @override
   String get stqApproveAnother => 'Approve another';
-
-  @override
-  String get stqAllow => 'Allow';
-
-  @override
-  String get stqDeny => 'Deny';
-
-  @override
-  String get stqThatAccountIsNoLonger =>
-      'That account is no longer in the vault';
 
   @override
   String get stqTheBrowserCannotCallSteam =>
@@ -1636,13 +1614,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get synShowCodeOnThisDevice => 'Show code on this device';
 
   @override
-  String get synCancel => 'Cancel';
-
-  @override
   String get synTurnOnSync => 'Turn on sync?';
-
-  @override
-  String get synClose => 'Close';
 
   @override
   String get synIgnore => 'Ignore';
@@ -1712,9 +1684,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get brsPort => 'Port';
 
   @override
-  String get brsNumbersMatch => 'Numbers match';
-
-  @override
   String get brsThisHostNameIsShown =>
       'This host name is shown as punycode because it contains characters that can imitate other letters. Check it carefully.';
 
@@ -1739,12 +1708,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get brsDecline => 'Decline';
 
   @override
-  String get brsClose => 'Close';
-
-  @override
-  String get brsCancel => 'Cancel';
-
-  @override
   String get brsRelay => 'Relay';
 
   @override
@@ -1756,9 +1719,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get brsBrowsersOnYourTrustedSync =>
       'Browsers on your trusted sync networks can reach the app. Never on cellular or VPN';
-
-  @override
-  String get brsSave => 'Save';
 
   @override
   String get brsPairABrowser => 'Pair a browser';
@@ -2122,4 +2082,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get brRecentRequests => 'Recent requests';
+
+  @override
+  String syncLastSyncFull(String time, String details) {
+    return 'Last sync: $time$details';
+  }
 }

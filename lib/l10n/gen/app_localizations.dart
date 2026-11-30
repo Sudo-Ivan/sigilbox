@@ -2686,18 +2686,6 @@ abstract class AppLocalizations {
   /// **'Steam Guard now lives in Sigilbox. The previous authenticator will stop making codes. Keep the revocation code somewhere else.'**
   String get stfSteamGuardNowLivesIn;
 
-  /// No description provided for @stfDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Done'**
-  String get stfDone;
-
-  /// No description provided for @stfCopy.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy'**
-  String get stfCopy;
-
   /// No description provided for @stfRevocationCode.
   ///
   /// In en, this message translates to:
@@ -2788,12 +2776,6 @@ abstract class AppLocalizations {
   /// **'Approve a sign-in'**
   String get stqApproveASignIn;
 
-  /// No description provided for @stqSignIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in'**
-  String get stqSignIn;
-
   /// No description provided for @stqScanQr.
   ///
   /// In en, this message translates to:
@@ -2806,35 +2788,11 @@ abstract class AppLocalizations {
   /// **'Look up sign-in'**
   String get stqLookUpSignIn;
 
-  /// No description provided for @stqSignInAgain.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in again'**
-  String get stqSignInAgain;
-
   /// No description provided for @stqApproveAnother.
   ///
   /// In en, this message translates to:
   /// **'Approve another'**
   String get stqApproveAnother;
-
-  /// No description provided for @stqAllow.
-  ///
-  /// In en, this message translates to:
-  /// **'Allow'**
-  String get stqAllow;
-
-  /// No description provided for @stqDeny.
-  ///
-  /// In en, this message translates to:
-  /// **'Deny'**
-  String get stqDeny;
-
-  /// No description provided for @stqThatAccountIsNoLonger.
-  ///
-  /// In en, this message translates to:
-  /// **'That account is no longer in the vault'**
-  String get stqThatAccountIsNoLonger;
 
   /// No description provided for @stqTheBrowserCannotCallSteam.
   ///
@@ -2992,23 +2950,11 @@ abstract class AppLocalizations {
   /// **'Show code on this device'**
   String get synShowCodeOnThisDevice;
 
-  /// No description provided for @synCancel.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel'**
-  String get synCancel;
-
   /// No description provided for @synTurnOnSync.
   ///
   /// In en, this message translates to:
   /// **'Turn on sync?'**
   String get synTurnOnSync;
-
-  /// No description provided for @synClose.
-  ///
-  /// In en, this message translates to:
-  /// **'Close'**
-  String get synClose;
 
   /// No description provided for @synIgnore.
   ///
@@ -3136,12 +3082,6 @@ abstract class AppLocalizations {
   /// **'Port'**
   String get brsPort;
 
-  /// No description provided for @brsNumbersMatch.
-  ///
-  /// In en, this message translates to:
-  /// **'Numbers match'**
-  String get brsNumbersMatch;
-
   /// No description provided for @brsThisHostNameIsShown.
   ///
   /// In en, this message translates to:
@@ -3184,18 +3124,6 @@ abstract class AppLocalizations {
   /// **'Decline'**
   String get brsDecline;
 
-  /// No description provided for @brsClose.
-  ///
-  /// In en, this message translates to:
-  /// **'Close'**
-  String get brsClose;
-
-  /// No description provided for @brsCancel.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel'**
-  String get brsCancel;
-
   /// No description provided for @brsRelay.
   ///
   /// In en, this message translates to:
@@ -3219,12 +3147,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Browsers on your trusted sync networks can reach the app. Never on cellular or VPN'**
   String get brsBrowsersOnYourTrustedSync;
-
-  /// No description provided for @brsSave.
-  ///
-  /// In en, this message translates to:
-  /// **'Save'**
-  String get brsSave;
 
   /// No description provided for @brsPairABrowser.
   ///
@@ -3867,6 +3789,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recent requests'**
   String get brRecentRequests;
+
+  /// Per-peer sync status line. details is empty or a localized suffix like error or merge summary, already punctuated.
+  ///
+  /// In en, this message translates to:
+  /// **'Last sync: {time}{details}'**
+  String syncLastSyncFull(String time, String details);
 }
 
 class _AppLocalizationsDelegate

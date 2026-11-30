@@ -13,169 +13,171 @@ class AppLocalizationsDe extends AppLocalizations {
   String get appName => 'Sigilbox';
 
   @override
-  String get cancel => 'Cancel';
+  String get cancel => 'Abbrechen';
 
   @override
-  String get confirm => 'Confirm';
+  String get confirm => 'Bestätigen';
 
   @override
-  String get back => 'Back';
+  String get back => 'Zurück';
 
   @override
-  String get next => 'Next';
+  String get next => 'Weiter';
 
   @override
-  String get password => 'Password';
+  String get password => 'Passwort';
 
   @override
-  String get save => 'Save';
+  String get save => 'Speichern';
 
   @override
-  String get delete => 'Delete';
+  String get delete => 'Löschen';
 
   @override
-  String get copy => 'Copy';
+  String get copy => 'Kopieren';
 
   @override
-  String get copied => 'Copied';
+  String get copied => 'Kopiert';
 
   @override
-  String get close => 'Close';
+  String get close => 'Schließen';
 
   @override
-  String get done => 'Done';
+  String get done => 'Fertig';
 
   @override
-  String get unlock => 'Unlock';
+  String get unlock => 'Entsperren';
 
   @override
   String get unlockTitle => 'Sigilbox';
 
   @override
-  String get enterPassphrase => 'Enter your passphrase';
+  String get enterPassphrase => 'Geben Sie Ihre Passphrase ein';
 
   @override
-  String get useBiometrics => 'Use biometrics';
+  String get useBiometrics => 'Biometrie verwenden';
 
   @override
-  String get useBiometricsUnlock => 'Use biometrics to unlock';
+  String get useBiometricsUnlock => 'Verwenden Sie Biometrie zum Entsperren';
 
   @override
   String get biometricsLockedOut =>
-      'Biometrics are locked out. Use your passphrase or try again later';
+      'Die Biometrie ist gesperrt. Verwenden Sie Ihre Passphrase oder versuchen Sie es später erneut';
 
   @override
-  String get biometricsFailed => 'Biometrics did not unlock the vault';
+  String get biometricsFailed => 'Die Biometrie hat den Tresor nicht entsperrt';
 
   @override
-  String get hardwareKeyRequired => 'Hardware key required';
+  String get hardwareKeyRequired => 'Hardware-Schlüssel erforderlich';
 
   @override
-  String get hardwareKeyNotRead => 'Hardware key was not read';
+  String get hardwareKeyNotRead => 'Hardware-Schlüssel wurde nicht gelesen';
 
   @override
-  String get hardwareKeyTouch => 'Touch the hardware key';
+  String get hardwareKeyTouch => 'Berühren Sie den Hardware-Schlüssel';
 
   @override
   String get enterPasswordThenKey =>
-      'Enter the password, then touch the hardware key';
+      'Geben Sie das Passwort ein und berühren Sie dann den Hardware-Schlüssel';
 
   @override
-  String get enterPinThenKey => 'Enter the PIN, then touch the hardware key';
+  String get enterPinThenKey =>
+      'Geben Sie die PIN ein und berühren Sie dann den Hardware-Schlüssel';
 
   @override
-  String get deviceCannotReadKey => 'This device cannot read the hardware key';
+  String get deviceCannotReadKey =>
+      'Dieses Gerät kann den Hardware-Schlüssel nicht lesen';
 
   @override
   String get hardwareKeyTransportHint =>
-      'USB on Linux and Android. NFC on Android and iOS.';
+      'USB unter Linux und Android. NFC unter Android und iOS.';
 
   @override
-  String get passphraseMismatch => 'Passphrase did not match';
+  String get passphraseMismatch => 'Die Passphrase stimmte nicht überein';
 
   @override
-  String get pinPadHint => 'Enter your PIN';
+  String get pinPadHint => 'Geben Sie Ihre PIN ein';
 
   @override
-  String get setupWelcomeTitle => 'The vault is sealed';
+  String get setupWelcomeTitle => 'Der Tresor ist versiegelt';
 
   @override
-  String get setupChooseLock => 'Choose a lock';
+  String get setupChooseLock => 'Wählen Sie eine Sperre';
 
   @override
-  String get setupSetLock => 'Set a lock';
+  String get setupSetLock => 'Sperre festlegen';
 
   @override
-  String get setupChoosePin => 'Choose a PIN';
+  String get setupChoosePin => 'Wählen Sie eine PIN';
 
   @override
-  String get setupEnterPinAgain => 'Enter the PIN again';
+  String get setupEnterPinAgain => 'PIN erneut eingeben';
 
   @override
-  String get setupConfirmPassword => 'Confirm password';
+  String get setupConfirmPassword => 'Passwort bestätigen';
 
   @override
-  String get setupCreateVault => 'Create vault';
+  String get setupCreateVault => 'Tresor erstellen';
 
   @override
-  String get setupPinsMismatch => 'PINs did not match';
+  String get setupPinsMismatch => 'Die PINs stimmten nicht überein';
 
   @override
-  String get setupPasswordsMismatch => 'Passwords did not match';
+  String get setupPasswordsMismatch => 'Die Passwörter stimmten nicht überein';
 
   @override
-  String get setupPinLength => 'PIN must be 6 to 12 digits';
+  String get setupPinLength => 'Die PIN muss 6 bis 12 Ziffern haben';
 
   @override
-  String get setupAddAccount => 'Add an account your way';
+  String get setupAddAccount => 'Fügen Sie ein Konto auf Ihre Art hinzu';
 
   @override
-  String get setupCodesStayHere => 'Codes stay here';
+  String get setupCodesStayHere => 'Codes bleiben hier';
 
   @override
-  String get setupImportBackup => 'Import a backup or export';
+  String get setupImportBackup => 'Backup oder Export importieren';
 
   @override
-  String get setupSkipForNow => 'Skip for now';
+  String get setupSkipForNow => 'Vorerst überspringen';
 
   @override
-  String get setupStartAgain => 'Start again';
+  String get setupStartAgain => 'Von vorne beginnen';
 
   @override
-  String get importAccountsTitle => 'Import accounts';
+  String get importAccountsTitle => 'Konten importieren';
 
   @override
   String get importAccountsBody =>
-      'Add them to the vault, or replace every account already stored.';
+      'Fügen Sie sie dem Tresor hinzu oder ersetzen Sie alle gespeicherten Konten.';
 
   @override
-  String get importFinished => 'Import finished.';
+  String get importFinished => 'Import abgeschlossen.';
 
   @override
-  String get importFileUnreadable => 'That file could not be read';
+  String get importFileUnreadable => 'Diese Datei konnte nicht gelesen werden';
 
   @override
-  String get backupPassword => 'Backup password';
+  String get backupPassword => 'Backup-Passwort';
 
   @override
-  String get chooseFile => 'Choose file';
+  String get chooseFile => 'Datei wählen';
 
   @override
-  String get continueButton => 'Continue';
+  String get continueButton => 'Weiter';
 
   @override
-  String get replace => 'Replace';
+  String get replace => 'Ersetzen';
 
   @override
-  String get supportedFormats => 'Supported formats';
+  String get supportedFormats => 'Unterstützte Formate';
 
   @override
   String importSummary(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# accounts imported.',
-      one: '# account imported.',
+      other: '# Konten importiert.',
+      one: '# Konto importiert.',
     );
     return '$_temp0';
   }
@@ -185,128 +187,131 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# entries were skipped.',
-      one: '# entry was skipped.',
+      other: '# Einträge wurden übersprungen.',
+      one: '# Eintrag wurde übersprungen.',
     );
     return '$_temp0';
   }
 
   @override
-  String get scanQrTitle => 'Scan QR';
+  String get scanQrTitle => 'QR scannen';
 
   @override
   String get cameraUnavailable =>
-      'Camera is unavailable. Paste the link instead.';
+      'Die Kamera ist nicht verfügbar. Fügen Sie stattdessen den Link ein.';
 
   @override
-  String get shareQrTitle => 'Share as QR';
+  String get shareQrTitle => 'Als QR teilen';
 
   @override
   String get shareQrWarning =>
-      'Anyone who scans this can generate your codes. Show it only to a device you own.';
+      'Jeder, der dies scannt, kann Ihre Codes erzeugen. Zeigen Sie ihn nur einem Gerät, das Ihnen gehört.';
 
   @override
-  String get accountGone => 'That account is gone';
+  String get accountGone => 'Dieses Konto ist weg';
 
   @override
-  String get vaultOpenError => 'The vault could not be opened';
+  String get vaultOpenError => 'Der Tresor konnte nicht geöffnet werden';
 
   @override
-  String get startFreshTitle => 'Start fresh?';
+  String get startFreshTitle => 'Neu beginnen?';
 
   @override
-  String get startFresh => 'Start fresh';
+  String get startFresh => 'Neu beginnen';
 
   @override
-  String get startFreshDelete => 'Delete and start fresh';
+  String get startFreshDelete => 'Löschen und neu beginnen';
 
   @override
-  String get startFreshFromBackup => 'Start over from a backup';
+  String get startFreshFromBackup => 'Aus einem Backup neu beginnen';
 
   @override
-  String get addAccountTitle => 'Add account';
+  String get addAccountTitle => 'Konto hinzufügen';
 
   @override
-  String get addScanQr => 'Scan QR';
+  String get addScanQr => 'QR scannen';
 
   @override
-  String get addScanQrHint => 'Point the camera at a setup code';
+  String get addScanQrHint =>
+      'Richten Sie die Kamera auf einen Einrichtungscode';
 
   @override
-  String get addManual => 'Enter manually';
+  String get addManual => 'Manuell eingeben';
 
   @override
-  String get addManualHint => 'Type the secret and details yourself';
+  String get addManualHint =>
+      'Geben Sie das Geheimnis und die Details selbst ein';
 
   @override
-  String get addImportFile => 'Import a file';
+  String get addImportFile => 'Datei importieren';
 
   @override
-  String get addImportFileHint => 'Bring accounts in from another app';
+  String get addImportFileHint => 'Konten aus einer anderen App übernehmen';
 
   @override
-  String get addImportImage => 'Import a QR image';
+  String get addImportImage => 'QR-Bild importieren';
 
   @override
   String get addImportImageHint =>
-      'Read setup codes from a screenshot or photo';
+      'Einrichtungscodes aus einem Screenshot oder Foto lesen';
 
   @override
-  String get addPasteLink => 'Paste a link';
+  String get addPasteLink => 'Link einfügen';
 
   @override
-  String get addPasteLinkHint => 'Use an otpauth link from the clipboard';
+  String get addPasteLinkHint =>
+      'Einen otpauth-Link aus der Zwischenablage verwenden';
 
   @override
-  String get addSteam => 'Set up Steam Guard';
+  String get addSteam => 'Steam Guard einrichten';
 
   @override
-  String get addSteamHint => 'Move a Steam authenticator here';
+  String get addSteamHint => 'Einen Steam-Authenticator hierher verschieben';
 
   @override
   String get vaultBrokenBody =>
-      'The broken vault file is deleted for good. Anything only stored in it cannot be recovered.';
+      'Die beschädigte Tresordatei wird endgültig gelöscht. Was nur darin gespeichert war, kann nicht wiederhergestellt werden.';
 
   @override
   String shareQrClosesIn(int seconds) {
     String _temp0 = intl.Intl.pluralLogic(
       seconds,
       locale: localeName,
-      other: 'Closes in # seconds',
-      one: 'Closes in # second',
+      other: 'Schließt in # Sekunden',
+      one: 'Schließt in # Sekunde',
     );
     return '$_temp0';
   }
 
   @override
-  String get promptLinkLabel => 'otpauth link';
+  String get promptLinkLabel => 'otpauth-Link';
 
   @override
   String get biometricInvalidated =>
-      'Biometrics changed on this device. Unlock with your passphrase, then turn biometric unlock on again';
+      'Die Biometrie hat sich auf diesem Gerät geändert. Entsperren Sie mit Ihrer Passphrase und aktivieren Sie dann die biometrische Entsperrung erneut';
 
   @override
   String tryAgainInSeconds(int seconds) {
     String _temp0 = intl.Intl.pluralLogic(
       seconds,
       locale: localeName,
-      other: 'Try again in # seconds',
-      one: 'Try again in # second',
+      other: 'Erneut versuchen in # Sekunden',
+      one: 'Erneut versuchen in # Sekunde',
     );
     return '$_temp0';
   }
 
   @override
   String get hardwareKeyPlugIn =>
-      'Plug the key into a Linux or Android device, or hold it to an Android or iOS phone.';
+      'Stecken Sie den Schlüssel in ein Linux- oder Android-Gerät oder halten Sie ihn an ein Android- oder iOS-Telefon.';
 
   @override
   String get importPickFileBody =>
-      'Pick an export file from another app. Encrypted files ask for their backup password. Sigilbox vault copies and backups open with the passphrase that was current when they were written.';
+      'Wählen Sie eine Exportdatei aus einer anderen App. Verschlüsselte Dateien fragen nach ihrem Backup-Passwort. Sigilbox-Tresorkopien und -Backups öffnen sich mit der Passphrase, die beim Schreiben aktuell war.';
 
   @override
   String enterBackupPasswordFor(String app) {
-    return 'Enter the $app backup password';
+    return 'Geben Sie das $app-Backup-Passwort ein';
   }
 
   @override
@@ -314,166 +319,168 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# accounts',
-      one: '# account',
+      other: '# Konten',
+      one: '# Konto',
     );
     return '$_temp0';
   }
 
   @override
-  String get add => 'Add';
+  String get add => 'Hinzufügen';
 
   @override
   String importFinishedWithSkipped(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Import finished. # entries were skipped.',
-      one: 'Import finished. # entry was skipped.',
+      other: 'Import abgeschlossen. # Einträge wurden übersprungen.',
+      one: 'Import abgeschlossen. # Eintrag wurde übersprungen.',
     );
     return '$_temp0';
   }
 
   @override
-  String get language => 'Language';
+  String get language => 'Sprache';
 
   @override
-  String get systemDefault => 'System default';
+  String get systemDefault => 'Systemsprache';
 
   @override
   String get setupPinExplain =>
-      'A PIN is 6 to 12 digits. A password is at least 8 characters. You can skip this on a phone or desktop. A browser vault always needs a passphrase.';
+      'Eine PIN hat 6 bis 12 Ziffern. Ein Passwort hat mindestens 8 Zeichen. Auf einem Telefon oder Desktop können Sie dies überspringen. Ein Browser-Tresor braucht immer eine Passphrase.';
 
   @override
   String get setupRestoreExplain =>
-      'Import a backup or a seed file, then choose a new lock. This device no longer has a readable vault.';
+      'Importieren Sie ein Backup oder eine Seed-Datei und wählen Sie eine neue Sperre. Dieses Gerät hat keinen lesbaren Tresor mehr.';
 
   @override
   String get setupAddExplain =>
-      'Scan a QR code, paste an otpauth link, type a secret, import a backup, or enroll Steam Guard on the phone or desktop app.';
+      'Scannen Sie einen QR-Code, fügen Sie einen otpauth-Link ein, geben Sie ein Geheimnis ein, importieren Sie ein Backup oder registrieren Sie Steam Guard in der Telefon- oder Desktop-App.';
 
   @override
   String get setupVaultExplain =>
-      'Secrets sit in an AES-256-GCM vault. A PIN or password wraps the key with Argon2id, and a YubiKey can be required as well. Android blocks screenshots, and copied codes can clear themselves.';
+      'Geheimnisse liegen in einem AES-256-GCM-Tresor. Eine PIN oder ein Passwort umhüllt den Schlüssel mit Argon2id, und eine YubiKey kann zusätzlich verlangt werden. Android blockiert Screenshots, und kopierte Codes können sich selbst löschen.';
 
   @override
   String get setupWelcomeBody =>
-      'Sigilbox generates TOTP, HOTP, and Steam Guard codes on this device. Codes stay here. Steam enrollment, confirmations, and QR sign-in contact Steam only when you start them.';
+      'Sigilbox erzeugt TOTP-, HOTP- und Steam-Guard-Codes auf diesem Gerät. Codes bleiben hier. Steam-Registrierung, Bestätigungen und QR-Anmeldung kontaktieren Steam nur, wenn Sie sie starten.';
 
   @override
-  String get vaultEmptyTitle => 'No accounts yet';
+  String get vaultEmptyTitle => 'Noch keine Konten';
 
   @override
-  String get vaultEmptyBody => 'Add a TOTP, HOTP, or Steam Guard account.';
+  String get vaultEmptyBody =>
+      'Fügen Sie ein TOTP-, HOTP- oder Steam-Guard-Konto hinzu.';
 
   @override
-  String get vaultNoMatch => 'Nothing matches';
+  String get vaultNoMatch => 'Nichts gefunden';
 
   @override
-  String get vaultNoMatchHint => 'Try a different search or group.';
+  String get vaultNoMatchHint => 'Versuchen Sie eine andere Suche oder Gruppe.';
 
   @override
-  String get vaultAllAccounts => 'All accounts';
+  String get vaultAllAccounts => 'Alle Konten';
 
   @override
-  String get vaultFavorites => 'Favorites';
+  String get vaultFavorites => 'Favoriten';
 
   @override
-  String get vaultGroups => 'Groups';
+  String get vaultGroups => 'Gruppen';
 
   @override
-  String get search => 'Search';
+  String get search => 'Suchen';
 
   @override
-  String get searchShortcut => 'Search (Ctrl+F)';
+  String get searchShortcut => 'Suchen (Strg+F)';
 
   @override
-  String get clearSearch => 'Clear search';
+  String get clearSearch => 'Suche löschen';
 
   @override
-  String get settings => 'Settings';
+  String get settings => 'Einstellungen';
 
   @override
-  String get sync => 'Sync';
+  String get sync => 'Synchronisieren';
 
   @override
-  String get import => 'Import';
+  String get import => 'Importieren';
 
   @override
-  String get lock => 'Lock';
+  String get lock => 'Sperren';
 
   @override
-  String get lockShortcut => 'Lock (Ctrl+L)';
+  String get lockShortcut => 'Sperren (Strg+L)';
 
   @override
-  String get addAccountShortcut => 'Add account (Ctrl+N)';
+  String get addAccountShortcut => 'Konto hinzufügen (Strg+N)';
 
   @override
-  String get lockNeedsPin => 'Lock is available after a PIN is set';
+  String get lockNeedsPin =>
+      'Das Sperren ist verfügbar, sobald eine PIN gesetzt ist';
 
   @override
-  String get moreActions => 'More actions';
+  String get moreActions => 'Weitere Aktionen';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'Bearbeiten';
 
   @override
-  String get shareAccount => 'Share this account';
+  String get shareAccount => 'Dieses Konto teilen';
 
   @override
-  String get showQrCode => 'Show QR code';
+  String get showQrCode => 'QR-Code zeigen';
 
   @override
-  String get deleteAccount => 'Delete account';
+  String get deleteAccount => 'Konto löschen';
 
   @override
-  String get deleteAccountBody => 'This removes the secret from the vault.';
+  String get deleteAccountBody => 'Dies entfernt das Geheimnis aus dem Tresor.';
 
   @override
   String get shareQrBody =>
-      'The QR code carries the account secret. Anyone who scans it can generate your codes.';
+      'Der QR-Code trägt das Kontogeheimnis. Jeder, der ihn scannt, kann Ihre Codes erzeugen.';
 
   @override
-  String get pinToTop => 'Pin to top';
+  String get pinToTop => 'Oben anheften';
 
   @override
-  String get unpin => 'Unpin';
+  String get unpin => 'Loslösen';
 
   @override
-  String get nextCode => 'Next code';
+  String get nextCode => 'Nächster Code';
 
   @override
-  String get confirmations => 'Confirmations';
+  String get confirmations => 'Bestätigungen';
 
   @override
-  String get approveSignIn => 'Approve a sign-in';
+  String get approveSignIn => 'Anmeldung genehmigen';
 
   @override
-  String get finishSteamSetup => 'Finish Steam setup';
+  String get finishSteamSetup => 'Steam-Einrichtung abschließen';
 
   @override
-  String get signInWithQr => 'Sign in with QR';
+  String get signInWithQr => 'Mit QR anmelden';
 
   @override
-  String get linkedWebsites => 'Linked websites';
+  String get linkedWebsites => 'Verknüpfte Websites';
 
   @override
-  String get confirmPassphrase => 'Confirm passphrase';
+  String get confirmPassphrase => 'Passphrase bestätigen';
 
   @override
   String get passphrase => 'Passphrase';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'Erneut versuchen';
 
   @override
   String backupFailing(String error) {
-    return 'Automatic backups are failing. $error';
+    return 'Die automatischen Backups schlagen fehl. $error';
   }
 
   @override
   String browserDomainsBody(String domains) {
-    return 'A paired browser can ask for this account\'s code on:\n\n$domains';
+    return 'Ein gekoppelter Browser kann den Code dieses Kontos anfordern auf:  $domains';
   }
 
   @override
@@ -481,29 +488,29 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       seconds,
       locale: localeName,
-      other: 'code expires in # seconds',
-      one: 'code expires in # second',
+      other: 'Code läuft in # Sekunden ab',
+      one: 'Code läuft in # Sekunde ab',
     );
     return '$_temp0';
   }
 
   @override
-  String get on => 'On';
+  String get on => 'Ein';
 
   @override
-  String get off => 'Off';
+  String get off => 'Aus';
 
   @override
-  String get chooseIcon => 'Choose an icon';
+  String get chooseIcon => 'Symbol wählen';
 
   @override
-  String get searchIcons => 'Search icons';
+  String get searchIcons => 'Symbole suchen';
 
   @override
   String get iconAuto => 'Auto';
 
   @override
-  String get iconLetter => 'Letter';
+  String get iconLetter => 'Buchstabe';
 
   @override
   String semanticsOptionCard(String title, String line) {
@@ -515,8 +522,8 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# seconds',
-      one: '# second',
+      other: '# Sekunden',
+      one: '# Sekunde',
     );
     return '$_temp0';
   }
@@ -526,277 +533,279 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# minutes',
-      one: '# minute',
+      other: '# Minuten',
+      one: '# Minute',
     );
     return '$_temp0';
   }
 
   @override
-  String get autoLockImmediately => 'Immediately';
+  String get autoLockImmediately => 'Sofort';
 
   @override
-  String get autoLockNever => 'Never';
+  String get autoLockNever => 'Nie';
 
   @override
-  String get sortIssuer => 'Issuer';
+  String get sortIssuer => 'Aussteller';
 
   @override
-  String get sortAccountName => 'Account name';
+  String get sortAccountName => 'Kontoname';
 
   @override
-  String get sortManual => 'Manual';
+  String get sortManual => 'Manuell';
 
   @override
-  String get launcherCalculator => 'Calculator';
+  String get launcherCalculator => 'Rechner';
 
   @override
-  String get launcherCalendar => 'Calendar';
+  String get launcherCalendar => 'Kalender';
 
   @override
-  String get settingsTitle => 'Settings';
+  String get settingsTitle => 'Einstellungen';
 
   @override
-  String get secDisplay => 'Display';
+  String get secDisplay => 'Anzeige';
 
   @override
-  String get secSecurity => 'Security';
+  String get secSecurity => 'Sicherheit';
 
   @override
-  String get secBackup => 'Backup and import';
+  String get secBackup => 'Backup und Import';
 
   @override
-  String get secSync => 'Sync';
+  String get secSync => 'Synchronisation';
 
   @override
-  String get secBrowser => 'Browser extension';
+  String get secBrowser => 'Browser-Erweiterung';
 
   @override
-  String get secAbout => 'About';
+  String get secAbout => 'Über';
 
   @override
-  String get appearanceTile => 'Appearance';
+  String get appearanceTile => 'Erscheinungsbild';
 
   @override
-  String get appearanceSubtitle => 'Theme, accent, fonts, and sizes';
+  String get appearanceSubtitle => 'Theme, Akzent, Schriften und Größen';
 
   @override
-  String get sortTile => 'Sort';
+  String get sortTile => 'Sortierung';
 
   @override
-  String get hideCodesTile => 'Hide codes until tap';
+  String get hideCodesTile => 'Codes bis zum Antippen verbergen';
 
   @override
-  String get keepAwakeTile => 'Keep the screen awake';
+  String get keepAwakeTile => 'Bildschirm wach halten';
 
   @override
-  String get vaultPassphrase => 'Vault passphrase';
+  String get vaultPassphrase => 'Tresor-Passphrase';
 
   @override
-  String get passphraseType => 'Passphrase type';
+  String get passphraseType => 'Passphrasentyp';
 
   @override
-  String get changePassphrase => 'Change passphrase';
+  String get changePassphrase => 'Passphrase ändern';
 
   @override
-  String get removePassphrase => 'Remove passphrase';
+  String get removePassphrase => 'Passphrase entfernen';
 
   @override
-  String get passphraseUpdated => 'Passphrase updated';
+  String get passphraseUpdated => 'Passphrase aktualisiert';
 
   @override
-  String get passphraseRemoved => 'Passphrase removed';
+  String get passphraseRemoved => 'Passphrase entfernt';
 
   @override
-  String get currentPassphrase => 'Current passphrase';
+  String get currentPassphrase => 'Aktuelle Passphrase';
 
   @override
-  String get newPassword => 'New password';
+  String get newPassword => 'Neues Passwort';
 
   @override
-  String get atLeast8 => 'At least 8 characters';
+  String get atLeast8 => 'Mindestens 8 Zeichen';
 
   @override
-  String get pinDigits => '4 to 12 digits';
+  String get pinDigits => '4 bis 12 Ziffern';
 
   @override
   String get pinWeakWarning =>
-      'A PIN can be guessed quickly by anyone who copies the vault file. A password or a hardware key is much stronger.';
+      'Eine PIN kann von jedem, der die Tresordatei kopiert, schnell erraten werden. Ein Passwort oder ein Hardware-Schlüssel ist viel stärker.';
 
   @override
-  String get passwordsMismatch => 'Passwords did not match';
+  String get passwordsMismatch => 'Die Passwörter stimmten nicht überein';
 
   @override
-  String get entriesMismatch => 'Entries did not match';
+  String get entriesMismatch => 'Die Eingaben stimmten nicht überein';
 
   @override
-  String get confirmMismatch => 'Confirmation did not match';
+  String get confirmMismatch => 'Die Bestätigung stimmte nicht überein';
 
   @override
-  String get repeat => 'Repeat';
+  String get repeat => 'Wiederholen';
 
   @override
-  String get current => 'Current';
+  String get current => 'Aktuell';
 
   @override
-  String get autoLockTile => 'Auto lock';
+  String get autoLockTile => 'Automatische Sperre';
 
   @override
-  String get biometricUnlock => 'Biometric unlock';
+  String get biometricUnlock => 'Biometrische Entsperrung';
 
   @override
   String get biometricSubtitle =>
-      'Unlocks with your fingerprint or face. The key stays in the Android Keystore';
+      'Entsperrt mit Ihrem Fingerabdruck oder Gesicht. Der Schlüssel bleibt im Android Keystore';
 
   @override
-  String get biometricStoreKey => 'Stores a vault key in secure storage';
+  String get biometricStoreKey =>
+      'Speichert einen Tresorschlüssel im sicheren Speicher';
 
   @override
   String get biometricHardwareConflict =>
-      'Turn the hardware key off before using biometrics';
+      'Schalten Sie den Hardware-Schlüssel aus, bevor Sie Biometrie verwenden';
 
   @override
-  String get noBiometrics => 'No biometrics on this device';
+  String get noBiometrics => 'Keine Biometrie auf diesem Gerät';
 
   @override
-  String get hardwareKeyEnroll => 'Enroll a hardware key';
+  String get hardwareKeyEnroll => 'Hardware-Schlüssel registrieren';
 
   @override
-  String get hardwareKeyEnrolled => 'Hardware key enrolled';
+  String get hardwareKeyEnrolled => 'Hardware-Schlüssel registriert';
 
   @override
-  String get hardwareKeyRemoved => 'Hardware key removed';
+  String get hardwareKeyRemoved => 'Hardware-Schlüssel entfernt';
 
   @override
-  String get hardwareKeyRemove => 'Remove hardware key';
+  String get hardwareKeyRemove => 'Hardware-Schlüssel entfernen';
 
   @override
-  String get hardwareKeyReplace => 'Replace hardware key';
+  String get hardwareKeyReplace => 'Hardware-Schlüssel ersetzen';
 
   @override
   String get hardwareKeySubtitle =>
-      'YubiKey HMAC-SHA1 on slot 2, over USB or NFC, in addition to the PIN or password';
+      'YubiKey HMAC-SHA1 auf Slot 2, über USB oder NFC, zusätzlich zur PIN oder zum Passwort';
 
   @override
   String get hardwareKeyTransport =>
-      'USB on Linux and Android. NFC on Android and iOS';
+      'USB unter Linux und Android. NFC unter Android und iOS';
 
   @override
-  String get blockScreenshots => 'Block screenshots';
+  String get blockScreenshots => 'Screenshots blockieren';
 
   @override
   String get blockScreenshotsAndroid =>
-      'Android blocks screenshots and screen recording';
+      'Android blockiert Screenshots und Bildschirmaufzeichnung';
 
   @override
   String get blockScreenshotsOther =>
-      'Android only. Other platforms cover codes in the app switcher';
+      'Nur Android. Andere Plattformen verdecken Codes im App-Wechsler';
 
   @override
-  String get clipboardTile => 'Clear clipboard';
+  String get clipboardTile => 'Zwischenablage leeren';
 
   @override
-  String get clipboardSection => 'Clipboard';
+  String get clipboardSection => 'Zwischenablage';
 
   @override
-  String get duressPin => 'Duress PIN';
+  String get duressPin => 'Notfall-PIN';
 
   @override
-  String get duressPinSet => 'Set duress PIN';
+  String get duressPinSet => 'Notfall-PIN festlegen';
 
   @override
-  String get duressPinChange => 'Change duress PIN';
+  String get duressPinChange => 'Notfall-PIN ändern';
 
   @override
-  String get duressPinRemove => 'Remove duress PIN';
+  String get duressPinRemove => 'Notfall-PIN entfernen';
 
   @override
-  String get duressPinSaved => 'Duress PIN saved';
+  String get duressPinSaved => 'Notfall-PIN gespeichert';
 
   @override
-  String get duressPinWipes => 'Duress PIN wipes the vault';
+  String get duressPinWipes => 'Die Notfall-PIN löscht den Tresor';
 
   @override
-  String get duressScreen => 'Duress screen';
+  String get duressScreen => 'Notfallbildschirm';
 
   @override
   String get duressKeepDisguise =>
-      'The disguise stays. Restore only from a backup';
+      'Die Tarnung bleibt. Stellen Sie nur aus einem Backup wieder her';
 
   @override
-  String get disguiseTile => 'Disguise';
+  String get disguiseTile => 'Tarnung';
 
   @override
-  String get disguiseSubtitle => 'Opens the disguise and does not show codes';
+  String get disguiseSubtitle => 'Öffnet die Tarnung und zeigt keine Codes';
 
   @override
-  String get launcherIcon => 'Launcher icon';
+  String get launcherIcon => 'Startsymbol';
 
   @override
   String launcherAppliedNote(String label) {
-    return '$label. Home screen updates can take a moment';
+    return '$label. Der Startbildschirm kann einen Moment brauchen';
   }
 
   @override
-  String get needsPinFirst => 'Set a PIN or password first';
+  String get needsPinFirst =>
+      'Legen Sie zuerst eine PIN oder ein Passwort fest';
 
   @override
-  String get lockTile => 'Lock';
+  String get lockTile => 'Sperre';
 
   @override
-  String get processSandbox => 'Process sandbox';
+  String get processSandbox => 'Prozess-Sandbox';
 
   @override
-  String get autoBackups => 'Automatic backups';
+  String get autoBackups => 'Automatische Backups';
 
   @override
   String get backupCopyNote =>
-      'Copies of the encrypted vault, protected by your passphrase';
+      'Kopien des verschlüsselten Tresors, geschützt durch Ihre Passphrase';
 
   @override
   String get backupNoPassphraseNote =>
-      'Backups copy the encrypted vault, so they are only readable with a passphrase. This vault has none.';
+      'Backups kopieren den verschlüsselten Tresor, sie sind also nur mit einer Passphrase lesbar. Dieser Tresor hat keine.';
 
   @override
   String get backupNeedFolder =>
-      'Automatic backups need a folder the app can write to. Use Export on this platform.';
+      'Automatische Backups brauchen einen Ordner, in den die App schreiben kann. Verwenden Sie auf dieser Plattform Exportieren.';
 
   @override
-  String get backupNow => 'Back up now';
+  String get backupNow => 'Jetzt sichern';
 
   @override
-  String get backupSaved => 'Backup saved';
+  String get backupSaved => 'Backup gespeichert';
 
   @override
-  String get backupVerified => 'Backup written and verified';
+  String get backupVerified => 'Backup geschrieben und verifiziert';
 
   @override
   String get backupFolderHint =>
-      'Choose a folder under Documents, Downloads or Desktop because of the sandbox';
+      'Wählen Sie wegen der Sandbox einen Ordner unter Dokumente, Downloads oder Desktop';
 
   @override
-  String get folderBad => 'That folder could not be used';
+  String get folderBad => 'Dieser Ordner konnte nicht verwendet werden';
 
   @override
-  String get folderTile => 'Folder';
+  String get folderTile => 'Ordner';
 
   @override
-  String get frequencyTile => 'Frequency';
+  String get frequencyTile => 'Häufigkeit';
 
   @override
-  String get freqAfterChange => 'After every change';
+  String get freqAfterChange => 'Nach jeder Änderung';
 
   @override
-  String get freqDaily => 'Daily';
+  String get freqDaily => 'Täglich';
 
   @override
-  String get freqWeekly => 'Weekly';
+  String get freqWeekly => 'Wöchentlich';
 
   @override
-  String get backupsToKeep => 'Backups to keep';
+  String get backupsToKeep => 'Zu behaltende Backups';
 
   @override
-  String get lastBackup => 'Last backup';
+  String get lastBackup => 'Letztes Backup';
 
   @override
   String lastBackupNamed(String name, String size) {
@@ -804,113 +813,117 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get noBackupYet => 'No backup written yet';
+  String get noBackupYet => 'Noch kein Backup geschrieben';
 
   @override
-  String get notChosen => 'Not chosen';
+  String get notChosen => 'Nicht gewählt';
 
   @override
-  String get exportEncrypted => 'Export encrypted backup';
+  String get exportEncrypted => 'Verschlüsseltes Backup exportieren';
 
   @override
-  String get exportSeed => 'Export seed file';
+  String get exportSeed => 'Seed-Datei exportieren';
 
   @override
-  String get seedSavedNote => 'Seed file saved. It is not encrypted';
+  String get seedSavedNote =>
+      'Seed-Datei gespeichert. Sie ist nicht verschlüsselt';
 
   @override
-  String get exportCancelled => 'Export cancelled';
+  String get exportCancelled => 'Export abgebrochen';
 
   @override
-  String get confirmExportTitle => 'Confirm export';
+  String get confirmExportTitle => 'Export bestätigen';
 
   @override
-  String get confirmEraseTitle => 'Confirm erase';
+  String get confirmEraseTitle => 'Löschen bestätigen';
 
   @override
-  String get confirmWipeTitle => 'Confirm wipe';
+  String get confirmWipeTitle => 'Vollständiges Löschen bestätigen';
 
   @override
-  String get typeExport => 'Type EXPORT';
+  String get typeExport => 'Geben Sie EXPORT ein';
 
   @override
-  String get typeErase => 'Type ERASE';
+  String get typeErase => 'Geben Sie ERASE ein';
 
   @override
-  String get typeWipe => 'Type WIPE';
+  String get typeWipe => 'Geben Sie WIPE ein';
 
   @override
-  String get wipeNotEnabled => 'Wipe was not enabled';
+  String get wipeNotEnabled => 'Vollständiges Löschen war nicht aktiviert';
 
   @override
-  String get notEncryptedConfirm => 'Not encrypted. Confirm before saving';
+  String get notEncryptedConfirm =>
+      'Nicht verschlüsselt. Vor dem Speichern bestätigen';
 
   @override
-  String get eraseVault => 'Erase vault';
+  String get eraseVault => 'Tresor löschen';
 
   @override
   String get eraseVaultSubtitle =>
-      'Deletes every account and shows setup again';
+      'Löscht alle Konten und zeigt die Einrichtung erneut';
 
   @override
   String get eraseConfirmBody =>
-      'This deletes every account on this device. Backups you already saved are not deleted. There is no undo.';
+      'Dies löscht alle Konten auf diesem Gerät. Bereits gespeicherte Backups werden nicht gelöscht. Es gibt kein Zurück.';
 
   @override
-  String get erase => 'Erase';
+  String get erase => 'Löschen';
 
   @override
-  String get importTile => 'Import';
+  String get importTile => 'Importieren';
 
   @override
-  String get syncOff => 'Off. Pair devices over your local network';
+  String get syncOff => 'Aus. Koppeln Sie Geräte in Ihrem lokalen Netzwerk';
 
   @override
-  String get syncOn => 'On. Devices pair over your local network';
+  String get syncOn => 'Ein. Geräte koppeln sich in Ihrem lokalen Netzwerk';
 
   @override
-  String get bridgeTile => 'Browser bridge';
+  String get bridgeTile => 'Browser-Bridge';
 
   @override
-  String get bridgeOff => 'Off. Let a paired browser ask for codes';
+  String get bridgeOff =>
+      'Aus. Lassen Sie einen gekoppelten Browser Codes anfragen';
 
   @override
-  String get bridgeOn => 'On. Paired browsers can ask for linked codes';
+  String get bridgeOn =>
+      'Ein. Gekoppelte Browser können Codes verknüpfter Seiten anfragen';
 
   @override
-  String get steamAlerts => 'Steam confirmation alerts';
+  String get steamAlerts => 'Steam-Bestätigungsalarme';
 
   @override
   String get steamAlertsSubtitle =>
-      'Notifies while the vault is unlocked. Checks stop when it locks.';
+      'Benachrichtigt, solange der Tresor entsperrt ist. Prüfungen stoppen beim Sperren.';
 
   @override
-  String get needsAttention => 'Needs your attention';
+  String get needsAttention => 'Braucht Ihre Aufmerksamkeit';
 
   @override
-  String get checking => 'Checking';
+  String get checking => 'Wird geprüft';
 
   @override
-  String get livePreviewNote => 'Live preview, applies everywhere';
+  String get livePreviewNote => 'Live-Vorschau, gilt überall';
 
   @override
   String aboutVersion(String version) {
-    return 'Version $version. Apache License 2.0. Codes are generated on device.';
+    return 'Version $version. Apache License 2.0. Codes werden auf dem Gerät erzeugt.';
   }
 
   @override
-  String get noneSet => 'None set';
+  String get noneSet => 'Nichts gesetzt';
 
   @override
-  String get notAvailableBrowser => 'Not available in the browser';
+  String get notAvailableBrowser => 'Im Browser nicht verfügbar';
 
   @override
   String sizeBytes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# bytes',
-      one: '# byte',
+      other: '# Bytes',
+      one: '# Byte',
     );
     return '$_temp0';
   }
@@ -921,233 +934,235 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get enrollHardwareKeyTitle => 'Enroll hardware key';
+  String get enrollHardwareKeyTitle => 'Hardware-Schlüssel registrieren';
 
   @override
-  String get whileAppOpen => 'While Sigilbox is open';
+  String get whileAppOpen => 'Während Sigilbox offen ist';
 
   @override
-  String get themeSigilDark => 'Sigil dark';
+  String get themeSigilDark => 'Sigil dunkel';
 
   @override
-  String get themeAmoled => 'Amoled black';
+  String get themeAmoled => 'Amoled-Schwarz';
 
   @override
-  String get themePaperLight => 'Paper light';
+  String get themePaperLight => 'Papier hell';
 
   @override
-  String get themeDusk => 'Dusk';
+  String get themeDusk => 'Dämmerung';
 
   @override
-  String get themeContrast => 'High contrast';
+  String get themeContrast => 'Hoher Kontrast';
 
   @override
   String get themeSystem => 'System';
 
   @override
-  String get accentCopper => 'Copper';
+  String get accentCopper => 'Kupfer';
 
   @override
-  String get accentAmber => 'Amber';
+  String get accentAmber => 'Bernstein';
 
   @override
-  String get accentRose => 'Rose';
+  String get accentRose => 'Rosa';
 
   @override
-  String get accentViolet => 'Violet';
+  String get accentViolet => 'Violett';
 
   @override
   String get accentIndigo => 'Indigo';
 
   @override
-  String get accentAzure => 'Azure';
+  String get accentAzure => 'Azur';
 
   @override
-  String get accentTeal => 'Teal';
+  String get accentTeal => 'Petrol';
 
   @override
-  String get accentGreen => 'Green';
+  String get accentGreen => 'Grün';
 
   @override
-  String get accentLime => 'Lime';
+  String get accentLime => 'Limette';
 
   @override
-  String get accentGraphite => 'Graphite';
+  String get accentGraphite => 'Graphit';
 
   @override
-  String get accentCustom => 'Custom';
+  String get accentCustom => 'Benutzerdefiniert';
 
   @override
-  String get fontSameAsInterface => 'Same as the interface';
+  String get fontSameAsInterface => 'Wie die Oberfläche';
 
   @override
-  String get densityCompact => 'Compact';
+  String get densityCompact => 'Kompakt';
 
   @override
-  String get densityComfortable => 'Comfortable';
+  String get densityComfortable => 'Komfortabel';
 
   @override
-  String get densitySpacious => 'Spacious';
+  String get densitySpacious => 'Großzügig';
 
   @override
-  String get sizeSmall => 'Small';
+  String get sizeSmall => 'Klein';
 
   @override
-  String get sizeMedium => 'Medium';
+  String get sizeMedium => 'Mittel';
 
   @override
-  String get sizeLarge => 'Large';
+  String get sizeLarge => 'Groß';
 
   @override
-  String get sizeXlarge => 'Extra large';
+  String get sizeXlarge => 'Extra groß';
 
   @override
-  String get cornerSharp => 'Sharp';
+  String get cornerSharp => 'Scharf';
 
   @override
-  String get cornerRounded => 'Rounded';
+  String get cornerRounded => 'Abgerundet';
 
   @override
-  String get cornerRound => 'Round';
+  String get cornerRound => 'Rund';
 
   @override
   String get motionSystem => 'System';
 
   @override
-  String get motionReduce => 'Reduce';
+  String get motionReduce => 'Reduzieren';
 
   @override
-  String get motionFull => 'Full';
+  String get motionFull => 'Voll';
 
   @override
-  String get appearancePreview => 'Preview';
+  String get appearancePreview => 'Vorschau';
 
   @override
   String get appearancePreviewNote =>
-      'Your codes and settings use these colors and fonts everywhere, including the lock screen.';
+      'Ihre Codes und Einstellungen verwenden diese Farben und Schriften überall, einschließlich des Sperrbildschirms.';
 
   @override
-  String get accentAdjusted => 'Adjusted for readability';
+  String get accentAdjusted => 'Für Lesbarkeit angepasst';
 
   @override
   String get themeSection => 'Theme';
 
   @override
-  String get accentSection => 'Accent';
+  String get accentSection => 'Akzent';
 
   @override
-  String get interfaceFont => 'Interface font';
+  String get interfaceFont => 'Oberflächenschrift';
 
   @override
-  String get codeFontTile => 'Code font';
+  String get codeFontTile => 'Code-Schrift';
 
   @override
   String textSize(int percent) {
-    return 'Text size $percent%';
+    return 'Textgröße $percent%';
   }
 
   @override
-  String get reset => 'Reset';
+  String get reset => 'Zurücksetzen';
 
   @override
-  String get densityTile => 'Density';
+  String get densityTile => 'Dichte';
 
   @override
-  String get codeSizeTile => 'Code size';
+  String get codeSizeTile => 'Code-Größe';
 
   @override
-  String get cornersTile => 'Corners';
+  String get cornersTile => 'Ecken';
 
   @override
-  String get motionTile => 'Motion';
+  String get motionTile => 'Animationen';
 
   @override
-  String get countdownRings => 'Countdown rings';
+  String get countdownRings => 'Countdown-Ringe';
 
   @override
-  String get resetAppearance => 'Reset appearance';
+  String get resetAppearance => 'Erscheinungsbild zurücksetzen';
 
   @override
   String get resetAppearanceBody =>
-      'Theme, accent, fonts, sizes, and density go back to the defaults.';
+      'Theme, Akzent, Schriften, Größen und Dichte kehren zu den Standardwerten zurück.';
 
   @override
   String themeSwatchSemantics(String name) {
-    return '$name theme';
+    return 'Theme $name';
   }
 
   @override
-  String get formAccount => 'Account';
+  String get formAccount => 'Konto';
 
   @override
-  String get formAddWebsite => 'Add website';
+  String get formAddWebsite => 'Website hinzufügen';
 
   @override
-  String get formAlgorithm => 'Algorithm';
+  String get formAlgorithm => 'Algorithmus';
 
   @override
-  String get formAlreadyListed => 'Already listed';
+  String get formAlreadyListed => 'Bereits aufgeführt';
 
   @override
-  String get formMaxWebsites => 'At most 5 websites per account';
+  String get formMaxWebsites => 'Höchstens 5 Websites pro Konto';
 
   @override
-  String get formCounter => 'Counter';
+  String get formCounter => 'Zähler';
 
   @override
-  String get formDeviceId => 'Device id';
+  String get formDeviceId => 'Geräte-ID';
 
   @override
-  String get formDigits => 'Digits';
+  String get formDigits => 'Ziffern';
 
   @override
-  String get formEditTitle => 'Edit account';
+  String get formEditTitle => 'Konto bearbeiten';
 
   @override
-  String get formGroup => 'Group';
+  String get formGroup => 'Gruppe';
 
   @override
   String get formWebsitesHint =>
-      'Hosts a paired browser may use, like example.com';
+      'Hosts, die ein gekoppelter Browser verwenden darf, wie example.com';
 
   @override
-  String get formIdentitySecret => 'Identity secret';
+  String get formIdentitySecret => 'Identitätsgeheimnis';
 
   @override
-  String get formIssuer => 'Issuer';
+  String get formIssuer => 'Aussteller';
 
   @override
-  String get formDeviceIdHint => 'Looks like android: and a UUID';
+  String get formDeviceIdHint =>
+      'Sieht aus wie android: gefolgt von einer UUID';
 
   @override
-  String get formIconHint => 'Matched from the name, or choose a letter';
+  String get formIconHint =>
+      'Wird aus dem Namen gewählt, oder wählen Sie einen Buchstaben';
 
   @override
-  String get formNeededForConfirmations => 'Needed for confirmations';
+  String get formNeededForConfirmations => 'Für Bestätigungen nötig';
 
   @override
-  String get formNote => 'Note';
+  String get formNote => 'Notiz';
 
   @override
-  String get formPeriod => 'Period';
+  String get formPeriod => 'Zeitraum';
 
   @override
-  String get formRevocationCode => 'Revocation code';
+  String get formRevocationCode => 'Widerrufscode';
 
   @override
-  String get formSecret => 'Secret';
+  String get formSecret => 'Geheimnis';
 
   @override
-  String get formSharedSecret => 'Shared secret';
+  String get formSharedSecret => 'Geteiltes Geheimnis';
 
   @override
   String get formSteamId => 'Steam ID';
 
   @override
-  String get formInvalidHost => 'That is not a valid host name';
+  String get formInvalidHost => 'Das ist kein gültiger Hostname';
 
   @override
-  String get formType => 'Type';
+  String get formType => 'Typ';
 
   @override
   String get formWebsites => 'Websites';
@@ -1158,114 +1173,122 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get formAutoLetter => 'Auto, letter';
+  String get formAutoLetter => 'Auto, Buchstabe';
 
   @override
-  String get iconLetterShort => 'Letter';
+  String get iconLetterShort => 'Buchstabe';
 
   @override
-  String get hexColor => 'Hex color';
+  String get hexColor => 'Hex-Farbe';
 
   @override
-  String get hexColorHint => 'Use six hex digits, like d7a15e';
+  String get hexColorHint => 'Sechs Hex-Ziffern verwenden, wie d7a15e';
 
   @override
-  String get useThisColor => 'Use this color';
+  String get useThisColor => 'Diese Farbe verwenden';
 
   @override
-  String get lightness => 'Lightness';
+  String get lightness => 'Helligkeit';
 
   @override
   String accentSemantics(String label) {
-    return '$label accent';
+    return 'Akzent $label';
   }
 
   @override
-  String get vaultFileUnreadable => 'The vault file could not be read';
+  String get vaultFileUnreadable =>
+      'Die Tresordatei konnte nicht gelesen werden';
 
   @override
   String get passphraseRequiredBrowser =>
-      'A passphrase is required in the browser';
+      'Im Browser ist eine Passphrase erforderlich';
 
   @override
-  String get vaultCreateFailed => 'Could not create the vault';
+  String get vaultCreateFailed => 'Der Tresor konnte nicht erstellt werden';
 
   @override
-  String get fileOpenFailed => 'That file could not be opened';
+  String get fileOpenFailed => 'Diese Datei konnte nicht geöffnet werden';
 
   @override
-  String get fileSaveFailed => 'The file could not be saved';
+  String get fileSaveFailed => 'Die Datei konnte nicht gespeichert werden';
 
   @override
-  String get unlockFirst => 'Unlock the vault first';
+  String get unlockFirst => 'Entsperren Sie zuerst den Tresor';
 
   @override
-  String get setPinOrPasswordFirst => 'Set a PIN or password first';
+  String get setPinOrPasswordFirst =>
+      'Legen Sie zuerst eine PIN oder ein Passwort fest';
 
   @override
-  String get deviceNoHardwareKey => 'This device cannot talk to a hardware key';
+  String get deviceNoHardwareKey =>
+      'Dieses Gerät kann nicht mit einem Hardware-Schlüssel kommunizieren';
 
   @override
-  String get touchCurrentHardwareKey => 'Touch the current hardware key';
+  String get touchCurrentHardwareKey =>
+      'Berühren Sie den aktuellen Hardware-Schlüssel';
 
   @override
-  String get noHardwareEnrolled => 'No hardware key is enrolled';
+  String get noHardwareEnrolled => 'Kein Hardware-Schlüssel registriert';
 
   @override
-  String get typeEraseConfirm => 'Type ERASE to confirm';
+  String get typeEraseConfirm => 'Geben Sie ERASE ein, um zu bestätigen';
 
   @override
-  String get vaultMissing => 'Vault is missing';
+  String get vaultMissing => 'Der Tresor fehlt';
 
   @override
-  String get currentPassphraseMismatch => 'Current passphrase did not match';
+  String get currentPassphraseMismatch =>
+      'Die aktuelle Passphrase stimmte nicht überein';
 
   @override
   String get browserVaultNeedsPassphrase =>
-      'The browser vault needs a passphrase';
+      'Der Browser-Tresor braucht eine Passphrase';
 
   @override
-  String get noPassphraseSet => 'No passphrase is set';
+  String get noPassphraseSet => 'Keine Passphrase gesetzt';
 
   @override
-  String get removeHardwareFirst => 'Remove the hardware key first';
+  String get removeHardwareFirst =>
+      'Entfernen Sie zuerst den Hardware-Schlüssel';
 
   @override
-  String get setVaultPinFirst => 'Set a vault PIN first';
+  String get setVaultPinFirst => 'Legen Sie zuerst eine Tresor-PIN fest';
 
   @override
-  String get duressPinLength => 'Duress PIN must be 4 to 12 digits';
+  String get duressPinLength => 'Die Notfall-PIN muss 4 bis 12 Ziffern haben';
 
   @override
   String get duressPinDifferent =>
-      'Choose a PIN that is different from the vault PIN';
+      'Wählen Sie eine PIN, die sich von der Tresor-PIN unterscheidet';
 
   @override
-  String get duressPinAlreadySet => 'That duress PIN is already set';
+  String get duressPinAlreadySet => 'Diese Notfall-PIN ist bereits gesetzt';
 
   @override
-  String get setPinBeforeDisguise => 'Set a PIN before disguising the app';
+  String get setPinBeforeDisguise =>
+      'Legen Sie eine PIN fest, bevor Sie die App tarnen';
 
   @override
   String get calculatorNeedsNumericPin =>
-      'Calculator disguise needs a numeric PIN';
+      'Die Rechner-Tarnung braucht eine numerische PIN';
 
   @override
-  String get passwordLengthError => 'Password must be 8 to 128 characters';
+  String get passwordLengthError => 'Das Passwort muss 8 bis 128 Zeichen haben';
 
   @override
   String get saveFailedKeepsMemory =>
-      'Could not save your changes. They are kept in memory until the vault can be written. Try again or export a backup.';
+      'Ihre Änderungen konnten nicht gespeichert werden. Sie bleiben im Speicher, bis der Tresor geschrieben werden kann. Versuchen Sie es erneut oder exportieren Sie ein Backup.';
 
   @override
-  String get steamConfirmationTitle => 'Steam confirmation';
+  String get steamConfirmationTitle => 'Steam-Bestätigung';
 
   @override
-  String get browserApprovalAlert => 'A paired browser is asking for approval';
+  String get browserApprovalAlert =>
+      'Ein gekoppelter Browser bittet um Genehmigung';
 
   @override
   String steamConfirmationWaiting(String who) {
-    return 'A confirmation is waiting for $who.';
+    return 'Eine Bestätigung wartet auf $who.';
   }
 
   @override
@@ -1273,169 +1296,177 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '# Steam confirmations are waiting.',
-      one: '# Steam confirmation is waiting.',
+      other: '# Steam-Bestätigungen warten.',
+      one: '# Steam-Bestätigung wartet.',
     );
     return '$_temp0';
   }
 
   @override
   String get vaultKeyMissing =>
-      'The vault key is missing. Import a backup to restore it';
+      'Der Tresorschlüssel fehlt. Importieren Sie ein Backup, um ihn wiederherzustellen';
 
   @override
   String get vaultUnreadableRestore =>
-      'The vault file could not be read. Import a backup to restore it.';
+      'Die Tresordatei konnte nicht gelesen werden. Importieren Sie ein Backup, um sie wiederherzustellen.';
 
   @override
-  String get backupErrorFolderMissing => 'The backup folder is missing';
+  String get backupErrorFolderMissing => 'Der Backup-Ordner fehlt';
 
   @override
   String get backupErrorPermission =>
-      'The app lost permission to write in the backup folder';
+      'Die App hat die Schreibberechtigung für den Backup-Ordner verloren';
 
   @override
   String get backupErrorVerify =>
-      'The backup could not be verified after writing';
+      'Das Backup konnte nach dem Schreiben nicht verifiziert werden';
 
   @override
-  String get backupErrorWrite => 'The backup could not be written';
+  String get backupErrorWrite => 'Das Backup konnte nicht geschrieben werden';
 
   @override
-  String get importTooMany => 'That file has too many accounts';
+  String get importTooMany => 'Diese Datei enthält zu viele Konten';
 
   @override
-  String get importUnreadable => 'That file could not be read';
+  String get importUnreadable => 'Diese Datei konnte nicht gelesen werden';
 
   @override
-  String get importFileTooLarge => 'That file is too large';
+  String get importFileTooLarge => 'Diese Datei ist zu groß';
 
   @override
   String get importNeedsHardwareKey =>
-      'That backup needs the hardware key it was written with';
+      'Dieses Backup braucht den Hardware-Schlüssel, mit dem es geschrieben wurde';
 
   @override
-  String get importWrongPassword => 'That password did not open the backup';
+  String get importWrongPassword =>
+      'Dieses Passwort hat das Backup nicht geöffnet';
 
   @override
-  String get importFileEmpty => 'That file is empty';
+  String get importFileEmpty => 'Diese Datei ist leer';
 
   @override
-  String get importImageTooLarge => 'That image is too large';
+  String get importImageTooLarge => 'Dieses Bild ist zu groß';
 
   @override
-  String get importNoQr => 'No QR code was found in that image';
+  String get importNoQr => 'In diesem Bild wurde kein QR-Code gefunden';
 
   @override
-  String get importQrNotAccount => 'That QR code is not an account link';
+  String get importQrNotAccount => 'Dieser QR-Code ist kein Kontolink';
 
   @override
-  String get importBackupNoAccounts => 'Backup has no accounts';
+  String get importBackupNoAccounts => 'Das Backup enthält keine Konten';
 
   @override
-  String get importFormatUnsupported => 'That file format is not supported';
+  String get importFormatUnsupported =>
+      'Dieses Dateiformat wird nicht unterstützt';
 
   @override
-  String get importNoLinks => 'No account links were found';
+  String get importNoLinks => 'Keine Kontolinks gefunden';
 
   @override
-  String get importNoAccounts => 'No accounts were found';
+  String get importNoAccounts => 'Keine Konten gefunden';
 
   @override
-  String get importMigrationNoData => 'Migration link had no data';
+  String get importMigrationNoData => 'Der Migrationslink enthielt keine Daten';
 
   @override
-  String get importNotOtpauth => 'Link is not an otpauth link';
+  String get importNotOtpauth => 'Der Link ist kein otpauth-Link';
 
   @override
-  String get importNoSecret => 'Link has no secret';
+  String get importNoSecret => 'Der Link hat kein Geheimnis';
 
   @override
-  String get importMigrationNoAccounts => 'Migration link had no accounts';
+  String get importMigrationNoAccounts =>
+      'Der Migrationslink enthielt keine Konten';
 
   @override
-  String get importMigrationNoSecret => 'Migration entry had no secret';
+  String get importMigrationNoSecret =>
+      'Der Migrationseintrag enthielt kein Geheimnis';
 
   @override
-  String get importAegisIncomplete => 'That Aegis file is incomplete';
+  String get importAegisIncomplete => 'Diese Aegis-Datei ist unvollständig';
 
   @override
-  String get importAegisNoSlot => 'That Aegis file has no password slot';
+  String get importAegisNoSlot => 'Diese Aegis-Datei hat keinen Passwort-Slot';
 
   @override
   String get importAegisUnsupported =>
-      'That Aegis file uses unsupported parameters';
+      'Diese Aegis-Datei verwendet nicht unterstützte Parameter';
 
   @override
-  String get importAegisNoAccounts => 'That Aegis file has no accounts';
+  String get importAegisNoAccounts => 'Diese Aegis-Datei enthält keine Konten';
 
   @override
-  String get importTwofasIncomplete => 'That 2FAS file is incomplete';
+  String get importTwofasIncomplete => 'Diese 2FAS-Datei ist unvollständig';
 
   @override
-  String get importTwofasNoAccounts => 'That 2FAS file has no accounts';
+  String get importTwofasNoAccounts => 'Diese 2FAS-Datei enthält keine Konten';
 
   @override
   String get importBitwardenLocked =>
-      'This Bitwarden export is locked to its account. Export a password protected file instead';
+      'Dieser Bitwarden-Export ist an sein Konto gebunden. Exportieren Sie stattdessen eine passwortgeschützte Datei';
 
   @override
   String get importBitwardenUnsupported =>
-      'That Bitwarden file uses unsupported parameters';
+      'Diese Bitwarden-Datei verwendet nicht unterstützte Parameter';
 
   @override
   String get importBitwardenUnknownKdf =>
-      'That Bitwarden file uses an unknown key derivation';
+      'Diese Bitwarden-Datei verwendet eine unbekannte Schlüsselableitung';
 
   @override
-  String get importBitwardenIncomplete => 'That Bitwarden file is incomplete';
+  String get importBitwardenIncomplete =>
+      'Diese Bitwarden-Datei ist unvollständig';
 
   @override
   String get importBitwardenNoCodes =>
-      'That Bitwarden file has no accounts with codes';
+      'Diese Bitwarden-Datei enthält keine Konten mit Codes';
 
   @override
   String get importBitwardenEncType =>
-      'That Bitwarden file uses an unsupported encryption type';
+      'Diese Bitwarden-Datei verwendet einen nicht unterstützten Verschlüsselungstyp';
 
   @override
-  String get importTruncated => 'That file is truncated';
+  String get importTruncated => 'Diese Datei ist abgeschnitten';
 
   @override
-  String get importProtonNoAccounts => 'That Proton backup has no accounts';
+  String get importProtonNoAccounts =>
+      'Dieses Proton-Backup enthält keine Konten';
 
   @override
-  String get importProtonIncomplete => 'That Proton backup is incomplete';
+  String get importProtonIncomplete => 'Dieses Proton-Backup ist unvollständig';
 
   @override
   String get importProtonVersion =>
-      'That Proton backup version is not supported';
+      'Diese Proton-Backup-Version wird nicht unterstützt';
 
   @override
-  String get importLinkSkipped => 'Skipped a link that could not be read';
+  String get importLinkSkipped =>
+      'Ein Link, der nicht gelesen werden konnte, wurde übersprungen';
 
   @override
-  String get importFmtSigilbox => 'Sigilbox backups and seed files';
+  String get importFmtSigilbox => 'Sigilbox-Backups und Seed-Dateien';
 
   @override
-  String get importFmtAegis => 'Aegis, plain and encrypted';
+  String get importFmtAegis => 'Aegis, einfach und verschlüsselt';
 
   @override
-  String get importFmtAndotp => 'andOTP, plain and encrypted';
+  String get importFmtAndotp => 'andOTP, einfach und verschlüsselt';
 
   @override
-  String get importFmtTwofas => '2FAS, plain and encrypted';
+  String get importFmtTwofas => '2FAS, einfach und verschlüsselt';
 
   @override
   String get importFmtStratum =>
-      'Stratum (Authenticator Pro), plain and encrypted';
+      'Stratum (Authenticator Pro), einfach und verschlüsselt';
 
   @override
-  String get importFmtProton => 'Proton Authenticator, plain and encrypted';
+  String get importFmtProton =>
+      'Proton Authenticator, einfach und verschlüsselt';
 
   @override
   String get importFmtBitwarden =>
-      'Bitwarden JSON, plain and password protected';
+      'Bitwarden JSON, einfach und passwortgeschützt';
 
   @override
   String get importFmtFreeotp => 'FreeOTP+ JSON';
@@ -1444,486 +1475,461 @@ class AppLocalizationsDe extends AppLocalizations {
   String get importFmtRaivo => 'Raivo JSON';
 
   @override
-  String get importFmtGoogle => 'Google Authenticator migration links';
+  String get importFmtGoogle => 'Google-Authenticator-Migrationslinks';
 
   @override
-  String get importFmtSteam => 'Steam maFiles';
+  String get importFmtSteam => 'Steam-maFiles';
 
   @override
   String get importFmtOtpauth =>
-      'otpauth links and plain text lists (ente Auth, WinAuth and others)';
+      'otpauth-Links und Klartextlisten (ente Auth, WinAuth und andere)';
 
   @override
   String get importFmtQr =>
-      'QR code images (screenshots and photos of setup codes)';
+      'QR-Code-Bilder (Screenshots und Fotos von Einrichtungscodes)';
 
   @override
   String get stfIfSteamAskedYouTo =>
-      'If Steam asked you to approve this sign-in, accept it in the Steam app. Sigilbox waits here until Steam answers.';
+      'Wenn Steam Sie gebeten hat, diese Anmeldung zu genehmigen, akzeptieren Sie sie in der Steam-App. Sigilbox wartet hier, bis Steam antwortet.';
 
   @override
   String get stfSteamGuardNowLivesIn =>
-      'Steam Guard now lives in Sigilbox. The previous authenticator will stop making codes. Keep the revocation code somewhere else.';
+      'Steam Guard lebt jetzt in Sigilbox. Der bisherige Authenticator wird keine Codes mehr erzeugen. Bewahren Sie den Widerrufscode woanders auf.';
 
   @override
-  String get stfDone => 'Done';
+  String get stfRevocationCode => 'Widerrufscode';
 
   @override
-  String get stfCopy => 'Copy';
+  String get stfRevocationCodeCopied => 'Widerrufscode kopiert';
 
   @override
-  String get stfRevocationCode => 'Revocation code';
-
-  @override
-  String get stfRevocationCodeCopied => 'Revocation code copied';
-
-  @override
-  String get stcConfirmations => 'Confirmations';
+  String get stcConfirmations => 'Bestätigungen';
 
   @override
   String get stcSteamStillNeedsTheSms =>
-      'Steam still needs the SMS code before this authenticator is finished. The revocation code is on the setup screen.';
+      'Steam braucht noch den SMS-Code, bevor dieser Authenticator fertig ist. Der Widerrufscode steht auf dem Einrichtungsbildschirm.';
 
   @override
-  String get stcFinishSetup => 'Finish setup';
+  String get stcFinishSetup => 'Einrichtung abschließen';
 
   @override
-  String get stcSetUpSteamGuard => 'Set up Steam Guard';
+  String get stcSetUpSteamGuard => 'Steam Guard einrichten';
 
   @override
-  String get stcSignIn => 'Sign in';
+  String get stcSignIn => 'Anmelden';
 
   @override
-  String get stcSignInAgain => 'Sign in again';
+  String get stcSignInAgain => 'Erneut anmelden';
 
   @override
-  String get stcAllow => 'Allow';
+  String get stcAllow => 'Erlauben';
 
   @override
-  String get stcDeny => 'Deny';
+  String get stcDeny => 'Ablehnen';
 
   @override
   String get stcThatAccountIsNoLonger =>
-      'That account is no longer in the vault';
+      'Dieses Konto ist nicht mehr im Tresor';
 
   @override
   String get stcTheBrowserCannotCallSteam =>
-      'The browser cannot call Steam. Open Sigilbox on a phone or desktop to allow or deny confirmations. Codes still work here.';
+      'Der Browser kann Steam nicht erreichen. Öffnen Sie Sigilbox auf einem Telefon oder Desktop, um Bestätigungen zu erlauben oder abzulehnen. Codes funktionieren hier weiterhin.';
 
   @override
-  String get stcNothingIsWaiting => 'Nothing is waiting.';
+  String get stcNothingIsWaiting => 'Nichts wartet.';
 
   @override
-  String get stcRefresh => 'Refresh';
+  String get stcRefresh => 'Aktualisieren';
 
   @override
-  String get stqApproveASignIn => 'Approve a sign-in';
+  String get stqApproveASignIn => 'Anmeldung genehmigen';
 
   @override
-  String get stqSignIn => 'Sign in';
+  String get stqScanQr => 'QR scannen';
 
   @override
-  String get stqScanQr => 'Scan QR';
+  String get stqLookUpSignIn => 'Anmeldung suchen';
 
   @override
-  String get stqLookUpSignIn => 'Look up sign-in';
-
-  @override
-  String get stqSignInAgain => 'Sign in again';
-
-  @override
-  String get stqApproveAnother => 'Approve another';
-
-  @override
-  String get stqAllow => 'Allow';
-
-  @override
-  String get stqDeny => 'Deny';
-
-  @override
-  String get stqThatAccountIsNoLonger =>
-      'That account is no longer in the vault';
+  String get stqApproveAnother => 'Weitere genehmigen';
 
   @override
   String get stqTheBrowserCannotCallSteam =>
-      'The browser cannot call Steam. Open Sigilbox on a phone or desktop to approve a QR sign-in. Codes still work here.';
+      'Der Browser kann Steam nicht erreichen. Öffnen Sie Sigilbox auf einem Telefon oder Desktop, um eine QR-Anmeldung zu genehmigen. Codes funktionieren hier weiterhin.';
 
   @override
-  String get stqThisNetworkHasSignedIn => 'This network has signed in before.';
+  String get stqThisNetworkHasSignedIn =>
+      'Dieses Netzwerk hat sich schon einmal angemeldet.';
 
   @override
   String stcAllowOrDenyFor(String account) {
-    return 'Allow or deny what Steam is waiting on for $account.';
+    return 'Erlauben oder lehnen Sie ab, was Steam für $account erwartet.';
   }
 
   @override
   String stqScanQrHint(String account) {
-    return 'Scan the QR code Steam shows on the other device. This signs $account in there. Check the place before you allow it.';
+    return 'Scannen Sie den QR-Code, den Steam auf dem anderen Gerät zeigt. Das meldet $account dort an. Prüfen Sie den Ort, bevor Sie es erlauben.';
   }
 
   @override
   String stqSignInOnceHint(String account) {
-    return 'Sign in once so Sigilbox can approve a QR sign-in for $account. The password is sent to Steam and is not stored.';
+    return 'Melden Sie sich einmal an, damit Sigilbox eine QR-Anmeldung für $account genehmigen kann. Das Passwort wird an Steam gesendet und nicht gespeichert.';
   }
 
   @override
-  String get synScanTheQrCode => 'Scan the QR code';
+  String get synScanTheQrCode => 'Scannen Sie den QR-Code';
 
   @override
-  String get synPair => 'Pair';
+  String get synPair => 'Koppeln';
 
   @override
-  String get synSyncNow => 'Sync now';
+  String get synSyncNow => 'Jetzt synchronisieren';
 
   @override
-  String get synNameForExampleHome => 'Name, for example Home';
+  String get synNameForExampleHome => 'Name, zum Beispiel Zuhause';
 
   @override
-  String get synPairedTheFirstSyncIs => 'Paired. The first sync is running.';
+  String get synPairedTheFirstSyncIs =>
+      'Gekoppelt. Die erste Synchronisation läuft.';
 
   @override
-  String get synApply => 'Apply';
+  String get synApply => 'Anwenden';
 
   @override
-  String get synNoPairedDevicesYet => 'No paired devices yet';
+  String get synNoPairedDevicesYet => 'Noch keine gekoppelten Geräte';
 
   @override
   String get synTurnsOffSyncAndRemoves =>
-      'Turns off sync and removes every pairing';
+      'Schaltet die Synchronisation aus und entfernt alle Kopplungen';
 
   @override
-  String get synNumbersMatch => 'Numbers match';
+  String get synNumbersMatch => 'Die Zahlen stimmen überein';
 
   @override
-  String get synShownToDevicesYouPair => 'Shown to devices you pair with';
+  String get synShownToDevicesYouPair =>
+      'Wird Geräten gezeigt, die Sie koppeln';
 
   @override
   String get synItWillNeedToPair =>
-      'It will need to pair again before it can sync.';
+      'Es muss sich erneut koppeln, bevor es synchronisieren kann.';
 
   @override
-  String get synForgetDevice => 'Forget device?';
+  String get synForgetDevice => 'Gerät vergessen?';
 
   @override
   String get synSyncCopiesYourWholeVault =>
-      'Sync copies your whole vault, including Steam login tokens, to devices you pair. It is encrypted end to end over your local network. There are no servers and no cloud. Sync only runs while the app is open and the vault is unlocked.';
+      'Die Synchronisation kopiert Ihren ganzen Tresor, einschließlich der Steam-Anmelde-Tokens, auf Geräte, die Sie koppeln. Sie ist Ende-zu-Ende-verschlüsselt in Ihrem lokalen Netzwerk. Es gibt keine Server und keine Cloud. Sie läuft nur, während die App offen und der Tresor entsperrt ist.';
 
   @override
-  String get synAutoSync => 'Auto sync';
+  String get synAutoSync => 'Auto-Sync';
 
   @override
   String get synYourWholeVaultIncludingSteam =>
-      'Your whole vault, including Steam login tokens, will go to devices you pair. Encrypted end to end over your local network. No servers, no cloud.';
+      'Ihr ganzer Tresor, einschließlich der Steam-Anmelde-Tokens, geht an Geräte, die Sie koppeln. Ende-zu-Ende-verschlüsselt in Ihrem lokalen Netzwerk. Keine Server, keine Cloud.';
 
   @override
   String get synSyncIsNotAvailableIn =>
-      'Sync is not available in the browser. Use the Android, Linux or desktop app.';
+      'Synchronisation ist im Browser nicht verfügbar. Verwenden Sie die Android-, Linux- oder Desktop-App.';
 
   @override
   String get synDoesThisNumberMatchOn =>
-      'Does this number match on both devices?';
+      'Stimmt diese Zahl auf beiden Geräten überein?';
 
   @override
-  String get synSync => 'Sync';
+  String get synSync => 'Synchronisation';
 
   @override
-  String get synWhileAPairedDeviceIs => 'While a paired device is reachable';
+  String get synWhileAPairedDeviceIs =>
+      'Solange ein gekoppeltes Gerät erreichbar ist';
 
   @override
-  String get synRemove => 'Remove';
+  String get synRemove => 'Entfernen';
 
   @override
-  String get synShowCodeOnThisDevice => 'Show code on this device';
+  String get synShowCodeOnThisDevice => 'Code auf diesem Gerät zeigen';
 
   @override
-  String get synCancel => 'Cancel';
+  String get synTurnOnSync => 'Synchronisation aktivieren?';
 
   @override
-  String get synTurnOnSync => 'Turn on sync?';
+  String get synIgnore => 'Ignorieren';
 
   @override
-  String get synClose => 'Close';
+  String get synConnectByAddress => 'Über Adresse verbinden';
 
   @override
-  String get synIgnore => 'Ignore';
+  String get synTurnOffSync => 'Synchronisation ausschalten';
 
   @override
-  String get synConnectByAddress => 'Connect by address';
+  String get synShowACodeOrEnter =>
+      'Zeigen Sie einen Code oder geben Sie einen ein';
 
   @override
-  String get synTurnOffSync => 'Turn off sync';
+  String get synTrustThisNetwork => 'Diesem Netzwerk vertrauen';
 
   @override
-  String get synShowACodeOrEnter => 'Show a code or enter one';
+  String get synForgetAllDevices => 'Alle Geräte vergessen';
 
   @override
-  String get synTrustThisNetwork => 'Trust this network';
+  String get synApplyDeletions => 'Löschungen anwenden?';
 
   @override
-  String get synForgetAllDevices => 'Forget all devices';
+  String get synNameOrLeaveEmptyTo => 'Name, oder leer lassen zum Überspringen';
 
   @override
-  String get synApplyDeletions => 'Apply deletions?';
+  String get synEnterACode => 'Geben Sie einen Code ein';
 
   @override
-  String get synNameOrLeaveEmptyTo => 'Name, or leave empty to skip';
+  String get synForget => 'Vergessen';
 
   @override
-  String get synEnterACode => 'Enter a code';
+  String get synTurnOn => 'Aktivieren';
 
   @override
-  String get synForget => 'Forget';
+  String get synPairADevice => 'Gerät koppeln';
 
   @override
-  String get synTurnOn => 'Turn on';
+  String get synPairedDevicesAreKept => 'Gekoppelte Geräte bleiben erhalten';
 
   @override
-  String get synPairADevice => 'Pair a device';
-
-  @override
-  String get synPairedDevicesAreKept => 'Paired devices are kept';
-
-  @override
-  String get brsForget => 'Forget';
+  String get brsForget => 'Vergessen';
 
   @override
   String get brsDoesThisNumberMatchIn =>
-      'Does this number match in the extension?';
+      'Stimmt diese Zahl in der Erweiterung überein?';
 
   @override
   String get brsPairedTheBrowserCanNow =>
-      'Paired. The browser can now ask for codes.';
+      'Gekoppelt. Der Browser kann jetzt Codes anfragen.';
 
   @override
-  String get brsSixWordsOrAQr => 'Six words or a QR code, works once';
+  String get brsSixWordsOrAQr =>
+      'Sechs Wörter oder ein QR-Code, einmalig gültig';
 
   @override
-  String get brsRelayAddress => 'Relay address';
+  String get brsRelayAddress => 'Relay-Adresse';
 
   @override
   String get brsBrowsersOnThisDeviceReach =>
-      'Browsers on this device reach the app at 127.0.0.1';
+      'Browser auf diesem Gerät erreichen die App unter 127.0.0.1';
 
   @override
   String get brsOnlyTheCurrentCodeIs =>
-      'Only the current code is sent, inside the encrypted channel. The secret never leaves the vault.';
+      'Nur der aktuelle Code wird gesendet, innerhalb des verschlüsselten Kanals. Das Geheimnis verlässt nie den Tresor.';
 
   @override
   String get brsPort => 'Port';
 
   @override
-  String get brsNumbersMatch => 'Numbers match';
-
-  @override
   String get brsThisHostNameIsShown =>
-      'This host name is shown as punycode because it contains characters that can imitate other letters. Check it carefully.';
+      'Dieser Hostname wird als Punycode gezeigt, weil er Zeichen enthält, die andere Buchstaben imitieren können. Prüfen Sie ihn sorgfältig.';
 
   @override
   String get brsTheBrowserBridgeNeedsA =>
-      'The browser bridge needs a local server, which the web build cannot run. Use the desktop or mobile app.';
+      'Die Browser-Bridge braucht einen lokalen Server, den die Web-Version nicht ausführen kann. Verwenden Sie die Desktop- oder Mobil-App.';
 
   @override
   String get brsNothingYetRequestsShowHere =>
-      'Nothing yet. Requests show here while the app runs.';
+      'Noch nichts. Anfragen erscheinen hier, solange die App läuft.';
 
   @override
-  String get brsBrowserBridge => 'Browser bridge';
+  String get brsBrowserBridge => 'Browser-Bridge';
 
   @override
-  String get brsLocal => 'Local';
+  String get brsLocal => 'Lokal';
 
   @override
-  String get brsNoBrowsersPairedYet => 'No browsers paired yet';
+  String get brsNoBrowsersPairedYet => 'Noch keine Browser gekoppelt';
 
   @override
-  String get brsDecline => 'Decline';
-
-  @override
-  String get brsClose => 'Close';
-
-  @override
-  String get brsCancel => 'Cancel';
+  String get brsDecline => 'Ablehnen';
 
   @override
   String get brsRelay => 'Relay';
 
   @override
-  String get brsPairingDidNotFinishTry => 'Pairing did not finish. Try again.';
+  String get brsPairingDidNotFinishTry =>
+      'Die Kopplung wurde nicht abgeschlossen. Versuchen Sie es erneut.';
 
   @override
-  String get brsBrowserExtension => 'Browser extension';
+  String get brsBrowserExtension => 'Browser-Erweiterung';
 
   @override
   String get brsBrowsersOnYourTrustedSync =>
-      'Browsers on your trusted sync networks can reach the app. Never on cellular or VPN';
+      'Browser in Ihren vertrauenswürdigen Sync-Netzwerken können die App erreichen. Nie über Mobilfunk oder VPN';
 
   @override
-  String get brsSave => 'Save';
+  String get brsPairABrowser => 'Browser koppeln';
 
   @override
-  String get brsPairABrowser => 'Pair a browser';
+  String get brsTrustedNetworks => 'Vertrauenswürdige Netzwerke';
 
   @override
-  String get brsTrustedNetworks => 'Trusted networks';
+  String get synTurnOnSyncAction => 'Synchronisation aktivieren';
 
   @override
-  String get synTurnOnSyncAction => 'Turn on sync';
+  String get steamAccountInvalid => 'Der Kontoname ist ungültig';
 
   @override
-  String get steamAccountInvalid => 'Account name is not valid';
+  String get steamPasswordInvalid => 'Das Passwort ist ungültig';
 
   @override
-  String get steamPasswordInvalid => 'Password is not valid';
+  String get steamGuardCodeInvalid => 'Der Steam-Guard-Code ist ungültig';
 
   @override
-  String get steamGuardCodeInvalid => 'Steam Guard code is not valid';
+  String get steamDeviceIdInvalid => 'Die Geräte-ID ist ungültig';
 
   @override
-  String get steamDeviceIdInvalid => 'Device id is not valid';
+  String get steamSmsCodeInvalid => 'Der SMS-Code ist ungültig';
 
   @override
-  String get steamSmsCodeInvalid => 'SMS code is not valid';
+  String get steamSmsRejected => 'Dieser SMS-Code wurde nicht akzeptiert';
 
   @override
-  String get steamSmsRejected => 'That SMS code was not accepted';
+  String get steamActivateFailed =>
+      'Steam hat den Authenticator nicht aktiviert';
 
   @override
-  String get steamActivateFailed => 'Steam did not activate the authenticator';
+  String get steamTimeMissing => 'Steam hat die Zeit nicht zurückgegeben';
 
   @override
-  String get steamTimeMissing => 'Steam did not return the time';
+  String get steamQrNotSignin => 'Dieser QR-Code ist keine Steam-Anmeldung.';
 
   @override
-  String get steamQrNotSignin => 'That QR code is not a Steam sign-in.';
+  String get steamSigninRejected =>
+      'Steam hat diese Anmeldung nicht akzeptiert.';
 
   @override
-  String get steamSigninRejected => 'Steam did not accept that sign-in.';
+  String get steamConfirmationInvalid => 'Die Bestätigung ist ungültig';
 
   @override
-  String get steamConfirmationInvalid => 'Confirmation is not valid';
+  String get steamSigninNotStarted => 'Die Anmeldung hat nicht begonnen';
 
   @override
-  String get steamSigninNotStarted => 'Sign-in has not started';
+  String get steamSharedSecretMissing => 'Das geteilte Geheimnis fehlt';
 
   @override
-  String get steamSharedSecretMissing => 'Shared secret is missing';
+  String get steamIdInvalid => 'Die Steam ID ist ungültig';
 
   @override
-  String get steamIdInvalid => 'Steam ID is not valid';
+  String get steamIdentitySecretMissing => 'Das Identitätsgeheimnis fehlt';
 
   @override
-  String get steamIdentitySecretMissing => 'Identity secret is missing';
+  String get steamTimeInvalid => 'Die Zeit ist ungültig';
 
   @override
-  String get steamTimeInvalid => 'Time is not valid';
+  String get steamSessionMissing => 'Die Steam-Sitzung fehlt';
 
   @override
-  String get steamSessionMissing => 'Steam session is missing';
+  String get steamKeyRejected => 'Steam hat den Anmeldeschlüssel abgelehnt';
 
   @override
-  String get steamKeyRejected => 'Steam rejected the sign-in key';
+  String get steamPasswordTooLong => 'Das Passwort ist zu lang';
 
   @override
-  String get steamPasswordTooLong => 'Password is too long';
+  String get steamEncryptionFailed =>
+      'Die Passwortverschlüsselung ist fehlgeschlagen';
 
   @override
-  String get steamEncryptionFailed => 'Password encryption failed';
+  String get steamRefreshFailed => 'Steam hat die Sitzung nicht erneuert';
 
   @override
-  String get steamRefreshFailed => 'Steam did not refresh the session';
+  String get steamQrRejected => 'Steam hat diesen Anmelde-QR abgelehnt.';
 
   @override
-  String get steamQrRejected => 'Steam rejected that sign-in QR.';
-
-  @override
-  String get steamResponseRejected => 'Steam response was rejected';
+  String get steamResponseRejected => 'Die Steam-Antwort wurde abgelehnt';
 
   @override
   String get steamAuthResponseRejected =>
-      'Steam authenticator response was rejected';
+      'Die Antwort des Steam-Authenticators wurde abgelehnt';
 
   @override
-  String get steamSigninAgain => 'Sign in again to load confirmations.';
+  String get steamSigninAgain =>
+      'Melden Sie sich erneut an, um Bestätigungen zu laden.';
 
   @override
-  String get steamSigninUnfinished => 'Steam did not finish the sign-in';
+  String get steamSigninUnfinished =>
+      'Steam hat die Anmeldung nicht abgeschlossen';
 
   @override
-  String get steamUnreachable => 'Steam could not be reached';
+  String get steamUnreachable => 'Steam war nicht erreichbar';
 
   @override
   String steamRequestRejected(String detail) {
-    return 'Steam rejected the request ($detail)';
+    return 'Steam hat die Anfrage abgelehnt ($detail)';
   }
 
   @override
   String get steamAlreadyHasAuth =>
-      'Steam already has an authenticator on this account. Remove it, or finish its SMS code, then try again.';
+      'Steam hat bereits einen Authenticator auf diesem Konto. Entfernen Sie ihn oder schließen Sie seinen SMS-Code ab und versuchen Sie es erneut.';
 
   @override
   String get steamAskedAgain =>
-      'Steam asked for another authenticator code. Try the SMS code again.';
+      'Steam hat nach einem weiteren Authenticator-Code gefragt. Versuchen Sie den SMS-Code erneut.';
 
   @override
   String get steamDidNotAdd =>
-      'Steam did not add the authenticator. Remove the old one, or finish its SMS code, then try again.';
+      'Steam hat den Authenticator nicht hinzugefügt. Entfernen Sie den alten oder schließen Sie seinen SMS-Code ab und versuchen Sie es erneut.';
 
   @override
   String get steamSigninUnfinishedApprove =>
-      'Steam did not finish the sign-in. Approve it in the Steam app, or try again.';
+      'Steam hat die Anmeldung nicht abgeschlossen. Genehmigen Sie sie in der Steam-App oder versuchen Sie es erneut.';
 
   @override
   String get steamNoConfirmations =>
-      'Steam did not return confirmations. Sign in again.';
+      'Steam hat keine Bestätigungen zurückgegeben. Melden Sie sich erneut an.';
 
   @override
   String get steamRateLimitSetup =>
-      'Steam is rate limiting authenticator setup. Wait and try again.';
+      'Steam begrenzt die Authenticator-Einrichtung. Warten Sie und versuchen Sie es erneut.';
 
   @override
   String get steamRateLimitApproval =>
-      'Steam is rate limiting sign-in approval. Wait and try again.';
+      'Steam begrenzt die Anmelde-Genehmigung. Warten Sie und versuchen Sie es erneut.';
 
   @override
   String get steamQrExpired =>
-      'That sign-in QR expired. Refresh it on the other device and scan again.';
+      'Dieser Anmelde-QR ist abgelaufen. Aktualisieren Sie ihn auf dem anderen Gerät und scannen Sie erneut.';
 
   @override
   String get steamSessionExpiredSms =>
-      'The Steam session expired. Sign in again, then finish the SMS code.';
+      'Die Steam-Sitzung ist abgelaufen. Melden Sie sich erneut an und schließen Sie dann den SMS-Code ab.';
 
   @override
   String get steamSessionExpiredQr =>
-      'The Steam session expired. Sign in again, then scan the QR code.';
+      'Die Steam-Sitzung ist abgelaufen. Melden Sie sich erneut an und scannen Sie dann den QR-Code.';
 
   @override
-  String get steamRequestUnfinished => 'Steam could not finish that request';
+  String get steamRequestUnfinished =>
+      'Steam konnte diese Anfrage nicht abschließen';
 
   @override
-  String get steamAuthRejected => 'Steam rejected the authenticator request';
+  String get steamAuthRejected =>
+      'Steam hat die Authenticator-Anfrage abgelehnt';
 
   @override
   String get steamCodeMismatch =>
-      'The authenticator code did not match. Try again.';
+      'Der Authenticator-Code stimmte nicht überein. Versuchen Sie es erneut.';
 
   @override
-  String get steamAllowFailed => 'Steam did not allow the confirmation';
+  String get steamAllowFailed => 'Steam hat die Bestätigung nicht erlaubt';
 
   @override
-  String get steamDenyFailed => 'Steam did not deny the confirmation';
+  String get steamDenyFailed => 'Steam hat die Bestätigung nicht abgelehnt';
 
   @override
-  String get steamSigninRejectedGeneric => 'Steam rejected the sign-in';
+  String get steamSigninRejectedGeneric => 'Steam hat die Anmeldung abgelehnt';
 
   @override
-  String get steamAddressRejected => 'Steam address was rejected';
+  String get steamAddressRejected => 'Die Steam-Adresse wurde abgelehnt';
 
   @override
-  String get steamRedirectRejected => 'Steam redirected away from the request';
+  String get steamRedirectRejected =>
+      'Steam hat von der Anfrage weg umgeleitet';
 
   @override
   String get steamNativeOnly =>
-      'Steam enrollment, confirmations, and QR sign-in run in the phone and desktop apps';
+      'Steam-Registrierung, Bestätigungen und QR-Anmeldung laufen in den Telefon- und Desktop-Apps';
 
   @override
   String steamServerMessage(String detail) {
@@ -1931,153 +1937,156 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get steamResponseTooLarge => 'Steam response was too large';
+  String get steamResponseTooLarge => 'Die Steam-Antwort war zu groß';
 
   @override
-  String get steamUnreachableGeneric => 'Steam could not be reached';
+  String get steamUnreachableGeneric => 'Steam war nicht erreichbar';
 
   @override
-  String get steamAccountGone => 'That Steam account is no longer in the vault';
+  String get steamAccountGone => 'Dieses Steam-Konto ist nicht mehr im Tresor';
 
   @override
-  String get syncErrNotEnabled => 'Sync is turned off';
+  String get syncErrNotEnabled => 'Die Synchronisation ist ausgeschaltet';
 
   @override
-  String get syncErrLocked => 'Unlock the vault to sync';
+  String get syncErrLocked => 'Entsperren Sie den Tresor zum Synchronisieren';
 
   @override
-  String get syncErrNoNetwork => 'No network is available';
+  String get syncErrNoNetwork => 'Kein Netzwerk verfügbar';
 
   @override
-  String get syncErrNetworkNotAllowed => 'This network is not trusted for sync';
+  String get syncErrNetworkNotAllowed =>
+      'Diesem Netzwerk wird für Synchronisation nicht vertraut';
 
   @override
-  String get syncErrPeerNotFound => 'The other device was not found';
+  String get syncErrPeerNotFound => 'Das andere Gerät wurde nicht gefunden';
 
   @override
-  String get syncErrPeerUnreachable => 'The other device could not be reached';
+  String get syncErrPeerUnreachable => 'Das andere Gerät war nicht erreichbar';
 
   @override
-  String get syncErrAuthFailed => 'The other device could not be verified';
+  String get syncErrAuthFailed =>
+      'Das andere Gerät konnte nicht verifiziert werden';
 
   @override
   String get syncErrVersionMismatch =>
-      'The other device runs an incompatible version';
+      'Das andere Gerät verwendet eine inkompatible Version';
 
   @override
-  String get syncErrTimeout => 'The sync timed out';
+  String get syncErrTimeout => 'Die Synchronisation lief ab';
 
   @override
-  String get syncErrTooLarge => 'The sync data was too large';
+  String get syncErrTooLarge => 'Die Synchronisationsdaten waren zu groß';
 
   @override
   String get syncErrMergeNeedsConfirm =>
-      'The sync wants to delete many accounts';
+      'Die Synchronisation will viele Konten löschen';
 
   @override
-  String get syncErrPairingExpired => 'The pairing code expired';
+  String get syncErrPairingExpired => 'Der Kopplungscode ist abgelaufen';
 
   @override
-  String get syncErrPairingFailed => 'The pairing code did not match';
+  String get syncErrPairingFailed => 'Der Kopplungscode stimmte nicht überein';
 
   @override
-  String get syncErrCancelled => 'The sync was cancelled';
+  String get syncErrCancelled => 'Die Synchronisation wurde abgebrochen';
 
   @override
-  String get syncErrInternal => 'The sync failed';
+  String get syncErrInternal => 'Die Synchronisation ist fehlgeschlagen';
 
   @override
   String get syncHintNetworkNotAllowed =>
-      'Trust this network below, or connect to a trusted one';
+      'Vertrauen Sie unten diesem Netzwerk oder verbinden Sie sich mit einem vertrauenswürdigen';
 
   @override
-  String get syncHintNoNetwork => 'Join a wifi or ethernet network';
+  String get syncHintNoNetwork =>
+      'Verbinden Sie sich mit einem WLAN- oder Ethernet-Netzwerk';
 
   @override
-  String get syncPaused => 'Paused';
+  String get syncPaused => 'Pausiert';
 
   @override
-  String get syncFailed => 'Sync failed';
+  String get syncFailed => 'Synchronisation fehlgeschlagen';
 
   @override
   String syncLastSync(String time) {
-    return 'Last sync: $time';
+    return 'Letzte Synchronisation: $time';
   }
 
   @override
-  String get syncNoSyncYet => 'No sync yet';
+  String get syncNoSyncYet => 'Noch nicht synchronisiert';
 
   @override
-  String get comfortAsk => 'Ask every time';
+  String get comfortAsk => 'Jedes Mal fragen';
 
   @override
-  String get comfortActive => 'Only while Sigilbox is open and active';
+  String get comfortActive => 'Nur während Sigilbox offen und aktiv ist';
 
   @override
-  String get comfortUnlocked => 'Whenever the vault is unlocked';
+  String get comfortUnlocked => 'Wann immer der Tresor entsperrt ist';
 
   @override
   String get comfortAskSub =>
-      'Every code request shows an approval prompt here';
+      'Jede Code-Anfrage zeigt hier eine Genehmigungsaufforderung';
 
   @override
   String get comfortActiveSub =>
-      'Linked sites are answered automatically while the app is in front';
+      'Verknüpfte Seiten werden automatisch beantwortet, solange die App im Vordergrund ist';
 
   @override
   String get comfortUnlockedSub =>
-      'Linked sites are answered even in the background. Only use this for a browser you fully trust';
+      'Verknüpfte Seiten werden sogar im Hintergrund beantwortet. Verwenden Sie dies nur für einen Browser, dem Sie voll vertrauen';
 
   @override
-  String get brAuditCodeServed => 'code served';
+  String get brAuditCodeServed => 'Code ausgeliefert';
 
   @override
-  String get brAuditLinkDenied => 'link denied';
+  String get brAuditLinkDenied => 'Verknüpfung abgelehnt';
 
   @override
-  String get brAuditLinked => 'linked';
+  String get brAuditLinked => 'verknüpft';
 
   @override
-  String get brAuditDeniedLocked => 'denied, vault locked';
+  String get brAuditDeniedLocked => 'abgelehnt, Tresor gesperrt';
 
   @override
-  String get brAuditDeniedDeclined => 'denied, declined';
+  String get brAuditDeniedDeclined => 'abgelehnt, verweigert';
 
   @override
-  String get brAuditDeniedInactive => 'denied, inactive';
+  String get brAuditDeniedInactive => 'abgelehnt, inaktiv';
 
   @override
-  String get brAuditDeniedUnlinked => 'denied, site not linked';
+  String get brAuditDeniedUnlinked => 'abgelehnt, Seite nicht verknüpft';
 
   @override
-  String get brAuditDeniedRate => 'denied, rate limited';
+  String get brAuditDeniedRate => 'abgelehnt, Ratenlimit';
 
   @override
-  String get brAuditDeniedUnsupported => 'denied, unsupported';
+  String get brAuditDeniedUnsupported => 'abgelehnt, nicht unterstützt';
 
   @override
   String wordNumber(int n) {
-    return 'word $n';
+    return 'Wort $n';
   }
 
   @override
   String pairingWith(String name) {
-    return 'with $name';
+    return 'mit $name';
   }
 
   @override
   String promptAccount(String label) {
-    return 'Account: $label';
+    return 'Konto: $label';
   }
 
   @override
   String brWantsLink(String browser) {
-    return '$browser wants to link this account to:';
+    return '$browser möchte dieses Konto verknüpfen mit:';
   }
 
   @override
   String brAsksCode(String browser) {
-    return '$browser asks for the current code for use on:';
+    return '$browser fragt den aktuellen Code an für:';
   }
 
   @override
@@ -2092,34 +2101,40 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String brPortUnavailable(int port) {
-    return 'Port $port is not available on this device';
+    return 'Port $port ist auf diesem Gerät nicht verfügbar';
   }
 
   @override
   String get brLanBindFailed =>
-      'The LAN listener could not bind on this network';
+      'Der LAN-Listener konnte in diesem Netzwerk nicht binden';
 
   @override
-  String get disguiseSearchEvents => 'Search events';
+  String get disguiseSearchEvents => 'Termine suchen';
 
   @override
-  String get stfAccountNameLabel => 'Account name';
+  String get stfAccountNameLabel => 'Kontoname';
 
   @override
-  String get synDeviceName => 'Device name';
+  String get synDeviceName => 'Gerätename';
 
   @override
-  String get synTrustNetworkAutoSync => 'Trust this network for auto sync?';
+  String get synTrustNetworkAutoSync =>
+      'Diesem Netzwerk für Auto-Sync vertrauen?';
 
   @override
-  String get brTurnOnBridge => 'Turn on the browser bridge?';
+  String get brTurnOnBridge => 'Browser-Bridge aktivieren?';
 
   @override
-  String get brRelayAddress => 'Relay address';
+  String get brRelayAddress => 'Relay-Adresse';
 
   @override
-  String get brPairedBrowsers => 'Paired browsers';
+  String get brPairedBrowsers => 'Gekoppelte Browser';
 
   @override
-  String get brRecentRequests => 'Recent requests';
+  String get brRecentRequests => 'Letzte Anfragen';
+
+  @override
+  String syncLastSyncFull(String time, String details) {
+    return 'Letzte Synchronisation: $time$details';
+  }
 }

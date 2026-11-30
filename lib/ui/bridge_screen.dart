@@ -123,14 +123,14 @@ class _BridgeBody extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(context.l10n.brsCancel),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () {
               final port = int.tryParse(field.text.trim()) ?? 0;
               Navigator.pop(context, port);
             },
-            child: Text(context.l10n.brsSave),
+            child: Text(context.l10n.save),
           ),
         ],
         child: Padding(
@@ -164,7 +164,7 @@ class _BridgeBody extends StatelessWidget {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: Text(context.l10n.brsCancel),
+              child: Text(context.l10n.cancel),
             ),
             FilledButton(
               onPressed: () {
@@ -175,7 +175,7 @@ class _BridgeBody extends StatelessWidget {
                 }
                 Navigator.pop(context, field.text.trim());
               },
-              child: Text(context.l10n.brsSave),
+              child: Text(context.l10n.save),
             ),
           ],
           child: Padding(
@@ -556,11 +556,11 @@ class _BridgePairingScreenState extends State<BridgePairingScreen> {
                   children: [
                     TextButton(
                       onPressed: () => handle?.confirm(false),
-                      child: Text(context.l10n.brsCancel),
+                      child: Text(context.l10n.cancel),
                     ),
                     FilledButton(
                       onPressed: () => handle?.confirm(true),
-                      child: Text(context.l10n.brsNumbersMatch),
+                      child: Text(context.l10n.synNumbersMatch),
                     ),
                   ],
                 ),
@@ -582,7 +582,7 @@ class _BridgePairingScreenState extends State<BridgePairingScreen> {
                       ),
                       TextButton(
                         onPressed: () => Navigator.pop(context),
-                        child: Text(context.l10n.brsClose),
+                        child: Text(context.l10n.close),
                       ),
                     ],
                   ),

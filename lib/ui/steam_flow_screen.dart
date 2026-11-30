@@ -369,7 +369,7 @@ class _SteamFlowScreenState extends State<SteamFlowScreen> {
         const SizedBox(height: 20),
         FilledButton(
           onPressed: () => Navigator.pop(context),
-          child: Text(context.l10n.stfDone),
+          child: Text(context.l10n.done),
         ),
       ],
     };
@@ -425,7 +425,7 @@ class _SteamFlowScreenState extends State<SteamFlowScreen> {
                     ),
                   );
                 },
-                child: Text(context.l10n.stfCopy),
+                child: Text(context.l10n.copy),
               ),
             ),
         ],

@@ -164,7 +164,7 @@ class _SyncScreenState extends State<SyncScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(context.l10n.synCancel),
+            child: Text(context.l10n.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
@@ -230,13 +230,15 @@ class _SyncScreenState extends State<SyncScreen> {
               ),
               title: Text(peer.name.isEmpty ? peer.id : peer.name),
               subtitle: Text(
-                context.l10n.syncLastSync(_timeLine(peer.lastSync)) +
-                    (result?.error != null
-                        ? '. ' + syncErrorMessage(context.l10n, result!.error!)
-                        : '') +
-                    (result?.report != null
-                        ? '. ' + _mergeSummary(result!.report!)
-                        : ''),
+                context.l10n.syncLastSyncFull(
+                  _timeLine(peer.lastSync),
+                  (result?.error != null
+                          ? '. ' + syncErrorMessage(context.l10n, result!.error!)
+                          : '') +
+                      (result?.report != null
+                          ? '. ' + _mergeSummary(result!.report!)
+                          : ''),
+                ),
               ),
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -382,7 +384,7 @@ class _SyncScreenState extends State<SyncScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(context.l10n.synCancel),
+            child: Text(context.l10n.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
@@ -418,7 +420,7 @@ class _SyncScreenState extends State<SyncScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(context.l10n.synCancel),
+            child: Text(context.l10n.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
@@ -806,7 +808,7 @@ class _PairingScreenState extends State<PairingScreen> {
             children: [
               TextButton(
                 onPressed: () => handle?.confirm(false),
-                child: Text(context.l10n.synCancel),
+                child: Text(context.l10n.cancel),
               ),
               FilledButton(
                 onPressed: () => handle?.confirm(true),
@@ -829,7 +831,7 @@ class _PairingScreenState extends State<PairingScreen> {
           Center(
             child: TextButton(
               onPressed: () => Navigator.pop(context),
-              child: Text(context.l10n.synClose),
+              child: Text(context.l10n.close),
             ),
           ),
         ];

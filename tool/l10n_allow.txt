@@ -8,3 +8,13 @@ launcherCalculator
 launcherCalendar
 formDeviceIdHint
 hexColorHint
+brAuditLine
+brAuditSub
+formAutoService
+importFmtFreeotp
+lastBackupNamed
+semanticsOptionCard
+sizeBytes
+confirmations
+durationMinutes
+stcConfirmations

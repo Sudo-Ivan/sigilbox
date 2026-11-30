@@ -153,7 +153,7 @@ class _SteamQrScreenState extends State<SteamQrScreen> {
       body: PageFrame(
         maxWidth: 480,
         child: account == null
-            ? Center(child: Text(context.l10n.stqThatAccountIsNoLonger))
+            ? Center(child: Text(context.l10n.stcThatAccountIsNoLonger))
             : ListView(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
                 children: _children(account),
@@ -179,7 +179,7 @@ class _SteamQrScreenState extends State<SteamQrScreen> {
       ),
       const SizedBox(height: 20),
       if (!signedIn)
-        FilledButton(onPressed: _signIn, child: Text(context.l10n.stqSignIn)),
+        FilledButton(onPressed: _signIn, child: Text(context.l10n.stcSignIn)),
       if (signedIn && _login == null && !done) ...[
         if (PlatformGuard.supportsCamera)
           FilledButton(
@@ -211,7 +211,7 @@ class _SteamQrScreenState extends State<SteamQrScreen> {
           const SizedBox(height: 8),
           TextButton(
             onPressed: _signIn,
-            child: Text(context.l10n.stqSignInAgain),
+            child: Text(context.l10n.stcSignInAgain),
           ),
         ],
       ],
@@ -283,14 +283,14 @@ class _SteamQrScreenState extends State<SteamQrScreen> {
               Expanded(
                 child: FilledButton(
                   onPressed: _busy ? null : () => _decide(true),
-                  child: Text(context.l10n.stqAllow),
+                  child: Text(context.l10n.stcAllow),
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: OutlinedButton(
                   onPressed: _busy ? null : () => _decide(false),
-                  child: Text(context.l10n.stqDeny),
+                  child: Text(context.l10n.stcDeny),
                 ),
               ),
             ],

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:collection';
 import 'dart:convert';
 
 import 'package:cryptography/cryptography.dart';
@@ -258,7 +259,39 @@ class BridgeService extends ChangeNotifier {
 
   Future<void> reload() => _evaluate();
 
-  Future<void> _evaluate() async {
+  final Queue<Completer<void>> _evaluationQueue = Queue();
+  bool _evaluating = false;
+
+  Future<void> _evaluate() {
+    final done = Completer<void>();
+    _evaluationQueue.add(done);
+    if (!_evaluating) unawaited(_drainEvaluations());
+    return done.future;
+  }
+
+  Future<void> _drainEvaluations() async {
+    if (_evaluating) return;
+    _evaluating = true;
+    while (_evaluationQueue.isNotEmpty) {
+      final waiters = <Completer<void>>[];
+      while (_evaluationQueue.isNotEmpty) {
+        waiters.add(_evaluationQueue.removeFirst());
+      }
+      try {
+        await _evaluateNow();
+        for (final waiter in waiters) {
+          waiter.complete();
+        }
+      } catch (error, stack) {
+        for (final waiter in waiters) {
+          waiter.completeError(error, stack);
+        }
+      }
+    }
+    _evaluating = false;
+  }
+
+  Future<void> _evaluateNow() async {
     if (!_started) return;
     if (!host.isUnlocked || !host.bridgeConfig.enabled) {
       await _teardown();
@@ -405,6 +438,10 @@ class BridgeService extends ChangeNotifier {
     final now = _nowMs();
     final list = _handshakeFailures.putIfAbsent(source, () => []);
     list.removeWhere((t) => now - t >= 60000);
+    if (list.isEmpty) _handshakeFailures.remove(source);
+    while (_handshakeFailures.length > 256) {
+      _handshakeFailures.remove(_handshakeFailures.keys.first);
+    }
     return list.length < 3;
   }
 
@@ -412,6 +449,9 @@ class BridgeService extends ChangeNotifier {
     final now = _nowMs();
     final list = _handshakeFailures.putIfAbsent(source, () => []);
     list.add(now);
+    while (_handshakeFailures.length > 256) {
+      _handshakeFailures.remove(_handshakeFailures.keys.first);
+    }
   }
 
   Future<void> _onInbound(BridgeInbound conn) async {
@@ -684,6 +724,7 @@ class BridgeService extends ChangeNotifier {
   @override
   Future<void> dispose() async {
     await stop();
+    _probe?.dispose();
     _disposed = true;
     super.dispose();
   }

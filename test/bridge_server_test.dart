@@ -95,6 +95,9 @@ class TestProbe implements NetworkProbe {
   Future<NetworkState> current() async => NetworkState.none;
   @override
   Stream<NetworkState> get changes => const Stream.empty();
+
+  @override
+  void dispose() {}
 }
 
 class ExtClient {

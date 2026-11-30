@@ -2,7 +2,7 @@
 
 All notable changes to Sigilbox are recorded here. Versions follow Semantic Versioning.
 
-## 0.4.0 - Unreleased
+## 0.4.0 - 2026-11-30
 
 ### Added
 

@@ -71,6 +71,7 @@ class _BridgeSession {
           await close();
           return false;
         }
+        if (browser!.name.isNotEmpty) browserName = browser!.name;
       }
       final current = browser!;
       await send({

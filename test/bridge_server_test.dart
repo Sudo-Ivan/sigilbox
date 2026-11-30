@@ -521,6 +521,38 @@ void main() {
     await client.close();
   });
 
+  test('prompts show the stored browser name, not the one in hello', () async {
+    final account = mkAccount('a1', domains: ['github.com']);
+    await enableWithPort();
+    final pairing = await pairBrowser('fox');
+    host.accounts = [account];
+    await startService();
+    final appPub = base64Decode(host.config.identityPub);
+    final client = await connectExt(
+      service.localPort!,
+      identity: pairing.identity,
+      pinnedPub: Uint8List.fromList(appPub),
+    );
+    await client.sendMsg({
+      't': 'hello',
+      'ver': 1,
+      'browser': 'firefox',
+      'name': 'Your Bank',
+    });
+    await client.next();
+    unawaited(
+      client.sendMsg({'t': 'code', 'id': 'a1', 'origin': 'https://github.com'}),
+    );
+    final deadline = DateTime.now().add(const Duration(seconds: 3));
+    while (service.pendingPrompt == null && DateTime.now().isBefore(deadline)) {
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    }
+    expect(service.pendingPrompt!.browserName, 'fox');
+    service.pendingPrompt!.decline();
+    await client.next();
+    await client.close();
+  });
+
   test('declined prompt denies', () async {
     final account = mkAccount('a1', domains: ['github.com']);
     final client = await pairedClient(accounts: [account]);

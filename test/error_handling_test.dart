@@ -107,6 +107,25 @@ void main() {
       },
     );
 
+    test('overlapping edits all reach the vault file', () async {
+      final file = _MemoryVault();
+      final keys = _RecordingKeys();
+      final controller = VaultController(file: file, keys: keys);
+      expect(await controller.create(), isNull);
+      final first = controller.saveAccount(draft('one'));
+      final second = controller.saveAccount(draft('two'));
+      await Future.wait([first, second]);
+      final bytes = await file.read();
+      expect(bytes, isNotNull);
+      expect(keys.dek, isNotNull);
+      final payload = await openWithDek(bytes!, keys.dek!);
+      final decoded = jsonDecode(utf8.decode(payload)) as Map;
+      final names = [
+        for (final item in decoded['accounts'] as List) (item as Map)['name'],
+      ];
+      expect(names, containsAll(['one', 'two']));
+    });
+
     test('retrySave reruns persist when the read side failed', () async {
       final file = _FlakyVault();
       final controller = VaultController(file: file, keys: _QuietKeys());
@@ -341,6 +360,40 @@ class _HoldingKeys extends SecureKeys {
 
   @override
   Future<void> writeDek(Uint8List dek) async {}
+}
+
+class _RecordingKeys extends SecureKeys {
+  _RecordingKeys() : super(storage: const FlutterSecureStorage());
+
+  Uint8List? dek;
+
+  @override
+  Future<void> deleteAll() async {
+    dek = null;
+  }
+
+  @override
+  Future<void> deleteBio() async {}
+
+  @override
+  Future<void> deleteDek() async {
+    dek = null;
+  }
+
+  @override
+  Future<Uint8List?> readBio() async => null;
+
+  @override
+  Future<Uint8List?> readDek() async =>
+      dek == null ? null : Uint8List.fromList(dek!);
+
+  @override
+  Future<void> writeBio(Uint8List dek) async {}
+
+  @override
+  Future<void> writeDek(Uint8List next) async {
+    dek = Uint8List.fromList(next);
+  }
 }
 
 class _QuietKeys extends SecureKeys {

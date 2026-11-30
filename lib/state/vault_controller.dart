@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:collection';
 import 'dart:convert';
 
 import 'package:cryptography/cryptography.dart';
@@ -97,6 +98,9 @@ class VaultController extends ChangeNotifier implements SyncHost {
   AppLocalizations get _l10n => l10nProvider?.call() ?? AppLocalizationsEn();
   UiMessage? fileError;
   Uint8List? _pendingWrite;
+  final Queue<({Future<bool> Function() run, Completer<bool> done})>
+  _writeQueue = Queue();
+  bool _writeRunning = false;
   String query = '';
   String groupFilter = '';
   String? revealedId;
@@ -1185,7 +1189,30 @@ class VaultController extends ChangeNotifier implements SyncHost {
 
   static const saveFailedMessage = UiMessage('saveFailedKeepsMemory');
 
-  Future<bool> _persist() async {
+  Future<bool> _enqueueWrite(Future<bool> Function() run) {
+    final done = Completer<bool>();
+    _writeQueue.add((run: run, done: done));
+    if (!_writeRunning) unawaited(_drainWrites());
+    return done.future;
+  }
+
+  Future<void> _drainWrites() async {
+    if (_writeRunning) return;
+    _writeRunning = true;
+    while (_writeQueue.isNotEmpty) {
+      final item = _writeQueue.removeFirst();
+      try {
+        item.done.complete(await item.run());
+      } catch (error, stack) {
+        item.done.completeError(error, stack);
+      }
+    }
+    _writeRunning = false;
+  }
+
+  Future<bool> _persist() => _enqueueWrite(_persistNow);
+
+  Future<bool> _persistNow() async {
     final dek = _dek;
     final Uint8List? bytes;
     try {
@@ -1233,10 +1260,12 @@ class VaultController extends ChangeNotifier implements SyncHost {
     return false;
   }
 
-  Future<bool> retrySave() async {
+  Future<bool> retrySave() => _enqueueWrite(_retrySaveNow);
+
+  Future<bool> _retrySaveNow() async {
     final pending = _pendingWrite;
     if (pending == null) {
-      if (saveFailed && session == Session.unlocked) return _persist();
+      if (saveFailed && session == Session.unlocked) return _persistNow();
       if (saveFailed) {
         saveFailed = false;
         _notify();
